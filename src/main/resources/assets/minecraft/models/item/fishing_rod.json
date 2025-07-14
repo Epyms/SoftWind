@@ -1,0 +1,29 @@
+{
+    "parent": "item/handheld_rod",
+    "textures": {
+        "layer0": "item/fishing_rod"
+    },
+    "overrides": [
+        {
+            "predicate": {
+                "bite": 0,
+                "cast": 1
+            },
+            "model": "item/fishing_rod_cast"
+        },
+        {
+            "predicate": {
+                "bite": 1,
+                "cast": 0
+            },
+            "model": "item/fishing_rod_bite"
+        },
+        {
+            "predicate": {
+                "bite": 1,
+                "cast": 1
+            },
+            "model": "item/fishing_rod_cast"
+        }
+    ]
+}

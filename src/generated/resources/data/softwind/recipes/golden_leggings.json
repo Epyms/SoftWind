@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "X": {
+      "tag": "forge:ingots/gold"
+    },
+    "Y": {
+      "item": "minecraft:leather_leggings"
+    }
+  },
+  "pattern": [
+    "XYX",
+    "X X",
+    "X X"
+  ],
+  "result": {
+    "item": "minecraft:golden_leggings"
+  },
+  "show_notification": true
+}

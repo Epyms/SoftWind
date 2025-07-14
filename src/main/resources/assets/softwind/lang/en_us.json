@@ -1,0 +1,12 @@
+{
+  "tab.softwind.main": "SoftWind",
+
+  "item.softwind.cloth": "Cloth",
+  "item.softwind.magic_stick": "Wither stick",
+
+  "item.softwind.rough_bed": "Rough Bed",
+  "block.softwind.cloth": "Cloth block",
+
+  "item.softwind.fishing_rod.no_bite": "Fish don't bite without bait... Rotten flesh is the perfect choice.",
+  "block.softwind.rough_bed_interact": "This bed is too rough to fall asleep..."
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "X": {
+      "tag": "forge:gems/diamond"
+    },
+    "Y": {
+      "item": "minecraft:iron_chestplate"
+    }
+  },
+  "pattern": [
+    "X X",
+    "XYX",
+    "XXX"
+  ],
+  "result": {
+    "item": "minecraft:diamond_chestplate"
+  },
+  "show_notification": true
+}

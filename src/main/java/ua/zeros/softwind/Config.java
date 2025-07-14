@@ -1,0 +1,220 @@
+package ua.zeros.softwind;
+
+import net.minecraft.util.Mth;
+import net.minecraftforge.common.ForgeConfigSpec;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.config.ModConfigEvent;
+import org.joml.Vector3f;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import java.io.IOException;
+import java.io.RandomAccessFile;
+import java.nio.channels.FileChannel;
+import java.nio.channels.FileLock;
+
+
+@SuppressWarnings("unused")
+@Mod.EventBusSubscriber(modid = SoftWind.MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
+public class Config {
+    private static final Logger LOGGER = LoggerFactory.getLogger(SoftWind.MODID + "/Config");
+
+    public static final ForgeConfigSpec.Builder BUILDER = new ForgeConfigSpec.Builder();
+
+    ///  Поля конфігу  /////////////////////////////////////////////////////////////////////////////////////////////////
+    public static final BooleanValue DEBUG_MODE = new BooleanValue("debug", false);
+    /// /////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+    @SubscribeEvent
+    static void onLoad(ModConfigEvent.Loading event) {
+        DEBUG_MODE.load();
+    }
+
+    public static void save() {
+        try {
+            RandomAccessFile file = new RandomAccessFile(String.format("config/%s.toml", SoftWind.MODID), "rw");
+
+            FileChannel channel = file.getChannel();
+            FileLock lock = channel.tryLock();
+
+            DEBUG_MODE.saveSafe();
+
+            lock.close();
+            file.close();
+            Config.SPEC.save();
+
+        } catch (IOException e) {
+            LOGGER.error(e.toString());
+        }
+    }
+
+    static final ForgeConfigSpec SPEC = BUILDER.build();
+
+    /// ////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+    public static class IntValue extends ValueRange<Integer> {
+        public IntValue(String path, int defaultValue, int min, int max) {
+            super(path, defaultValue, min, max, Integer.class);
+        }
+    }
+
+    public static class DoubleValue extends ValueRange<Double> {
+        public DoubleValue(String path, double defaultValue, double min, double max) {
+            super(path, defaultValue, min, max, Double.class);
+        }
+    }
+
+    public static class BooleanValue extends Value<Boolean> {
+        public BooleanValue(String path, boolean defaultValue) {
+            super(path, defaultValue);
+        }
+    }
+
+    @SuppressWarnings("unused")
+    public static class ColorValue {
+
+        private final DoubleValue r;
+        private final DoubleValue g;
+        private final DoubleValue b;
+
+        private final Vector3f defaultColor;
+
+        protected Vector3f currentValue;
+        protected boolean changed = false;
+
+        public ColorValue(String path, Vector3f defaultColor) {
+            this.r = new DoubleValue(path + "_R", defaultColor.x, 0, 1);
+            this.g = new DoubleValue(path + "_G", defaultColor.y, 0, 1);
+            this.b = new DoubleValue(path + "_B", defaultColor.z, 0, 1);
+
+            this.defaultColor = defaultColor;
+        }
+
+        public void load() {
+
+            this.r.load();
+            this.g.load();
+            this.b.load();
+
+            float r = this.r.get().floatValue();
+            float g = this.g.get().floatValue();
+            float b = this.b.get().floatValue();
+
+            this.currentValue = new Vector3f(r, g, b);
+        }
+
+        public void saveSafe() {
+            if (this.changed) {
+                this.r.saveSafe();
+                this.g.saveSafe();
+                this.b.saveSafe();
+                this.changed = false;
+            }
+        }
+
+        public Vector3f getDefaultValue() {
+            return this.defaultColor;
+        }
+
+        public void setR(float r) { this.set(r, this.currentValue.y, this.currentValue.z); }
+        public void setG(float g) { this.set(this.currentValue.x, g, this.currentValue.z); }
+        public void setB(float b) { this.set(this.currentValue.x, this.currentValue.y, b); }
+        public void setR(double r) { this.set(r, this.currentValue.y, this.currentValue.z); }
+        public void setG(double g) { this.set(this.currentValue.x, g, this.currentValue.z); }
+        public void setB(double b) { this.set(this.currentValue.x, this.currentValue.y, b); }
+        public void set(double r, double g, double b) { this.set((float) r, (float) g, (float) b); }
+        public void set(float r, float g, float b) {
+            r = Mth.clamp(r, 0, 1);
+            g = Mth.clamp(g, 0, 1);
+            b = Mth.clamp(b, 0, 1);
+            this.r.set( (double)r );
+            this.g.set( (double)g );
+            this.b.set( (double)b );
+            this.currentValue = new Vector3f(r, g, b);
+            this.changed = true;
+        }
+
+        private float checkRange(float value) {
+            return Mth.clamp(value, 0, 1);
+        }
+
+        public float getR() { return this.get().x; }
+        public float getG() { return this.get().y; }
+        public float getB() { return this.get().z; }
+        public Vector3f get() { return this.currentValue == null ? this.defaultColor : this.currentValue; }
+    }
+
+
+    /// ////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    @SuppressWarnings("unused")
+    public static class Value<T> {
+        protected ForgeConfigSpec.ConfigValue<T> value;
+        protected final T defaultValue;
+
+        protected T currentValue;
+
+        protected boolean changed = false;
+
+        public Value(String path, T defaultValue) {
+            this.value = BUILDER.define(path, defaultValue);
+            this.defaultValue = defaultValue;
+        }
+
+        public void load() {
+            this.currentValue = this.value.get();
+        }
+
+        public void saveSafe() {
+            if (this.changed) {
+                try { this.value.set(this.currentValue); } catch (Exception ignored) {}
+                this.changed = false;
+            }
+        }
+
+        public T getDefaultValue() {
+            return this.defaultValue;
+        }
+
+        public void set(T value) {
+            this.currentValue = value;
+            this.changed = true;
+        }
+
+        public T get() {
+            if (this.currentValue == null) {
+                return this.defaultValue;
+            }
+            return this.currentValue;
+        }
+    }
+
+    @SuppressWarnings("unchecked")
+    public static class ValueRange<T extends Comparable<? super T>> extends Value<T> {
+        private final T maxValue;
+        private final T minValue;
+
+        public ValueRange(String path, T defaultValue, T min, T max, Class<T> clazz) {
+            super(path, defaultValue);
+
+            if (clazz == Integer.class) {
+                this.value = (ForgeConfigSpec.ConfigValue<T>)BUILDER.defineInRange(path, (Integer) defaultValue, (Integer) min, (Integer) max, Integer.class);
+            } else if (clazz == Double.class) {
+                this.value = (ForgeConfigSpec.ConfigValue<T>)BUILDER.defineInRange(path, (Double) defaultValue, (Double) min, (Double) max, Double.class);
+            } else {
+                throw new IllegalArgumentException("Unsupported type: " + clazz.getName());
+            }
+
+            this.maxValue = max;
+            this.minValue = min;
+        }
+
+        public T getMinValue() {
+            return this.minValue;
+        }
+        public T getMaxValue() {
+            return this.maxValue;
+        }
+    }
+}

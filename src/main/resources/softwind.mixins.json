@@ -1,0 +1,27 @@
+{
+   "required": true,
+   "minVersion": "0.8",
+   "package": "ua.zeros.softwind.mixin",
+   "compatibilityLevel": "JAVA_17",
+   "mixins": [
+      "minecraft.DeleteRecipeMixin",
+      "minecraft.MixinFireBlock",
+      "minecraft.devmenu.MixinLivingEntity",
+      "minecraft.entityknock.MixinLivingEntity",
+      "minecraft.fishing_bite.MixinFishingHook",
+      "minecraft.fishing_bite.MixinFishingRodItem",
+      "minecraft.food.MixinFoodData",
+      "minecraft.food.MixinItem",
+      "minecraft.food.MixinLivingEntity",
+      "minecraft.food.MixinPlayer",
+      "minecraft.rough_bed.MixinBedBlock"
+   ],
+   "client": [
+      "LightTextureAccessor",
+      "minecraft.gui.MixinForgeGui",
+      "minecraft.rough_bed.MixinBedRenderer"
+   ],
+   "injectors": {
+      "defaultRequire": 1
+   }
+}

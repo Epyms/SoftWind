@@ -1,0 +1,12 @@
+{
+  "tab.softwind.main": "SoftWind",
+
+  "item.softwind.cloth": "Тканина",
+  "item.softwind.magic_stick": "Палиця Візера",
+
+  "item.softwind.rough_bed": "Грубе ліжко",
+  "block.softwind.cloth": "Блок тканини",
+
+  "item.softwind.fishing_rod.no_bite": "Риба не клює без наживки... Гнила плоть ідеально підійде.",
+  "block.softwind.rough_bed_interact": "Це ліжко занадто грубе, щоб заснути..."
+}

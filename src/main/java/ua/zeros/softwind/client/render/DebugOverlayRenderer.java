@@ -1,0 +1,31 @@
+package ua.zeros.softwind.client.render;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.network.chat.Component;
+import net.minecraft.util.FastColor;
+import net.minecraftforge.client.event.RenderGuiEvent;
+import ua.zeros.softwind.Config;
+import ua.zeros.softwind.SoftWind;
+
+public class DebugOverlayRenderer {
+
+    public static void render(RenderGuiEvent.Post event) {
+        if (Config.DEBUG_MODE.get() && !Minecraft.getInstance().options.hideGui && !Minecraft.getInstance().options.renderDebug && Minecraft.getInstance().screen == null) {
+            int y = 10;
+
+            drawStringWithBackdrop(event.getGuiGraphics(), Minecraft.getInstance().fontFilterFishy, Component.literal("SoftWind " + SoftWind.MOD_VERSION), 10, y, 0, FastColor.ARGB32.color(255, 255, 255, 255));
+        }
+    }
+
+    ///  Метод з minecraft 1.21.1
+    public static void drawStringWithBackdrop(GuiGraphics guiGraphics, Font font, Component text, int x, int y, int xOffset, int color) {
+        int i = Minecraft.getInstance().options.getBackgroundColor(0.0F);
+        if (i != 0) {
+            guiGraphics.fill(x - 2, y - 2, x + xOffset + 2, y + 9 + 2, FastColor.ARGB32.multiply(i, color));
+        }
+
+        guiGraphics.drawString(font, text, x, y, color, true);
+    }
+}
