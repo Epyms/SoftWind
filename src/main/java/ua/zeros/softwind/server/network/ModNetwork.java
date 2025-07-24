@@ -2,6 +2,7 @@ package ua.zeros.softwind.server.network;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.network.simple.SimpleChannel;
@@ -34,6 +35,9 @@ public class ModNetwork {
         INSTANCE.registerMessage(id++, WeatherSetPacket.class, WeatherSetPacket::encode, WeatherSetPacket::decode, WeatherSetPacket::handle);
         INSTANCE.registerMessage(id++, WeatherLockPacket.class, WeatherLockPacket::encode, WeatherLockPacket::decode, WeatherLockPacket::handle);
         INSTANCE.registerMessage(id++, WeatherCycleStatePacket.class, WeatherCycleStatePacket::encode, WeatherCycleStatePacket::decode, WeatherCycleStatePacket::handle);
+
+        // Develop
+        INSTANCE.registerMessage(id++, SpawnVillagerPacket.class, SpawnVillagerPacket::encode, SpawnVillagerPacket::decode, SpawnVillagerPacket::handle);
     }
 
     ///  Пакети для розробки  //////////////////////////////////////////////////////////////////////////////////////////
@@ -63,5 +67,10 @@ public class ModNetwork {
 
     public static void sendClientWeatherCycleStatePacket(ServerPlayer serverPlayer, boolean state) {
         INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer), new WeatherCycleStatePacket(state));
+    }
+
+    // Dev
+    public static void sendSpawnVillagerPacket(VillagerProfession profession) {
+        INSTANCE.send(PacketDistributor.SERVER.noArg(), new SpawnVillagerPacket(profession));
     }
 }

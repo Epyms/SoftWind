@@ -6,19 +6,35 @@
    "mixins": [
       "minecraft.DeleteRecipeMixin",
       "minecraft.MixinFireBlock",
+      "minecraft.camera.MixinEntity",
       "minecraft.devmenu.MixinLivingEntity",
       "minecraft.entityknock.MixinLivingEntity",
+      "minecraft.farmland_trample.MixinEntity",
+      "minecraft.farmland_trample.MixinFarmBlock",
       "minecraft.fishing_bite.MixinFishingHook",
       "minecraft.fishing_bite.MixinFishingRodItem",
       "minecraft.food.MixinFoodData",
       "minecraft.food.MixinItem",
       "minecraft.food.MixinLivingEntity",
       "minecraft.food.MixinPlayer",
-      "minecraft.rough_bed.MixinBedBlock"
+      "minecraft.player.MixinPlayer",
+      "minecraft.rough_bed.MixinBedBlock",
+      "minecraft.sweet_berry_bush.MixinSweetBerryBushBlock",
+      "minecraft.villager.MixinVillager",
+      "minecraft.villager.MixinVillagerTrades",
+      "minecraft.villager.MixinZombie",
+      "minecraft.villager.MixinZombieVillager"
    ],
    "client": [
       "LightTextureAccessor",
+      "minecraft.camera.MixinCamera",
+      "minecraft.camera.MixinKeyboardInput",
+      "minecraft.camera.MixinMouseHandler",
       "minecraft.gui.MixinForgeGui",
+      "minecraft.gui.MixinGui",
+      "minecraft.mob_models.MixinEntityRenderers",
+      "minecraft.mob_models.MixinLayerDefinitions",
+      "minecraft.player.MixinLocalPlayer",
       "minecraft.rough_bed.MixinBedRenderer"
    ],
    "injectors": {

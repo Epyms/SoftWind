@@ -11,11 +11,29 @@ import ua.zeros.softwind.SoftWind;
 
 public class DebugOverlayRenderer {
 
+    public static float PlayerYROt = 0;
+    public static boolean InputUp    = false;
+    public static boolean InputDown  = false;
+    public static boolean InputLeft  = false;
+    public static boolean InputRight = false;
+
+
     public static void render(RenderGuiEvent.Post event) {
         if (Config.DEBUG_MODE.get() && !Minecraft.getInstance().options.hideGui && !Minecraft.getInstance().options.renderDebug && Minecraft.getInstance().screen == null) {
             int y = 10;
 
             drawStringWithBackdrop(event.getGuiGraphics(), Minecraft.getInstance().fontFilterFishy, Component.literal("SoftWind " + SoftWind.MOD_VERSION), 10, y, 0, FastColor.ARGB32.color(255, 255, 255, 255));
+            y += 10;
+            drawStringWithBackdrop(event.getGuiGraphics(), Minecraft.getInstance().fontFilterFishy, Component.literal("PlayerYROt: " + PlayerYROt), 10, y, 0, FastColor.ARGB32.color(255, 255, 255, 255));
+
+            y += 10;
+            drawStringWithBackdrop(event.getGuiGraphics(), Minecraft.getInstance().fontFilterFishy, Component.literal("InputUp: " + InputUp), 10, y, 0, FastColor.ARGB32.color(255, 255, 255, 255));
+            y += 10;
+            drawStringWithBackdrop(event.getGuiGraphics(), Minecraft.getInstance().fontFilterFishy, Component.literal("InputDown: " + InputDown), 10, y, 0, FastColor.ARGB32.color(255, 255, 255, 255));
+            y += 10;
+            drawStringWithBackdrop(event.getGuiGraphics(), Minecraft.getInstance().fontFilterFishy, Component.literal("InputLeft: " + InputLeft), 10, y, 0, FastColor.ARGB32.color(255, 255, 255, 255));
+            y += 10;
+            drawStringWithBackdrop(event.getGuiGraphics(), Minecraft.getInstance().fontFilterFishy, Component.literal("InputRight: " + InputRight), 10, y, 0, FastColor.ARGB32.color(255, 255, 255, 255));
         }
     }
 

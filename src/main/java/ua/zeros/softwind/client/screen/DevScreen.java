@@ -9,6 +9,8 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.Style;
+import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.GameRules;
 import org.jetbrains.annotations.NotNull;
@@ -95,6 +97,23 @@ public class DevScreen extends Screen {
         list.addWidgetEntry(gameruleDayAndWeather);
         list.addWidgetEntry(debug);
 
+        list.addWidgetEntry(slider(Component.literal("Fog start: "), Config.FOG_START, 1, (slider) -> Config.FOG_START.set(slider.getValue())));
+        list.addWidgetEntry(slider(Component.literal("Fog end: "), Config.FOG_END, 1, (slider) -> Config.FOG_END.set(slider.getValue())));
+
+        list.addWidgetEntry(slider(Component.literal("INT_1 "), Config.INT_1, 1, (slider) -> Config.INT_1.set(slider.getValueInt())));
+        list.addWidgetEntry(slider(Component.literal("INT_2 "), Config.INT_2, 1, (slider) -> Config.INT_2.set(slider.getValueInt())));
+        list.addWidgetEntry(slider(Component.literal("INT_3 "), Config.INT_3, 1, (slider) -> Config.INT_3.set(slider.getValueInt())));
+
+        list.addWidgetEntry(slider(Component.literal("FLOAT_1 "), Config.FLOAT_1, 0.01, (slider) -> Config.FLOAT_1.set(slider.getValue())));
+        list.addWidgetEntry(slider(Component.literal("FLOAT_2 "), Config.FLOAT_2, 0.01, (slider) -> Config.FLOAT_2.set(slider.getValue())));
+        list.addWidgetEntry(slider(Component.literal("FLOAT_3 "), Config.FLOAT_3, 0.01, (slider) -> Config.FLOAT_3.set(slider.getValue())));
+
+        ListWidget.WidgetEntry sky = new ListWidget.WidgetEntry((sliderWidth - 15) / 3 + 7);
+        sky.addWidget(sliderColor(Component.literal("R: ").withStyle(Style.EMPTY.withColor(TextColor.fromRgb(0xFF0000))), Config.COLOR_1.getR(), 0.01, (slider) -> Config.COLOR_1.setR(slider.getValue())));
+        sky.addWidget(sliderColor(Component.literal("G: ").withStyle(Style.EMPTY.withColor(TextColor.fromRgb(0x00FF00))), Config.COLOR_1.getG(), 0.01, (slider) -> Config.COLOR_1.setG(slider.getValue())));
+        sky.addWidget(sliderColor(Component.literal("B: ").withStyle(Style.EMPTY.withColor(TextColor.fromRgb(0x0000FF))), Config.COLOR_1.getB(), 0.01, (slider) -> Config.COLOR_1.setB(slider.getValue())));
+        list.addWidgetEntry(sky);
+
         list.setScrollAmount(this.listScrollAmount);
         this.addRenderableWidget(list);
     }
@@ -113,6 +132,10 @@ public class DevScreen extends Screen {
     }
 
     public static Slider slider(Component prefix, Config.DoubleValue value, double stepSize, Slider.OnPress onPress) {
+        return new Slider(0, 0, sliderWidth, 20, prefix, Component.empty(), value.getMinValue(), value.getMaxValue(), value.get(), stepSize, 0, true, onPress);
+    }
+
+    public static Slider slider(Component prefix, Config.IntValue value, int stepSize, Slider.OnPress onPress) {
         return new Slider(0, 0, sliderWidth, 20, prefix, Component.empty(), value.getMinValue(), value.getMaxValue(), value.get(), stepSize, 0, true, onPress);
     }
 

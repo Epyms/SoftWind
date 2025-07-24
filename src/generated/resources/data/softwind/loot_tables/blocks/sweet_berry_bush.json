@@ -1,0 +1,49 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "block": "softwind:sweet_berry_bush",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "grown": "false"
+              }
+            }
+          ],
+          "name": "softwind:sweet_berry_bush_stem"
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "block": "softwind:sweet_berry_bush",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "grown": "true"
+              }
+            }
+          ],
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 2.0,
+                "min": 1.0
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:sweet_berries"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "softwind:blocks/sweet_berry_bush"
+}

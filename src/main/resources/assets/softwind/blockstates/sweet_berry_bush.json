@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "grown=true": {
+      "model": "softwind:block/sweet_berry_bush"
+    },
+    "grown=false": {
+      "model": "softwind:block/sweet_berry_bush_stem"
+    }
+  }
+}

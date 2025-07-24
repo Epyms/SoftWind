@@ -21,11 +21,14 @@ public class ModBlocks {
     //public static final RegistryObject<Block> BILLBOARD_BLOCK = BLOCKS.register("billboard_block", () -> new BillboardBlock(BlockBehaviour.Properties.of()));
     public static final RegistryObject<Block> CLOTH = BLOCKS.register("cloth", () -> new Block(BlockBehaviour.Properties.copy(Blocks.WHITE_WOOL)));
 
+    public static final RegistryObject<Block> SWEET_BERRY_BUSH = BLOCKS.register("sweet_berry_bush", () -> new SweetBerryBush(BlockBehaviour.Properties.copy(Blocks.SWEET_BERRY_BUSH).strength(0.5F)));
+
 
     ///  Для встановлення блоку горючості  /////////////////////////////////////////////////////////////////////////////
     public static void registerFlammable() {
         IFireBlock fire = (IFireBlock) Blocks.FIRE;
         fire.softwind$setFlammable(ModBlocks.CLOTH.get(), 100, 1);
+        fire.softwind$setFlammable(ModBlocks.SWEET_BERRY_BUSH.get(), 100, 1);
         //fire.softwind$setFlammable(Blocks.AIR, 4000, 4000);
     }
 

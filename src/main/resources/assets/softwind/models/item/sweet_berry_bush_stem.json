@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "softwind:item/sweet_berry_bush_stem"
+  }
+}

@@ -31,6 +31,8 @@ public class ModCreativeTab {
         output.accept(ModItems.BEER_HIDE.get());
         output.accept(ModItems.CLOTH.get());
 
+        output.accept(ModItems.SWEET_BERRY_BUSH.get());
+
         output.accept(ModItems.ROUGH_BED.get());
 
         output.accept(getMagickStick());

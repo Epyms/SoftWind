@@ -19,6 +19,8 @@ public class RecipeToDelete {
     }
 
     static {
+        addToDelete("minecraft", "bow");
+
         addToDelete("minecraft", "iron_helmet");
         addToDelete("minecraft", "iron_chestplate");
         addToDelete("minecraft", "iron_leggings");

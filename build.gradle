@@ -88,6 +88,9 @@ dependencies {
     // emi
     implementation fg.deobf('dev.emi:emi-1.20.1-forge:1.1.22')
 
+    // sodium
+    implementation fg.deobf('org.embeddedt:embeddium-0.3.31+mc1.20.1:0.3.31')
+
     // Mixin AP
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 }

@@ -1,28 +1,34 @@
 package ua.zeros.softwind.client;
 
+import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.item.Items;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.InputEvent;
 import net.minecraftforge.client.event.RenderGuiEvent;
 import net.minecraftforge.client.event.RenderLevelStageEvent;
+import net.minecraftforge.client.event.ViewportEvent;
 import net.minecraftforge.event.level.LevelEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import org.lwjgl.glfw.GLFW;
+import ua.zeros.softwind.Config;
 import ua.zeros.softwind.client.render.DebugOverlayRenderer;
+import ua.zeros.softwind.client.render.ModOverlayRenderer;
+import ua.zeros.softwind.client.render.WorldRenderer;
 import ua.zeros.softwind.client.screen.DevScreen;
+import ua.zeros.softwind.server.network.ModNetwork;
 
 @SuppressWarnings("unused")
 @Mod.EventBusSubscriber(Dist.CLIENT)
 public class ClientEvents {
 
     public static void init(FMLClientSetupEvent event) {
-        System.out.println("initinitinitinitinitinitinitinitinitinitinit");
         ItemProperties.register(Items.FISHING_ROD, ResourceLocation.withDefaultNamespace("bite"), (stack, world, entity, seed) -> {
             CompoundTag nbt = stack.getTag();
             if (nbt != null) {
@@ -32,7 +38,18 @@ public class ClientEvents {
             }
             return 0.0F;
         });
+    }
 
+//    @SubscribeEvent
+//    public static void onClientTick(TickEvent.ClientTickEvent event) {
+//        Camera camera = Minecraft.getInstance().gameRenderer.getMainCamera();
+//    }
+
+    @SubscribeEvent
+    public static void onFogRender(ViewportEvent.RenderFog event) {
+        // Керування густиною туману з DevMenu
+        RenderSystem.setShaderFogStart(Config.FOG_START.get().floatValue());
+        RenderSystem.setShaderFogEnd(Config.FOG_END.get().floatValue());
     }
 
     @SubscribeEvent
@@ -40,6 +57,47 @@ public class ClientEvents {
         boolean notHaveOpenedScreen = Minecraft.getInstance().screen == null;
         if (event.getAction() == GLFW.GLFW_PRESS && event.getKey() == GLFW.GLFW_KEY_J && notHaveOpenedScreen) {
             Minecraft.getInstance().setScreen(new DevScreen());
+        }
+
+        // спавн селянина фермера
+        if (event.getAction() == GLFW.GLFW_PRESS && event.getKey() == GLFW.GLFW_KEY_1 && notHaveOpenedScreen) {
+            ModNetwork.sendSpawnVillagerPacket(VillagerProfession.FARMER);
+        }
+        if (event.getAction() == GLFW.GLFW_PRESS && event.getKey() == GLFW.GLFW_KEY_2 && notHaveOpenedScreen) {
+            ModNetwork.sendSpawnVillagerPacket(VillagerProfession.FISHERMAN);
+        }
+        if (event.getAction() == GLFW.GLFW_PRESS && event.getKey() == GLFW.GLFW_KEY_3 && notHaveOpenedScreen) {
+            ModNetwork.sendSpawnVillagerPacket(VillagerProfession.SHEPHERD);
+        }
+        if (event.getAction() == GLFW.GLFW_PRESS && event.getKey() == GLFW.GLFW_KEY_4 && notHaveOpenedScreen) {
+            ModNetwork.sendSpawnVillagerPacket(VillagerProfession.FLETCHER);
+        }
+        if (event.getAction() == GLFW.GLFW_PRESS && event.getKey() == GLFW.GLFW_KEY_5 && notHaveOpenedScreen) {
+            ModNetwork.sendSpawnVillagerPacket(VillagerProfession.LIBRARIAN);
+        }
+        if (event.getAction() == GLFW.GLFW_PRESS && event.getKey() == GLFW.GLFW_KEY_6 && notHaveOpenedScreen) {
+            ModNetwork.sendSpawnVillagerPacket(VillagerProfession.CARTOGRAPHER);
+        }
+        if (event.getAction() == GLFW.GLFW_PRESS && event.getKey() == GLFW.GLFW_KEY_7 && notHaveOpenedScreen) {
+            ModNetwork.sendSpawnVillagerPacket(VillagerProfession.CLERIC);
+        }
+        if (event.getAction() == GLFW.GLFW_PRESS && event.getKey() == GLFW.GLFW_KEY_8 && notHaveOpenedScreen) {
+            ModNetwork.sendSpawnVillagerPacket(VillagerProfession.ARMORER);
+        }
+        if (event.getAction() == GLFW.GLFW_PRESS && event.getKey() == GLFW.GLFW_KEY_9 && notHaveOpenedScreen) {
+            ModNetwork.sendSpawnVillagerPacket(VillagerProfession.WEAPONSMITH);
+        }
+        if (event.getAction() == GLFW.GLFW_PRESS && event.getKey() == GLFW.GLFW_KEY_0 && notHaveOpenedScreen) {
+            ModNetwork.sendSpawnVillagerPacket(VillagerProfession.TOOLSMITH);
+        }
+        if (event.getAction() == GLFW.GLFW_PRESS && event.getKey() == GLFW.GLFW_KEY_MINUS && notHaveOpenedScreen) {
+            ModNetwork.sendSpawnVillagerPacket(VillagerProfession.BUTCHER);
+        }
+        if (event.getAction() == GLFW.GLFW_PRESS && event.getKey() == GLFW.GLFW_KEY_EQUAL && notHaveOpenedScreen) {
+            ModNetwork.sendSpawnVillagerPacket(VillagerProfession.LEATHERWORKER);
+        }
+        if (event.getAction() == GLFW.GLFW_PRESS && event.getKey() == GLFW.GLFW_KEY_BACKSPACE && notHaveOpenedScreen) {
+            ModNetwork.sendSpawnVillagerPacket(VillagerProfession.MASON);
         }
     }
 
@@ -56,6 +114,7 @@ public class ClientEvents {
 
     @SubscribeEvent
     public static void onRenderGameOverlay(RenderGuiEvent.Post event) {
+        ModOverlayRenderer.render(event);
         DebugOverlayRenderer.render(event);
     }
 }

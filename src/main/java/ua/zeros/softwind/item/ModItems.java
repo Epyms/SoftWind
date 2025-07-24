@@ -19,6 +19,8 @@ public class ModItems {
     public static final RegistryObject<Item> CLOTH = ITEMS.register("cloth", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> CLOTH_BLOCK = ITEMS.register("cloth_block", () -> new BlockItem(ModBlocks.CLOTH.get(), new Item.Properties()));
 
+    public static final RegistryObject<Item> SWEET_BERRY_BUSH = ITEMS.register("sweet_berry_bush_stem", () -> new BlockItem(ModBlocks.SWEET_BERRY_BUSH.get(), new Item.Properties()));
+
     public static final RegistryObject<Item> ROUGH_BED = ITEMS.register("rough_bed", () -> new VillagerBedItem(Blocks.RED_BED, new Item.Properties().stacksTo(1)));
 
     public static final Rarity RED_RARITY = Rarity.create("red", ChatFormatting.RED);

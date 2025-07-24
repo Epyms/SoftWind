@@ -5,6 +5,7 @@ import net.minecraftforge.data.event.GatherDataEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import ua.zeros.softwind.SoftWind;
+import ua.zeros.softwind.data.provider.*;
 
 @Mod.EventBusSubscriber(modid = SoftWind.MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public class DataGen {
@@ -19,6 +20,10 @@ public class DataGen {
         ModBLockTagsProvider modBLockTagsProvider = new ModBLockTagsProvider(generator.getPackOutput(), event.getLookupProvider(), event.getExistingFileHelper());
         generator.addProvider(true, modBLockTagsProvider);
         generator.addProvider(true, new ModItemTagsProvider(generator.getPackOutput(), event.getLookupProvider(), modBLockTagsProvider.contentsGetter(), event.getExistingFileHelper()));
+
+
+        generator.addProvider(true, new VanillaConfiguredFeatureProvider(generator.getPackOutput(), event.getLookupProvider()));
+
 
     }
 

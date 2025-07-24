@@ -24,6 +24,18 @@ public class Config {
 
     ///  Поля конфігу  /////////////////////////////////////////////////////////////////////////////////////////////////
     public static final BooleanValue DEBUG_MODE = new BooleanValue("debug", false);
+    public static final DoubleValue FOG_START = new DoubleValue("fog_start", 0, -1000, 1000);
+    public static final DoubleValue FOG_END = new DoubleValue("fog_end", 250, -1000, 1000);
+
+    public static final IntValue INT_1 = new IntValue("int1", 0, -1000, 1000);
+    public static final IntValue INT_2 = new IntValue("int2", 0, -1000, 1000);
+    public static final IntValue INT_3 = new IntValue("int3", 0, -1000, 1000);
+
+    public static final DoubleValue FLOAT_1 = new DoubleValue("float1", 0, -40, 40);
+    public static final DoubleValue FLOAT_2 = new DoubleValue("float2", 2.4, -40, 40);
+    public static final DoubleValue FLOAT_3 = new DoubleValue("float3", -1.5, -40, 40);
+
+    public static final ColorValue COLOR_1 = new ColorValue("color1", new Vector3f(1));
     /// /////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 
@@ -89,6 +101,7 @@ public class Config {
             this.g = new DoubleValue(path + "_G", defaultColor.y, 0, 1);
             this.b = new DoubleValue(path + "_B", defaultColor.z, 0, 1);
 
+            this.currentValue = defaultColor;
             this.defaultColor = defaultColor;
         }
 

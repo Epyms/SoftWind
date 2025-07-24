@@ -26,14 +26,14 @@ import ua.zeros.softwind.server.ModGameRules;
 public abstract class MixinLivingEntity extends Entity {
     public MixinLivingEntity(EntityType<?> p_19870_, Level p_19871_) { super(p_19870_, p_19871_); }
 
-    @Unique double billboard$sin_multiplier = 0.5;
-    @Unique double billboard$forward = 0.0;
-    @Unique double billboard$upward = 0.3;
+    @Unique double softwind$sin_multiplier = 0.5;
+    @Unique double softwind$forward = 0.0;
+    @Unique double softwind$upward = 0.3;
 
-    @Unique int billboard$hitTimer = 0;
+    @Unique int softwind$hitTimer = 0;
 
     @Unique
-    private boolean billboard$simulationRule() {
+    private boolean softwind$simulationRule() {
         return this.getLastHurtByMob() instanceof IronGolem || (LivingEntity)(Object)this instanceof Player;
     }
 
@@ -47,7 +47,7 @@ public abstract class MixinLivingEntity extends Entity {
         Vec3 vec3d = this.getDeltaMovement();
         strength *= (1.0 - this.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE)) * sMul;
 
-        if ( !(this.level().getGameRules().getRule(ModGameRules.BETA_KNOCKBACK).get() || billboard$simulationRule()) ) {
+        if ( !(this.level().getGameRules().getRule(ModGameRules.BETA_KNOCKBACK).get() || softwind$simulationRule()) ) {
             // стандартне відкидання без змін
             LivingKnockBackEvent event = ForgeHooks.onLivingKnockBack((LivingEntity) (Object)this, (float)p_147241_, p_147242_, p_147243_);
             if (!event.isCanceled()) {
@@ -66,9 +66,9 @@ public abstract class MixinLivingEntity extends Entity {
         } else {
             if (!(strength <= (double)0.0F)) {
                 double fMul = 0.85D;
-                Vec3 vec3d2 = (new Vec3(p_147242_, 0.0D, p_147243_)).normalize().scale(strength * fMul + billboard$forward);
-                this.setDeltaMovement(vec3d.x / 2.0D - vec3d2.x, (this.onGround() || this.isInWater()) && !this.isInLava() ? Math.min(0.2D, vec3d.y / 2.0D + strength)  + billboard$upward : vec3d.y, vec3d.z / 2.0D - vec3d2.z);
-                this.billboard$hitTimer = 3;
+                Vec3 vec3d2 = (new Vec3(p_147242_, 0.0D, p_147243_)).normalize().scale(strength * fMul + softwind$forward);
+                this.setDeltaMovement(vec3d.x / 2.0D - vec3d2.x, (this.onGround() || this.isInWater()) && !this.isInLava() ? Math.min(0.2D, vec3d.y / 2.0D + strength)  + softwind$upward : vec3d.y, vec3d.z / 2.0D - vec3d2.z);
+                this.softwind$hitTimer = 3;
                 this.tick();
             }
         }
@@ -77,18 +77,18 @@ public abstract class MixinLivingEntity extends Entity {
 
     @Inject(method = "tick", at = @At("HEAD"))
     public void tick(CallbackInfo ci) {
-        if (this.billboard$hitTimer > 0) {
+        if (this.softwind$hitTimer > 0) {
             Vec3 v = this.getDeltaMovement();
 
-            if (this.billboard$hitTimer == 1) {
+            if (this.softwind$hitTimer == 1) {
                 this.setDeltaMovement(v.x, v.y / 100, v.z);
             }else{
-                double y = Math.sin(v.y * billboard$sin_multiplier);
+                double y = Math.sin(v.y * softwind$sin_multiplier);
                 this.setDeltaMovement(v.x, y, v.z);
             }
 
             this.move(MoverType.SELF, v);
-            this.billboard$hitTimer--;
+            this.softwind$hitTimer--;
         }
     }
 
