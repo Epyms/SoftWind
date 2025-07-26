@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "infinity_spawner=false": {
+      "model": "minecraft:block/spawner"
+    },
+    "infinity_spawner=true": {
+      "model": "softwind:block/spawner_infinite"
+    }
+  }
+}
