@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "softwind:block/attached_true_melon_stem",
+      "y": 180
+    },
+    "facing=north": {
+      "model": "softwind:block/attached_true_melon_stem",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "softwind:block/attached_true_melon_stem",
+      "y": 270
+    },
+    "facing=west": {
+      "model": "softwind:block/attached_true_melon_stem"
+    }
+  }
+}

@@ -82,11 +82,7 @@ public abstract class MixinBaseSpawner implements ISpawner {
 
     @Inject(method = "serverTick", at = @At(value = "HEAD"), cancellable = true)
     public void cancelSpawn(ServerLevel serverLevel, BlockPos blockPos, CallbackInfo ci) {
-        if (!this.softwind$canSpawn()) {
-            ci.cancel();
-            return;
-        }
-        System.out.println(this.softwind$mobSpawned  + " inf: " + this.softwind$isInfinity);
+        if (!this.softwind$canSpawn()) ci.cancel();
     }
 
     @Unique

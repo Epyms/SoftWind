@@ -4,10 +4,29 @@
   "item.softwind.cloth": "Тканина",
   "item.softwind.magic_stick": "Палиця Візера",
 
-  "item.softwind.rough_bed": "Грубе ліжко",
-  "block.softwind.cloth": "Блок тканини",
+  "item.softwind.rough_bed": "Грубе Ліжко",
+  "block.softwind.cloth": "Блок Тканини",
 
-  "block.softwind.sweet_berry_bush": "Кущ солодких ягід",
+  "block.softwind.carved_melon": "Вирізаний Кавун",
+  "block.softwind.true_melon": "Диня",
+  "block.softwind.carved_true_melon": "Вирізана Диня",
+  "block.softwind.attached_true_melon_stem": "Прикріплене Стебло Дині",
+  "block.softwind.true_melon_stem": "Стебло Дині",
+  "block.softwind.sweet_berry_bush": "Кущ Солодких Ягід",
+
+  "item.softwind.beer_hide": "Шкура Ведмедя",
+  "item.softwind.true_melon_seeds": "Насіння Дині",
+
+  "item.softwind.bowl_of_glass": "Миска Битого Скла",
+  "item.softwind.chocolate_bar": "Плитка Шоколаду",
+  "item.softwind.cooked_egg": "Смажене Яйце",
+  "item.softwind.icecream": "Морозиво",
+  "item.softwind.meat_sandwich": "Сендвіч з М'ясом",
+  "item.softwind.fish_sandwich": "Сендвіч з Рибою",
+  "item.softwind.egg_sandwich": "Сендвіч з Яйцем",
+  "item.softwind.honey_sandwich": "Сендвіч з Медом",
+  "item.softwind.chocolate_sandwich": "Сендвіч з Шоколадом",
+
 
   "item.softwind.fishing_rod.no_bite": "Риба не клює без наживки... Гнила плоть ідеально підійде.",
   "block.softwind.rough_bed_interact": "Це ліжко занадто грубе, щоб заснути..."

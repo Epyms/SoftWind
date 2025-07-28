@@ -11,6 +11,7 @@ public class Client {
 
     public static void onCreateClient(IEventBus modEventBus, IEventBus forgeEventBus) {
         modEventBus.addListener(ClientEvents::init);
+        modEventBus.addListener(ClientEvents::onBlockColors);
         //ModResourceManager.Initialize();
     }
 }

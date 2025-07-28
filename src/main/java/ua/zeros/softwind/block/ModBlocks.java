@@ -3,15 +3,17 @@ package ua.zeros.softwind.block;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import ua.zeros.softwind.SoftWind;
 import ua.zeros.softwind.interfaces.minecraft.IFireBlock;
+import ua.zeros.softwind.item.ModItems;
 
 @SuppressWarnings({"unused", "SameParameterValue"})
 public class ModBlocks {
@@ -21,8 +23,14 @@ public class ModBlocks {
     //public static final RegistryObject<Block> BILLBOARD_BLOCK = BLOCKS.register("billboard_block", () -> new BillboardBlock(BlockBehaviour.Properties.of()));
     public static final RegistryObject<Block> CLOTH = BLOCKS.register("cloth", () -> new Block(BlockBehaviour.Properties.copy(Blocks.WHITE_WOOL)));
 
-    public static final RegistryObject<Block> SWEET_BERRY_BUSH = BLOCKS.register("sweet_berry_bush", () -> new SweetBerryBush(BlockBehaviour.Properties.copy(Blocks.SWEET_BERRY_BUSH).strength(0.5F)));
+    public static final RegistryObject<Block> CARVED_MELON = BLOCKS.register("carved_melon", () -> new CarvedMelonBlock(BlockBehaviour.Properties.copy(Blocks.CARVED_PUMPKIN)));
+    public static final RegistryObject<Block> TRUE_MELON = BLOCKS.register("true_melon", () -> new TrueMelonBlock(BlockBehaviour.Properties.copy(Blocks.MELON)));
+    public static final RegistryObject<Block> CARVED_TRUE_MELON = BLOCKS.register("carved_true_melon", () -> new CarvedTrueMelonBlock(BlockBehaviour.Properties.copy(Blocks.CARVED_PUMPKIN)));
 
+    public static final RegistryObject<Block> ATTACHED_TRUE_MELON_STEM = BLOCKS.register("attached_true_melon_stem", () -> new AttachedStemBlock((StemGrownBlock)TRUE_MELON.get(), ModItems.TRUE_MELON_SEEDS, BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().sound(SoundType.WOOD).pushReaction(PushReaction.DESTROY)));
+    public static final RegistryObject<Block> TRUE_MELON_STEM = BLOCKS.register("true_melon_stem", () -> new StemBlock((StemGrownBlock)TRUE_MELON.get(), ModItems.TRUE_MELON_SEEDS, BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().sound(SoundType.HARD_CROP).pushReaction(PushReaction.DESTROY)));
+
+    public static final RegistryObject<Block> SWEET_BERRY_BUSH = BLOCKS.register("sweet_berry_bush", () -> new SweetBerryBush(BlockBehaviour.Properties.copy(Blocks.SWEET_BERRY_BUSH).strength(0.5F)));
 
     ///  Для встановлення блоку горючості  /////////////////////////////////////////////////////////////////////////////
     public static void registerFlammable() {

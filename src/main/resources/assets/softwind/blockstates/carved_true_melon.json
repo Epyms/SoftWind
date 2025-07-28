@@ -1,0 +1,19 @@
+{
+   "variants": {
+      "facing=east": {
+         "model": "softwind:block/carved_true_melon",
+         "y": 90
+      },
+      "facing=north": {
+         "model": "softwind:block/carved_true_melon"
+      },
+      "facing=south": {
+         "model": "softwind:block/carved_true_melon",
+         "y": 180
+      },
+      "facing=west": {
+         "model": "softwind:block/carved_true_melon",
+         "y": 270
+      }
+   }
+}

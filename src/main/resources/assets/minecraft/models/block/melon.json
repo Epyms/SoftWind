@@ -1,0 +1,9 @@
+{
+   "parent": "minecraft:block/orientable",
+   "textures": {
+      "front": "minecraft:block/melon_side",
+      "side": "minecraft:block/melon_side",
+      "top": "minecraft:block/melon_top",
+      "bottom": "minecraft:block/melon_bottom"
+   }
+}

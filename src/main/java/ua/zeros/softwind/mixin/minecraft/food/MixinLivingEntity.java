@@ -12,12 +12,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(LivingEntity.class)
 public class MixinLivingEntity {
 
-    @Shadow protected int useItemRemaining;
-
     @Inject(method = "updateUsingItem", at = @At("HEAD"), cancellable = true)
     protected void updateUsingItem(ItemStack itemStack, CallbackInfo ci) {
         if (itemStack.isEdible()) {
-            this.useItemRemaining = 0;
             this.completeUsingItem();
             ci.cancel();
         }

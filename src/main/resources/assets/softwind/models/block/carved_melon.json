@@ -1,0 +1,9 @@
+{
+   "parent": "minecraft:block/orientable",
+   "textures": {
+      "front": "softwind:block/carved_melon_face",
+      "side": "softwind:block/carved_melon_side",
+      "top": "softwind:block/carved_melon_top",
+      "bottom": "softwind:block/carved_melon_bottom"
+   }
+}

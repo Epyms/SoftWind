@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "minecraft:block/ender_chest_top",
+    "down": "minecraft:block/ender_chest_bottom",
+    "up": "minecraft:block/ender_chest_top",
+    "north": "minecraft:block/ender_chest_front",
+    "south": "minecraft:block/ender_chest_side",
+    "east": "minecraft:block/ender_chest_side",
+    "west": "minecraft:block/ender_chest_side"
+  }
+}

@@ -6,11 +6,13 @@ import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.StemBlock;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
+import net.minecraft.world.level.storage.loot.providers.number.BinomialDistributionGenerator;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 import net.minecraftforge.registries.RegistryObject;
@@ -35,8 +37,20 @@ public class ModBLockLootTable extends BlockLootSubProvider {
     @Override
     protected void generate() {
         this.dropSelf(ModBlocks.CLOTH.get());
+        this.dropSelf(ModBlocks.TRUE_MELON.get());
+        this.dropSelf(ModBlocks.CARVED_MELON.get());
+        this.dropSelf(ModBlocks.CARVED_TRUE_MELON.get());
 
         this.dropOther(ModBlocks.SWEET_BERRY_BUSH.get(), ModItems.SWEET_BERRY_BUSH.get());
+
+        add(ModBlocks.ATTACHED_TRUE_MELON_STEM.get(), LootTable.lootTable()
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1))
+                        .add(LootItem.lootTableItem(ModItems.TRUE_MELON_SEEDS.get())
+                                .apply(SetItemCountFunction.setCount(BinomialDistributionGenerator.binomial(3, 0.53333336F))))
+                ));
+
+        add(ModBlocks.TRUE_MELON_STEM.get(), LootTable.lootTable().withPool(this.applyExplosionDecay(ModBlocks.TRUE_MELON_STEM.get(), LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(LootItem.lootTableItem(ModItems.TRUE_MELON_SEEDS.get()).apply(StemBlock.AGE.getPossibleValues(), (p_249795_) -> SetItemCountFunction.setCount(BinomialDistributionGenerator.binomial(3, (float)(p_249795_ + 1) / 15.0F)).when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(ModBlocks.TRUE_MELON_STEM.get()).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(StemBlock.AGE, p_249795_))))))));
 
         add(ModBlocks.SWEET_BERRY_BUSH.get(), LootTable.lootTable()
                 .withPool(LootPool.lootPool()

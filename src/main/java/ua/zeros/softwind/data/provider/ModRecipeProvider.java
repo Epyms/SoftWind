@@ -6,6 +6,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraftforge.common.Tags;
 import net.minecraftforge.registries.ForgeRegistries;
 import ua.zeros.softwind.SoftWind;
@@ -23,6 +24,65 @@ public class ModRecipeProvider extends RecipeProvider {
 
     @Override
     protected void buildRecipes(Consumer<FinishedRecipe> consumer) {
+
+        ///  FOOD  /////////////////////////////////////////////////////////////////////////////////////////////////////
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.BOWL_OF_GLASS.get(), 1)
+                .requires(Items.GLASS).requires(Items.BOWL)
+                .unlockedBy("has_bowl", has(Items.BOWL))
+                .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, ModItems.CHOCOLATE_BAR.get(), 1)
+                .pattern("XY#")
+                .define('#', Items.MILK_BUCKET)
+                .define('X', Items.COCOA_BEANS)
+                .define('Y', Items.SUGAR)
+                .unlockedBy("has_cocoa_beans", has(Items.COCOA_BEANS))
+                .save(consumer);
+
+        SimpleCookingRecipeBuilder.smelting(
+                Ingredient.of(Items.EGG),
+                RecipeCategory.FOOD,
+                ModItems.COOKED_EGG.get(), 1.0F, 200)
+                .unlockedBy("has_egg", has(Items.EGG))
+                .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, ModItems.ICECREAM.get(), 1)
+                .pattern("XY#")
+                .pattern("S  ")
+                .define('#', Items.MILK_BUCKET)
+                .define('X', ModItems.CHOCOLATE_BAR.get())
+                .define('Y', Tags.Items.RODS_WOODEN)
+                .define('S', Items.SNOWBALL)
+                .unlockedBy("has_chocolate_bar", has(ModItems.CHOCOLATE_BAR.get()))
+                .save(consumer);
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.MEAT_SANDWICH.get(), 1)
+                .requires(Items.BREAD).requires(Items.COOKED_PORKCHOP)
+                .unlockedBy("has_cooked_porkchop", has(Items.COOKED_PORKCHOP))
+                .save(consumer);
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.FISH_SANDWICH.get(), 1)
+                .requires(Items.BREAD).requires(Items.COOKED_COD)
+                .unlockedBy("has_cooked_cod", has(Items.COOKED_COD))
+                .save(consumer);
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.EGG_SANDWICH.get(), 1)
+                .requires(Items.BREAD).requires(ModItems.COOKED_EGG.get())
+                .unlockedBy("has_cooked_egg", has(ModItems.COOKED_EGG.get()))
+                .save(consumer);
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.HONEY_SANDWICH.get(), 1)
+                .requires(Items.BREAD).requires(Items.HONEY_BOTTLE)
+                .unlockedBy("has_honey_bottle", has(Items.HONEY_BOTTLE))
+                .save(consumer);
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.CHOCOLATE_SANDWICH.get(), 1)
+                .requires(Items.BREAD).requires(ModItems.CHOCOLATE_BAR.get())
+                .unlockedBy("has_chocolate_bar", has(ModItems.CHOCOLATE_BAR.get()))
+                .save(consumer);
+
+        /// ////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
         ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, Items.BOW, 1)
                 .pattern(" X#")

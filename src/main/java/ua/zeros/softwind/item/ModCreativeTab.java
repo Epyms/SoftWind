@@ -20,7 +20,7 @@ public class ModCreativeTab {
 
     public static final RegistryObject<CreativeModeTab> MOD_TAB = CREATIVE_MODE_TABS.register(SoftWind.MODID, () -> CreativeModeTab.builder()
             .withTabsBefore(CreativeModeTabs.COMBAT)
-            .icon(ModItems.CLOTH_BLOCK.get()::getDefaultInstance)
+            .icon(ModItems.CARVED_TRUE_MELON.get()::getDefaultInstance)
             .title(Component.translatable("tab." + SoftWind.MODID + ".main"))
             .displayItems((parameters, output) -> addToModCreativeTab(output)).build());
 
@@ -30,10 +30,25 @@ public class ModCreativeTab {
 
         output.accept(ModItems.BEER_HIDE.get());
         output.accept(ModItems.CLOTH.get());
+        output.accept(ModItems.CARVED_MELON.get());
+        output.accept(ModItems.TRUE_MELON.get());
+        output.accept(ModItems.CARVED_TRUE_MELON.get());
 
         output.accept(ModItems.SWEET_BERRY_BUSH.get());
 
+        output.accept(ModItems.TRUE_MELON_SEEDS.get());
+
         output.accept(ModItems.ROUGH_BED.get());
+
+        output.accept(ModItems.BOWL_OF_GLASS.get());
+        output.accept(ModItems.CHOCOLATE_BAR.get());
+        output.accept(ModItems.COOKED_EGG.get());
+        output.accept(ModItems.ICECREAM.get());
+        output.accept(ModItems.MEAT_SANDWICH.get());
+        output.accept(ModItems.FISH_SANDWICH.get());
+        output.accept(ModItems.EGG_SANDWICH.get());
+        output.accept(ModItems.HONEY_SANDWICH.get());
+        output.accept(ModItems.CHOCOLATE_SANDWICH.get());
 
         output.accept(getMagickStick());
         output.accept(Items.DEBUG_STICK);

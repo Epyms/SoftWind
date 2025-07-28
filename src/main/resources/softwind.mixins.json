@@ -6,7 +6,10 @@
    "mixins": [
       "minecraft.DeleteRecipeMixin",
       "minecraft.MixinFireBlock",
+      "minecraft.MixinMelonBlock",
       "minecraft.camera.MixinEntity",
+      "minecraft.chest.MixinChestBlock",
+      "minecraft.chest.MixinEnderChestBlock",
       "minecraft.chicken.MixinChicken",
       "minecraft.devmenu.MixinLivingEntity",
       "minecraft.disable_entity_spawn.MixinServerLevel",
@@ -31,6 +34,7 @@
    ],
    "client": [
       "LightTextureAccessor",
+      "minecraft.block_entity_render_disabler.MixinBlockEntityRenderers",
       "minecraft.camera.MixinCamera",
       "minecraft.camera.MixinKeyboardInput",
       "minecraft.camera.MixinMouseHandler",

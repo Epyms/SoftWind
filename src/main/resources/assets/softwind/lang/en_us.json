@@ -4,11 +4,28 @@
   "item.softwind.cloth": "Cloth",
   "item.softwind.magic_stick": "Wither stick",
 
-
   "item.softwind.rough_bed": "Rough Bed",
-  "block.softwind.cloth": "Cloth block",
+  "block.softwind.cloth": "Block of Cloth",
 
-  "block.softwind.sweet_berry_bush": "Sweet berry bush",
+  "block.softwind.carved_melon": "Carved Melon",
+  "block.softwind.true_melon": "True Melon",
+  "block.softwind.carved_true_melon": "Carved True Melon",
+  "block.softwind.attached_true_melon_stem": "Attached True Melon Stem",
+  "block.softwind.true_melon_stem": "True Melon Stem",
+  "block.softwind.sweet_berry_bush": "Sweet Berry Bush",
+
+  "item.softwind.beer_hide": "Beer Skin",
+  "item.softwind.true_melon_seeds": "True Melon Seeds",
+
+  "item.softwind.bowl_of_glass": "Bowl of Glass",
+  "item.softwind.chocolate_bar": "Chocolate Bar",
+  "item.softwind.cooked_egg": "Cooked Egg",
+  "item.softwind.icecream": "Icecream",
+  "item.softwind.meat_sandwich": "Meat Sandwich",
+  "item.softwind.fish_sandwich": "Fish Sandwich",
+  "item.softwind.egg_sandwich": "Egg Sandwich",
+  "item.softwind.honey_sandwich": "Honey Sandwich",
+  "item.softwind.chocolate_sandwich": "Chocolate Sandwich",
 
   "item.softwind.fishing_rod.no_bite": "Fish don't bite without bait... Rotten flesh is the perfect choice.",
   "block.softwind.rough_bed_interact": "This bed is too rough to fall asleep..."

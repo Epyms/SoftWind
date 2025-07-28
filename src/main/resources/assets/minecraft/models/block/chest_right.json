@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/chest",
+  "textures": {
+    "down": "minecraft:block/chest_top_bottom_right",
+    "up": "minecraft:block/chest_top_bottom_right",
+    "north": "minecraft:block/chest_front_right",
+    "south": "minecraft:block/chest_back_right"
+  }
+}

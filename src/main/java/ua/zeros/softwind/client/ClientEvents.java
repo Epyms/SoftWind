@@ -7,17 +7,16 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.StemBlock;
 import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.InputEvent;
-import net.minecraftforge.client.event.RenderGuiEvent;
-import net.minecraftforge.client.event.RenderLevelStageEvent;
-import net.minecraftforge.client.event.ViewportEvent;
+import net.minecraftforge.client.event.*;
 import net.minecraftforge.event.level.LevelEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import org.lwjgl.glfw.GLFW;
 import ua.zeros.softwind.Config;
+import ua.zeros.softwind.block.ModBlocks;
 import ua.zeros.softwind.client.render.DebugOverlayRenderer;
 import ua.zeros.softwind.client.render.ModOverlayRenderer;
 import ua.zeros.softwind.client.render.WorldRenderer;
@@ -38,12 +37,21 @@ public class ClientEvents {
             }
             return 0.0F;
         });
+
+
     }
 
-//    @SubscribeEvent
-//    public static void onClientTick(TickEvent.ClientTickEvent event) {
-//        Camera camera = Minecraft.getInstance().gameRenderer.getMainCamera();
-//    }
+    // Реєструє фарбування текстури tint блока
+    public static void onBlockColors(RegisterColorHandlersEvent.Block event) {
+        event.register((state, world, pos, tintIndex) -> 14731036, ModBlocks.ATTACHED_TRUE_MELON_STEM.get());
+        event.register((state, world, pos, tintIndex) ->{
+            int i = state.getValue(StemBlock.AGE);
+            int j = i * 32;
+            int k = 255 - i * 8;
+            int l = i * 4;
+            return j << 16 | k << 8 | l;
+        }, ModBlocks.TRUE_MELON_STEM.get());
+    }
 
     @SubscribeEvent
     public static void onFogRender(ViewportEvent.RenderFog event) {

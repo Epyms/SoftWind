@@ -6,10 +6,8 @@ import java.util.Set;
 
 public class DisabledEntity {
     private static final Set<EntityType<?>> DISABLED_ENTITY = Set.of(
-//            EntityType.ZOMBIE,
-//            EntityType.ZOMBIFIED_PIGLIN,
-//            EntityType.CREEPER
-            EntityType.SNIFFER
+            EntityType.SNIFFER,
+            EntityType.LLAMA
     );
 
     public static boolean isDisabled(Entity entity) {

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "minecraft:milk_bucket"
+    },
+    "S": {
+      "item": "minecraft:snowball"
+    },
+    "X": {
+      "item": "softwind:chocolate_bar"
+    },
+    "Y": {
+      "tag": "forge:rods/wooden"
+    }
+  },
+  "pattern": [
+    "XY#",
+    "S  "
+  ],
+  "result": {
+    "item": "softwind:icecream"
+  },
+  "show_notification": true
+}
