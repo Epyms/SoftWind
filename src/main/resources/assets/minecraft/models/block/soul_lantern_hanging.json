@@ -1,0 +1,79 @@
+{
+	"parent": "block/block",
+	"textures": {
+		"1": "block/glass_lantern_top",
+		"2": "block/soul_beacon",
+		"3": "block/glass_lantern",
+		"4": "block/glass_lantern_bottom",
+		"5": "block/chain",
+		"particle": "block/glass"
+	},
+	"elements": [
+		{
+			"from": [6.5, 11, 8],
+			"to": [9.5, 15, 8],
+			"shade": false,
+			"rotation": {"angle": 45, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"north": {"uv": [3, 6, 0, 10], "texture": "#5"},
+				"south": {"uv": [0, 6, 3, 10], "texture": "#5"}
+			}
+		},
+		{
+			"from": [8, 10, 6.5],
+			"to": [8, 16, 9.5],
+			"shade": false,
+			"rotation": {"angle": 45, "axis": "y", "origin": [8, 8, 8]},
+			"faces": {
+				"east": {"uv": [0, 2, 3, 8], "texture": "#5"},
+				"west": {"uv": [3, 2, 0, 8], "texture": "#5"}
+			}
+		},
+		{
+			"from": [6, 9, 6],
+			"to": [10, 10, 10],
+			"faces": {
+				"north": {"uv": [0, 2.66667, 10.66667, 5], "texture": "#1"},
+				"east": {"uv": [0, 5.33333, 10.66667, 7.66667], "texture": "#1"},
+				"south": {"uv": [0, 0, 10.66667, 2.33333], "texture": "#1"},
+				"west": {"uv": [0, 8, 10.66667, 10.33333], "texture": "#1"},
+				"up": {"uv": [0, 0, 10.66667, 10.66667], "texture": "#1"},
+				"down": {"uv": [0, 0, 16, 16], "texture": "#1"}
+			}
+		},
+		{
+			"from": [6, 3, 6],
+			"to": [10, 8, 10],
+			"faces": {
+				"north": {"uv": [0, 0, 4, 5], "texture": "#2"},
+				"east": {"uv": [0, 0, 4, 5], "texture": "#2"},
+				"south": {"uv": [0, 0, 4, 5], "texture": "#2"},
+				"west": {"uv": [0, 0, 4, 5], "texture": "#2"},
+				"up": {"uv": [0, 0, 4, 4], "texture": "#2"},
+				"down": {"uv": [0, 0, 4, 4], "texture": "#2"}
+			}
+		},
+		{
+			"from": [5, 2, 5],
+			"to": [11, 9, 11],
+			"faces": {
+				"north": {"uv": [0, 0, 16, 16], "texture": "#3"},
+				"east": {"uv": [0, 0, 16, 16], "texture": "#3"},
+				"south": {"uv": [0, 0, 16, 16], "texture": "#3"},
+				"west": {"uv": [0, 0, 16, 16], "texture": "#3"},
+				"up": {"uv": [0, 0, 16, 16], "texture": "#4"},
+				"down": {"uv": [0, 0, 16, 16], "texture": "#4"}
+			}
+		}
+	],
+	"groups": [
+		0,
+		1,
+		{
+			"name": "group",
+			"origin": [8, 8, 8],
+			"color": 0,
+			"children": [2, 3, 4]
+		}
+	]
+}

@@ -27,6 +27,17 @@
   "item.softwind.honey_sandwich": "Honey Sandwich",
   "item.softwind.chocolate_sandwich": "Chocolate Sandwich",
 
+  "item.softwind.wolf_armor_leather": "Leather Wolf Armor",
+  "item.softwind.wolf_armor_iron": "Iron Wolf Armor",
+  "item.softwind.wolf_armor_golden": "Gold Wolf Armor",
+  "item.softwind.wolf_armor_diamonds": "Diamond Wolf Armor",
+  "item.softwind.wolf_armor_ruby": "Ruby Wolf Armor",
+
+  "block.softwind.reed": "Reed",
+  "block.softwind.andesite_ore": "Andesite Ore",
+  "block.softwind.diorite_ore": "Diorite_Ore",
+  "block.softwind.granite_ore": "Granite Ore",
+
   "item.softwind.fishing_rod.no_bite": "Fish don't bite without bait... Rotten flesh is the perfect choice.",
   "block.softwind.rough_bed_interact": "This bed is too rough to fall asleep..."
 }

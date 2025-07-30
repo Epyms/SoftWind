@@ -1,11 +1,18 @@
 package ua.zeros.softwind.changer;
 
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.BambooSaplingBlock;
+import net.minecraft.world.level.block.BambooStalkBlock;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegisterEvent;
+import ua.zeros.softwind.block.ModBlocks;
 
 @Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD)
 public class BlockReplacer {
@@ -15,8 +22,9 @@ public class BlockReplacer {
     public static void onRegisterBlocks(RegisterEvent event) {
         if (event.getRegistryKey().location().toString().equals("minecraft:block")) {
             event.register(ForgeRegistries.Keys.BLOCKS, helper -> {
-//                replaceBlock(helper, "minecraft", "stone", new Block(BlockBehaviour.Properties.copy(Blocks.STONE).strength(1.0f).requiresCorrectToolForDrops()));
-
+                // Видалена тільки властивість офсету
+                replaceBlock(helper, "bamboo_sapling", new BambooSaplingBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).forceSolidOn().randomTicks().instabreak().noCollission().strength(1.0F).sound(SoundType.BAMBOO_SAPLING).ignitedByLava().pushReaction(PushReaction.DESTROY)));
+                replaceBlock(helper, "bamboo", new BambooStalkBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).forceSolidOn().randomTicks().instabreak().strength(1.0F).sound(SoundType.BAMBOO).noOcclusion().dynamicShape().ignitedByLava().pushReaction(PushReaction.DESTROY).isRedstoneConductor(ModBlocks::never)));
 
 //                replaceBlock(helper, "minecraft", "oak_log", new RotatedPillarBlock(BlockBehaviour.Properties.copy(Blocks.OAK_LOG).strength(2.0f).requiresCorrectToolForDrops()));
 //                replaceBlock(helper, "minecraft", "spruce_log", new RotatedPillarBlock(BlockBehaviour.Properties.copy(Blocks.STONE).strength(2.0f).requiresCorrectToolForDrops()));
@@ -53,6 +61,12 @@ public class BlockReplacer {
     @SuppressWarnings("unused")
     private static void replaceBlock(RegisterEvent.RegisterHelper<Block> helper, String namespace, String path, Block newBlock) {
         ResourceLocation id = ResourceLocation.fromNamespaceAndPath(namespace, path);
+        helper.register(id, newBlock);
+    }
+
+    @SuppressWarnings("SameParameterValue")
+    private static void replaceBlock(RegisterEvent.RegisterHelper<Block> helper, String path, Block newBlock) {
+        ResourceLocation id = ResourceLocation.withDefaultNamespace(path);
         helper.register(id, newBlock);
     }
 }

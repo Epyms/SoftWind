@@ -8,7 +8,7 @@ public enum VillagerSkinColorVariant implements StringRepresentable {
 
     WHITE("white"),
     BROWN("brown"),
-    GREY("grey");
+    GRAY("gray");
 
     private final String name;
 
@@ -30,7 +30,7 @@ public enum VillagerSkinColorVariant implements StringRepresentable {
         RandomSource random = RandomSource.create();
         return switch (random.nextInt(1, 4)) {
             case 2 -> BROWN;
-            case 3 -> GREY;
+            case 3 -> GRAY;
             default -> WHITE;
         };
     }

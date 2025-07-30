@@ -6,6 +6,7 @@ import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.npc.VillagerProfession;
+import net.minecraft.world.item.DyeableLeatherItem;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.StemBlock;
 import net.minecraftforge.api.distmarker.Dist;
@@ -21,6 +22,7 @@ import ua.zeros.softwind.client.render.DebugOverlayRenderer;
 import ua.zeros.softwind.client.render.ModOverlayRenderer;
 import ua.zeros.softwind.client.render.WorldRenderer;
 import ua.zeros.softwind.client.screen.DevScreen;
+import ua.zeros.softwind.item.ModItems;
 import ua.zeros.softwind.server.network.ModNetwork;
 
 @SuppressWarnings("unused")
@@ -51,6 +53,11 @@ public class ClientEvents {
             int l = i * 4;
             return j << 16 | k << 8 | l;
         }, ModBlocks.TRUE_MELON_STEM.get());
+    }
+
+    // Реєструє предмети які фарбуються
+    public static void onRegisterItemColors(RegisterColorHandlersEvent.Item event) {
+        event.register((itemStack, i) -> i > 0 ? -1 : ((DyeableLeatherItem)itemStack.getItem()).getColor(itemStack), ModItems.WOOLF_ARMOR_LEATHER.get());
     }
 
     @SubscribeEvent

@@ -28,6 +28,10 @@ public class ModCreativeTab {
 
         output.accept(ModItems.CLOTH_BLOCK.get());
 
+        output.accept(ModItems.ANDESITE_ORE.get());
+        output.accept(ModItems.DIORITE_ORE.get());
+        output.accept(ModItems.GRANITE_ORE.get());
+
         output.accept(ModItems.BEER_HIDE.get());
         output.accept(ModItems.CLOTH.get());
         output.accept(ModItems.CARVED_MELON.get());
@@ -40,6 +44,8 @@ public class ModCreativeTab {
 
         output.accept(ModItems.ROUGH_BED.get());
 
+        output.accept(ModItems.REED.get());
+
         output.accept(ModItems.BOWL_OF_GLASS.get());
         output.accept(ModItems.CHOCOLATE_BAR.get());
         output.accept(ModItems.COOKED_EGG.get());
@@ -49,6 +55,12 @@ public class ModCreativeTab {
         output.accept(ModItems.EGG_SANDWICH.get());
         output.accept(ModItems.HONEY_SANDWICH.get());
         output.accept(ModItems.CHOCOLATE_SANDWICH.get());
+
+        output.accept(ModItems.WOOLF_ARMOR_LEATHER.get());
+        output.accept(ModItems.WOOLF_ARMOR_IRON.get());
+        output.accept(ModItems.WOOLF_ARMOR_GOLDEN.get());
+        output.accept(ModItems.WOOLF_ARMOR_DIAMONDS.get());
+        output.accept(ModItems.WOOLF_ARMOR_RUBY.get());
 
         output.accept(getMagickStick());
         output.accept(Items.DEBUG_STICK);

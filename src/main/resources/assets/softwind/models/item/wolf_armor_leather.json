@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "softwind:item/wolf_armor_leather",
+    "layer1": "softwind:item/wolf_armor_leather_overlay"
+  }
+}

@@ -82,6 +82,53 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_chocolate_bar", has(ModItems.CHOCOLATE_BAR.get()))
                 .save(consumer);
 
+        ///  WolfArmor  ////////////////////////////////////////////////////////////////////////////////////////////////
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.WOOLF_ARMOR_LEATHER.get(), 1)
+                .pattern("  #")
+                .pattern("###")
+                .pattern("X X")
+                .define('#', Tags.Items.LEATHER)
+                .define('X', Items.LEATHER_BOOTS)
+                .unlockedBy("has_leather", has(Tags.Items.LEATHER))
+                .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.WOOLF_ARMOR_IRON.get(), 1)
+                .pattern("  #")
+                .pattern("###")
+                .pattern("X X")
+                .define('#', Tags.Items.INGOTS_IRON)
+                .define('X', Items.IRON_BOOTS)
+                .unlockedBy("has_iron", has(Tags.Items.INGOTS_IRON))
+                .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.WOOLF_ARMOR_GOLDEN.get(), 1)
+                .pattern("  #")
+                .pattern("###")
+                .pattern("X X")
+                .define('#', Tags.Items.INGOTS_GOLD)
+                .define('X', Items.GOLDEN_BOOTS)
+                .unlockedBy("has_gold", has(Tags.Items.INGOTS_GOLD))
+                .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.WOOLF_ARMOR_DIAMONDS.get(), 1)
+                .pattern("  #")
+                .pattern("###")
+                .pattern("X X")
+                .define('#', Tags.Items.GEMS_DIAMOND)
+                .define('X', Items.DIAMOND_BOOTS)
+                .unlockedBy("has_diamonds", has(Tags.Items.GEMS_DIAMOND))
+                .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.WOOLF_ARMOR_RUBY.get(), 1)
+                .pattern("  #")
+                .pattern("###")
+                .pattern("X X")
+                .define('#', Tags.Items.INGOTS_NETHERITE)
+                .define('X', Items.NETHERITE_BOOTS)
+                .unlockedBy("has_netherite", has(Tags.Items.INGOTS_NETHERITE))
+                .save(consumer);
+
         /// ////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
         ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, Items.BOW, 1)

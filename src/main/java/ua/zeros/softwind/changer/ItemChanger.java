@@ -1,11 +1,14 @@
 package ua.zeros.softwind.changer;
 
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.RegisterEvent;
 import ua.zeros.softwind.interfaces.ItemStackPropertyChanger;
+import ua.zeros.softwind.item.BrickItem;
 
 @Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD)
 public class ItemChanger {
@@ -53,7 +56,14 @@ public class ItemChanger {
             changeItemStack(Items.SWEET_BERRIES, 8);
             changeItemStack(Items.GLOW_BERRIES, 8);
             changeItemStack(Items.HONEY_BOTTLE, 16);
+
+            replaceItem(event, "brick", new BrickItem(new Item.Properties().stacksTo(16)));
+            replaceItem(event, "nether_brick", new BrickItem(new Item.Properties().stacksTo(16)));
         }
+    }
+
+    private static void replaceItem(RegisterEvent event, String id, Item item) {
+        event.register(Registries.ITEM, ResourceLocation.withDefaultNamespace(id), () -> item);
     }
 
     private static void changeItemStack(Item item, int newStackSize) {

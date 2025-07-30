@@ -23,6 +23,10 @@ public class ModBlocks {
     //public static final RegistryObject<Block> BILLBOARD_BLOCK = BLOCKS.register("billboard_block", () -> new BillboardBlock(BlockBehaviour.Properties.of()));
     public static final RegistryObject<Block> CLOTH = BLOCKS.register("cloth", () -> new Block(BlockBehaviour.Properties.copy(Blocks.WHITE_WOOL)));
 
+    public static final RegistryObject<Block> ANDESITE_ORE = BLOCKS.register("andesite_ore", () -> new Block(BlockBehaviour.Properties.copy(Blocks.ANDESITE)));
+    public static final RegistryObject<Block> DIORITE_ORE = BLOCKS.register("diorite_ore", () -> new Block(BlockBehaviour.Properties.copy(Blocks.DIORITE)));
+    public static final RegistryObject<Block> GRANITE_ORE = BLOCKS.register("granite_ore", () -> new Block(BlockBehaviour.Properties.copy(Blocks.GRANITE)));
+
     public static final RegistryObject<Block> CARVED_MELON = BLOCKS.register("carved_melon", () -> new CarvedMelonBlock(BlockBehaviour.Properties.copy(Blocks.CARVED_PUMPKIN)));
     public static final RegistryObject<Block> TRUE_MELON = BLOCKS.register("true_melon", () -> new TrueMelonBlock(BlockBehaviour.Properties.copy(Blocks.MELON)));
     public static final RegistryObject<Block> CARVED_TRUE_MELON = BLOCKS.register("carved_true_melon", () -> new CarvedTrueMelonBlock(BlockBehaviour.Properties.copy(Blocks.CARVED_PUMPKIN)));
@@ -30,17 +34,20 @@ public class ModBlocks {
     public static final RegistryObject<Block> ATTACHED_TRUE_MELON_STEM = BLOCKS.register("attached_true_melon_stem", () -> new AttachedStemBlock((StemGrownBlock)TRUE_MELON.get(), ModItems.TRUE_MELON_SEEDS, BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().sound(SoundType.WOOD).pushReaction(PushReaction.DESTROY)));
     public static final RegistryObject<Block> TRUE_MELON_STEM = BLOCKS.register("true_melon_stem", () -> new StemBlock((StemGrownBlock)TRUE_MELON.get(), ModItems.TRUE_MELON_SEEDS, BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().sound(SoundType.HARD_CROP).pushReaction(PushReaction.DESTROY)));
 
+    public static final RegistryObject<Block> REED = BLOCKS.register("reed", () -> new ReedBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().sound(SoundType.GRASS).offsetType(BlockBehaviour.OffsetType.XZ).ignitedByLava().pushReaction(PushReaction.DESTROY)));
+
     public static final RegistryObject<Block> SWEET_BERRY_BUSH = BLOCKS.register("sweet_berry_bush", () -> new SweetBerryBush(BlockBehaviour.Properties.copy(Blocks.SWEET_BERRY_BUSH).strength(0.5F)));
 
     ///  Для встановлення блоку горючості  /////////////////////////////////////////////////////////////////////////////
     public static void registerFlammable() {
         IFireBlock fire = (IFireBlock) Blocks.FIRE;
-        fire.softwind$setFlammable(ModBlocks.CLOTH.get(), 100, 1);
-        fire.softwind$setFlammable(ModBlocks.SWEET_BERRY_BUSH.get(), 100, 1);
+        fire.softwind$setFlammable(ModBlocks.CLOTH.get(), 30, 60);
+        fire.softwind$setFlammable(ModBlocks.REED.get(), 60, 100);
+        fire.softwind$setFlammable(ModBlocks.SWEET_BERRY_BUSH.get(), 60, 100);
         //fire.softwind$setFlammable(Blocks.AIR, 4000, 4000);
     }
 
     ///  Методи правил /////////////////////////////////////////////////////////////////////////////////////////////////
-    private static boolean never(BlockState state, BlockGetter blockGetter, BlockPos pos, EntityType<?> entity) {return false;}
-    private static boolean never(BlockState state, BlockGetter blockGetter, BlockPos pos) {return false;}
+    public static boolean never(BlockState state, BlockGetter blockGetter, BlockPos pos, EntityType<?> entity) {return false;}
+    public static boolean never(BlockState state, BlockGetter blockGetter, BlockPos pos) {return false;}
 }

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": {
+      "tag": "forge:leather"
+    },
+    "X": {
+      "item": "minecraft:leather_boots"
+    }
+  },
+  "pattern": [
+    "  #",
+    "###",
+    "X X"
+  ],
+  "result": {
+    "item": "softwind:wolf_armor_leather"
+  },
+  "show_notification": true
+}

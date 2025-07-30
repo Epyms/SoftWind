@@ -27,6 +27,16 @@
   "item.softwind.honey_sandwich": "Сендвіч з Медом",
   "item.softwind.chocolate_sandwich": "Сендвіч з Шоколадом",
 
+  "item.softwind.wolf_armor_leather": "Шкіряні Вовчі Обладунки",
+  "item.softwind.wolf_armor_iron": "Залізні Вовчі Обладунки",
+  "item.softwind.wolf_armor_golden": "Золоті Вовчі Обладунки",
+  "item.softwind.wolf_armor_diamonds": "Алмазні Вовчі Обладунки",
+  "item.softwind.wolf_armor_ruby": "Рубінові Вовчі Обладунки",
+
+  "block.softwind.reed": "Очерет",
+  "block.softwind.andesite_ore": "Андезитова Руда",
+  "block.softwind.diorite_ore": "Діоритова Руда",
+  "block.softwind.granite_ore": "Гранітова Руда",
 
   "item.softwind.fishing_rod.no_bite": "Риба не клює без наживки... Гнила плоть ідеально підійде.",
   "block.softwind.rough_bed_interact": "Це ліжко занадто грубе, щоб заснути..."

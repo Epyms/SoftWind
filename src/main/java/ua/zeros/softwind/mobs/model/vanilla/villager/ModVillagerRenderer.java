@@ -32,7 +32,7 @@ public class ModVillagerRenderer extends MobRenderer<Villager, ModVillagerModel<
             if (villagerWoolVariant.softwind$getVillagerWoolVariant() == VillagerSkinColorVariant.BROWN) {
                 return VILLAGER_BASE_SKIN_2;
             }
-            if (villagerWoolVariant.softwind$getVillagerWoolVariant() == VillagerSkinColorVariant.GREY) {
+            if (villagerWoolVariant.softwind$getVillagerWoolVariant() == VillagerSkinColorVariant.GRAY) {
                 return VILLAGER_BASE_SKIN_3;
             }
         }

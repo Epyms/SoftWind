@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "softwind:block/reed_bottom"
+    },
+    "half=upper": {
+      "model": "softwind:block/reed_top"
+    }
+  }
+}

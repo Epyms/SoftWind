@@ -31,7 +31,7 @@ public class ModZombieVillagerRenderer extends HumanoidMobRenderer<ZombieVillage
             if (villagerWoolVariant.softwind$getVillagerWoolVariant() == VillagerSkinColorVariant.BROWN) {
                 return ZOMBIE_VILLAGER_BASE_SKIN_2;
             }
-            if (villagerWoolVariant.softwind$getVillagerWoolVariant() == VillagerSkinColorVariant.GREY) {
+            if (villagerWoolVariant.softwind$getVillagerWoolVariant() == VillagerSkinColorVariant.GRAY) {
                 return ZOMBIE_VILLAGER_BASE_SKIN_3;
             }
         }
