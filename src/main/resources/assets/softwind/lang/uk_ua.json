@@ -38,6 +38,11 @@
   "block.softwind.diorite_ore": "Діоритова Руда",
   "block.softwind.granite_ore": "Гранітова Руда",
 
+  "block.softwind.window": "Вікно",
+  "block.softwind.window_pane": "Віконна Панель",
+  "block.softwind.glass_door": "Скляні Двері",
+  "block.softwind.glass_trapdoor": "Скляний Люк",
+
   "item.softwind.fishing_rod.no_bite": "Риба не клює без наживки... Гнила плоть ідеально підійде.",
   "block.softwind.rough_bed_interact": "Це ліжко занадто грубе, щоб заснути..."
 }

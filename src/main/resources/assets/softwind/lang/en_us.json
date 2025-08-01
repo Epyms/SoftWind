@@ -38,6 +38,11 @@
   "block.softwind.diorite_ore": "Diorite_Ore",
   "block.softwind.granite_ore": "Granite Ore",
 
+  "block.softwind.window": "Window",
+  "block.softwind.window_pane": "Window Pane",
+  "block.softwind.glass_door": "Glass Door",
+  "block.softwind.glass_trapdoor": "Glass Trapdoor",
+
   "item.softwind.fishing_rod.no_bite": "Fish don't bite without bait... Rotten flesh is the perfect choice.",
   "block.softwind.rough_bed_interact": "This bed is too rough to fall asleep..."
 }

@@ -50,6 +50,11 @@ public class ModItems {
     public static final RegistryObject<Item> HONEY_SANDWICH = ITEMS.register("honey_sandwich", () -> new Item((new Item.Properties()).food(ModFoodData.HONEY_SANDWICH).stacksTo(3)));
     public static final RegistryObject<Item> CHOCOLATE_SANDWICH = ITEMS.register("chocolate_sandwich", () -> new Item((new Item.Properties()).food(ModFoodData.CHOCOLATE_SANDWICH).stacksTo(3)));
 
+    public static final RegistryObject<Item> WINDOW = ITEMS.register("window", () -> new BlockItem(ModBlocks.WINDOW.get(), new Item.Properties()));
+    public static final RegistryObject<Item> WINDOW_PANE = ITEMS.register("window_pane", () -> new BlockItem(ModBlocks.WINDOW_PANE.get(), new Item.Properties()));
+    public static final RegistryObject<Item> GLASS_DOOR = ITEMS.register("glass_door", () -> new DoubleHighBlockItem(ModBlocks.GLASS_DOOR.get(), new Item.Properties()));
+    public static final RegistryObject<Item> GLASS_TRAPDOOR = ITEMS.register("glass_trapdoor", () -> new BlockItem(ModBlocks.GLASS_TRAPDOOR.get(), new Item.Properties()));
+
     public static final Rarity RED_RARITY = Rarity.create("red", ChatFormatting.RED);
     public static final RegistryObject<MagicStick> MAGIC_STICK = ITEMS.register("magic_stick", () -> new MagicStick(new Item.Properties().rarity(RED_RARITY)));
 }

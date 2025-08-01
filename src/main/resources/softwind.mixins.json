@@ -38,6 +38,9 @@
    ],
    "client": [
       "LightTextureAccessor",
+      "embedium.MixinEmbeddiumVideoOptionsScreen",
+      "embedium.MixinOptionsScreen",
+      "embedium.MixinVideoSettingsScreen",
       "minecraft.block_entity_render_disabler.MixinBlockEntityRenderers",
       "minecraft.camera.MixinCamera",
       "minecraft.camera.MixinKeyboardInput",

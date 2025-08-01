@@ -1,0 +1,35 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "softwind:window_pane"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_window": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "softwind:window"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_window",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "softwind:window_pane"
+    ]
+  },
+  "sends_telemetry_event": false
+}

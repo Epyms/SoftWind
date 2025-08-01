@@ -78,6 +78,11 @@ public class ModBLockLootTable extends BlockLootSubProvider {
         add(ModBlocks.ANDESITE_ORE.get(), (block) -> createOreDrop(block, Blocks.ANDESITE.asItem(), 1, 4));
         add(ModBlocks.DIORITE_ORE.get(), (block) -> createOreDrop(block, Blocks.DIORITE.asItem(), 1, 4));
         add(ModBlocks.GRANITE_ORE.get(), (block) -> createOreDrop(block, Blocks.GRANITE.asItem(), 1, 4));
+
+        dropWhenSilkTouch(ModBlocks.WINDOW.get());
+        dropWhenSilkTouch(ModBlocks.WINDOW_PANE.get());
+        dropWhenSilkTouch(ModBlocks.GLASS_DOOR.get());
+        dropWhenSilkTouch(ModBlocks.GLASS_TRAPDOOR.get());
     }
 
     @SuppressWarnings("SameParameterValue")

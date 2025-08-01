@@ -3,6 +3,7 @@ package ua.zeros.softwind.data.provider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -127,6 +128,39 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('#', Tags.Items.INGOTS_NETHERITE)
                 .define('X', Items.NETHERITE_BOOTS)
                 .unlockedBy("has_netherite", has(Tags.Items.INGOTS_NETHERITE))
+                .save(consumer);
+
+        ///  WolfArmor  ////////////////////////////////////////////////////////////////////////////////////////////////
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.WINDOW.get(), 1)
+                .pattern("###")
+                .pattern("#G#")
+                .pattern("###")
+                .define('#', ItemTags.PLANKS)
+                .define('G', Items.GLASS)
+                .unlockedBy("has_glass", has(Items.GLASS))
+                .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.WINDOW_PANE.get(), 16)
+                .pattern("###")
+                .pattern("###")
+                .define('#', ModItems.WINDOW.get())
+                .unlockedBy("has_window", has(ModItems.WINDOW.get()))
+                .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.GLASS_DOOR.get(), 1)
+                .pattern("##")
+                .pattern("##")
+                .pattern("##")
+                .define('#', Items.GLASS_PANE)
+                .unlockedBy("has_glass_pane", has(Items.GLASS_PANE))
+                .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.GLASS_TRAPDOOR.get(), 1)
+                .pattern("###")
+                .pattern("###")
+                .define('#', Items.GLASS_PANE)
+                .unlockedBy("has_glass_pane", has(Items.GLASS_PANE))
                 .save(consumer);
 
         /// ////////////////////////////////////////////////////////////////////////////////////////////////////////////

@@ -62,6 +62,11 @@ public class ModCreativeTab {
         output.accept(ModItems.WOOLF_ARMOR_DIAMONDS.get());
         output.accept(ModItems.WOOLF_ARMOR_RUBY.get());
 
+        output.accept(ModItems.WINDOW.get());
+        output.accept(ModItems.WINDOW_PANE.get());
+        output.accept(ModItems.GLASS_DOOR.get());
+        output.accept(ModItems.GLASS_TRAPDOOR.get());
+
         output.accept(getMagickStick());
         output.accept(Items.DEBUG_STICK);
     }

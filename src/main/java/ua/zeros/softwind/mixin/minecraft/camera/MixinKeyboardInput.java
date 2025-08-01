@@ -25,6 +25,10 @@ public abstract class MixinKeyboardInput extends Input {
             DebugOverlayRenderer.InputRight = this.right;
             this.leftImpulse = 0.0F;
             this.forwardImpulse = this.up || this.down || this.left || this.right ? 1.0F : 0.0F;
+            if (p_234118_) {
+                this.leftImpulse *= p_234119_;
+                this.forwardImpulse *= p_234119_;
+            }
         }
     }
 
