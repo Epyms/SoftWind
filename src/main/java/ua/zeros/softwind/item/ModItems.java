@@ -55,6 +55,52 @@ public class ModItems {
     public static final RegistryObject<Item> GLASS_DOOR = ITEMS.register("glass_door", () -> new DoubleHighBlockItem(ModBlocks.GLASS_DOOR.get(), new Item.Properties()));
     public static final RegistryObject<Item> GLASS_TRAPDOOR = ITEMS.register("glass_trapdoor", () -> new BlockItem(ModBlocks.GLASS_TRAPDOOR.get(), new Item.Properties()));
 
+
+    public static final RegistryObject<Item> JACARANDA_LEAVES = ITEMS.register("jacaranda_leaves", () -> new BlockItem(ModBlocks.JACARANDA_LEAVES.get(), new Item.Properties()));
+    public static final RegistryObject<Item> JACARANDA_LOG = ITEMS.register("jacaranda_log", () -> new BlockItem(ModBlocks.JACARANDA_LOG.get(), new Item.Properties()));
+    public static final RegistryObject<Item> STRIPPED_JACARANDA_LOG = ITEMS.register("stripped_jacaranda_log", () -> new BlockItem(ModBlocks.STRIPPED_JACARANDA_LOG.get(), new Item.Properties()));
+    public static final RegistryObject<Item> JACARANDA_PLANKS = ITEMS.register("jacaranda_planks", () -> new BlockItem(ModBlocks.JACARANDA_PLANKS.get(), new Item.Properties()));
+    public static final RegistryObject<Item> JACARANDA_SLAB = ITEMS.register("jacaranda_slab", () -> new BlockItem(ModBlocks.JACARANDA_SLAB.get(), new Item.Properties()));
+    public static final RegistryObject<Item> JACARANDA_STAIRS = ITEMS.register("jacaranda_stairs", () -> new BlockItem(ModBlocks.JACARANDA_STAIRS.get(), new Item.Properties()));
+    public static final RegistryObject<Item> JACARANDA_FENCE = ITEMS.register("jacaranda_fence", () -> new BlockItem(ModBlocks.JACARANDA_FENCE.get(), new Item.Properties()));
+    public static final RegistryObject<Item> JACARANDA_GATE = ITEMS.register("jacaranda_fence_gate", () -> new BlockItem(ModBlocks.JACARANDA_GATE.get(), new Item.Properties()));
+    public static final RegistryObject<Item> JACARANDA_DOOR = ITEMS.register("jacaranda_door", () -> new DoubleHighBlockItem(ModBlocks.JACARANDA_DOOR.get(), new Item.Properties()));
+    public static final RegistryObject<Item> JACARANDA_TRAPDOOR = ITEMS.register("jacaranda_trapdoor", () -> new BlockItem(ModBlocks.JACARANDA_TRAPDOOR.get(), new Item.Properties()));
+    public static final RegistryObject<Item> JACARANDA_PRESSURE_PLATE = ITEMS.register("jacaranda_pressure_plate", () -> new BlockItem(ModBlocks.JACARANDA_PRESSURE_PLATE.get(), new Item.Properties()));
+    public static final RegistryObject<Item> JACARANDA_BUTTON = ITEMS.register("jacaranda_button", () -> new BlockItem(ModBlocks.JACARANDA_BUTTON.get(), new Item.Properties()));
+    public static final RegistryObject<Item> JACARANDA_SIGN = ITEMS.register("jacaranda_sign", () -> new SignItem((new Item.Properties()).stacksTo(16), ModBlocks.JACARANDA_SIGN.get(), ModBlocks.JACARANDA_WALL_SIGN.get()));
+    public static final RegistryObject<Item> JACARANDA_HANGING_SIGN = ITEMS.register("jacaranda_hanging_sign", () -> new HangingSignItem(ModBlocks.JACARANDA_HANGING_SIGN.get(), ModBlocks.JACARANDA_WALL_HANGING_SIGN.get(), (new Item.Properties()).stacksTo(16)));
+
+    public static final RegistryObject<Item> WILLOW_LEAVES = ITEMS.register("willow_leaves", () -> new BlockItem(ModBlocks.WILLOW_LEAVES.get(), new Item.Properties()));
+    public static final RegistryObject<Item> WILLOW_VINE = ITEMS.register("willow_vine", () -> new BlockItem(ModBlocks.WILLOW_VINE.get(), new Item.Properties()));
+    public static final RegistryObject<Item> WILLOW_LOG = ITEMS.register("willow_log", () -> new BlockItem(ModBlocks.WILLOW_LOG.get(), new Item.Properties()));
+    public static final RegistryObject<Item> STRIPPED_WILLOW_LOG = ITEMS.register("stripped_willow_log", () -> new BlockItem(ModBlocks.STRIPPED_WILLOW_LOG.get(), new Item.Properties()));
+    public static final RegistryObject<Item> WILLOW_PLANKS = ITEMS.register("willow_planks", () -> new BlockItem(ModBlocks.WILLOW_PLANKS.get(), new Item.Properties()));
+    public static final RegistryObject<Item> WILLOW_SLAB = ITEMS.register("willow_slab", () -> new BlockItem(ModBlocks.WILLOW_SLAB.get(), new Item.Properties()));
+    public static final RegistryObject<Item> WILLOW_STAIRS = ITEMS.register("willow_stairs", () -> new BlockItem(ModBlocks.WILLOW_STAIRS.get(), new Item.Properties()));
+    public static final RegistryObject<Item> WILLOW_FENCE = ITEMS.register("willow_fence", () -> new BlockItem(ModBlocks.WILLOW_FENCE.get(), new Item.Properties()));
+    public static final RegistryObject<Item> WILLOW_GATE = ITEMS.register("willow_fence_gate", () -> new BlockItem(ModBlocks.WILLOW_GATE.get(), new Item.Properties()));
+    public static final RegistryObject<Item> WILLOW_DOOR = ITEMS.register("willow_door", () -> new DoubleHighBlockItem(ModBlocks.WILLOW_DOOR.get(), new Item.Properties()));
+    public static final RegistryObject<Item> WILLOW_TRAPDOOR = ITEMS.register("willow_trapdoor", () -> new BlockItem(ModBlocks.WILLOW_TRAPDOOR.get(), new Item.Properties()));
+    public static final RegistryObject<Item> WILLOW_PRESSURE_PLATE = ITEMS.register("willow_pressure_plate", () -> new BlockItem(ModBlocks.WILLOW_PRESSURE_PLATE.get(), new Item.Properties()));
+    public static final RegistryObject<Item> WILLOW_BUTTON = ITEMS.register("willow_button", () -> new BlockItem(ModBlocks.WILLOW_BUTTON.get(), new Item.Properties()));
+    public static final RegistryObject<Item> WILLOW_SIGN = ITEMS.register("willow_sign", () -> new SignItem((new Item.Properties()).stacksTo(16), ModBlocks.WILLOW_SIGN.get(), ModBlocks.WILLOW_WALL_SIGN.get()));
+    public static final RegistryObject<Item> WILLOW_HANGING_SIGN = ITEMS.register("willow_hanging_sign", () -> new HangingSignItem(ModBlocks.WILLOW_HANGING_SIGN.get(), ModBlocks.WILLOW_WALL_HANGING_SIGN.get(), (new Item.Properties()).stacksTo(16)));
+
+    public static final RegistryObject<Item> FARLANDS_LOG = ITEMS.register("farlands_log", () -> new BlockItem(ModBlocks.FARLANDS_LOG.get(), new Item.Properties()));
+    public static final RegistryObject<Item> STRIPPED_FARLANDS_LOG = ITEMS.register("stripped_farlands_log", () -> new BlockItem(ModBlocks.STRIPPED_FARLANDS_LOG.get(), new Item.Properties()));
+    public static final RegistryObject<Item> FARLANDS_PLANKS = ITEMS.register("farlands_planks", () -> new BlockItem(ModBlocks.FARLANDS_PLANKS.get(), new Item.Properties()));
+    public static final RegistryObject<Item> FARLANDS_SLAB = ITEMS.register("farlands_slab", () -> new BlockItem(ModBlocks.FARLANDS_SLAB.get(), new Item.Properties()));
+    public static final RegistryObject<Item> FARLANDS_STAIRS = ITEMS.register("farlands_stairs", () -> new BlockItem(ModBlocks.FARLANDS_STAIRS.get(), new Item.Properties()));
+    public static final RegistryObject<Item> FARLANDS_FENCE = ITEMS.register("farlands_fence", () -> new BlockItem(ModBlocks.FARLANDS_FENCE.get(), new Item.Properties()));
+    public static final RegistryObject<Item> FARLANDS_GATE = ITEMS.register("farlands_fence_gate", () -> new BlockItem(ModBlocks.FARLANDS_GATE.get(), new Item.Properties()));
+    public static final RegistryObject<Item> FARLANDS_DOOR = ITEMS.register("farlands_door", () -> new DoubleHighBlockItem(ModBlocks.FARLANDS_DOOR.get(), new Item.Properties()));
+    public static final RegistryObject<Item> FARLANDS_TRAPDOOR = ITEMS.register("farlands_trapdoor", () -> new BlockItem(ModBlocks.FARLANDS_TRAPDOOR.get(), new Item.Properties()));
+    public static final RegistryObject<Item> FARLANDS_PRESSURE_PLATE = ITEMS.register("farlands_pressure_plate", () -> new BlockItem(ModBlocks.FARLANDS_PRESSURE_PLATE.get(), new Item.Properties()));
+    public static final RegistryObject<Item> FARLANDS_BUTTON = ITEMS.register("farlands_button", () -> new BlockItem(ModBlocks.FARLANDS_BUTTON.get(), new Item.Properties()));
+    public static final RegistryObject<Item> FARLANDS_SIGN = ITEMS.register("farlands_sign", () -> new SignItem((new Item.Properties()).stacksTo(16), ModBlocks.FARLANDS_SIGN.get(), ModBlocks.FARLANDS_WALL_SIGN.get()));
+    public static final RegistryObject<Item> FARLANDS_HANGING_SIGN = ITEMS.register("farlands_hanging_sign", () -> new HangingSignItem(ModBlocks.FARLANDS_HANGING_SIGN.get(), ModBlocks.FARLANDS_WALL_HANGING_SIGN.get(), (new Item.Properties()).stacksTo(16)));
+
     public static final Rarity RED_RARITY = Rarity.create("red", ChatFormatting.RED);
     public static final RegistryObject<MagicStick> MAGIC_STICK = ITEMS.register("magic_stick", () -> new MagicStick(new Item.Properties().rarity(RED_RARITY)));
 }

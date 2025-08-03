@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "softwind:block/farlands_log_top",
+    "side": "softwind:block/farlands_log"
+  }
+}

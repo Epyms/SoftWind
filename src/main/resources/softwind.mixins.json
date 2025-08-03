@@ -7,12 +7,15 @@
       "minecraft.DeleteRecipeMixin",
       "minecraft.MixinFireBlock",
       "minecraft.MixinMelonBlock",
+      "minecraft.axe_strippables.AxeItemAccessor",
+      "minecraft.axe_strippables.MixinAxeItem",
       "minecraft.camera.MixinEntity",
       "minecraft.chest.MixinChestBlock",
       "minecraft.chest.MixinEnderChestBlock",
       "minecraft.chicken.MixinChicken",
       "minecraft.collision.MixinBambooStalkBlock",
       "minecraft.collision.MixinLanternBlock",
+      "minecraft.composter.CompostablesAccessor",
       "minecraft.devmenu.MixinLivingEntity",
       "minecraft.disable_entity_spawn.MixinServerLevel",
       "minecraft.entityknock.MixinLivingEntity",
@@ -52,7 +55,8 @@
       "minecraft.mob_models.MixinLayerDefinitions",
       "minecraft.pets.MixinWolfRenderer",
       "minecraft.player.MixinLocalPlayer",
-      "minecraft.rough_bed.MixinBedRenderer"
+      "minecraft.rough_bed.MixinBedRenderer",
+      "minecraft.sign.MixinLocalPlayer"
    ],
    "injectors": {
       "defaultRequire": 1

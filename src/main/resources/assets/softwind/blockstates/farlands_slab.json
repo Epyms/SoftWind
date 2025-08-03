@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "softwind:block/farlands_slab"
+    },
+    "type=double": {
+      "model": "softwind:block/farlands_planks"
+    },
+    "type=top": {
+      "model": "softwind:block/farlands_slab_top"
+    }
+  }
+}

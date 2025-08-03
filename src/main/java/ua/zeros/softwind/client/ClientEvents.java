@@ -2,13 +2,17 @@ package ua.zeros.softwind.client;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.npc.VillagerProfession;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.DyeableLeatherItem;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.FoliageColor;
 import net.minecraft.world.level.block.StemBlock;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.*;
 import net.minecraftforge.event.level.LevelEvent;
@@ -22,6 +26,8 @@ import ua.zeros.softwind.client.render.DebugOverlayRenderer;
 import ua.zeros.softwind.client.render.ModOverlayRenderer;
 import ua.zeros.softwind.client.render.WorldRenderer;
 import ua.zeros.softwind.client.screen.DevScreen;
+import ua.zeros.softwind.entity.ModBlockEntityType;
+import ua.zeros.softwind.entity.ModLayerDefinitions;
 import ua.zeros.softwind.item.ModItems;
 import ua.zeros.softwind.server.network.ModNetwork;
 
@@ -39,8 +45,15 @@ public class ClientEvents {
             }
             return 0.0F;
         });
+    }
 
+    public static void onRegisterLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        ModLayerDefinitions.createRoots(event);
+    }
 
+    // Реєструє рендер для BlockEntity
+    public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        ModBlockEntityType.registerEntityRenderers();
     }
 
     // Реєструє фарбування текстури tint блока
@@ -53,11 +66,20 @@ public class ClientEvents {
             int l = i * 4;
             return j << 16 | k << 8 | l;
         }, ModBlocks.TRUE_MELON_STEM.get());
+
+        event.register((state, world, pos, tintIndex) ->{
+            //noinspection CodeBlock2Expr
+            return world != null && pos != null ? BiomeColors.getAverageFoliageColor(world, pos) : FoliageColor.getDefaultColor();
+        }, ModBlocks.WILLOW_LEAVES.get(), ModBlocks.WILLOW_VINE.get());
     }
 
     // Реєструє предмети які фарбуються
     public static void onRegisterItemColors(RegisterColorHandlersEvent.Item event) {
         event.register((itemStack, i) -> i > 0 ? -1 : ((DyeableLeatherItem)itemStack.getItem()).getColor(itemStack), ModItems.WOOLF_ARMOR_LEATHER.get());
+        event.register((itemStack, i) -> {
+            BlockState blockstate = ((BlockItem)itemStack.getItem()).getBlock().defaultBlockState();
+            return event.getBlockColors().getColor(blockstate, null, null, i);
+        }, ModItems.WILLOW_LEAVES.get(), ModItems.WILLOW_VINE.get());
     }
 
     @SubscribeEvent

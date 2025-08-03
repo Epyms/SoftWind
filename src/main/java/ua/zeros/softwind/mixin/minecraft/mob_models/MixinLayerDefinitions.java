@@ -5,7 +5,7 @@ import net.minecraft.client.model.geom.ModelLayerLocation;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
-import ua.zeros.softwind.mobs.model.vanilla.ModelsToOverride;
+import ua.zeros.softwind.changer.mobs.model.vanilla.ModelsToOverride;
 
 @Mixin(LayerDefinitions.class)
 public class MixinLayerDefinitions {

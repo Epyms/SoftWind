@@ -29,5 +29,25 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(ItemTags.AXES).add(ModItems.MAGIC_STICK.get());
 
         tag(ModTags.FISHING_BITE).add(Items.ROTTEN_FLESH);
+
+        // JACARANDA_LOGS
+        tag(ModTags.JACARANDA_LOGS)
+                .add(ModItems.JACARANDA_LOG.get())
+                .add(ModItems.STRIPPED_JACARANDA_LOG.get());
+
+        // WILLOW_LOGS
+        tag(ModTags.WILLOW_LOGS)
+                .add(ModItems.WILLOW_LOG.get())
+                .add(ModItems.STRIPPED_WILLOW_LOG.get());
+
+        // FARLANDS_LOGS
+        tag(ModTags.FARLANDS_LOGS)
+                .add(ModItems.FARLANDS_LOG.get())
+                .add(ModItems.STRIPPED_FARLANDS_LOG.get());
+
+        // LEAVES
+        tag(ItemTags.LEAVES)
+                .add(ModItems.JACARANDA_LEAVES.get())
+                .add(ModItems.WILLOW_LEAVES.get());
     }
 }

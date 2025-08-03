@@ -1,0 +1,22 @@
+package ua.zeros.softwind.entity;
+
+import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.renderer.blockentity.HangingSignRenderer;
+import net.minecraft.world.level.block.state.properties.WoodType;
+import net.minecraftforge.client.event.EntityRenderersEvent;
+import ua.zeros.softwind.entity.renderer.ModSignRenderer;
+
+@SuppressWarnings("CodeBlock2Expr")
+public class ModLayerDefinitions {
+    public static void createRoots(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        LayerDefinition layerdefinition = ModSignRenderer.createSignLayer();
+        WoodType.values().forEach((woodType) -> {
+            event.registerLayerDefinition(ModModelLayers.createSignModelName(woodType), () -> layerdefinition);
+        });
+
+        LayerDefinition layerdefinition2 = HangingSignRenderer.createHangingSignLayer();
+        WoodType.values().forEach((woodType) -> {
+            event.registerLayerDefinition(ModModelLayers.createHangingSignModelName(woodType), () -> layerdefinition2);
+        });
+    }
+}

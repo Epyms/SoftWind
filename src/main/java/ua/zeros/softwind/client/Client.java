@@ -13,6 +13,8 @@ public class Client {
         modEventBus.addListener(ClientEvents::init);
         modEventBus.addListener(ClientEvents::onBlockColors);
         modEventBus.addListener(ClientEvents::onRegisterItemColors);
+        modEventBus.addListener(ClientEvents::onRegisterRenderers);
+        modEventBus.addListener(ClientEvents::onRegisterLayers);
         //ModResourceManager.Initialize();
     }
 }

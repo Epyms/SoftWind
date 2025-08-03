@@ -8,10 +8,13 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraftforge.common.Tags;
 import net.minecraftforge.registries.ForgeRegistries;
 import ua.zeros.softwind.SoftWind;
+import ua.zeros.softwind.block.ModBlocks;
 import ua.zeros.softwind.item.ModItems;
+import ua.zeros.softwind.server.ModTags;
 
 import java.util.function.Consumer;
 
@@ -130,7 +133,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_netherite", has(Tags.Items.INGOTS_NETHERITE))
                 .save(consumer);
 
-        ///  WolfArmor  ////////////////////////////////////////////////////////////////////////////////////////////////
+        ///  GLASS  ////////////////////////////////////////////////////////////////////////////////////////////////////
 
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.WINDOW.get(), 1)
                 .pattern("###")
@@ -161,6 +164,257 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("###")
                 .define('#', Items.GLASS_PANE)
                 .unlockedBy("has_glass_pane", has(Items.GLASS_PANE))
+                .save(consumer);
+
+        ///  WOODEN  ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ///  JACARANDA
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, ModItems.JACARANDA_LOG.get(), 1)
+                .requires(ModItems.STRIPPED_JACARANDA_LOG.get()).requires(Items.BONE_MEAL)
+                .unlockedBy("has_bone_meal", has(Items.BONE_MEAL))
+                .save(consumer);
+
+        planksFromLogs(consumer, ModBlocks.JACARANDA_PLANKS.get(), ModTags.JACARANDA_LOGS, 4);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.JACARANDA_SLAB.get(), 6)
+                .pattern("###")
+                .define('#', ModItems.JACARANDA_PLANKS.get())
+                .unlockedBy("has_jacaranda_planks", has(ModItems.JACARANDA_PLANKS.get()))
+                .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.JACARANDA_STAIRS.get(), 4)
+                .pattern("#  ")
+                .pattern("## ")
+                .pattern("###")
+                .define('#', ModItems.JACARANDA_PLANKS.get())
+                .unlockedBy("has_jacaranda_planks", has(ModItems.JACARANDA_PLANKS.get()))
+                .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.JACARANDA_FENCE.get(), 3)
+                .pattern("#S#")
+                .pattern("#S#")
+                .define('#', ModItems.JACARANDA_PLANKS.get())
+                .define('S', Tags.Items.RODS_WOODEN)
+                .unlockedBy("has_jacaranda_planks", has(ModItems.JACARANDA_PLANKS.get()))
+                .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.JACARANDA_GATE.get(), 1)
+                .pattern("S#S")
+                .pattern("S#S")
+                .define('#', ModItems.JACARANDA_PLANKS.get())
+                .define('S', Tags.Items.RODS_WOODEN)
+                .unlockedBy("has_jacaranda_planks", has(ModItems.JACARANDA_PLANKS.get()))
+                .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.JACARANDA_DOOR.get(), 1)
+                .pattern("##")
+                .pattern("##")
+                .pattern("##")
+                .define('#', ModItems.JACARANDA_PLANKS.get())
+                .unlockedBy("has_jacaranda_planks", has(ModItems.JACARANDA_PLANKS.get()))
+                .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.JACARANDA_TRAPDOOR.get(), 1)
+                .pattern("###")
+                .pattern("###")
+                .define('#', ModItems.JACARANDA_PLANKS.get())
+                .unlockedBy("has_jacaranda_planks", has(ModItems.JACARANDA_PLANKS.get()))
+                .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.JACARANDA_PRESSURE_PLATE.get(), 1)
+                .pattern("##")
+                .define('#', ModItems.JACARANDA_PLANKS.get())
+                .unlockedBy("has_jacaranda_planks", has(ModItems.JACARANDA_PLANKS.get()))
+                .save(consumer);
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, ModItems.JACARANDA_BUTTON.get(), 1)
+                .requires(ModItems.JACARANDA_PLANKS.get())
+                .unlockedBy("has_jacaranda_planks", has(ModItems.JACARANDA_PLANKS.get()))
+                .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.JACARANDA_SIGN.get(), 3)
+                .pattern("###")
+                .pattern("###")
+                .pattern(" S ")
+                .define('#', ModItems.JACARANDA_PLANKS.get())
+                .define('S', Tags.Items.RODS_WOODEN)
+                .unlockedBy("has_jacaranda_planks", has(ModItems.JACARANDA_PLANKS.get()))
+                .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.JACARANDA_HANGING_SIGN.get(), 6)
+                .pattern("C C")
+                .pattern("###")
+                .pattern("###")
+                .define('#', ModItems.STRIPPED_JACARANDA_LOG.get())
+                .define('C', Items.CHAIN)
+                .unlockedBy("has_jacaranda_log", has(ModItems.STRIPPED_JACARANDA_LOG.get()))
+                .save(consumer);
+
+        ///  WILLOW
+        // крафт для моховитих блоків
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Blocks.MOSSY_COBBLESTONE).requires(Blocks.COBBLESTONE).requires(ModBlocks.WILLOW_VINE.get()).group("mossy_cobblestone").unlockedBy("has_vine", has(Blocks.VINE)).save(consumer, getConversionRecipeName(Blocks.MOSSY_COBBLESTONE, ModItems.WILLOW_VINE.get()));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Blocks.MOSSY_STONE_BRICKS).requires(Blocks.STONE_BRICKS).requires(ModBlocks.WILLOW_VINE.get()).group("mossy_stone_bricks").unlockedBy("has_vine", has(Blocks.VINE)).save(consumer, getConversionRecipeName(Blocks.MOSSY_STONE_BRICKS, ModItems.WILLOW_VINE.get()));
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, ModItems.WILLOW_LOG.get(), 1)
+                .requires(ModItems.STRIPPED_WILLOW_LOG.get()).requires(Items.BONE_MEAL)
+                .unlockedBy("has_bone_meal", has(Items.BONE_MEAL))
+                .save(consumer);
+
+        planksFromLogs(consumer, ModBlocks.WILLOW_PLANKS.get(), ModTags.WILLOW_LOGS, 4);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.WILLOW_SLAB.get(), 6)
+                .pattern("###")
+                .define('#', ModItems.WILLOW_PLANKS.get())
+                .unlockedBy("has_willow_planks", has(ModItems.WILLOW_PLANKS.get()))
+                .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.WILLOW_STAIRS.get(), 4)
+                .pattern("#  ")
+                .pattern("## ")
+                .pattern("###")
+                .define('#', ModItems.WILLOW_PLANKS.get())
+                .unlockedBy("has_willow_planks", has(ModItems.WILLOW_PLANKS.get()))
+                .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.WILLOW_FENCE.get(), 3)
+                .pattern("#S#")
+                .pattern("#S#")
+                .define('#', ModItems.WILLOW_PLANKS.get())
+                .define('S', Tags.Items.RODS_WOODEN)
+                .unlockedBy("has_willow_planks", has(ModItems.WILLOW_PLANKS.get()))
+                .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.WILLOW_GATE.get(), 1)
+                .pattern("S#S")
+                .pattern("S#S")
+                .define('#', ModItems.WILLOW_PLANKS.get())
+                .define('S', Tags.Items.RODS_WOODEN)
+                .unlockedBy("has_willow_planks", has(ModItems.WILLOW_PLANKS.get()))
+                .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.WILLOW_DOOR.get(), 1)
+                .pattern("##")
+                .pattern("##")
+                .pattern("##")
+                .define('#', ModItems.WILLOW_PLANKS.get())
+                .unlockedBy("has_willow_planks", has(ModItems.WILLOW_PLANKS.get()))
+                .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.WILLOW_TRAPDOOR.get(), 1)
+                .pattern("###")
+                .pattern("###")
+                .define('#', ModItems.WILLOW_PLANKS.get())
+                .unlockedBy("has_willow_planks", has(ModItems.WILLOW_PLANKS.get()))
+                .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.WILLOW_PRESSURE_PLATE.get(), 1)
+                .pattern("##")
+                .define('#', ModItems.WILLOW_PLANKS.get())
+                .unlockedBy("has_willow_planks", has(ModItems.WILLOW_PLANKS.get()))
+                .save(consumer);
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, ModItems.WILLOW_BUTTON.get(), 1)
+                .requires(ModItems.WILLOW_PLANKS.get())
+                .unlockedBy("has_willow_planks", has(ModItems.WILLOW_PLANKS.get()))
+                .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.WILLOW_SIGN.get(), 3)
+                .pattern("###")
+                .pattern("###")
+                .pattern(" S ")
+                .define('#', ModItems.WILLOW_PLANKS.get())
+                .define('S', Tags.Items.RODS_WOODEN)
+                .unlockedBy("has_willow_planks", has(ModItems.WILLOW_PLANKS.get()))
+                .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.WILLOW_HANGING_SIGN.get(), 6)
+                .pattern("C C")
+                .pattern("###")
+                .pattern("###")
+                .define('#', ModItems.STRIPPED_WILLOW_LOG.get())
+                .define('C', Items.CHAIN)
+                .unlockedBy("has_willow_log", has(ModItems.STRIPPED_WILLOW_LOG.get()))
+                .save(consumer);
+
+        ///  FARLANDS
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, ModItems.FARLANDS_LOG.get(), 1)
+                .requires(ModItems.STRIPPED_FARLANDS_LOG.get()).requires(Items.BONE_MEAL)
+                .unlockedBy("has_bone_meal", has(Items.BONE_MEAL))
+                .save(consumer);
+
+        planksFromLogs(consumer, ModBlocks.FARLANDS_PLANKS.get(), ModTags.FARLANDS_LOGS, 4);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.FARLANDS_SLAB.get(), 6)
+                .pattern("###")
+                .define('#', ModItems.FARLANDS_PLANKS.get())
+                .unlockedBy("has_farlands_planks", has(ModItems.FARLANDS_PLANKS.get()))
+                .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.FARLANDS_STAIRS.get(), 4)
+                .pattern("#  ")
+                .pattern("## ")
+                .pattern("###")
+                .define('#', ModItems.FARLANDS_PLANKS.get())
+                .unlockedBy("has_farlands_planks", has(ModItems.FARLANDS_PLANKS.get()))
+                .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.FARLANDS_FENCE.get(), 3)
+                .pattern("#S#")
+                .pattern("#S#")
+                .define('#', ModItems.FARLANDS_PLANKS.get())
+                .define('S', Tags.Items.RODS_WOODEN)
+                .unlockedBy("has_farlands_planks", has(ModItems.FARLANDS_PLANKS.get()))
+                .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.FARLANDS_GATE.get(), 1)
+                .pattern("S#S")
+                .pattern("S#S")
+                .define('#', ModItems.FARLANDS_PLANKS.get())
+                .define('S', Tags.Items.RODS_WOODEN)
+                .unlockedBy("has_farlands_planks", has(ModItems.FARLANDS_PLANKS.get()))
+                .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.FARLANDS_DOOR.get(), 1)
+                .pattern("##")
+                .pattern("##")
+                .pattern("##")
+                .define('#', ModItems.FARLANDS_PLANKS.get())
+                .unlockedBy("has_farlands_planks", has(ModItems.FARLANDS_PLANKS.get()))
+                .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.FARLANDS_TRAPDOOR.get(), 1)
+                .pattern("###")
+                .pattern("###")
+                .define('#', ModItems.FARLANDS_PLANKS.get())
+                .unlockedBy("has_farlands_planks", has(ModItems.FARLANDS_PLANKS.get()))
+                .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.FARLANDS_PRESSURE_PLATE.get(), 1)
+                .pattern("##")
+                .define('#', ModItems.FARLANDS_PLANKS.get())
+                .unlockedBy("has_farlands_planks", has(ModItems.FARLANDS_PLANKS.get()))
+                .save(consumer);
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, ModItems.FARLANDS_BUTTON.get(), 1)
+                .requires(ModItems.FARLANDS_PLANKS.get())
+                .unlockedBy("has_farlands_planks", has(ModItems.FARLANDS_PLANKS.get()))
+                .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.FARLANDS_SIGN.get(), 3)
+                .pattern("###")
+                .pattern("###")
+                .pattern(" S ")
+                .define('#', ModItems.FARLANDS_PLANKS.get())
+                .define('S', Tags.Items.RODS_WOODEN)
+                .unlockedBy("has_farlands_planks", has(ModItems.FARLANDS_PLANKS.get()))
+                .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.FARLANDS_HANGING_SIGN.get(), 6)
+                .pattern("C C")
+                .pattern("###")
+                .pattern("###")
+                .define('#', ModItems.STRIPPED_FARLANDS_LOG.get())
+                .define('C', Items.CHAIN)
+                .unlockedBy("has_farlands_log", has(ModItems.STRIPPED_FARLANDS_LOG.get()))
                 .save(consumer);
 
         /// ////////////////////////////////////////////////////////////////////////////////////////////////////////////

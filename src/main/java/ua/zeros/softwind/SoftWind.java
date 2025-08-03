@@ -11,6 +11,7 @@ import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import ua.zeros.softwind.block.ModBlocks;
 import ua.zeros.softwind.client.Client;
+import ua.zeros.softwind.entity.ModBlockEntityType;
 import ua.zeros.softwind.data.DataGen;
 import ua.zeros.softwind.item.ModCreativeTab;
 import ua.zeros.softwind.item.ModItems;
@@ -44,6 +45,7 @@ public class SoftWind {
         ModItems.ITEMS.register(modEventBus);
         ModBlocks.BLOCKS.register(modEventBus);
         ModCreativeTab.CREATIVE_MODE_TABS.register(modEventBus);
+        ModBlockEntityType.BLOCK_ENTITY_TYPE.register(modEventBus);
 
         MinecraftForge.EVENT_BUS.register(DataGen.class);
 
@@ -52,7 +54,9 @@ public class SoftWind {
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {
-        System.out.println("HSKDJHKLFJHSKDJHFKLSJHDFKLJHSDKLJFH");
+        ModBlocks.registerFlammable();
+        ModBlocks.registerCompostables();
+        ModBlocks.registerAxeStrippables();
     }
 
 }

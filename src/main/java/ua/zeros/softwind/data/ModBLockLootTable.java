@@ -47,6 +47,53 @@ public class ModBLockLootTable extends BlockLootSubProvider {
         this.dropSelf(ModBlocks.CARVED_MELON.get());
         this.dropSelf(ModBlocks.CARVED_TRUE_MELON.get());
 
+        // TODO замінити саджанець на жакарандовий
+        this.add(ModBlocks.JACARANDA_LEAVES.get(), (block) -> createLeavesDrops(block, Blocks.BIRCH_SAPLING, NORMAL_LEAVES_SAPLING_CHANCES));
+        this.dropSelf(ModBlocks.JACARANDA_LOG.get());
+        this.dropSelf(ModBlocks.STRIPPED_JACARANDA_LOG.get());
+        this.dropSelf(ModBlocks.JACARANDA_PLANKS.get());
+        this.dropSelf(ModBlocks.JACARANDA_SLAB.get());
+        this.dropSelf(ModBlocks.JACARANDA_STAIRS.get());
+        this.dropSelf(ModBlocks.JACARANDA_FENCE.get());
+        this.dropSelf(ModBlocks.JACARANDA_GATE.get());
+        this.add(ModBlocks.JACARANDA_DOOR.get(), this::createDoorTable);
+        this.dropSelf(ModBlocks.JACARANDA_TRAPDOOR.get());
+        this.dropSelf(ModBlocks.JACARANDA_PRESSURE_PLATE.get());
+        this.dropSelf(ModBlocks.JACARANDA_BUTTON.get());
+        this.dropSelf(ModBlocks.JACARANDA_SIGN.get());
+        this.dropSelf(ModBlocks.JACARANDA_HANGING_SIGN.get());
+
+        // TODO замінити саджанець на жакарандовий
+        this.add(ModBlocks.WILLOW_LEAVES.get(), (block) -> createLeavesDrops(block, Blocks.BIRCH_SAPLING, NORMAL_LEAVES_SAPLING_CHANCES));
+        this.add(ModBlocks.WILLOW_VINE.get(), BlockLootSubProvider::createShearsOnlyDrop);
+        this.dropSelf(ModBlocks.WILLOW_LOG.get());
+        this.dropSelf(ModBlocks.STRIPPED_WILLOW_LOG.get());
+        this.dropSelf(ModBlocks.WILLOW_PLANKS.get());
+        this.dropSelf(ModBlocks.WILLOW_SLAB.get());
+        this.dropSelf(ModBlocks.WILLOW_STAIRS.get());
+        this.dropSelf(ModBlocks.WILLOW_FENCE.get());
+        this.dropSelf(ModBlocks.WILLOW_GATE.get());
+        this.add(ModBlocks.WILLOW_DOOR.get(), this::createDoorTable);
+        this.dropSelf(ModBlocks.WILLOW_TRAPDOOR.get());
+        this.dropSelf(ModBlocks.WILLOW_PRESSURE_PLATE.get());
+        this.dropSelf(ModBlocks.WILLOW_BUTTON.get());
+        this.dropSelf(ModBlocks.WILLOW_SIGN.get());
+        this.dropSelf(ModBlocks.WILLOW_HANGING_SIGN.get());
+
+        this.dropSelf(ModBlocks.FARLANDS_LOG.get());
+        this.dropSelf(ModBlocks.STRIPPED_FARLANDS_LOG.get());
+        this.dropSelf(ModBlocks.FARLANDS_PLANKS.get());
+        this.dropSelf(ModBlocks.FARLANDS_SLAB.get());
+        this.dropSelf(ModBlocks.FARLANDS_STAIRS.get());
+        this.dropSelf(ModBlocks.FARLANDS_FENCE.get());
+        this.dropSelf(ModBlocks.FARLANDS_GATE.get());
+        this.add(ModBlocks.FARLANDS_DOOR.get(), this::createDoorTable);
+        this.dropSelf(ModBlocks.FARLANDS_TRAPDOOR.get());
+        this.dropSelf(ModBlocks.FARLANDS_PRESSURE_PLATE.get());
+        this.dropSelf(ModBlocks.FARLANDS_BUTTON.get());
+        this.dropSelf(ModBlocks.FARLANDS_SIGN.get());
+        this.dropSelf(ModBlocks.FARLANDS_HANGING_SIGN.get());
+
         this.dropOther(ModBlocks.SWEET_BERRY_BUSH.get(), ModItems.SWEET_BERRY_BUSH.get());
 
         add(ModBlocks.ATTACHED_TRUE_MELON_STEM.get(), LootTable.lootTable()

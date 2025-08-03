@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "softwind:willow_planks"
+    }
+  ],
+  "result": {
+    "item": "softwind:willow_button"
+  }
+}

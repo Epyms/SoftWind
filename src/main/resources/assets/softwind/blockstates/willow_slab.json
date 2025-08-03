@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "softwind:block/willow_slab"
+    },
+    "type=double": {
+      "model": "softwind:block/willow_planks"
+    },
+    "type=top": {
+      "model": "softwind:block/willow_slab_top"
+    }
+  }
+}

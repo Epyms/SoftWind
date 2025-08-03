@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import ua.zeros.softwind.enums.WolfVariant;
 import ua.zeros.softwind.interfaces.IWolf;
-import ua.zeros.softwind.mobs.model.vanilla.wolf.WolfArmorLayer;
+import ua.zeros.softwind.changer.mobs.model.vanilla.wolf.WolfArmorLayer;
 
 @Mixin(WolfRenderer.class)
 public abstract class MixinWolfRenderer extends MobRenderer<Wolf, WolfModel<Wolf>> {

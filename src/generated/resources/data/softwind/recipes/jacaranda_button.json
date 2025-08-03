@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "softwind:jacaranda_planks"
+    }
+  ],
+  "result": {
+    "item": "softwind:jacaranda_button"
+  }
+}

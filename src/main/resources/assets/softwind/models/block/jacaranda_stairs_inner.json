@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "softwind:block/jacaranda_planks",
+    "side": "softwind:block/jacaranda_planks",
+    "top": "softwind:block/jacaranda_planks"
+  }
+}

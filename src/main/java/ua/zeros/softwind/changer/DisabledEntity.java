@@ -7,6 +7,8 @@ import java.util.Set;
 public class DisabledEntity {
     private static final Set<EntityType<?>> DISABLED_ENTITY = Set.of(
             EntityType.SNIFFER,
+            EntityType.CAMEL,
+            EntityType.TRADER_LLAMA,
             EntityType.LLAMA
     );
 

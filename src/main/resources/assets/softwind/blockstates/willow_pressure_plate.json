@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "softwind:block/willow_pressure_plate"
+    },
+    "powered=true": {
+      "model": "softwind:block/willow_pressure_plate_down"
+    }
+  }
+}

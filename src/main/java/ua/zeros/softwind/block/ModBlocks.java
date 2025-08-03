@@ -6,6 +6,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
@@ -13,10 +14,17 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import ua.zeros.softwind.SoftWind;
+import ua.zeros.softwind.block.sign.ModCeilingHangingSignBlock;
+import ua.zeros.softwind.block.sign.ModStandingSignBlock;
+import ua.zeros.softwind.block.sign.ModWallHangingSignBlock;
+import ua.zeros.softwind.block.sign.ModWallSignBlock;
 import ua.zeros.softwind.interfaces.minecraft.IFireBlock;
 import ua.zeros.softwind.item.ModItems;
+import ua.zeros.softwind.mixin.minecraft.axe_strippables.AxeItemAccessor;
+import ua.zeros.softwind.mixin.minecraft.composter.CompostablesAccessor;
+import ua.zeros.softwind.server.ModWoodType;
 
-@SuppressWarnings({"unused", "SameParameterValue"})
+@SuppressWarnings({"unused", "SameParameterValue", "deprecation"})
 public class ModBlocks {
 
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, SoftWind.MODID);
@@ -40,9 +48,67 @@ public class ModBlocks {
     public static final RegistryObject<Block> GLASS_DOOR = BLOCKS.register("glass_door", () -> new DoorBlock(BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).strength(0.3F).noOcclusion().pushReaction(PushReaction.DESTROY), ModBlockSetType.GLASS));
     public static final RegistryObject<Block> GLASS_TRAPDOOR = BLOCKS.register("glass_trapdoor", () -> new TrapDoorBlock(BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).strength(0.3F).noOcclusion().isValidSpawn(ModBlocks::never), ModBlockSetType.GLASS));
 
+    public static final RegistryObject<Block> JACARANDA_LEAVES = BLOCKS.register("jacaranda_leaves", () -> leaves(SoundType.GRASS));
+    public static final RegistryObject<Block> JACARANDA_LOG = BLOCKS.register("jacaranda_log", () -> new RotatedPillarBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PODZOL).instrument(NoteBlockInstrument.BASS).strength(2.0F).sound(SoundType.WOOD).ignitedByLava()));
+    public static final RegistryObject<Block> STRIPPED_JACARANDA_LOG = BLOCKS.register("stripped_jacaranda_log", () -> new RotatedPillarBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PODZOL).instrument(NoteBlockInstrument.BASS).strength(2.0F).sound(SoundType.WOOD).ignitedByLava()));
+    public static final RegistryObject<Block> JACARANDA_PLANKS = BLOCKS.register("jacaranda_planks", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).sound(SoundType.WOOD).ignitedByLava()));
+    public static final RegistryObject<Block> JACARANDA_SLAB = BLOCKS.register("jacaranda_slab", () ->  new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).sound(SoundType.WOOD).ignitedByLava()));
+    public static final RegistryObject<Block> JACARANDA_STAIRS = BLOCKS.register("jacaranda_stairs", () -> new StairBlock(() -> JACARANDA_PLANKS.get().defaultBlockState(), BlockBehaviour.Properties.copy(JACARANDA_PLANKS.get())));
+    public static final RegistryObject<Block> JACARANDA_FENCE = BLOCKS.register("jacaranda_fence", () -> new FenceBlock(BlockBehaviour.Properties.of().mapColor(JACARANDA_PLANKS.get().defaultMapColor()).forceSolidOn().instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).sound(SoundType.WOOD).ignitedByLava()));
+    public static final RegistryObject<Block> JACARANDA_GATE = BLOCKS.register("jacaranda_fence_gate", () -> new FenceGateBlock(BlockBehaviour.Properties.of().mapColor(JACARANDA_PLANKS.get().defaultMapColor()).forceSolidOn().instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).ignitedByLava(), ModWoodType.JACARANDA));
+    public static final RegistryObject<Block> JACARANDA_DOOR = BLOCKS.register("jacaranda_door", () -> new DoorBlock(BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).strength(0.3F).noOcclusion().pushReaction(PushReaction.DESTROY).ignitedByLava(), BlockSetType.OAK));
+    public static final RegistryObject<Block> JACARANDA_TRAPDOOR = BLOCKS.register("jacaranda_trapdoor", () -> new TrapDoorBlock(BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).strength(0.3F).noOcclusion().isValidSpawn(ModBlocks::never).ignitedByLava(), BlockSetType.OAK));
+    public static final RegistryObject<Block> JACARANDA_PRESSURE_PLATE = BLOCKS.register("jacaranda_pressure_plate", () -> new PressurePlateBlock(PressurePlateBlock.Sensitivity.EVERYTHING, BlockBehaviour.Properties.of().mapColor(JACARANDA_PLANKS.get().defaultMapColor()).forceSolidOn().instrument(NoteBlockInstrument.BASS).noCollission().strength(0.5F).ignitedByLava().pushReaction(PushReaction.DESTROY), BlockSetType.OAK));
+    public static final RegistryObject<Block> JACARANDA_BUTTON = BLOCKS.register("jacaranda_button", () -> new ButtonBlock(BlockBehaviour.Properties.of().noCollission().strength(0.5F).pushReaction(PushReaction.DESTROY), BlockSetType.OAK, 30, true));
+    public static final RegistryObject<Block> JACARANDA_SIGN = BLOCKS.register("jacaranda_sign", () -> new ModStandingSignBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).forceSolidOn().instrument(NoteBlockInstrument.BASS).noCollission().strength(1.0F).ignitedByLava(), ModWoodType.JACARANDA));
+    public static final RegistryObject<Block> JACARANDA_WALL_SIGN = BLOCKS.register("jacaranda_wall_sign", () -> new ModWallSignBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).forceSolidOn().instrument(NoteBlockInstrument.BASS).noCollission().strength(1.0F).dropsLike(JACARANDA_SIGN.get()).ignitedByLava(), ModWoodType.JACARANDA));
+    public static final RegistryObject<Block> JACARANDA_HANGING_SIGN = BLOCKS.register("jacaranda_hanging_sign", () -> new ModCeilingHangingSignBlock(BlockBehaviour.Properties.of().mapColor(JACARANDA_LOG.get().defaultMapColor()).forceSolidOn().instrument(NoteBlockInstrument.BASS).noCollission().strength(1.0F).ignitedByLava(), ModWoodType.JACARANDA));
+    public static final RegistryObject<Block> JACARANDA_WALL_HANGING_SIGN = BLOCKS.register("jacaranda_wall_hanging_sign", () -> new ModWallHangingSignBlock(BlockBehaviour.Properties.of().mapColor(JACARANDA_LOG.get().defaultMapColor()).forceSolidOn().instrument(NoteBlockInstrument.BASS).noCollission().strength(1.0F).ignitedByLava().dropsLike(JACARANDA_HANGING_SIGN.get()), ModWoodType.JACARANDA));
+
+    public static final RegistryObject<Block> WILLOW_LEAVES = BLOCKS.register("willow_leaves", () -> leaves(SoundType.GRASS));
+    public static final RegistryObject<Block> WILLOW_VINE = BLOCKS.register("willow_vine", () -> new VineBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).replaceable().noCollission().randomTicks().strength(0.2F).sound(SoundType.VINE).ignitedByLava().pushReaction(PushReaction.DESTROY)));
+    public static final RegistryObject<Block> WILLOW_LOG = BLOCKS.register("willow_log", () -> new RotatedPillarBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PODZOL).instrument(NoteBlockInstrument.BASS).strength(2.0F).sound(SoundType.WOOD).ignitedByLava()));
+    public static final RegistryObject<Block> STRIPPED_WILLOW_LOG = BLOCKS.register("stripped_willow_log", () -> new RotatedPillarBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PODZOL).instrument(NoteBlockInstrument.BASS).strength(2.0F).sound(SoundType.WOOD).ignitedByLava()));
+    public static final RegistryObject<Block> WILLOW_PLANKS = BLOCKS.register("willow_planks", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).sound(SoundType.WOOD).ignitedByLava()));
+    public static final RegistryObject<Block> WILLOW_SLAB = BLOCKS.register("willow_slab", () ->  new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).sound(SoundType.WOOD).ignitedByLava()));
+    public static final RegistryObject<Block> WILLOW_STAIRS = BLOCKS.register("willow_stairs", () -> new StairBlock(() -> WILLOW_PLANKS.get().defaultBlockState(), BlockBehaviour.Properties.copy(WILLOW_PLANKS.get())));
+    public static final RegistryObject<Block> WILLOW_FENCE = BLOCKS.register("willow_fence", () -> new FenceBlock(BlockBehaviour.Properties.of().mapColor(WILLOW_PLANKS.get().defaultMapColor()).forceSolidOn().instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).sound(SoundType.WOOD).ignitedByLava()));
+    public static final RegistryObject<Block> WILLOW_GATE = BLOCKS.register("willow_fence_gate", () -> new FenceGateBlock(BlockBehaviour.Properties.of().mapColor(WILLOW_PLANKS.get().defaultMapColor()).forceSolidOn().instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).ignitedByLava(), ModWoodType.WILLOW));
+    public static final RegistryObject<Block> WILLOW_DOOR = BLOCKS.register("willow_door", () -> new DoorBlock(BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).strength(0.3F).noOcclusion().pushReaction(PushReaction.DESTROY).ignitedByLava(), BlockSetType.OAK));
+    public static final RegistryObject<Block> WILLOW_TRAPDOOR = BLOCKS.register("willow_trapdoor", () -> new TrapDoorBlock(BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).strength(0.3F).noOcclusion().isValidSpawn(ModBlocks::never).ignitedByLava(), BlockSetType.OAK));
+    public static final RegistryObject<Block> WILLOW_PRESSURE_PLATE = BLOCKS.register("willow_pressure_plate", () -> new PressurePlateBlock(PressurePlateBlock.Sensitivity.EVERYTHING, BlockBehaviour.Properties.of().mapColor(WILLOW_PLANKS.get().defaultMapColor()).forceSolidOn().instrument(NoteBlockInstrument.BASS).noCollission().strength(0.5F).ignitedByLava().pushReaction(PushReaction.DESTROY), BlockSetType.OAK));
+    public static final RegistryObject<Block> WILLOW_BUTTON = BLOCKS.register("willow_button", () -> new ButtonBlock(BlockBehaviour.Properties.of().noCollission().strength(0.5F).pushReaction(PushReaction.DESTROY), BlockSetType.OAK, 30, true));
+    public static final RegistryObject<Block> WILLOW_SIGN = BLOCKS.register("willow_sign", () -> new ModStandingSignBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).forceSolidOn().instrument(NoteBlockInstrument.BASS).noCollission().strength(1.0F).ignitedByLava(), ModWoodType.WILLOW));
+    public static final RegistryObject<Block> WILLOW_WALL_SIGN = BLOCKS.register("willow_wall_sign", () -> new ModWallSignBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).forceSolidOn().instrument(NoteBlockInstrument.BASS).noCollission().strength(1.0F).dropsLike(WILLOW_SIGN.get()).ignitedByLava(), ModWoodType.WILLOW));
+    public static final RegistryObject<Block> WILLOW_HANGING_SIGN = BLOCKS.register("willow_hanging_sign", () -> new ModCeilingHangingSignBlock(BlockBehaviour.Properties.of().mapColor(WILLOW_LOG.get().defaultMapColor()).forceSolidOn().instrument(NoteBlockInstrument.BASS).noCollission().strength(1.0F).ignitedByLava(), ModWoodType.WILLOW));
+    public static final RegistryObject<Block> WILLOW_WALL_HANGING_SIGN = BLOCKS.register("willow_wall_hanging_sign", () -> new ModWallHangingSignBlock(BlockBehaviour.Properties.of().mapColor(WILLOW_LOG.get().defaultMapColor()).forceSolidOn().instrument(NoteBlockInstrument.BASS).noCollission().strength(1.0F).ignitedByLava().dropsLike(WILLOW_HANGING_SIGN.get()), ModWoodType.WILLOW));
+
+    public static final RegistryObject<Block> FARLANDS_LOG = BLOCKS.register("farlands_log", () -> new RotatedPillarBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PODZOL).instrument(NoteBlockInstrument.BASS).strength(2.0F).sound(SoundType.WOOD).ignitedByLava()));
+    public static final RegistryObject<Block> STRIPPED_FARLANDS_LOG = BLOCKS.register("stripped_farlands_log", () -> new RotatedPillarBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PODZOL).instrument(NoteBlockInstrument.BASS).strength(2.0F).sound(SoundType.WOOD).ignitedByLava()));
+    public static final RegistryObject<Block> FARLANDS_PLANKS = BLOCKS.register("farlands_planks", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).sound(SoundType.WOOD).ignitedByLava()));
+    public static final RegistryObject<Block> FARLANDS_SLAB = BLOCKS.register("farlands_slab", () ->  new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).sound(SoundType.WOOD).ignitedByLava()));
+    public static final RegistryObject<Block> FARLANDS_STAIRS = BLOCKS.register("farlands_stairs", () -> new StairBlock(() -> FARLANDS_PLANKS.get().defaultBlockState(), BlockBehaviour.Properties.copy(FARLANDS_PLANKS.get())));
+    public static final RegistryObject<Block> FARLANDS_FENCE = BLOCKS.register("farlands_fence", () -> new FenceBlock(BlockBehaviour.Properties.of().mapColor(FARLANDS_PLANKS.get().defaultMapColor()).forceSolidOn().instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).sound(SoundType.WOOD).ignitedByLava()));
+    public static final RegistryObject<Block> FARLANDS_GATE = BLOCKS.register("farlands_fence_gate", () -> new FenceGateBlock(BlockBehaviour.Properties.of().mapColor(FARLANDS_PLANKS.get().defaultMapColor()).forceSolidOn().instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).ignitedByLava(), ModWoodType.FARLANDS));
+    public static final RegistryObject<Block> FARLANDS_DOOR = BLOCKS.register("farlands_door", () -> new DoorBlock(BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).strength(0.3F).noOcclusion().pushReaction(PushReaction.DESTROY).ignitedByLava(), BlockSetType.OAK));
+    public static final RegistryObject<Block> FARLANDS_TRAPDOOR = BLOCKS.register("farlands_trapdoor", () -> new TrapDoorBlock(BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).strength(0.3F).noOcclusion().isValidSpawn(ModBlocks::never).ignitedByLava(), BlockSetType.OAK));
+    public static final RegistryObject<Block> FARLANDS_PRESSURE_PLATE = BLOCKS.register("farlands_pressure_plate", () -> new PressurePlateBlock(PressurePlateBlock.Sensitivity.EVERYTHING, BlockBehaviour.Properties.of().mapColor(FARLANDS_PLANKS.get().defaultMapColor()).forceSolidOn().instrument(NoteBlockInstrument.BASS).noCollission().strength(0.5F).ignitedByLava().pushReaction(PushReaction.DESTROY), BlockSetType.OAK));
+    public static final RegistryObject<Block> FARLANDS_BUTTON = BLOCKS.register("farlands_button", () -> new ButtonBlock(BlockBehaviour.Properties.of().noCollission().strength(0.5F).pushReaction(PushReaction.DESTROY), BlockSetType.OAK, 30, true));
+    public static final RegistryObject<Block> FARLANDS_SIGN = BLOCKS.register("farlands_sign", () -> new ModStandingSignBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).forceSolidOn().instrument(NoteBlockInstrument.BASS).noCollission().strength(1.0F).ignitedByLava(), ModWoodType.FARLANDS));
+    public static final RegistryObject<Block> FARLANDS_WALL_SIGN = BLOCKS.register("farlands_wall_sign", () -> new ModWallSignBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).forceSolidOn().instrument(NoteBlockInstrument.BASS).noCollission().strength(1.0F).dropsLike(FARLANDS_SIGN.get()).ignitedByLava(), ModWoodType.FARLANDS));
+    public static final RegistryObject<Block> FARLANDS_HANGING_SIGN = BLOCKS.register("farlands_hanging_sign", () -> new ModCeilingHangingSignBlock(BlockBehaviour.Properties.of().mapColor(FARLANDS_LOG.get().defaultMapColor()).forceSolidOn().instrument(NoteBlockInstrument.BASS).noCollission().strength(1.0F).ignitedByLava(), ModWoodType.FARLANDS));
+    public static final RegistryObject<Block> FARLANDS_WALL_HANGING_SIGN = BLOCKS.register("farlands_wall_hanging_sign", () -> new ModWallHangingSignBlock(BlockBehaviour.Properties.of().mapColor(FARLANDS_LOG.get().defaultMapColor()).forceSolidOn().instrument(NoteBlockInstrument.BASS).noCollission().strength(1.0F).ignitedByLava().dropsLike(FARLANDS_HANGING_SIGN.get()), ModWoodType.FARLANDS));
+
+
     public static final RegistryObject<Block> REED = BLOCKS.register("reed", () -> new ReedBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().sound(SoundType.GRASS).offsetType(BlockBehaviour.OffsetType.XZ).ignitedByLava().pushReaction(PushReaction.DESTROY)));
 
     public static final RegistryObject<Block> SWEET_BERRY_BUSH = BLOCKS.register("sweet_berry_bush", () -> new SweetBerryBush(BlockBehaviour.Properties.copy(Blocks.SWEET_BERRY_BUSH).strength(0.5F)));
+
+    /// ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+    private static LeavesBlock leaves(SoundType soundType) {
+        return new LeavesBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.2F).randomTicks().sound(soundType).noOcclusion().isValidSpawn(ModBlocks::ocelotOrParrot).isSuffocating(ModBlocks::never).isViewBlocking(ModBlocks::never).ignitedByLava().pushReaction(PushReaction.DESTROY).isRedstoneConductor(ModBlocks::never));
+    }
 
     ///  Для встановлення блоку горючості  /////////////////////////////////////////////////////////////////////////////
     public static void registerFlammable() {
@@ -50,10 +116,55 @@ public class ModBlocks {
         fire.softwind$setFlammable(ModBlocks.CLOTH.get(), 30, 60);
         fire.softwind$setFlammable(ModBlocks.REED.get(), 60, 100);
         fire.softwind$setFlammable(ModBlocks.SWEET_BERRY_BUSH.get(), 60, 100);
+
+        fire.softwind$setFlammable(JACARANDA_LEAVES.get(), 30, 60);
+        fire.softwind$setFlammable(JACARANDA_LOG.get(), 5, 5);
+        fire.softwind$setFlammable(STRIPPED_JACARANDA_LOG.get(), 5, 5);
+        fire.softwind$setFlammable(JACARANDA_PLANKS.get(), 5, 20);
+        fire.softwind$setFlammable(JACARANDA_SLAB.get(), 5, 20);
+        fire.softwind$setFlammable(JACARANDA_STAIRS.get(), 5, 20);
+        fire.softwind$setFlammable(JACARANDA_FENCE.get(), 5, 20);
+        fire.softwind$setFlammable(JACARANDA_GATE.get(), 5, 20);
+
+        fire.softwind$setFlammable(WILLOW_LEAVES.get(), 30, 60);
+        fire.softwind$setFlammable(WILLOW_LOG.get(), 5, 5);
+        fire.softwind$setFlammable(STRIPPED_WILLOW_LOG.get(), 5, 5);
+        fire.softwind$setFlammable(WILLOW_PLANKS.get(), 5, 20);
+        fire.softwind$setFlammable(WILLOW_SLAB.get(), 5, 20);
+        fire.softwind$setFlammable(WILLOW_STAIRS.get(), 5, 20);
+        fire.softwind$setFlammable(WILLOW_FENCE.get(), 5, 20);
+        fire.softwind$setFlammable(WILLOW_GATE.get(), 5, 20);
+
+        fire.softwind$setFlammable(FARLANDS_LOG.get(), 5, 5);
+        fire.softwind$setFlammable(STRIPPED_FARLANDS_LOG.get(), 5, 5);
+        fire.softwind$setFlammable(FARLANDS_PLANKS.get(), 5, 20);
+        fire.softwind$setFlammable(FARLANDS_SLAB.get(), 5, 20);
+        fire.softwind$setFlammable(FARLANDS_STAIRS.get(), 5, 20);
+        fire.softwind$setFlammable(FARLANDS_FENCE.get(), 5, 20);
+        fire.softwind$setFlammable(FARLANDS_GATE.get(), 5, 20);
+
         //fire.softwind$setFlammable(Blocks.AIR, 4000, 4000);
+    }
+
+    ///  Для обтесування колоди сокирою  ///////////////////////////////////////////////////////////////////////////////
+    public static void registerAxeStrippables() {
+        AxeItemAccessor.getStrippables().put(JACARANDA_LOG.get(), STRIPPED_JACARANDA_LOG.get());
+        AxeItemAccessor.getStrippables().put(WILLOW_LOG.get(), STRIPPED_WILLOW_LOG.get());
+        AxeItemAccessor.getStrippables().put(FARLANDS_LOG.get(), STRIPPED_FARLANDS_LOG.get());
+    }
+
+    ///  Блоки для компостера  /////////////////////////////////////////////////////////////////////////////////////////
+    public static void registerCompostables() {
+        CompostablesAccessor.add(0.3F, ModItems.JACARANDA_LEAVES.get());
+        CompostablesAccessor.add(0.3F, ModItems.WILLOW_LEAVES.get());
+        CompostablesAccessor.add(0.5F, ModItems.WILLOW_VINE.get());
     }
 
     ///  Методи правил /////////////////////////////////////////////////////////////////////////////////////////////////
     public static boolean never(BlockState state, BlockGetter blockGetter, BlockPos pos, EntityType<?> entity) {return false;}
     public static boolean never(BlockState state, BlockGetter blockGetter, BlockPos pos) {return false;}
+
+    private static Boolean ocelotOrParrot(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, EntityType<?> entityType) {
+        return (entityType == EntityType.OCELOT || entityType == EntityType.PARROT);
+    }
 }

@@ -67,6 +67,51 @@ public class ModCreativeTab {
         output.accept(ModItems.GLASS_DOOR.get());
         output.accept(ModItems.GLASS_TRAPDOOR.get());
 
+        output.accept(ModItems.JACARANDA_LEAVES.get());
+        output.accept(ModItems.JACARANDA_LOG.get());
+        output.accept(ModItems.STRIPPED_JACARANDA_LOG.get());
+        output.accept(ModItems.JACARANDA_PLANKS.get());
+        output.accept(ModItems.JACARANDA_SLAB.get());
+        output.accept(ModItems.JACARANDA_STAIRS.get());
+        output.accept(ModItems.JACARANDA_FENCE.get());
+        output.accept(ModItems.JACARANDA_GATE.get());
+        output.accept(ModItems.JACARANDA_DOOR.get());
+        output.accept(ModItems.JACARANDA_TRAPDOOR.get());
+        output.accept(ModItems.JACARANDA_PRESSURE_PLATE.get());
+        output.accept(ModItems.JACARANDA_BUTTON.get());
+        output.accept(ModItems.JACARANDA_SIGN.get());
+        output.accept(ModItems.JACARANDA_HANGING_SIGN.get());
+
+        output.accept(ModItems.WILLOW_LEAVES.get());
+        output.accept(ModItems.WILLOW_VINE.get());
+        output.accept(ModItems.WILLOW_LOG.get());
+        output.accept(ModItems.STRIPPED_WILLOW_LOG.get());
+        output.accept(ModItems.WILLOW_PLANKS.get());
+        output.accept(ModItems.WILLOW_SLAB.get());
+        output.accept(ModItems.WILLOW_STAIRS.get());
+        output.accept(ModItems.WILLOW_FENCE.get());
+        output.accept(ModItems.WILLOW_GATE.get());
+        output.accept(ModItems.WILLOW_DOOR.get());
+        output.accept(ModItems.WILLOW_TRAPDOOR.get());
+        output.accept(ModItems.WILLOW_PRESSURE_PLATE.get());
+        output.accept(ModItems.WILLOW_BUTTON.get());
+        output.accept(ModItems.WILLOW_SIGN.get());
+        output.accept(ModItems.WILLOW_HANGING_SIGN.get());
+
+        output.accept(ModItems.FARLANDS_LOG.get());
+        output.accept(ModItems.STRIPPED_FARLANDS_LOG.get());
+        output.accept(ModItems.FARLANDS_PLANKS.get());
+        output.accept(ModItems.FARLANDS_SLAB.get());
+        output.accept(ModItems.FARLANDS_STAIRS.get());
+        output.accept(ModItems.FARLANDS_FENCE.get());
+        output.accept(ModItems.FARLANDS_GATE.get());
+        output.accept(ModItems.FARLANDS_DOOR.get());
+        output.accept(ModItems.FARLANDS_TRAPDOOR.get());
+        output.accept(ModItems.FARLANDS_PRESSURE_PLATE.get());
+        output.accept(ModItems.FARLANDS_BUTTON.get());
+        output.accept(ModItems.FARLANDS_SIGN.get());
+        output.accept(ModItems.FARLANDS_HANGING_SIGN.get());
+
         output.accept(getMagickStick());
         output.accept(Items.DEBUG_STICK);
     }
