@@ -1,4 +1,4 @@
-package ua.zeros.softwind.mixin.embedium;
+package ua.zeros.softwind.mixin.embedium.optionscreen;
 
 import me.jellysquid.mods.sodium.client.gui.SodiumGameOptionPages;
 import me.jellysquid.mods.sodium.client.gui.options.OptionPage;

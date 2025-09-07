@@ -7,8 +7,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.util.FastColor;
 import net.minecraftforge.client.event.RenderGuiEvent;
 import ua.zeros.softwind.Config;
-import ua.zeros.softwind.SoftWind;
 
+@SuppressWarnings("ALL")
 public class DebugOverlayRenderer {
 
     public static float PlayerYROt = 0;
@@ -17,23 +17,34 @@ public class DebugOverlayRenderer {
     public static boolean InputLeft  = false;
     public static boolean InputRight = false;
 
+    public static int SF$SOLID = 0;
+    public static int SF$CUTOUT_MIPPED  = 0;
+    public static int SF$CUTOUT  = 0;
 
     public static void render(RenderGuiEvent.Post event) {
         if (Config.DEBUG_MODE.get() && !Minecraft.getInstance().options.hideGui && !Minecraft.getInstance().options.renderDebug && Minecraft.getInstance().screen == null) {
             int y = 10;
 
-            drawStringWithBackdrop(event.getGuiGraphics(), Minecraft.getInstance().fontFilterFishy, Component.literal("SoftWind " + SoftWind.MOD_VERSION), 10, y, 0, FastColor.ARGB32.color(255, 255, 255, 255));
-            y += 10;
-            drawStringWithBackdrop(event.getGuiGraphics(), Minecraft.getInstance().fontFilterFishy, Component.literal("PlayerYROt: " + PlayerYROt), 10, y, 0, FastColor.ARGB32.color(255, 255, 255, 255));
+//            drawStringWithBackdrop(event.getGuiGraphics(), Minecraft.getInstance().fontFilterFishy, Component.literal("SOLID " + SF$SOLID), 10, y, 0, FastColor.ARGB32.color(255, 255, 255, 255));
+//            y += 10;
+//            drawStringWithBackdrop(event.getGuiGraphics(), Minecraft.getInstance().fontFilterFishy, Component.literal("CUTOUT_MIPPED: " + SF$CUTOUT_MIPPED), 10, y, 0, FastColor.ARGB32.color(255, 255, 255, 255));
+//            y += 10;
+//            drawStringWithBackdrop(event.getGuiGraphics(), Minecraft.getInstance().fontFilterFishy, Component.literal("CUTOUT " + SF$CUTOUT), 10, y, 0, FastColor.ARGB32.color(255, 255, 255, 255));
 
-            y += 10;
-            drawStringWithBackdrop(event.getGuiGraphics(), Minecraft.getInstance().fontFilterFishy, Component.literal("InputUp: " + InputUp), 10, y, 0, FastColor.ARGB32.color(255, 255, 255, 255));
-            y += 10;
-            drawStringWithBackdrop(event.getGuiGraphics(), Minecraft.getInstance().fontFilterFishy, Component.literal("InputDown: " + InputDown), 10, y, 0, FastColor.ARGB32.color(255, 255, 255, 255));
-            y += 10;
-            drawStringWithBackdrop(event.getGuiGraphics(), Minecraft.getInstance().fontFilterFishy, Component.literal("InputLeft: " + InputLeft), 10, y, 0, FastColor.ARGB32.color(255, 255, 255, 255));
-            y += 10;
-            drawStringWithBackdrop(event.getGuiGraphics(), Minecraft.getInstance().fontFilterFishy, Component.literal("InputRight: " + InputRight), 10, y, 0, FastColor.ARGB32.color(255, 255, 255, 255));
+//            drawStringWithBackdrop(event.getGuiGraphics(), Minecraft.getInstance().fontFilterFishy, Component.literal("SoftWind " + SoftWind.MOD_VERSION), 10, y, 0, FastColor.ARGB32.color(255, 255, 255, 255));
+//            y += 10;
+//            drawStringWithBackdrop(event.getGuiGraphics(), Minecraft.getInstance().fontFilterFishy, Component.literal("PlayerYROt: " + PlayerYROt), 10, y, 0, FastColor.ARGB32.color(255, 255, 255, 255));
+
+
+
+//            y += 10;
+//            drawStringWithBackdrop(event.getGuiGraphics(), Minecraft.getInstance().fontFilterFishy, Component.literal("InputUp: " + InputUp), 10, y, 0, FastColor.ARGB32.color(255, 255, 255, 255));
+//            y += 10;
+//            drawStringWithBackdrop(event.getGuiGraphics(), Minecraft.getInstance().fontFilterFishy, Component.literal("InputDown: " + InputDown), 10, y, 0, FastColor.ARGB32.color(255, 255, 255, 255));
+//            y += 10;
+//            drawStringWithBackdrop(event.getGuiGraphics(), Minecraft.getInstance().fontFilterFishy, Component.literal("InputLeft: " + InputLeft), 10, y, 0, FastColor.ARGB32.color(255, 255, 255, 255));
+//            y += 10;
+//            drawStringWithBackdrop(event.getGuiGraphics(), Minecraft.getInstance().fontFilterFishy, Component.literal("InputRight: " + InputRight), 10, y, 0, FastColor.ARGB32.color(255, 255, 255, 255));
         }
     }
 

@@ -90,7 +90,10 @@ public class DevScreen extends Screen {
 
         ListWidget.WidgetEntry debug = new ListWidget.WidgetEntry(buttonWidth + 5);
         debug.addWidget(smartButtonSmall(Component.literal("debug mode: "), Config.DEBUG_MODE::get, this::onDebugMode));
-        debug.addWidget(smartButtonSmall(Component.literal("Заморозити мобів: "), () -> DISABLE_TICK, (button) -> DISABLE_TICK = !DISABLE_TICK));
+        debug.addWidget(smartButtonSmall(Component.literal("Заморозити мобів: "), () -> DISABLE_TICK, (button) -> {
+            DISABLE_TICK = !DISABLE_TICK;
+            ModNetwork.sendLivingEntityTickFreezePacket(DISABLE_TICK);
+        }));
 
         list.addWidgetEntry(new TextWidget(0, 0, 0, 0, Component.literal("SoftWind pro max limited Edition MENU \n                            Version: " + SoftWind.MOD_VERSION), 50, 5, 0.7F));
         list.addWidgetEntry(dayTime);
@@ -103,6 +106,23 @@ public class DevScreen extends Screen {
         list.addWidgetEntry(slider(Component.literal("INT_1 "), Config.INT_1, 1, (slider) -> Config.INT_1.set(slider.getValueInt())));
         list.addWidgetEntry(slider(Component.literal("INT_2 "), Config.INT_2, 1, (slider) -> Config.INT_2.set(slider.getValueInt())));
         list.addWidgetEntry(slider(Component.literal("INT_3 "), Config.INT_3, 1, (slider) -> Config.INT_3.set(slider.getValueInt())));
+
+//        list.addWidgetEntry(slider(Component.literal("LENS_DISTANCE: "), Config.LENS_DISTANCE, 0.1, (slider) -> Config.LENS_DISTANCE.set(slider.getValue())));
+
+        ListWidget.WidgetEntry bool = new ListWidget.WidgetEntry((sliderWidth - 15) / 3 + 7);
+        bool.addWidget(smartButtonBool(Component.literal("B_1 "), Config.BOOL_1::get, (btn) -> Config.BOOL_1.set(!Config.BOOL_1.get())));
+        bool.addWidget(smartButtonBool(Component.literal("B_2 "), Config.BOOL_2::get, (btn) -> Config.BOOL_2.set(!Config.BOOL_2.get())));
+        bool.addWidget(smartButtonBool(Component.literal("B_3 "), Config.BOOL_3::get, (btn) -> Config.BOOL_3.set(!Config.BOOL_3.get())));
+        list.addWidgetEntry(bool);
+
+        list.addWidgetEntry(slider(Component.literal("Camera offset X: "), Config.THIRD_CAMERA_OFFSET_X, 0.01, (slider) -> Config.THIRD_CAMERA_OFFSET_X.set(slider.getValue())));
+        list.addWidgetEntry(slider(Component.literal("Camera offset Y: "), Config.THIRD_CAMERA_OFFSET_Y, 0.01, (slider) -> Config.THIRD_CAMERA_OFFSET_Y.set(slider.getValue())));
+        list.addWidgetEntry(slider(Component.literal("Camera offset Z: "), Config.THIRD_CAMERA_OFFSET_Z, 0.01, (slider) -> Config.THIRD_CAMERA_OFFSET_Z.set(slider.getValue())));
+
+        list.addWidgetEntry(slider(Component.literal("DOUBLE_1 "), Config.DOUBLE_1, 0.01, (slider) -> Config.DOUBLE_1.set(slider.getValue())));
+        list.addWidgetEntry(slider(Component.literal("DOUBLE_2 "), Config.DOUBLE_2, 0.01, (slider) -> Config.DOUBLE_2.set(slider.getValue())));
+        list.addWidgetEntry(slider(Component.literal("DOUBLE_3 "), Config.DOUBLE_3, 0.01, (slider) -> Config.DOUBLE_3.set(slider.getValue())));
+        list.addWidgetEntry(slider(Component.literal("DOUBLE_4 "), Config.DOUBLE_4, 0.01, (slider) -> Config.DOUBLE_4.set(slider.getValue())));
 
         list.addWidgetEntry(slider(Component.literal("FLOAT_1 "), Config.FLOAT_1, 0.01, (slider) -> Config.FLOAT_1.set(slider.getValue())));
         list.addWidgetEntry(slider(Component.literal("FLOAT_2 "), Config.FLOAT_2, 0.01, (slider) -> Config.FLOAT_2.set(slider.getValue())));
@@ -129,6 +149,10 @@ public class DevScreen extends Screen {
 
     public static SmartButton smartButtonSmall(Component component, SmartButton.OnCondition onCondition, Button.OnPress onPress) {
         return new SmartButton(0, 0, buttonWidth, 20, component, onCondition, onPress);
+    }
+
+    public static SmartButton smartButtonBool(Component component, SmartButton.OnCondition onCondition, Button.OnPress onPress) {
+        return new SmartButton(0, 0, (sliderWidth - 5) / 3, 20, component, onCondition, onPress);
     }
 
     public static Slider slider(Component prefix, Config.DoubleValue value, double stepSize, Slider.OnPress onPress) {

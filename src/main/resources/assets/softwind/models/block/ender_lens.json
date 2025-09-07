@@ -1,0 +1,36 @@
+{
+   "parent": "minecraft:block/cube_all",
+   "render_type": "cutout",
+   "textures": {
+      "top": "softwind:block/ender_lens_stone_slab_top",
+      "glass": "softwind:block/ender_lens_glass",
+      "pearl": "softwind:block/ender_lens_stone_slab_top_with_pearl",
+      "side": "softwind:block/ender_lens_stone_slab_side",
+      "particle": "softwind:block/ender_lens_glass"
+   },
+   "elements": [
+      {
+         "from": [0, 0, 0],
+         "to": [16, 13, 16],
+         "faces": {
+           "north": {"uv": [0, 3, 16, 16], "texture": "side"},
+           "east": {"uv": [0, 3, 16, 16], "texture": "side"},
+           "south": {"uv": [0, 3, 16, 16], "texture": "side"},
+           "west": {"uv": [0, 3, 16, 16], "texture": "side"},
+           "up": {"uv": [0, 0, 16, 16], "texture": "#pearl"},
+           "down": {"uv": [0, 0, 16, 16], "texture": "#top"}
+         }
+      },
+      {
+         "from": [0, 13, 0],
+         "to": [16, 16, 16],
+         "faces": {
+           "north": {"uv": [0, 0, 16, 3], "texture": "#glass"},
+           "east": {"uv": [0, 0, 16, 3], "texture": "#glass"},
+           "south": {"uv": [0, 0, 16, 3], "texture": "#glass"},
+           "west": {"uv": [0, 0, 16, 3], "texture": "#glass"},
+           "up": {"uv": [0, 0, 16, 16], "texture": "#glass"}
+         }
+      }
+   ]
+}

@@ -7,34 +7,30 @@ import com.mojang.brigadier.arguments.IntegerArgumentType;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraftforge.client.event.RenderLevelStageEvent;
 import net.minecraftforge.event.RegisterCommandsEvent;
-
-import java.util.HashMap;
-import java.util.Map;
 
 @SuppressWarnings("unused")
 public class DebugCommand {
 
-    private static final Map<Integer, RenderLevelStageEvent.Stage> RENDER_STAGE_MAP = new HashMap<>();
-    static {
-        RENDER_STAGE_MAP.put(0, RenderLevelStageEvent.Stage.AFTER_BLOCK_ENTITIES);
-        RENDER_STAGE_MAP.put(1, RenderLevelStageEvent.Stage.AFTER_CUTOUT_BLOCKS);
-        RENDER_STAGE_MAP.put(2, RenderLevelStageEvent.Stage.AFTER_LEVEL);
-        RENDER_STAGE_MAP.put(3, RenderLevelStageEvent.Stage.AFTER_ENTITIES);
-        RENDER_STAGE_MAP.put(4, RenderLevelStageEvent.Stage.AFTER_CUTOUT_MIPPED_BLOCKS_BLOCKS);
-        RENDER_STAGE_MAP.put(5, RenderLevelStageEvent.Stage.AFTER_PARTICLES);
-        RENDER_STAGE_MAP.put(6, RenderLevelStageEvent.Stage.AFTER_SKY);
-        RENDER_STAGE_MAP.put(7, RenderLevelStageEvent.Stage.AFTER_SOLID_BLOCKS);
-        RENDER_STAGE_MAP.put(8, RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS);
-        RENDER_STAGE_MAP.put(9, RenderLevelStageEvent.Stage.AFTER_TRIPWIRE_BLOCKS);
-        RENDER_STAGE_MAP.put(10, RenderLevelStageEvent.Stage.AFTER_WEATHER);
-    }
-
-    public static RenderLevelStageEvent.Stage getRenderStage() {
-        if (!RENDER_STAGE_MAP.containsKey(MODE)) return RenderLevelStageEvent.Stage.AFTER_LEVEL;
-        return RENDER_STAGE_MAP.get(MODE);
-    }
+//    private static final Map<Integer, RenderLevelStageEvent.Stage> RENDER_STAGE_MAP = new HashMap<>();
+//    static {
+//        RENDER_STAGE_MAP.put(0, RenderLevelStageEvent.Stage.AFTER_BLOCK_ENTITIES);
+//        RENDER_STAGE_MAP.put(1, RenderLevelStageEvent.Stage.AFTER_CUTOUT_BLOCKS);
+//        RENDER_STAGE_MAP.put(2, RenderLevelStageEvent.Stage.AFTER_LEVEL);
+//        RENDER_STAGE_MAP.put(3, RenderLevelStageEvent.Stage.AFTER_ENTITIES);
+//        RENDER_STAGE_MAP.put(4, RenderLevelStageEvent.Stage.AFTER_CUTOUT_MIPPED_BLOCKS_BLOCKS);
+//        RENDER_STAGE_MAP.put(5, RenderLevelStageEvent.Stage.AFTER_PARTICLES);
+//        RENDER_STAGE_MAP.put(6, RenderLevelStageEvent.Stage.AFTER_SKY);
+//        RENDER_STAGE_MAP.put(7, RenderLevelStageEvent.Stage.AFTER_SOLID_BLOCKS);
+//        RENDER_STAGE_MAP.put(8, RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS);
+//        RENDER_STAGE_MAP.put(9, RenderLevelStageEvent.Stage.AFTER_TRIPWIRE_BLOCKS);
+//        RENDER_STAGE_MAP.put(10, RenderLevelStageEvent.Stage.AFTER_WEATHER);
+//    }
+//
+//    public static RenderLevelStageEvent.Stage getRenderStage() {
+//        if (!RENDER_STAGE_MAP.containsKey(MODE)) return RenderLevelStageEvent.Stage.AFTER_LEVEL;
+//        return RENDER_STAGE_MAP.get(MODE);
+//    }
 
     public static int MODE = 10;
     public static float VAR2 = 0;

@@ -29,8 +29,65 @@ public class ModRecipeProvider extends RecipeProvider {
     @Override
     protected void buildRecipes(Consumer<FinishedRecipe> consumer) {
 
-        ///  FOOD  /////////////////////////////////////////////////////////////////////////////////////////////////////
+        ///  Двері, зміна кількості дверей які створюються  ////////////////////////////////////////////////////////////
+        this.doorRecipe(consumer, Items.OAK_PLANKS, "has_oak_planks", Items.OAK_DOOR);
+        this.doorRecipe(consumer, Items.SPRUCE_PLANKS, "has_spruce_planks", Items.SPRUCE_DOOR);
+        this.doorRecipe(consumer, Items.BIRCH_PLANKS, "has_birch_planks", Items.BIRCH_DOOR);
+        this.doorRecipe(consumer, Items.JUNGLE_PLANKS, "has_jungle_planks", Items.JUNGLE_DOOR);
+        this.doorRecipe(consumer, Items.ACACIA_PLANKS, "has_acacia_planks", Items.ACACIA_DOOR);
+        this.doorRecipe(consumer, Items.DARK_OAK_PLANKS, "has_dark_oak_planks", Items.DARK_OAK_DOOR);
+        this.doorRecipe(consumer, Items.MANGROVE_PLANKS, "has_mangrove_planks", Items.MANGROVE_DOOR);
+        this.doorRecipe(consumer, Items.CHERRY_PLANKS, "has_cherry_planks", Items.CHERRY_DOOR);
+        this.doorRecipe(consumer, Items.BAMBOO_PLANKS, "has_bamboo_planks", Items.BAMBOO_DOOR);
+        this.doorRecipe(consumer, Items.CRIMSON_PLANKS, "has_crimson_planks", Items.CRIMSON_DOOR);
+        this.doorRecipe(consumer, Items.WARPED_PLANKS, "has_warped_planks", Items.WARPED_DOOR);
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, Items.IRON_DOOR, 1)
+                .pattern("##")
+                .pattern("##")
+                .pattern("##")
+                .define('#', Items.IRON_INGOT)
+                .unlockedBy("has_iron_ingot", has(Items.IRON_INGOT))
+                .save(consumer, getRecipeResourceLocation(SoftWind.MODID, Items.IRON_INGOT));
+        ///  Люки, зміна кількості люків які створюються  //////////////////////////////////////////////////////////////
+        this.trapdoorRecipe(consumer, Items.OAK_PLANKS, "has_oak_planks", Items.OAK_TRAPDOOR);
+        this.trapdoorRecipe(consumer, Items.SPRUCE_PLANKS, "has_spruce_planks", Items.SPRUCE_TRAPDOOR);
+        this.trapdoorRecipe(consumer, Items.BIRCH_PLANKS, "has_birch_planks", Items.BIRCH_TRAPDOOR);
+        this.trapdoorRecipe(consumer, Items.JUNGLE_PLANKS, "has_jungle_planks", Items.JUNGLE_TRAPDOOR);
+        this.trapdoorRecipe(consumer, Items.ACACIA_PLANKS, "has_acacia_planks", Items.ACACIA_TRAPDOOR);
+        this.trapdoorRecipe(consumer, Items.DARK_OAK_PLANKS, "has_dark_oak_planks", Items.DARK_OAK_TRAPDOOR);
+        this.trapdoorRecipe(consumer, Items.MANGROVE_PLANKS, "has_mangrove_planks", Items.MANGROVE_TRAPDOOR);
+        this.trapdoorRecipe(consumer, Items.CHERRY_PLANKS, "has_cherry_planks", Items.CHERRY_TRAPDOOR);
+        this.trapdoorRecipe(consumer, Items.BAMBOO_PLANKS, "has_bamboo_planks", Items.BAMBOO_TRAPDOOR);
+        this.trapdoorRecipe(consumer, Items.CRIMSON_PLANKS, "has_crimson_planks", Items.CRIMSON_TRAPDOOR);
+        this.trapdoorRecipe(consumer, Items.WARPED_PLANKS, "has_warped_planks", Items.WARPED_TRAPDOOR);
 
+        ///  Заміна міді  //////////////////////////////////////////////////////////////////////////////////////////////
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, Items.LIGHTNING_ROD, 1)
+                .pattern("#")
+                .pattern("#")
+                .pattern("#")
+                .define('#', Items.GOLD_INGOT)
+                .unlockedBy("has_gold", has(Items.GOLD_INGOT))
+                .save(consumer, getRecipeResourceLocation(SoftWind.MODID, Items.LIGHTNING_ROD));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, Items.SPYGLASS, 1)
+                .pattern("Y")
+                .pattern("#")
+                .pattern("#")
+                .define('#', Items.GOLD_INGOT)
+                .define('Y', Items.AMETHYST_SHARD)
+                .unlockedBy("has_amethyst", has(Items.AMETHYST_SHARD))
+                .save(consumer, getRecipeResourceLocation(SoftWind.MODID, Items.SPYGLASS));
+
+        ///  BOAT  /////////////////////////////////////////////////////////////////////////////////////////////////////
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, Items.OAK_BOAT, 1)
+                .pattern("# #")
+                .pattern("###")
+                .define('#', ItemTags.PLANKS)
+                .unlockedBy("has_planks", has(ItemTags.PLANKS))
+                .save(consumer, getRecipeResourceLocation(SoftWind.MODID, Items.OAK_BOAT));
+
+        ///  FOOD  /////////////////////////////////////////////////////////////////////////////////////////////////////
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.BOWL_OF_GLASS.get(), 1)
                 .requires(Items.GLASS).requires(Items.BOWL)
                 .unlockedBy("has_bowl", has(Items.BOWL))
@@ -448,6 +505,16 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_cloth", has(ModItems.CLOTH_BLOCK.get()))
                 .save(consumer);
 
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.ENDER_LENS.get(), 1)
+                .pattern("XXX")
+                .pattern("YPY")
+                .pattern("YYY")
+                .define('X', Items.GLASS)
+                .define('Y', Items.SMOOTH_STONE)
+                .define('P', Items.ENDER_PEARL)
+                .unlockedBy("has_ender_pearl", has(Items.ENDER_PEARL))
+                .save(consumer);
+
         armorHelmetRecipe(consumer, Tags.Items.LEATHER, ModItems.CLOTH.get(), Items.LEATHER_HELMET);
         armorChestplateRecipe(consumer, Tags.Items.LEATHER, ModItems.CLOTH.get(), Items.LEATHER_CHESTPLATE);
         armorLeggingsRecipe(consumer, Tags.Items.LEATHER, ModItems.CLOTH.get(), Items.LEATHER_LEGGINGS);
@@ -469,6 +536,24 @@ public class ModRecipeProvider extends RecipeProvider {
     }
 
 
+    private void doorRecipe(Consumer<FinishedRecipe> consumer, Item item, String unlockedBy, Item result) {
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, result, 1)
+                .pattern("##")
+                .pattern("##")
+                .pattern("##")
+                .define('#', item)
+                .unlockedBy(unlockedBy, has(item))
+                .save(consumer);
+    }
+
+    private void trapdoorRecipe(Consumer<FinishedRecipe> consumer, Item item, String unlockedBy, Item result) {
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, result, 1)
+                .pattern("###")
+                .pattern("###")
+                .define('#', item)
+                .unlockedBy(unlockedBy, has(item))
+                .save(consumer);
+    }
 
     private void armorHelmetRecipe(Consumer<FinishedRecipe> consumer, TagKey<Item> item1, Item item2, Item result) {
         ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, result, 1)
@@ -505,7 +590,6 @@ public class ModRecipeProvider extends RecipeProvider {
     private void armorBootsRecipe(Consumer<FinishedRecipe> consumer, TagKey<Item> item1, Item item2, Item result) {
         ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, result, 1)
                 .pattern("XYX")
-                .pattern("X X")
                 .pattern("X X")
                 .define('X', item1)
                 .define('Y', item2)

@@ -1,6 +1,7 @@
 package ua.zeros.softwind.mixin.minecraft.camera;
 
 import net.minecraft.client.Camera;
+import net.minecraft.client.Minecraft;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.BlockGetter;
@@ -10,6 +11,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import ua.zeros.softwind.Config;
+import ua.zeros.softwind.client.screen.EnderLensScreen;
 import ua.zeros.softwind.interfaces.IEntity;
 
 @Mixin(Camera.class)
@@ -37,8 +39,32 @@ public abstract class MixinCamera {
 //    }
 
 
+    @Shadow
+    private float yRot;
+
+    @Shadow
+    private float xRot;
+
     @Inject(method = "setup", at = @At("HEAD"), cancellable = true)
     public void setup(BlockGetter blockGetter, Entity entity, boolean cameraDetached, boolean mirrored, float partialTick, CallbackInfo ci) {
+
+        if (EnderLensScreen.isEnabled() && Minecraft.getInstance().screen instanceof EnderLensScreen enderLensScreen) {
+            this.initialized = true;
+            this.level = blockGetter;
+            this.entity = entity;
+            this.detached = cameraDetached;
+            this.setRotation(this.yRot, this.xRot);
+            this.setPosition(
+                    enderLensScreen.getViewPosition().x,
+                    enderLensScreen.getViewPosition().y,
+                    enderLensScreen.getViewPosition().z
+            );
+
+            ci.cancel();
+            return;
+        }
+
+
 
         if (cameraDetached && !mirrored && entity instanceof IEntity iEntity) {
             this.initialized = true;
@@ -49,7 +75,7 @@ public abstract class MixinCamera {
 
             this.setRotation(iEntity.softwind$getCameraXRot(partialTick), iEntity.softwind$getCameraYRot(partialTick));
             this.setPosition(Mth.lerp(partialTick, entity.xo, entity.getX()), Mth.lerp(partialTick, entity.yo, entity.getY()) + (double)Mth.lerp(partialTick, this.eyeHeightOld, this.eyeHeight), Mth.lerp(partialTick, entity.zo, entity.getZ()));
-            this.move(-this.getMaxZoom(Config.FLOAT_2.get()), 0.0D, Config.FLOAT_3.get());
+            this.move(-this.getMaxZoom(Config.THIRD_CAMERA_OFFSET_X.get()), Config.THIRD_CAMERA_OFFSET_Y.get(), Config.THIRD_CAMERA_OFFSET_Z.get());
 
             ci.cancel();
         }

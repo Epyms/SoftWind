@@ -34,6 +34,8 @@ public class ModItems {
 
     public static final RegistryObject<Item> REED = ITEMS.register("reed", () -> new DoubleHighBlockItem(ModBlocks.REED.get(), new Item.Properties()));
 
+    public static final RegistryObject<Item> ENDER_LENS = ITEMS.register("ender_lens", () -> new BlockItem(ModBlocks.ENDER_LENS.get(), new Item.Properties()));
+
     public static final RegistryObject<Item> WOOLF_ARMOR_LEATHER = ITEMS.register("wolf_armor_leather", () -> new DyeableWolfArmorItem(7, "leather", new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> WOOLF_ARMOR_IRON = ITEMS.register("wolf_armor_iron", () -> new WolfArmorItem(15, "iron", new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> WOOLF_ARMOR_GOLDEN = ITEMS.register("wolf_armor_golden", () -> new WolfArmorItem(11, "golden", new Item.Properties().stacksTo(1)));

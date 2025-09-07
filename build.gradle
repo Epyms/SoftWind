@@ -14,8 +14,8 @@ base {
 }
 
 mixin {
-    // MixinGradle Settings
-    config 'softwind.mixins.json'
+    add sourceSets.main, "softwind.refmap.json" // встановлення унікального імені для refmap
+    config 'softwind.mixins.json' // встановлення унікального імені для конфігурації
 }
 
 // Копіювання jar до клієнта з multiMC  ////////////////////////////////////////////////////////////////////////////////

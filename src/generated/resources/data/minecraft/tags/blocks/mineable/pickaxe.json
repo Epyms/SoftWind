@@ -2,6 +2,7 @@
   "values": [
     "softwind:andesite_ore",
     "softwind:diorite_ore",
-    "softwind:granite_ore"
+    "softwind:granite_ore",
+    "softwind:ender_lens"
   ]
 }

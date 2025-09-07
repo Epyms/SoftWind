@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "P": {
+      "item": "minecraft:ender_pearl"
+    },
+    "X": {
+      "item": "minecraft:glass"
+    },
+    "Y": {
+      "item": "minecraft:smooth_stone"
+    }
+  },
+  "pattern": [
+    "XXX",
+    "YPY",
+    "YYY"
+  ],
+  "result": {
+    "item": "softwind:ender_lens"
+  },
+  "show_notification": true
+}

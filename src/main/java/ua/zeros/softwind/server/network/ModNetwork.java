@@ -35,6 +35,7 @@ public class ModNetwork {
         INSTANCE.registerMessage(id++, WeatherSetPacket.class, WeatherSetPacket::encode, WeatherSetPacket::decode, WeatherSetPacket::handle);
         INSTANCE.registerMessage(id++, WeatherLockPacket.class, WeatherLockPacket::encode, WeatherLockPacket::decode, WeatherLockPacket::handle);
         INSTANCE.registerMessage(id++, WeatherCycleStatePacket.class, WeatherCycleStatePacket::encode, WeatherCycleStatePacket::decode, WeatherCycleStatePacket::handle);
+        INSTANCE.registerMessage(id++, LivingEntityTickFreezePacket.class, LivingEntityTickFreezePacket::encode, LivingEntityTickFreezePacket::decode, LivingEntityTickFreezePacket::handle);
 
         // Develop
         INSTANCE.registerMessage(id++, SpawnVillagerPacket.class, SpawnVillagerPacket::encode, SpawnVillagerPacket::decode, SpawnVillagerPacket::handle);
@@ -67,6 +68,10 @@ public class ModNetwork {
 
     public static void sendClientWeatherCycleStatePacket(ServerPlayer serverPlayer, boolean state) {
         INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer), new WeatherCycleStatePacket(state));
+    }
+
+    public static void sendLivingEntityTickFreezePacket(boolean freeze) {
+        INSTANCE.send(PacketDistributor.SERVER.noArg(), new LivingEntityTickFreezePacket(freeze));
     }
 
     // Dev

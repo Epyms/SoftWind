@@ -89,6 +89,10 @@
   "block.softwind.farlands_sign": "Далеко-Земельна Табличка",
   "block.softwind.farlands_hanging_sign": "Далеко-Земельна Вивіска",
 
+   "block.softwind.ender_lens": "Лінза Енду",
+
   "item.softwind.fishing_rod.no_bite": "Риба не клює без наживки... Гнила плоть ідеально підійде.",
-  "block.softwind.rough_bed_interact": "Це ліжко занадто грубе, щоб заснути..."
+  "block.softwind.rough_bed_interact": "Це ліжко занадто грубе, щоб заснути...",
+
+   "subtitles.block.ender_lens.use": "Відкрито Лінзу Енду"
 }

@@ -27,7 +27,8 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.MINEABLE_WITH_PICKAXE)
                 .add(ModBlocks.ANDESITE_ORE.get())
                 .add(ModBlocks.DIORITE_ORE.get())
-                .add(ModBlocks.GRANITE_ORE.get());
+                .add(ModBlocks.GRANITE_ORE.get())
+                .add(ModBlocks.ENDER_LENS.get());
 
         tag(BlockTags.MINEABLE_WITH_AXE)
                 .add(ModBlocks.WILLOW_VINE.get())

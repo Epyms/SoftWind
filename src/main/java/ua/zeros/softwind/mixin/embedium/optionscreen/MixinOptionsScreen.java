@@ -1,4 +1,4 @@
-package ua.zeros.softwind.mixin.embedium;
+package ua.zeros.softwind.mixin.embedium.optionscreen;
 
 import net.minecraft.client.Options;
 import net.minecraft.client.gui.components.Button;

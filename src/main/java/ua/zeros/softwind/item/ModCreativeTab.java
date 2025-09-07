@@ -28,6 +28,8 @@ public class ModCreativeTab {
 
         output.accept(ModItems.CLOTH_BLOCK.get());
 
+        output.accept(ModItems.ENDER_LENS.get());
+
         output.accept(ModItems.ANDESITE_ORE.get());
         output.accept(ModItems.DIORITE_ORE.get());
         output.accept(ModItems.GRANITE_ORE.get());

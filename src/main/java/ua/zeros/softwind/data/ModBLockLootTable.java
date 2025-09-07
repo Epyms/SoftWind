@@ -96,6 +96,8 @@ public class ModBLockLootTable extends BlockLootSubProvider {
 
         this.dropOther(ModBlocks.SWEET_BERRY_BUSH.get(), ModItems.SWEET_BERRY_BUSH.get());
 
+        this.dropSelf(ModBlocks.ENDER_LENS.get());
+
         add(ModBlocks.ATTACHED_TRUE_MELON_STEM.get(), LootTable.lootTable()
                 .withPool(LootPool.lootPool()
                         .setRolls(ConstantValue.exactly(1))

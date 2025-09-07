@@ -1,11 +1,12 @@
 package ua.zeros.softwind.client;
 
 import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.ModList;
 
 @SuppressWarnings({"unused"})
 public class Client {
 
-    //public static boolean SODIUM_LOADED = ModList.get().isLoaded("embeddium");
+    public static boolean EMBEDDIUM_LOADED = ModList.get().isLoaded("embeddium");
     //public static boolean COSY_CRITTERS_LOADED = ModList.get().isLoaded("cosycritters"); // Мод на 2D пташок та павучків https://www.curseforge.com/minecraft/mc-mods/cosy-critters-creepy-crawlies
     //public static boolean FOG_MOD_LOADED = ModList.get().isLoaded("fog"); // Мод на туман https://modrinth.com/mod/fog
 

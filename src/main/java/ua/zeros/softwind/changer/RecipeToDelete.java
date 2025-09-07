@@ -1,8 +1,12 @@
 package ua.zeros.softwind.changer;
 
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.ItemLike;
+import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 
 @SuppressWarnings("SameParameterValue")
@@ -18,8 +22,18 @@ public class RecipeToDelete {
         RECIPE_TO_DELETE.add(ResourceLocation.fromNamespaceAndPath(namespace, path));
     }
 
+    private static void addAllDisabledItem() {
+        for (Iterator<ItemLike> it = DisableItem.getIterator(); it.hasNext(); ) {
+            RECIPE_TO_DELETE.add(ForgeRegistries.ITEMS.getKey((Item) it.next()));
+        }
+    }
+
     static {
         addToDelete("minecraft", "bow");
+        addToDelete("minecraft", "oak_boat");
+        addToDelete("minecraft", "spyglass");
+        addToDelete("minecraft", "iron_door");
+        addToDelete("minecraft", "lightning_rod");
 
         addToDelete("minecraft", "iron_helmet");
         addToDelete("minecraft", "iron_chestplate");
@@ -35,5 +49,7 @@ public class RecipeToDelete {
         addToDelete("minecraft", "diamond_chestplate");
         addToDelete("minecraft", "diamond_leggings");
         addToDelete("minecraft", "diamond_boots");
+
+        addAllDisabledItem();
     }
 }

@@ -6,6 +6,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.pathfinder.Node;
 import net.minecraft.world.level.pathfinder.Path;
 import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.server.ServerStartingEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 import ua.zeros.softwind.server.network.ModNetwork;
@@ -16,6 +17,10 @@ import java.util.List;
 
 public class ServerEvents {
 
+    @SubscribeEvent
+    public static void onLoadLevel(ServerStartingEvent event) {
+        new ServerData();
+    }
 
     // Надсилає гравцю шляхи мобів навколо, тільки якщо гравець має рівень доступу 1 (може вмикати креатив) | рівень 0 це Operator
     @SubscribeEvent

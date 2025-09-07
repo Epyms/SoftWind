@@ -89,6 +89,10 @@
   "block.softwind.farlands_sign": "Farlands Sign",
   "block.softwind.farlands_hanging_sign": "Farlands Hanging Sign",
 
+  "block.softwind.ender_lens": "Ender Lens",
+
   "item.softwind.fishing_rod.no_bite": "Fish don't bite without bait... Rotten flesh is the perfect choice.",
-  "block.softwind.rough_bed_interact": "This bed is too rough to fall asleep..."
+  "block.softwind.rough_bed_interact": "This bed is too rough to fall asleep...",
+
+   "subtitles.block.ender_lens.use": "Use EnderLens"
 }

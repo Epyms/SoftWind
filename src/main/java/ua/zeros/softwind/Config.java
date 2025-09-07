@@ -25,15 +25,28 @@ public class Config {
     ///  Поля конфігу  /////////////////////////////////////////////////////////////////////////////////////////////////
     public static final BooleanValue DEBUG_MODE = new BooleanValue("debug", false);
     public static final DoubleValue FOG_START = new DoubleValue("fog_start", 0, -1000, 1000);
-    public static final DoubleValue FOG_END = new DoubleValue("fog_end", 250, -1000, 1000);
+    public static final DoubleValue FOG_END = new DoubleValue("fog_end", 0, -1000, 1000);
 
     public static final IntValue INT_1 = new IntValue("int1", 0, -1000, 1000);
     public static final IntValue INT_2 = new IntValue("int2", 0, -1000, 1000);
     public static final IntValue INT_3 = new IntValue("int3", 0, -1000, 1000);
 
-    public static final DoubleValue FLOAT_1 = new DoubleValue("float1", 0, -40, 40);
-    public static final DoubleValue FLOAT_2 = new DoubleValue("float2", 2.4, -40, 40);
-    public static final DoubleValue FLOAT_3 = new DoubleValue("float3", -1.5, -40, 40);
+    public static final DoubleValue DOUBLE_1 = new DoubleValue("double1", 0, -900, 900);
+    public static final DoubleValue DOUBLE_2 = new DoubleValue("double2", 0, -900, 900);
+    public static final DoubleValue DOUBLE_3 = new DoubleValue("double3", 0, -900, 900);
+    public static final DoubleValue DOUBLE_4 = new DoubleValue("double4", 0, -900, 900);
+
+    public static final BooleanValue BOOL_1 = new BooleanValue("bool1", true);
+    public static final BooleanValue BOOL_2 = new BooleanValue("bool2", true);
+    public static final BooleanValue BOOL_3 = new BooleanValue("bool3", true);
+
+    public static final DoubleValue FLOAT_1 = new DoubleValue("float1", 0, -10, 10);
+    public static final DoubleValue FLOAT_2 = new DoubleValue("float2", 0, -10, 10);
+    public static final DoubleValue FLOAT_3 = new DoubleValue("float3", 0, -10, 10);
+
+    public static final DoubleValue THIRD_CAMERA_OFFSET_X = new DoubleValue("third_camera_offset_x",  3.0, -50, 50);
+    public static final DoubleValue THIRD_CAMERA_OFFSET_Y = new DoubleValue("third_camera_offset_y",  0.0, -50, 50);
+    public static final DoubleValue THIRD_CAMERA_OFFSET_Z = new DoubleValue("third_camera_offset_z", -1.0, -50, 50);
 
     public static final ColorValue COLOR_1 = new ColorValue("color1", new Vector3f(1));
     /// /////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -42,6 +55,10 @@ public class Config {
     @SubscribeEvent
     static void onLoad(ModConfigEvent.Loading event) {
         DEBUG_MODE.load();
+        DOUBLE_1.load();
+        DOUBLE_2.load();
+        DOUBLE_3.load();
+        DOUBLE_4.load();
     }
 
     public static void save() {
@@ -52,6 +69,10 @@ public class Config {
             FileLock lock = channel.tryLock();
 
             DEBUG_MODE.saveSafe();
+            DOUBLE_1.saveSafe();
+            DOUBLE_2.saveSafe();
+            DOUBLE_3.saveSafe();
+            DOUBLE_4.saveSafe();
 
             lock.close();
             file.close();

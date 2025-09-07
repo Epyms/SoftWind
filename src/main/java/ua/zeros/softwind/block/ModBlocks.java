@@ -99,6 +99,7 @@ public class ModBlocks {
     public static final RegistryObject<Block> FARLANDS_HANGING_SIGN = BLOCKS.register("farlands_hanging_sign", () -> new ModCeilingHangingSignBlock(BlockBehaviour.Properties.of().mapColor(FARLANDS_LOG.get().defaultMapColor()).forceSolidOn().instrument(NoteBlockInstrument.BASS).noCollission().strength(1.0F).ignitedByLava(), ModWoodType.FARLANDS));
     public static final RegistryObject<Block> FARLANDS_WALL_HANGING_SIGN = BLOCKS.register("farlands_wall_hanging_sign", () -> new ModWallHangingSignBlock(BlockBehaviour.Properties.of().mapColor(FARLANDS_LOG.get().defaultMapColor()).forceSolidOn().instrument(NoteBlockInstrument.BASS).noCollission().strength(1.0F).ignitedByLava().dropsLike(FARLANDS_HANGING_SIGN.get()), ModWoodType.FARLANDS));
 
+    public static final RegistryObject<Block> ENDER_LENS = BLOCKS.register("ender_lens", () -> new EnderLensBlock(BlockBehaviour.Properties.copy(Blocks.STONE)));
 
     public static final RegistryObject<Block> REED = BLOCKS.register("reed", () -> new ReedBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().sound(SoundType.GRASS).offsetType(BlockBehaviour.OffsetType.XZ).ignitedByLava().pushReaction(PushReaction.DESTROY)));
 

@@ -9,7 +9,17 @@ public class DisabledEntity {
             EntityType.SNIFFER,
             EntityType.CAMEL,
             EntityType.TRADER_LLAMA,
-            EntityType.LLAMA
+            EntityType.LLAMA,
+            EntityType.PHANTOM,
+            EntityType.WARDEN,
+            EntityType.ENDERMITE,
+            EntityType.VINDICATOR,
+            EntityType.STRIDER,
+            EntityType.RAVAGER,
+            EntityType.ALLAY,
+            EntityType.SALMON,
+            EntityType.TROPICAL_FISH,
+            EntityType.PUFFERFISH
     );
 
     public static boolean isDisabled(Entity entity) {
