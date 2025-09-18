@@ -5,6 +5,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.npc.VillagerProfession;
@@ -34,9 +35,10 @@ public abstract class MixinEntity {
     @Shadow public abstract double getZ();
     @Shadow public abstract boolean isShiftKeyDown();
 
+    @SuppressWarnings("ConstantValue")
     @Inject(method = "move", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/Block;stepOn(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/entity/Entity;)V"), locals = LocalCapture.CAPTURE_FAILSOFT)
     public void move(MoverType p_19973_, Vec3 p_19974_, CallbackInfo ci, Vec3 vec3, double d0, boolean flag4, boolean flag, BlockPos blockpos, BlockState blockstate, Block block) {
-        if (!this.level().isClientSide() && block.equals(Blocks.FARMLAND)) {
+        if ((Object)this instanceof LivingEntity && !this.level().isClientSide() && block.equals(Blocks.FARMLAND)) {
 
             float speed;
             if ((Object)this instanceof ServerPlayer serverPlayer) {

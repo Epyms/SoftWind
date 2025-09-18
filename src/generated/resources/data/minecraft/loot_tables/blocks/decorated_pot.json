@@ -1,0 +1,57 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "conditions": [
+            {
+              "block": "minecraft:decorated_pot",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "cracked": "true"
+              }
+            }
+          ],
+          "name": "softwind:chests/decorated_pods"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "block": "minecraft:decorated_pot",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "cracked": "false"
+              }
+            }
+          ],
+          "functions": [
+            {
+              "function": "minecraft:copy_nbt",
+              "ops": [
+                {
+                  "op": "replace",
+                  "source": "sherds",
+                  "target": "BlockEntityTag.sherds"
+                }
+              ],
+              "source": "block_entity"
+            }
+          ],
+          "name": "minecraft:decorated_pot"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "minecraft:blocks/decorated_pot"
+}

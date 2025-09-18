@@ -10,6 +10,7 @@ public class ModTags {
     public static final TagKey<Item> FISHING_BITE = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(SoftWind.MODID, "fishing_bite"));
     public static final TagKey<Item> JACARANDA_LOGS = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(SoftWind.MODID, "jacaranda_logs"));
     public static final TagKey<Item> WILLOW_LOGS = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(SoftWind.MODID, "willow_logs"));
+    public static final TagKey<Item> MAPLE_LOGS = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(SoftWind.MODID, "maple_logs"));
     public static final TagKey<Item> FARLANDS_LOGS = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(SoftWind.MODID, "farlands_logs"));
 
 }

@@ -1,0 +1,253 @@
+/*
+ * This file includes code from NBTtooltips (https://github.com/MisionThi/NBTtooltips)
+ * Copyright (c) 2022 MisionThi
+ * Licensed under the MIT License
+ */
+
+package ua.zeros.softwind.client;
+
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.world.item.ItemStack;
+
+import java.util.ArrayList;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+public class TooltipChanger {
+
+    public static ArrayList<Component> Main(ItemStack itemStack, ArrayList<Component> list) {
+        // Initialise the needed variables
+        ArrayList<Component> temp = new ArrayList<>();
+
+        /*
+            Recreate the normal NBT text.
+            With that NBT text recreated, we can find the index of the text.
+            After we found it we remove it and keep the index stored in the `index` variable.
+        */
+        temp.add(Component.translatable("item.nbt_tags", itemStack.getOrCreateTag().getAllKeys().size()).withStyle(ChatFormatting.DARK_GRAY));
+        int index = list.indexOf(temp.get(0));
+        int indexInsertLocation = list.indexOf(temp.get(0));
+        list.remove(index);
+
+        /*
+            Get the NBT list that we want to show.
+            And we set the symbols up where we look for, so we can detect what to give which color.
+         */
+        String nbtList = String.valueOf(itemStack.getTag());
+        Pattern p = Pattern.compile("[{}:\"\\[\\],']", Pattern.CASE_INSENSITIVE);
+        Matcher m = p.matcher(nbtList);
+
+        // Create new literalText, which we will be adding to the list.
+        MutableComponent mutableText = Component.empty();
+        mutableText.append(Component.translatable("item.nbt_tags.nbttooltips").withStyle(ChatFormatting.DARK_GRAY));
+
+
+        /*  **Loop through the NBT data**
+         *
+         */
+        int lineStep = 50; // config
+        ChatFormatting stringColour = Colour("green");
+        ChatFormatting quotationColour = Colour("white");
+        ChatFormatting separationColour = Colour("white");
+        ChatFormatting integerColour = Colour("gold");
+        ChatFormatting typeColour = Colour("red");
+        ChatFormatting fieldColour = Colour("aqua");
+        ChatFormatting lstringColour = Colour("yellow");
+
+        int lineLimit = lineStep;
+        int removedCharters = 0;
+        int lastIndex = 0;
+        boolean singleQuotationMark = false;
+        boolean lineAdded = false;
+        String lastString = "";
+
+
+        while (m.find()) {
+            lineAdded = false;
+
+            /*  **Checking for single quotation marks**
+             *  After that we check if the last char was a single quotation mark we can check that by checking the variable "singleQuotationMark".
+             *  We do this so the data between the single quotation marks will get the "stringColour".
+             *  And we make sure that the single quotation marks get the "quotationColour".
+             */
+            if (nbtList.charAt(m.start()) == '\'') {
+                if (!singleQuotationMark) { // If false color only the quotation mark
+                    mutableText.append(Component.literal(String.valueOf(nbtList.charAt(m.start()))).withStyle(quotationColour));
+                    singleQuotationMark = true;
+                }
+                else { // Else color the quotation mark and make the rest green
+                    mutableText.append(Component.literal(nbtList.substring(lastIndex+1,m.start())).withStyle(stringColour));
+                    mutableText.append(Component.literal(String.valueOf(nbtList.charAt(m.start()))).withStyle(quotationColour));
+                    singleQuotationMark = false;
+                }
+                lastString = String.valueOf(nbtList.charAt(m.start()));
+                lastIndex = m.start();
+            }
+
+
+            /*  **Checking if the text is not between the single quotation mark**
+             *  1). When the text is not between the single quotation marks the normal formatting will get to work.
+             *  2). We check if the char that is found is an opening bracket.
+             *  3). The closing brackets and the comma (these are also the chars that decide when we go to the next line.).
+             *  4). Now we check for the colon.
+             *  5). And lastly we check for the double quotation marks.
+             */
+            if (!singleQuotationMark) {
+
+                /*  2). We check if the char that is found is an opening bracket.
+                        Adds the found char and gives it the "separationColour"
+                        Stores the lastString and lastIndex
+                 */
+                if (nbtList.charAt(m.start()) == '{' || nbtList.charAt(m.start()) == '[' ) {
+                    mutableText.append(Component.literal(String.valueOf(nbtList.charAt(m.start()))).withStyle(separationColour));
+                    lastString = String.valueOf(nbtList.charAt(m.start()));
+                    lastIndex = m.start();
+                }
+
+                /*  3). The closing brackets and the comma (these are also the chars that decide when we go to the next line.).
+                        If the char before the found char is a char that indicates what type of variable the text in front of it is.
+                            Then: Add the text before the char that indicates the type and give it the "integerColour".
+                                  After that add the char type and give it the "typeColour".
+                            Else: Give all the text in front of the count char the "integerColour".
+                        Now we add the found char with the "separationColour" (includes comma's)
+                        If the char was a comma add a space (this way it's more readable)
+                        Stores the lastString and lastIndex
+                 */
+                if (nbtList.charAt(m.start()) == '}' || nbtList.charAt(m.start()) == ']' || nbtList.charAt(m.start()) == ',') {
+                    if (nbtList.charAt(m.start()-1) == 's' || nbtList.charAt(m.start()-1) == 'S' ||
+                            nbtList.charAt(m.start()-1) == 'b' || nbtList.charAt(m.start()-1) == 'B' ||
+                            nbtList.charAt(m.start()-1) == 'l' || nbtList.charAt(m.start()-1) == 'L' ||
+                            nbtList.charAt(m.start()-1) == 'f' || nbtList.charAt(m.start()-1) == 'F'
+                    ) {
+                        mutableText.append(Component.literal(nbtList.substring(lastIndex+1,m.start()-1)).withStyle(integerColour));
+                        mutableText.append(Component.literal(nbtList.substring(m.start()-1,m.start())).withStyle(typeColour));
+
+                    }
+                    else {
+                        mutableText.append(Component.literal(nbtList.substring(lastIndex+1,m.start())).withStyle(integerColour));
+                    }
+
+                    mutableText.append(Component.literal(String.valueOf(nbtList.charAt(m.start())))).withStyle(separationColour);
+
+                    if (nbtList.charAt(m.start()) == ',') { mutableText.append(Component.literal(" ").withStyle(separationColour)); }
+                    lastString = String.valueOf(nbtList.charAt(m.start()));
+                    lastIndex = m.start();
+                }
+
+                /*  4). Now we check for the colon. (:)
+                        If the last string doesn't equal the double quotation mark. (when it is between it should only get the "stringColour")
+                            Then: Add the text in front of the colon and give it the "fieldColour".
+                                  Add the found char and give it the "separationColour".
+                                  Add a space so it's easier to read.
+                                  Stores the lastString and lastIndex
+
+                 */
+                if (nbtList.charAt(m.start()) == ':') { // 4).
+                    if (!lastString.equals("\"")) {
+                        mutableText.append(Component.literal(nbtList.substring(lastIndex+1,m.start())).withStyle(fieldColour));
+
+                        mutableText.append((Component.literal(String.valueOf(nbtList.charAt(m.start())))).withStyle(separationColour));
+                        mutableText.append(Component.literal(" ").withStyle(separationColour));
+                        lastString = String.valueOf(nbtList.charAt(m.start()));
+                        lastIndex = m.start();
+                    }
+
+                }
+                /*  5). And lastly we check for the double quotation marks.
+                        If the last char was a " too.
+                            Then: If the string between the columns is longer then the linesStep
+                                Then: Convert the string between the quotation marks to .... "lstringColour"
+                                      And add the removed chars to the "removeCharters" variable.
+                                Else: Add the string and give it the "stringColour"
+                            Else: Only add the " since it's the first one.
+                        Stores the lastString and lastIndex
+                 */
+                if (nbtList.charAt(m.start()) == '"') {
+                    if (lastString.equals("\"")){
+
+                        // Check if the string is way too long
+                        if (m.start() - lineLimit > lineStep ){
+                            mutableText.append(Component.literal("....").withStyle(lstringColour));
+                            removedCharters += m.start() - lineLimit;
+                        }
+                        else {
+                            mutableText.append(Component.literal(nbtList.substring(lastIndex+1,m.start())).withStyle(stringColour));
+                        }
+
+                        mutableText.append(Component.literal(String.valueOf(nbtList.charAt(m.start()))).withStyle(quotationColour));
+                    }
+                    else {
+                        mutableText.append(Component.literal(String.valueOf(nbtList.charAt(m.start()))).withStyle(quotationColour));
+                    }
+                    lastString = String.valueOf(nbtList.charAt(m.start()));
+                    lastIndex = m.start();
+
+                }
+            }
+
+
+            /*  **Checks if the current index is higher than the limit**
+             *  1). We check if the current index is higher than the current line limit.
+             *  2). We check if the found char is a closing bracket or comma, since we only go to the next line with those chars.
+             *  3). In there we check if we currently are in a single quotation mark area, if so we colour the first part "stringColour".
+             *  4). The last thing we do is adding the text to the list and making sure that we go to the next line
+             */
+            if (m.start() - removedCharters >= lineLimit) { // 1).
+                if (nbtList.charAt(m.start()) == '}' || nbtList.charAt(m.start()) == ']' || nbtList.charAt(m.start()) == ',') { // 2).
+
+                    if (lastString.equals("'")) { // 3).
+                        mutableText.append(Component.literal(nbtList.substring(lastIndex+1,m.start())).withStyle(stringColour));
+                        lastIndex = m.start();
+                    }
+
+                    // 4).
+                    list.add(indexInsertLocation,mutableText);
+                    indexInsertLocation += 1;
+                    mutableText = Component.literal("     ");
+                    lineAdded = true;
+                    lineLimit = lineLimit + lineStep;
+                }
+            }
+        }
+
+        /*  Add the last line
+         *  If the line was added just before this.
+         *      Then: don't add to the list since otherwise we just add an empty line.
+         *      Else: we add the last part to the list too.
+         */
+        if (!lineAdded) {
+            list.add(indexInsertLocation,mutableText);
+        }
+
+        /*  Return the final list
+
+         */
+        return list;
+    }
+
+    private static ChatFormatting Colour(String colour) {
+
+        return switch (colour) {
+            case "black" -> ChatFormatting.BLACK;
+            case "dark_blue" -> ChatFormatting.DARK_BLUE;
+            case "dark_green" -> ChatFormatting.DARK_GREEN;
+            case "dark_aqua" -> ChatFormatting.DARK_AQUA;
+            case "dark_red" -> ChatFormatting.DARK_RED;
+            case "dark_purple" -> ChatFormatting.DARK_PURPLE;
+            case "gold" -> ChatFormatting.GOLD;
+            case "gray" -> ChatFormatting.GRAY;
+            case "dark_gray" -> ChatFormatting.DARK_GRAY;
+            case "blue" -> ChatFormatting.BLUE;
+            case "green" -> ChatFormatting.GREEN;
+            case "aqua" -> ChatFormatting.AQUA;
+            case "red" -> ChatFormatting.RED;
+            case "light_purple" -> ChatFormatting.LIGHT_PURPLE;
+            case "yellow" -> ChatFormatting.YELLOW;
+            default -> ChatFormatting.WHITE;
+        };
+    }
+
+
+}

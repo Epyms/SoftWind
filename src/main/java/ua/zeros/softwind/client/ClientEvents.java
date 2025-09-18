@@ -20,6 +20,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import org.lwjgl.glfw.GLFW;
+import ua.zeros.softwind.SoftWind;
 import ua.zeros.softwind.block.ModBlocks;
 import ua.zeros.softwind.client.render.DebugOverlayRenderer;
 import ua.zeros.softwind.client.render.ModOverlayRenderer;
@@ -27,6 +28,7 @@ import ua.zeros.softwind.client.render.WorldRenderer;
 import ua.zeros.softwind.client.screen.DevScreen;
 import ua.zeros.softwind.client.screen.EnderLensScreen;
 import ua.zeros.softwind.entity.ModBlockEntityType;
+import ua.zeros.softwind.entity.ModEntityType;
 import ua.zeros.softwind.entity.ModLayerDefinitions;
 import ua.zeros.softwind.item.ModItems;
 import ua.zeros.softwind.server.network.ModNetwork;
@@ -45,6 +47,11 @@ public class ClientEvents {
             }
             return 0.0F;
         });
+
+        ItemProperties.register(ModItems.CAGE_BOX.get(), ResourceLocation.fromNamespaceAndPath(SoftWind.MODID, "packed"), (stack, world, entity, seed) -> {
+            CompoundTag nbt = stack.getTag();
+            return nbt != null && !nbt.getCompound("BlockEntityTag").getCompound("entityData").isEmpty() ? 1 : 0;
+        });
     }
 
     public static void onRegisterLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
@@ -54,6 +61,7 @@ public class ClientEvents {
     // Реєструє рендер для BlockEntity
     public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
         ModBlockEntityType.registerEntityRenderers();
+        ModEntityType.registerEntityRenderers();
     }
 
     // Реєструє фарбування текстури tint блока
@@ -70,7 +78,7 @@ public class ClientEvents {
         event.register((state, world, pos, tintIndex) ->{
             //noinspection CodeBlock2Expr
             return world != null && pos != null ? BiomeColors.getAverageFoliageColor(world, pos) : FoliageColor.getDefaultColor();
-        }, ModBlocks.WILLOW_LEAVES.get(), ModBlocks.WILLOW_VINE.get());
+        }, ModBlocks.PALM_LEAVES.get(), ModBlocks.WILLOW_LEAVES.get(), ModBlocks.WILLOW_VINE.get());
     }
 
     // Реєструє предмети які фарбуються
@@ -79,7 +87,7 @@ public class ClientEvents {
         event.register((itemStack, i) -> {
             BlockState blockstate = ((BlockItem)itemStack.getItem()).getBlock().defaultBlockState();
             return event.getBlockColors().getColor(blockstate, null, null, i);
-        }, ModItems.WILLOW_LEAVES.get(), ModItems.WILLOW_VINE.get());
+        }, ModItems.PALM_LEAVES.get(), ModItems.WILLOW_LEAVES.get(), ModItems.WILLOW_VINE.get());
     }
 
 //    @SubscribeEvent

@@ -2,12 +2,14 @@ package ua.zeros.softwind.item;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.world.item.*;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import ua.zeros.softwind.SoftWind;
 import ua.zeros.softwind.block.ModBlocks;
+import ua.zeros.softwind.entity.ModEntityType;
 import ua.zeros.softwind.server.ModFoodData;
 
 public class ModItems {
@@ -17,16 +19,19 @@ public class ModItems {
     public static final RegistryObject<Item> BEER_HIDE = ITEMS.register("beer_hide", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> CLOTH = ITEMS.register("cloth", () -> new Item(new Item.Properties()));
 
-    public static final RegistryObject<Item> ANDESITE_ORE = ITEMS.register("andesite_ore", () -> new BlockItem(ModBlocks.ANDESITE_ORE.get(), new Item.Properties()));
-    public static final RegistryObject<Item> DIORITE_ORE = ITEMS.register("diorite_ore", () -> new BlockItem(ModBlocks.DIORITE_ORE.get(), new Item.Properties()));
-    public static final RegistryObject<Item> GRANITE_ORE = ITEMS.register("granite_ore", () -> new BlockItem(ModBlocks.GRANITE_ORE.get(), new Item.Properties()));
+    public static final RegistryObject<Item> GOLDEN_BARS = registerBlock("golden_bars", ModBlocks.GOLDEN_BARS);
 
-    public static final RegistryObject<Item> CLOTH_BLOCK = ITEMS.register("cloth_block", () -> new BlockItem(ModBlocks.CLOTH.get(), new Item.Properties()));
-    public static final RegistryObject<Item> CARVED_MELON = ITEMS.register("carved_melon", () -> new BlockItem(ModBlocks.CARVED_MELON.get(), new Item.Properties()));
-    public static final RegistryObject<Item> SWEET_BERRY_BUSH = ITEMS.register("sweet_berry_bush_stem", () -> new BlockItem(ModBlocks.SWEET_BERRY_BUSH.get(), new Item.Properties()));
+    public static final RegistryObject<Item> ANDESITE_ORE = registerBlock("andesite_ore", ModBlocks.ANDESITE_ORE);
+    public static final RegistryObject<Item> DIORITE_ORE = registerBlock("diorite_ore", ModBlocks.DIORITE_ORE);
+    public static final RegistryObject<Item> GRANITE_ORE = registerBlock("granite_ore", ModBlocks.GRANITE_ORE);
 
-    public static final RegistryObject<Item> TRUE_MELON = ITEMS.register("true_melon", () -> new BlockItem(ModBlocks.TRUE_MELON.get(), new Item.Properties()));
-    public static final RegistryObject<Item> CARVED_TRUE_MELON = ITEMS.register("carved_true_melon", () -> new BlockItem(ModBlocks. CARVED_TRUE_MELON.get(), new Item.Properties()));
+    public static final RegistryObject<Item> CLOTH_BLOCK = registerBlock("cloth_block", ModBlocks.CLOTH);
+    public static final RegistryObject<Item> FEATHER_BLOCK = registerBlock("feather_block", ModBlocks.FEATHER_BLOCK);
+    public static final RegistryObject<Item> CARVED_MELON = registerBlock("carved_melon", ModBlocks.CARVED_MELON);
+    public static final RegistryObject<Item> SWEET_BERRY_BUSH = registerBlock("sweet_berry_bush_stem", ModBlocks.SWEET_BERRY_BUSH);
+
+    public static final RegistryObject<Item> TRUE_MELON = registerBlock("true_melon", ModBlocks.TRUE_MELON);
+    public static final RegistryObject<Item> CARVED_TRUE_MELON = registerBlock("carved_true_melon", ModBlocks. CARVED_TRUE_MELON);
 
     public static final RegistryObject<Item> ROUGH_BED = ITEMS.register("rough_bed", () -> new VillagerBedItem(Blocks.RED_BED, new Item.Properties().stacksTo(1)));
 
@@ -34,7 +39,11 @@ public class ModItems {
 
     public static final RegistryObject<Item> REED = ITEMS.register("reed", () -> new DoubleHighBlockItem(ModBlocks.REED.get(), new Item.Properties()));
 
-    public static final RegistryObject<Item> ENDER_LENS = ITEMS.register("ender_lens", () -> new BlockItem(ModBlocks.ENDER_LENS.get(), new Item.Properties()));
+    public static final RegistryObject<Item> ENDER_LENS = registerBlock("ender_lens", ModBlocks.ENDER_LENS);
+    public static final RegistryObject<Item> CAGE_BOX = ITEMS.register("cage_box", () -> new CageBoxItem(ModBlocks.CAGE_BOX.get(), new Item.Properties().stacksTo(16)));
+
+    public static final RegistryObject<Item> GLASS_ITEM_FRAME = ITEMS.register("glass_item_frame", () -> new GlassItemFrameItem(ModEntityType.GLASS_ITEM_FRAME, new Item.Properties()));
+    public static final RegistryObject<Item> GLOW_GLASS_ITEM_FRAME = ITEMS.register("glow_glass_item_frame", () -> new GlassItemFrameItem(ModEntityType.GLOW_GLASS_ITEM_FRAME, new Item.Properties()));
 
     public static final RegistryObject<Item> WOOLF_ARMOR_LEATHER = ITEMS.register("wolf_armor_leather", () -> new DyeableWolfArmorItem(7, "leather", new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> WOOLF_ARMOR_IRON = ITEMS.register("wolf_armor_iron", () -> new WolfArmorItem(15, "iron", new Item.Properties().stacksTo(1)));
@@ -57,6 +66,8 @@ public class ModItems {
     public static final RegistryObject<Item> GLASS_DOOR = ITEMS.register("glass_door", () -> new DoubleHighBlockItem(ModBlocks.GLASS_DOOR.get(), new Item.Properties()));
     public static final RegistryObject<Item> GLASS_TRAPDOOR = ITEMS.register("glass_trapdoor", () -> new BlockItem(ModBlocks.GLASS_TRAPDOOR.get(), new Item.Properties()));
 
+    ///  Дерева  ///////////////////////////////////////////////////////////////////////////////////////////////////////
+    public static final RegistryObject<Item> PALM_LEAVES = ITEMS.register("palm_leaves", () -> new BlockItem(ModBlocks.PALM_LEAVES.get(), new Item.Properties()));
 
     public static final RegistryObject<Item> JACARANDA_LEAVES = ITEMS.register("jacaranda_leaves", () -> new BlockItem(ModBlocks.JACARANDA_LEAVES.get(), new Item.Properties()));
     public static final RegistryObject<Item> JACARANDA_LOG = ITEMS.register("jacaranda_log", () -> new BlockItem(ModBlocks.JACARANDA_LOG.get(), new Item.Properties()));
@@ -89,6 +100,21 @@ public class ModItems {
     public static final RegistryObject<Item> WILLOW_SIGN = ITEMS.register("willow_sign", () -> new SignItem((new Item.Properties()).stacksTo(16), ModBlocks.WILLOW_SIGN.get(), ModBlocks.WILLOW_WALL_SIGN.get()));
     public static final RegistryObject<Item> WILLOW_HANGING_SIGN = ITEMS.register("willow_hanging_sign", () -> new HangingSignItem(ModBlocks.WILLOW_HANGING_SIGN.get(), ModBlocks.WILLOW_WALL_HANGING_SIGN.get(), (new Item.Properties()).stacksTo(16)));
 
+    public static final RegistryObject<Item> MAPLE_LEAVES = ITEMS.register("maple_leaves", () -> new BlockItem(ModBlocks.MAPLE_LEAVES.get(), new Item.Properties()));
+    public static final RegistryObject<Item> MAPLE_LOG = ITEMS.register("maple_log", () -> new BlockItem(ModBlocks.MAPLE_LOG.get(), new Item.Properties()));
+    public static final RegistryObject<Item> STRIPPED_MAPLE_LOG = ITEMS.register("stripped_maple_log", () -> new BlockItem(ModBlocks.STRIPPED_MAPLE_LOG.get(), new Item.Properties()));
+    public static final RegistryObject<Item> MAPLE_PLANKS = ITEMS.register("maple_planks", () -> new BlockItem(ModBlocks.MAPLE_PLANKS.get(), new Item.Properties()));
+    public static final RegistryObject<Item> MAPLE_SLAB = ITEMS.register("maple_slab", () -> new BlockItem(ModBlocks.MAPLE_SLAB.get(), new Item.Properties()));
+    public static final RegistryObject<Item> MAPLE_STAIRS = ITEMS.register("maple_stairs", () -> new BlockItem(ModBlocks.MAPLE_STAIRS.get(), new Item.Properties()));
+    public static final RegistryObject<Item> MAPLE_FENCE = ITEMS.register("maple_fence", () -> new BlockItem(ModBlocks.MAPLE_FENCE.get(), new Item.Properties()));
+    public static final RegistryObject<Item> MAPLE_GATE = ITEMS.register("maple_fence_gate", () -> new BlockItem(ModBlocks.MAPLE_GATE.get(), new Item.Properties()));
+    public static final RegistryObject<Item> MAPLE_DOOR = ITEMS.register("maple_door", () -> new DoubleHighBlockItem(ModBlocks.MAPLE_DOOR.get(), new Item.Properties()));
+    public static final RegistryObject<Item> MAPLE_TRAPDOOR = ITEMS.register("maple_trapdoor", () -> new BlockItem(ModBlocks.MAPLE_TRAPDOOR.get(), new Item.Properties()));
+    public static final RegistryObject<Item> MAPLE_PRESSURE_PLATE = ITEMS.register("maple_pressure_plate", () -> new BlockItem(ModBlocks.MAPLE_PRESSURE_PLATE.get(), new Item.Properties()));
+    public static final RegistryObject<Item> MAPLE_BUTTON = ITEMS.register("maple_button", () -> new BlockItem(ModBlocks.MAPLE_BUTTON.get(), new Item.Properties()));
+    public static final RegistryObject<Item> MAPLE_SIGN = ITEMS.register("maple_sign", () -> new SignItem((new Item.Properties()).stacksTo(16), ModBlocks.MAPLE_SIGN.get(), ModBlocks.MAPLE_WALL_SIGN.get()));
+    public static final RegistryObject<Item> MAPLE_HANGING_SIGN = ITEMS.register("maple_hanging_sign", () -> new HangingSignItem(ModBlocks.MAPLE_HANGING_SIGN.get(), ModBlocks.MAPLE_WALL_HANGING_SIGN.get(), (new Item.Properties()).stacksTo(16)));
+
     public static final RegistryObject<Item> FARLANDS_LOG = ITEMS.register("farlands_log", () -> new BlockItem(ModBlocks.FARLANDS_LOG.get(), new Item.Properties()));
     public static final RegistryObject<Item> STRIPPED_FARLANDS_LOG = ITEMS.register("stripped_farlands_log", () -> new BlockItem(ModBlocks.STRIPPED_FARLANDS_LOG.get(), new Item.Properties()));
     public static final RegistryObject<Item> FARLANDS_PLANKS = ITEMS.register("farlands_planks", () -> new BlockItem(ModBlocks.FARLANDS_PLANKS.get(), new Item.Properties()));
@@ -103,6 +129,27 @@ public class ModItems {
     public static final RegistryObject<Item> FARLANDS_SIGN = ITEMS.register("farlands_sign", () -> new SignItem((new Item.Properties()).stacksTo(16), ModBlocks.FARLANDS_SIGN.get(), ModBlocks.FARLANDS_WALL_SIGN.get()));
     public static final RegistryObject<Item> FARLANDS_HANGING_SIGN = ITEMS.register("farlands_hanging_sign", () -> new HangingSignItem(ModBlocks.FARLANDS_HANGING_SIGN.get(), ModBlocks.FARLANDS_WALL_HANGING_SIGN.get(), (new Item.Properties()).stacksTo(16)));
 
+    public static final RegistryObject<Item> BLACK_STOOL = registerBlock("black_stool", ModBlocks.BLACK_STOOL);
+    public static final RegistryObject<Item> BLUE_STOOL = registerBlock("blue_stool", ModBlocks.BLUE_STOOL);
+    public static final RegistryObject<Item> BROWN_STOOL = registerBlock("brown_stool", ModBlocks.BROWN_STOOL);
+    public static final RegistryObject<Item> CYAN_STOOL = registerBlock("cyan_stool", ModBlocks.CYAN_STOOL);
+    public static final RegistryObject<Item> GRAY_STOOL = registerBlock("gray_stool", ModBlocks.GRAY_STOOL);
+    public static final RegistryObject<Item> GREEN_STOOL = registerBlock("green_stool", ModBlocks.GREEN_STOOL);
+    public static final RegistryObject<Item> LIGHT_BLUE_STOOL = registerBlock("light_blue_stool", ModBlocks.LIGHT_BLUE_STOOL);
+    public static final RegistryObject<Item> LIGHT_GRAY_STOOL = registerBlock("light_gray_stool", ModBlocks.LIGHT_GRAY_STOOL);
+    public static final RegistryObject<Item> LIME_STOOL = registerBlock("lime_stool", ModBlocks.LIME_STOOL);
+    public static final RegistryObject<Item> MAGENTA_STOOL = registerBlock("magenta_stool", ModBlocks.MAGENTA_STOOL);
+    public static final RegistryObject<Item> ORANGE_STOOL = registerBlock("orange_stool", ModBlocks.ORANGE_STOOL);
+    public static final RegistryObject<Item> PINK_STOOL = registerBlock("pink_stool", ModBlocks.PINK_STOOL);
+    public static final RegistryObject<Item> PURPLE_STOOL = registerBlock("purple_stool", ModBlocks.PURPLE_STOOL);
+    public static final RegistryObject<Item> RED_STOOL = registerBlock("red_stool", ModBlocks.RED_STOOL);
+    public static final RegistryObject<Item> WHITE_STOOL = registerBlock("white_stool", ModBlocks.WHITE_STOOL);
+    public static final RegistryObject<Item> YELLOW_STOOL = registerBlock("yellow_stool", ModBlocks.YELLOW_STOOL);
+
     public static final Rarity RED_RARITY = Rarity.create("red", ChatFormatting.RED);
     public static final RegistryObject<MagicStick> MAGIC_STICK = ITEMS.register("magic_stick", () -> new MagicStick(new Item.Properties().rarity(RED_RARITY)));
+
+    private static RegistryObject<Item> registerBlock(String name, RegistryObject<Block> block) {
+        return ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
+    }
 }

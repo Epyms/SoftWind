@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": {
+      "item": "minecraft:stripped_oak_log"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "pattern": [
+    "#I#",
+    "I I",
+    "#I#"
+  ],
+  "result": {
+    "item": "softwind:cage_box"
+  },
+  "show_notification": true
+}

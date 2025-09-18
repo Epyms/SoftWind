@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{}"
+            },
+            {
+              "function": "minecraft:copy_nbt",
+              "ops": [
+                {
+                  "op": "replace",
+                  "source": "entityData",
+                  "target": "BlockEntityTag.entityData"
+                }
+              ],
+              "source": "block_entity"
+            }
+          ],
+          "name": "softwind:cage_box"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "softwind:blocks/cage_box"
+}

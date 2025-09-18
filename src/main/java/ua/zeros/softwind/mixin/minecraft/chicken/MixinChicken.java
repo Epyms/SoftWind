@@ -50,7 +50,6 @@ public abstract class MixinChicken extends Animal implements IChicken {
 
     @Override
     public InteractionResult mobInteract(Player player, InteractionHand interactionHand) {
-        System.out.println(this.eggTime + " haveEgg: " + this.getEntityData().get(SW$CHICKEN_HAVE_EGG));
         if (!this.level().isClientSide && this.isAlive() && !this.isBaby() && !this.isChickenJockey && this.eggTime == 0) {
             this.playSound(SoundEvents.CHICKEN_EGG, 1.0F, (this.random.nextFloat() - this.random.nextFloat()) * 0.2F + 1.0F);
             this.spawnAtLocation(Items.EGG);
@@ -58,7 +57,7 @@ public abstract class MixinChicken extends Animal implements IChicken {
             this.eggTime = this.random.nextInt(6000) + 6000;
             this.getEntityData().set(SW$CHICKEN_HAVE_EGG, false);
         }
-        return InteractionResult.SUCCESS;
+        return super.mobInteract(player, interactionHand);
     }
 
     protected void defineSynchedData() {

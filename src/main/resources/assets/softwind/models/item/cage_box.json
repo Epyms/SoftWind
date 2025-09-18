@@ -1,0 +1,16 @@
+{
+   "overrides": [
+      {
+         "predicate": {
+            "softwind:packed": 0
+         },
+         "model": "softwind:block/cage_box_unpack"
+      },
+      {
+         "predicate": {
+            "softwind:packed": 1
+         },
+         "model": "softwind:block/cage_box"
+      }
+   ]
+}

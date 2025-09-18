@@ -22,89 +22,126 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
     protected void addTags(HolderLookup.@NotNull Provider provider) {
         tag(BlockTags.MINEABLE_WITH_HOE)
                 .add(ModBlocks.JACARANDA_LEAVES.get())
-                .add(ModBlocks.WILLOW_LEAVES.get());
+                .add(ModBlocks.PALM_LEAVES.get())
+                .add(ModBlocks.WILLOW_LEAVES.get())
+                .add(ModBlocks.MAPLE_LEAVES.get());
 
         tag(BlockTags.MINEABLE_WITH_PICKAXE)
                 .add(ModBlocks.ANDESITE_ORE.get())
                 .add(ModBlocks.DIORITE_ORE.get())
                 .add(ModBlocks.GRANITE_ORE.get())
-                .add(ModBlocks.ENDER_LENS.get());
+                .add(ModBlocks.ENDER_LENS.get())
+                .add(ModBlocks.GOLDEN_BARS.get());
 
         tag(BlockTags.MINEABLE_WITH_AXE)
                 .add(ModBlocks.WILLOW_VINE.get())
 
                 .add(ModBlocks.JACARANDA_LOG.get())
                 .add(ModBlocks.WILLOW_LOG.get())
+                .add(ModBlocks.MAPLE_LOG.get())
                 .add(ModBlocks.FARLANDS_LOG.get())
 
                 .add(ModBlocks.STRIPPED_JACARANDA_LOG.get())
                 .add(ModBlocks.STRIPPED_WILLOW_LOG.get())
+                .add(ModBlocks.STRIPPED_MAPLE_LOG.get())
                 .add(ModBlocks.STRIPPED_FARLANDS_LOG.get())
 
                 .add(ModBlocks.JACARANDA_PLANKS.get())
                 .add(ModBlocks.WILLOW_PLANKS.get())
+                .add(ModBlocks.MAPLE_PLANKS.get())
                 .add(ModBlocks.FARLANDS_PLANKS.get())
 
                 .add(ModBlocks.JACARANDA_SLAB.get())
                 .add(ModBlocks.WILLOW_SLAB.get())
+                .add(ModBlocks.MAPLE_SLAB.get())
                 .add(ModBlocks.FARLANDS_SLAB.get())
 
                 .add(ModBlocks.JACARANDA_STAIRS.get())
                 .add(ModBlocks.WILLOW_STAIRS.get())
+                .add(ModBlocks.MAPLE_STAIRS.get())
                 .add(ModBlocks.FARLANDS_STAIRS.get())
 
                 .add(ModBlocks.JACARANDA_FENCE.get())
                 .add(ModBlocks.WILLOW_FENCE.get())
+                .add(ModBlocks.MAPLE_FENCE.get())
                 .add(ModBlocks.FARLANDS_FENCE.get())
 
                 .add(ModBlocks.JACARANDA_GATE.get())
                 .add(ModBlocks.WILLOW_GATE.get())
+                .add(ModBlocks.MAPLE_GATE.get())
                 .add(ModBlocks.FARLANDS_GATE.get())
 
                 .add(ModBlocks.JACARANDA_DOOR.get())
                 .add(ModBlocks.WILLOW_DOOR.get())
+                .add(ModBlocks.MAPLE_DOOR.get())
                 .add(ModBlocks.FARLANDS_DOOR.get())
 
                 .add(ModBlocks.JACARANDA_TRAPDOOR.get())
                 .add(ModBlocks.WILLOW_TRAPDOOR.get())
+                .add(ModBlocks.MAPLE_TRAPDOOR.get())
                 .add(ModBlocks.FARLANDS_TRAPDOOR.get())
 
                 .add(ModBlocks.JACARANDA_PRESSURE_PLATE.get())
                 .add(ModBlocks.WILLOW_PRESSURE_PLATE.get())
+                .add(ModBlocks.MAPLE_PRESSURE_PLATE.get())
                 .add(ModBlocks.FARLANDS_PRESSURE_PLATE.get())
 
                 .add(ModBlocks.JACARANDA_BUTTON.get())
                 .add(ModBlocks.WILLOW_BUTTON.get())
+                .add(ModBlocks.MAPLE_BUTTON.get())
                 .add(ModBlocks.FARLANDS_BUTTON.get())
 
                 .add(ModBlocks.JACARANDA_SIGN.get())
                 .add(ModBlocks.WILLOW_SIGN.get())
+                .add(ModBlocks.MAPLE_SIGN.get())
                 .add(ModBlocks.FARLANDS_SIGN.get())
 
                 .add(ModBlocks.JACARANDA_WALL_SIGN.get())
                 .add(ModBlocks.WILLOW_WALL_SIGN.get())
+                .add(ModBlocks.MAPLE_WALL_SIGN.get())
                 .add(ModBlocks.FARLANDS_WALL_SIGN.get())
 
                 .add(ModBlocks.JACARANDA_HANGING_SIGN.get())
                 .add(ModBlocks.WILLOW_HANGING_SIGN.get())
+                .add(ModBlocks.MAPLE_HANGING_SIGN.get())
                 .add(ModBlocks.FARLANDS_HANGING_SIGN.get())
 
                 .add(ModBlocks.JACARANDA_WALL_HANGING_SIGN.get())
                 .add(ModBlocks.WILLOW_WALL_HANGING_SIGN.get())
-                .add(ModBlocks.FARLANDS_WALL_HANGING_SIGN.get());
+                .add(ModBlocks.MAPLE_WALL_HANGING_SIGN.get())
+                .add(ModBlocks.FARLANDS_WALL_HANGING_SIGN.get())
 
+                .add(ModBlocks.BLACK_STOOL.get())
+                .add(ModBlocks.BLUE_STOOL.get())
+                .add(ModBlocks.BROWN_STOOL.get())
+                .add(ModBlocks.CYAN_STOOL.get())
+                .add(ModBlocks.GRAY_STOOL.get())
+                .add(ModBlocks.GREEN_STOOL.get())
+                .add(ModBlocks.LIGHT_BLUE_STOOL.get())
+                .add(ModBlocks.LIGHT_GRAY_STOOL.get())
+                .add(ModBlocks.LIME_STOOL.get())
+                .add(ModBlocks.MAGENTA_STOOL.get())
+                .add(ModBlocks.ORANGE_STOOL.get())
+                .add(ModBlocks.PINK_STOOL.get())
+                .add(ModBlocks.PURPLE_STOOL.get())
+                .add(ModBlocks.RED_STOOL.get())
+                .add(ModBlocks.WHITE_STOOL.get())
+                .add(ModBlocks.YELLOW_STOOL.get());
 
         tag(BlockTags.OVERWORLD_NATURAL_LOGS)
                 .add(ModBlocks.JACARANDA_LOG.get())
                 .add(ModBlocks.STRIPPED_JACARANDA_LOG.get())
                 .add(ModBlocks.WILLOW_LOG.get())
                 .add(ModBlocks.STRIPPED_WILLOW_LOG.get())
+                .add(ModBlocks.MAPLE_LOG.get())
+                .add(ModBlocks.STRIPPED_MAPLE_LOG.get())
                 .add(ModBlocks.FARLANDS_LOG.get())
                 .add(ModBlocks.STRIPPED_FARLANDS_LOG.get());
 
         tag(BlockTags.LOGS_THAT_BURN)
                 .add(ModBlocks.JACARANDA_LOG.get())
                 .add(ModBlocks.WILLOW_LOG.get())
+                .add(ModBlocks.MAPLE_LOG.get())
                 .add(ModBlocks.FARLANDS_LOG.get());
 
         tag(BlockTags.LAVA_POOL_STONE_CANNOT_REPLACE)
@@ -112,12 +149,15 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.STRIPPED_JACARANDA_LOG.get())
                 .add(ModBlocks.WILLOW_LOG.get())
                 .add(ModBlocks.STRIPPED_WILLOW_LOG.get())
+                .add(ModBlocks.MAPLE_LOG.get())
+                .add(ModBlocks.STRIPPED_MAPLE_LOG.get())
                 .add(ModBlocks.FARLANDS_LOG.get())
                 .add(ModBlocks.STRIPPED_FARLANDS_LOG.get());
 
         tag(BlockTags.SNAPS_GOAT_HORN)
                 .add(ModBlocks.JACARANDA_LOG.get())
                 .add(ModBlocks.WILLOW_LOG.get())
+                .add(ModBlocks.MAPLE_LOG.get())
                 .add(ModBlocks.FARLANDS_LOG.get());
 
         tag(BlockTags.COMPLETES_FIND_TREE_TUTORIAL)
@@ -125,6 +165,8 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.STRIPPED_JACARANDA_LOG.get())
                 .add(ModBlocks.WILLOW_LOG.get())
                 .add(ModBlocks.STRIPPED_WILLOW_LOG.get())
+                .add(ModBlocks.MAPLE_LOG.get())
+                .add(ModBlocks.STRIPPED_MAPLE_LOG.get())
                 .add(ModBlocks.FARLANDS_LOG.get())
                 .add(ModBlocks.STRIPPED_FARLANDS_LOG.get());
 
@@ -133,34 +175,43 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.STRIPPED_JACARANDA_LOG.get())
                 .add(ModBlocks.WILLOW_LOG.get())
                 .add(ModBlocks.STRIPPED_WILLOW_LOG.get())
+                .add(ModBlocks.MAPLE_LOG.get())
+                .add(ModBlocks.STRIPPED_MAPLE_LOG.get())
                 .add(ModBlocks.FARLANDS_LOG.get())
                 .add(ModBlocks.STRIPPED_FARLANDS_LOG.get());
 
         tag(BlockTags.PLANKS)
                 .add(ModBlocks.JACARANDA_PLANKS.get())
                 .add(ModBlocks.WILLOW_PLANKS.get())
+                .add(ModBlocks.MAPLE_PLANKS.get())
                 .add(ModBlocks.FARLANDS_PLANKS.get());
 
         tag(BlockTags.UNSTABLE_BOTTOM_CENTER)
                 .add(ModBlocks.JACARANDA_GATE.get())
                 .add(ModBlocks.WILLOW_GATE.get())
+                .add(ModBlocks.MAPLE_GATE.get())
                 .add(ModBlocks.FARLANDS_GATE.get());
 
         tag(BlockTags.WALL_POST_OVERRIDE)
                 .add(ModBlocks.JACARANDA_PRESSURE_PLATE.get())
                 .add(ModBlocks.WILLOW_PRESSURE_PLATE.get())
+                .add(ModBlocks.MAPLE_PRESSURE_PLATE.get())
                 .add(ModBlocks.FARLANDS_PRESSURE_PLATE.get());
 
         tag(BlockTags.LEAVES)
                 .add(ModBlocks.JACARANDA_LEAVES.get())
-                .add(ModBlocks.WILLOW_LEAVES.get());
+                .add(ModBlocks.WILLOW_LEAVES.get())
+                .add(ModBlocks.MAPLE_LEAVES.get())
+                .add(ModBlocks.PALM_LEAVES.get());
 
         tag(BlockTags.SWORD_EFFICIENT)
                 .add(ModBlocks.WILLOW_VINE.get());
 
         tag(BlockTags.REPLACEABLE_BY_TREES)
                 .add(ModBlocks.JACARANDA_LEAVES.get())
+                .add(ModBlocks.PALM_LEAVES.get())
                 .add(ModBlocks.WILLOW_LEAVES.get())
+                .add(ModBlocks.MAPLE_LEAVES.get())
                 .add(ModBlocks.WILLOW_VINE.get());
 
         tag(BlockTags.ENCHANTMENT_POWER_TRANSMITTER)
@@ -177,92 +228,112 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
 
         tag(BlockTags.PARROTS_SPAWNABLE_ON)
                 .add(ModBlocks.JACARANDA_LEAVES.get())
-                .add(ModBlocks.WILLOW_LEAVES.get());
+                .add(ModBlocks.WILLOW_LEAVES.get())
+                .add(ModBlocks.MAPLE_LEAVES.get())
+                .add(ModBlocks.PALM_LEAVES.get());
 
         tag(BlockTags.COMPLETES_FIND_TREE_TUTORIAL)
                 .add(ModBlocks.JACARANDA_LEAVES.get())
-                .add(ModBlocks.WILLOW_LEAVES.get());
+                .add(ModBlocks.WILLOW_LEAVES.get())
+                .add(ModBlocks.MAPLE_LEAVES.get())
+                .add(ModBlocks.PALM_LEAVES.get());
 
         tag(BlockTags.LAVA_POOL_STONE_CANNOT_REPLACE)
                 .add(ModBlocks.JACARANDA_LEAVES.get())
-                .add(ModBlocks.WILLOW_LEAVES.get());
+                .add(ModBlocks.WILLOW_LEAVES.get())
+                .add(ModBlocks.MAPLE_LEAVES.get())
+                .add(ModBlocks.PALM_LEAVES.get());
 
         /// FENCE
         tag(BlockTags.FENCES)
                 .add(ModBlocks.JACARANDA_FENCE.get())
                 .add(ModBlocks.WILLOW_FENCE.get())
+                .add(ModBlocks.MAPLE_FENCE.get())
                 .add(ModBlocks.FARLANDS_FENCE.get());
 
         tag(BlockTags.WOODEN_FENCES)
                 .add(ModBlocks.JACARANDA_FENCE.get())
                 .add(ModBlocks.WILLOW_FENCE.get())
+                .add(ModBlocks.MAPLE_FENCE.get())
                 .add(ModBlocks.FARLANDS_FENCE.get());
 
         /// SLAB
         tag(BlockTags.SLABS)
                 .add(ModBlocks.JACARANDA_SLAB.get())
                 .add(ModBlocks.WILLOW_SLAB.get())
+                .add(ModBlocks.MAPLE_SLAB.get())
                 .add(ModBlocks.FARLANDS_SLAB.get());
 
         tag(BlockTags.WOODEN_SLABS)
                 .add(ModBlocks.JACARANDA_SLAB.get())
                 .add(ModBlocks.WILLOW_SLAB.get())
+                .add(ModBlocks.MAPLE_SLAB.get())
                 .add(ModBlocks.FARLANDS_SLAB.get());
 
         /// STAIRS
         tag(BlockTags.STAIRS)
                 .add(ModBlocks.JACARANDA_STAIRS.get())
                 .add(ModBlocks.WILLOW_STAIRS.get())
+                .add(ModBlocks.MAPLE_STAIRS.get())
                 .add(ModBlocks.FARLANDS_STAIRS.get());
 
         /// GATES
         tag(BlockTags.FENCE_GATES)
                 .add(ModBlocks.JACARANDA_GATE.get())
                 .add(ModBlocks.WILLOW_GATE.get())
+                .add(ModBlocks.MAPLE_GATE.get())
                 .add(ModBlocks.FARLANDS_GATE.get());
 
         /// DOORS
         tag(BlockTags.DOORS)
                 .add(ModBlocks.JACARANDA_DOOR.get())
                 .add(ModBlocks.WILLOW_DOOR.get())
+                .add(ModBlocks.MAPLE_DOOR.get())
                 .add(ModBlocks.FARLANDS_DOOR.get());
 
         tag(BlockTags.WOODEN_DOORS)
                 .add(ModBlocks.JACARANDA_DOOR.get())
                 .add(ModBlocks.WILLOW_DOOR.get())
+                .add(ModBlocks.MAPLE_DOOR.get())
                 .add(ModBlocks.FARLANDS_DOOR.get());
 
         /// TRAPDOORS
         tag(BlockTags.TRAPDOORS)
                 .add(ModBlocks.JACARANDA_TRAPDOOR.get())
                 .add(ModBlocks.WILLOW_TRAPDOOR.get())
+                .add(ModBlocks.MAPLE_TRAPDOOR.get())
                 .add(ModBlocks.FARLANDS_TRAPDOOR.get());
 
         tag(BlockTags.WOODEN_TRAPDOORS)
                 .add(ModBlocks.JACARANDA_TRAPDOOR.get())
                 .add(ModBlocks.WILLOW_TRAPDOOR.get())
+                .add(ModBlocks.MAPLE_TRAPDOOR.get())
                 .add(ModBlocks.FARLANDS_TRAPDOOR.get());
 
         /// PRESSURE PLATE
         tag(BlockTags.WOODEN_PRESSURE_PLATES)
                 .add(ModBlocks.JACARANDA_PRESSURE_PLATE.get())
                 .add(ModBlocks.WILLOW_PRESSURE_PLATE.get())
+                .add(ModBlocks.MAPLE_PRESSURE_PLATE.get())
                 .add(ModBlocks.FARLANDS_PRESSURE_PLATE.get());
 
         tag(BlockTags.PRESSURE_PLATES)
                 .add(ModBlocks.JACARANDA_PRESSURE_PLATE.get())
                 .add(ModBlocks.WILLOW_PRESSURE_PLATE.get())
+                .add(ModBlocks.MAPLE_PRESSURE_PLATE.get())
                 .add(ModBlocks.FARLANDS_PRESSURE_PLATE.get());
 
         /// BUTTONS
         tag(BlockTags.BUTTONS)
                 .add(ModBlocks.JACARANDA_BUTTON.get())
                 .add(ModBlocks.WILLOW_BUTTON.get())
+                .add(ModBlocks.MAPLE_BUTTON.get())
                 .add(ModBlocks.FARLANDS_BUTTON.get());
 
         tag(BlockTags.WOODEN_BUTTONS)
                 .add(ModBlocks.JACARANDA_BUTTON.get())
                 .add(ModBlocks.WILLOW_BUTTON.get())
+                .add(ModBlocks.MAPLE_BUTTON.get())
                 .add(ModBlocks.FARLANDS_BUTTON.get());
 
         /// SIGNS
@@ -271,6 +342,8 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.JACARANDA_HANGING_SIGN.get())
                 .add(ModBlocks.WILLOW_SIGN.get())
                 .add(ModBlocks.WILLOW_HANGING_SIGN.get())
+                .add(ModBlocks.MAPLE_SIGN.get())
+                .add(ModBlocks.MAPLE_HANGING_SIGN.get())
                 .add(ModBlocks.FARLANDS_SIGN.get())
                 .add(ModBlocks.FARLANDS_HANGING_SIGN.get());
 
@@ -283,6 +356,10 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.WILLOW_WALL_SIGN.get())
                 .add(ModBlocks.WILLOW_HANGING_SIGN.get())
                 .add(ModBlocks.WILLOW_WALL_HANGING_SIGN.get())
+                .add(ModBlocks.MAPLE_SIGN.get())
+                .add(ModBlocks.MAPLE_WALL_SIGN.get())
+                .add(ModBlocks.MAPLE_HANGING_SIGN.get())
+                .add(ModBlocks.MAPLE_WALL_HANGING_SIGN.get())
                 .add(ModBlocks.FARLANDS_SIGN.get())
                 .add(ModBlocks.FARLANDS_WALL_SIGN.get())
                 .add(ModBlocks.FARLANDS_HANGING_SIGN.get())
@@ -293,12 +370,15 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.JACARANDA_WALL_SIGN.get())
                 .add(ModBlocks.WILLOW_SIGN.get())
                 .add(ModBlocks.WILLOW_WALL_SIGN.get())
+                .add(ModBlocks.MAPLE_SIGN.get())
+                .add(ModBlocks.MAPLE_WALL_SIGN.get())
                 .add(ModBlocks.FARLANDS_SIGN.get())
                 .add(ModBlocks.FARLANDS_WALL_SIGN.get());
 
         tag(BlockTags.WALL_HANGING_SIGNS)
                 .add(ModBlocks.JACARANDA_WALL_HANGING_SIGN.get())
                 .add(ModBlocks.WILLOW_WALL_HANGING_SIGN.get())
+                .add(ModBlocks.MAPLE_WALL_HANGING_SIGN.get())
                 .add(ModBlocks.FARLANDS_WALL_HANGING_SIGN.get());
 
         tag(BlockTags.ALL_HANGING_SIGNS)
@@ -306,12 +386,15 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.JACARANDA_WALL_HANGING_SIGN.get())
                 .add(ModBlocks.WILLOW_HANGING_SIGN.get())
                 .add(ModBlocks.WILLOW_WALL_HANGING_SIGN.get())
+                .add(ModBlocks.MAPLE_HANGING_SIGN.get())
+                .add(ModBlocks.MAPLE_WALL_HANGING_SIGN.get())
                 .add(ModBlocks.FARLANDS_HANGING_SIGN.get())
                 .add(ModBlocks.FARLANDS_WALL_HANGING_SIGN.get());
 
         tag(BlockTags.CEILING_HANGING_SIGNS)
                 .add(ModBlocks.JACARANDA_HANGING_SIGN.get())
                 .add(ModBlocks.WILLOW_HANGING_SIGN.get())
+                .add(ModBlocks.MAPLE_HANGING_SIGN.get())
                 .add(ModBlocks.FARLANDS_HANGING_SIGN.get());
 
         tag(BlockTags.WALL_POST_OVERRIDE)
@@ -319,6 +402,8 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.JACARANDA_SIGN.get())
                 .add(ModBlocks.WILLOW_HANGING_SIGN.get())
                 .add(ModBlocks.WILLOW_SIGN.get())
+                .add(ModBlocks.MAPLE_HANGING_SIGN.get())
+                .add(ModBlocks.MAPLE_SIGN.get())
                 .add(ModBlocks.FARLANDS_HANGING_SIGN.get())
                 .add(ModBlocks.FARLANDS_SIGN.get());
     }

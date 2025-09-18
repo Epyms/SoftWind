@@ -27,8 +27,13 @@ public class ModCreativeTab {
     private static void addToModCreativeTab(CreativeModeTab.Output output) {
 
         output.accept(ModItems.CLOTH_BLOCK.get());
+        output.accept(ModItems.FEATHER_BLOCK.get());
+        output.accept(ModItems.GOLDEN_BARS.get());
+        output.accept(ModItems.GLASS_ITEM_FRAME.get());
+        output.accept(ModItems.GLOW_GLASS_ITEM_FRAME.get());
 
         output.accept(ModItems.ENDER_LENS.get());
+        output.accept(ModItems.CAGE_BOX.get());
 
         output.accept(ModItems.ANDESITE_ORE.get());
         output.accept(ModItems.DIORITE_ORE.get());
@@ -69,6 +74,9 @@ public class ModCreativeTab {
         output.accept(ModItems.GLASS_DOOR.get());
         output.accept(ModItems.GLASS_TRAPDOOR.get());
 
+        ///  Дерева  ///////////////////////////////////////////////////////////////////////////////////////////////////
+        output.accept(ModItems.PALM_LEAVES.get());
+
         output.accept(ModItems.JACARANDA_LEAVES.get());
         output.accept(ModItems.JACARANDA_LOG.get());
         output.accept(ModItems.STRIPPED_JACARANDA_LOG.get());
@@ -100,6 +108,21 @@ public class ModCreativeTab {
         output.accept(ModItems.WILLOW_SIGN.get());
         output.accept(ModItems.WILLOW_HANGING_SIGN.get());
 
+        output.accept(ModItems.MAPLE_LEAVES.get());
+        output.accept(ModItems.MAPLE_LOG.get());
+        output.accept(ModItems.STRIPPED_MAPLE_LOG.get());
+        output.accept(ModItems.MAPLE_PLANKS.get());
+        output.accept(ModItems.MAPLE_SLAB.get());
+        output.accept(ModItems.MAPLE_STAIRS.get());
+        output.accept(ModItems.MAPLE_FENCE.get());
+        output.accept(ModItems.MAPLE_GATE.get());
+        output.accept(ModItems.MAPLE_DOOR.get());
+        output.accept(ModItems.MAPLE_TRAPDOOR.get());
+        output.accept(ModItems.MAPLE_PRESSURE_PLATE.get());
+        output.accept(ModItems.MAPLE_BUTTON.get());
+        output.accept(ModItems.MAPLE_SIGN.get());
+        output.accept(ModItems.MAPLE_HANGING_SIGN.get());
+
         output.accept(ModItems.FARLANDS_LOG.get());
         output.accept(ModItems.STRIPPED_FARLANDS_LOG.get());
         output.accept(ModItems.FARLANDS_PLANKS.get());
@@ -113,6 +136,23 @@ public class ModCreativeTab {
         output.accept(ModItems.FARLANDS_BUTTON.get());
         output.accept(ModItems.FARLANDS_SIGN.get());
         output.accept(ModItems.FARLANDS_HANGING_SIGN.get());
+
+        output.accept(ModItems.BLACK_STOOL.get());
+        output.accept(ModItems.BLUE_STOOL.get());
+        output.accept(ModItems.BROWN_STOOL.get());
+        output.accept(ModItems.CYAN_STOOL.get());
+        output.accept(ModItems.GRAY_STOOL.get());
+        output.accept(ModItems.GREEN_STOOL.get());
+        output.accept(ModItems.LIGHT_BLUE_STOOL.get());
+        output.accept(ModItems.LIGHT_GRAY_STOOL.get());
+        output.accept(ModItems.LIME_STOOL.get());
+        output.accept(ModItems.MAGENTA_STOOL.get());
+        output.accept(ModItems.ORANGE_STOOL.get());
+        output.accept(ModItems.PINK_STOOL.get());
+        output.accept(ModItems.PURPLE_STOOL.get());
+        output.accept(ModItems.RED_STOOL.get());
+        output.accept(ModItems.WHITE_STOOL.get());
+        output.accept(ModItems.YELLOW_STOOL.get());
 
         output.accept(getMagickStick());
         output.accept(Items.DEBUG_STICK);

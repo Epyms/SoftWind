@@ -1,13 +1,14 @@
 package ua.zeros.softwind.changer.mobs;
 
-import com.google.common.collect.ImmutableMap;
-import com.google.common.collect.Lists;
-import com.google.common.collect.Maps;
+import com.google.common.collect.*;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
@@ -33,6 +34,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.saveddata.maps.MapDecoration;
 import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
+import ua.zeros.softwind.item.ModItems;
 
 import javax.annotation.Nullable;
 import java.util.List;
@@ -130,15 +132,111 @@ public class ModVillagerTrades {
     });
 
     public static final Int2ObjectMap<VillagerTrades.ItemListing[]> WANDERING_TRADER_TRADES = toIntMap(ImmutableMap.of(
-            1, new VillagerTrades.ItemListing[]{new ItemsForEmeralds(Items.OAK_SAPLING, 5, 1, 3, 1), new ItemsForEmeralds(Items.SPRUCE_SAPLING, 5, 1, 3, 1), new ItemsForEmeralds(Items.BIRCH_SAPLING, 5, 1, 3, 1), new ItemsForEmeralds(Items.JUNGLE_SAPLING, 5, 1, 3, 1), new ItemsForEmeralds(Items.ACACIA_SAPLING, 5, 1, 3, 1), new ItemsForEmeralds(Items.CHERRY_SAPLING, 5, 1, 3, 1), new ItemsForEmeralds(Items.BROWN_MUSHROOM, 1, 1, 3, 1), new ItemsForEmeralds(Items.RED_MUSHROOM, 1, 1, 3, 1), new ItemsForEmeralds(Items.FERN, 1, 1, 3, 1), new ItemsForEmeralds(Items.DEAD_BUSH, 1, 1, 3, 1), new ItemsForEmeralds(Items.DANDELION, 1, 1, 3, 1), new ItemsForEmeralds(Items.POPPY, 1, 1, 3, 1), new ItemsForEmeralds(Items.BLUE_ORCHID, 1, 1, 3, 1), new ItemsForEmeralds(Items.ALLIUM, 1, 1, 3, 1), new ItemsForEmeralds(Items.RED_TULIP, 1, 1, 3, 1), new ItemsForEmeralds(Items.ORANGE_TULIP, 1, 1, 3, 1), new ItemsForEmeralds(Items.WHITE_TULIP, 1, 1, 3, 1), new ItemsForEmeralds(Items.PINK_TULIP, 1, 1, 3, 1)},
-            2, new VillagerTrades.ItemListing[]{new ItemsForEmeralds(Items.COOKIE, 2, 4, 3, 1)}
+            1, new VillagerTrades.ItemListing[]{
+                    new ItemsForEmeralds(Items.OAK_SAPLING, 5, 1, 3, 1),
+                    new ItemsForEmeralds(Items.SPRUCE_SAPLING, 5, 1, 3, 1),
+                    new ItemsForEmeralds(Items.BIRCH_SAPLING, 5, 1, 3, 1),
+                    new ItemsForEmeralds(Items.JUNGLE_SAPLING, 5, 1, 3, 1),
+                    new ItemsForEmeralds(Items.ACACIA_SAPLING, 5, 1, 3, 1),
+                    new ItemsForEmeralds(Items.CHERRY_SAPLING, 5, 1, 3, 1),
+                    new ItemsForEmeralds(Items.BROWN_MUSHROOM, 1, 1, 3, 1),
+                    new ItemsForEmeralds(Items.RED_MUSHROOM, 1, 1, 3, 1),
+                    new ItemsForEmeralds(Items.FERN, 1, 1, 3, 1),
+                    new ItemsForEmeralds(Items.DEAD_BUSH, 1, 1, 3, 1),
+                    new ItemsForEmeralds(Items.DANDELION, 1, 1, 3, 1),
+                    new ItemsForEmeralds(Items.POPPY, 1, 1, 3, 1),
+                    new ItemsForEmeralds(Items.BLUE_ORCHID, 1, 1, 3, 1),
+                    new ItemsForEmeralds(Items.ALLIUM, 1, 1, 3, 1),
+                    new ItemsForEmeralds(Items.RED_TULIP, 1, 1, 3, 1),
+                    new ItemsForEmeralds(Items.ORANGE_TULIP, 1, 1, 3, 1),
+                    new ItemsForEmeralds(Items.WHITE_TULIP, 1, 1, 3, 1),
+                    new ItemsForEmeralds(Items.PINK_TULIP, 1, 1, 3, 1),
+                    new ItemsForEmeralds(ModItems.FARLANDS_LOG.get(), 32, 32, 1, 1),
+                    new DecoratedPosForEmeralds(20, 1, 1)
+            },
+            2, new VillagerTrades.ItemListing[]{
+                    new ItemsForEmeralds(ModItems.BLACK_STOOL.get(), 16, 1, 4, 3),
+                    new ItemsForEmeralds(ModItems.BLUE_STOOL.get(), 16, 1, 4, 3),
+                    new ItemsForEmeralds(ModItems.BROWN_STOOL.get(), 16, 1, 4, 3),
+                    new ItemsForEmeralds(ModItems.CYAN_STOOL.get(), 16, 1, 4, 3),
+                    new ItemsForEmeralds(ModItems.GRAY_STOOL.get(), 16, 1, 4, 3),
+                    new ItemsForEmeralds(ModItems.GREEN_STOOL.get(), 16, 1, 4, 3),
+                    new ItemsForEmeralds(ModItems.LIGHT_BLUE_STOOL.get(), 16, 1, 4, 3),
+                    new ItemsForEmeralds(ModItems.LIGHT_GRAY_STOOL.get(), 16, 1, 4, 3),
+                    new ItemsForEmeralds(ModItems.LIME_STOOL.get(), 16, 1, 4, 3),
+                    new ItemsForEmeralds(ModItems.MAGENTA_STOOL.get(), 16, 1, 4, 3),
+                    new ItemsForEmeralds(ModItems.ORANGE_STOOL.get(), 16, 1, 4, 3),
+                    new ItemsForEmeralds(ModItems.PINK_STOOL.get(), 16, 1, 4, 3),
+                    new ItemsForEmeralds(ModItems.PURPLE_STOOL.get(), 16, 1, 4, 3),
+                    new ItemsForEmeralds(ModItems.RED_STOOL.get(), 16, 1, 4, 3),
+                    new ItemsForEmeralds(ModItems.YELLOW_STOOL.get(), 16, 1, 4, 3)
+            }
     ));
 
     private static Int2ObjectMap<VillagerTrades.ItemListing[]> toIntMap(ImmutableMap<Integer, VillagerTrades.ItemListing[]> p_35631_) {
         return new Int2ObjectOpenHashMap<>(p_35631_);
     }
 
+    ///  Оздоблені горщики  ////////////////////////////////////////////////////////////////////////////////////////////
+        record DecoratedPosForEmeralds(int price, int maxUses, int villagerXp) implements VillagerTrades.ItemListing {
+            // Hardcoded id декоративних черепків, потрібно, тому що предмети черепків видалені з гри й тому з тегу ItemTags.DECORATED_POT_SHERDS
+            private final static List<String> sherds = List.of(
+                    "minecraft:angler_pottery_sherd",
+                    "minecraft:archer_pottery_sherd",
+                    "minecraft:arms_up_pottery_sherd",
+                    "minecraft:blade_pottery_sherd",
+                    "minecraft:brewer_pottery_sherd",
+                    "minecraft:burn_pottery_sherd",
+                    "minecraft:danger_pottery_sherd",
+                    "minecraft:explorer_pottery_sherd",
+                    "minecraft:friend_pottery_sherd",
+                    "minecraft:heart_pottery_sherd",
+                    "minecraft:heartbreak_pottery_sherd",
+                    "minecraft:howl_pottery_sherd",
+                    "minecraft:miner_pottery_sherd",
+                    "minecraft:mourner_pottery_sherd",
+                    "minecraft:plenty_pottery_sherd",
+                    "minecraft:prize_pottery_sherd",
+                    "minecraft:sheaf_pottery_sherd",
+                    "minecraft:shelter_pottery_sherd",
+                    "minecraft:skull_pottery_sherd",
+                    "minecraft:snort_pottery_sherd"
+            );
 
+            public MerchantOffer getOffer(Entity entity, RandomSource randomSource) {
+                ItemStack price = new ItemStack(Items.EMERALD, this.price);
+                ItemStack itemStack = new ItemStack(Items.DECORATED_POT);
+
+                CompoundTag itemStackTag = new CompoundTag();
+                CompoundTag blockEntityTag = new CompoundTag();
+                ListTag sherdTagList = new ListTag();
+
+                // З ймовірністю 1% буде продаватися горщик з єдиним оздобленням на всі 4 сторони
+                if (randomSource.nextFloat() < 0.01F) {
+                    StringTag pattern = StringTag.valueOf(sherds.get(randomSource.nextInt(0, sherds.size())));
+                    sherdTagList.add(pattern);
+                    sherdTagList.add(pattern);
+                    sherdTagList.add(pattern);
+                    sherdTagList.add(pattern);
+                } else {
+                    for (int i = 0; i < 4; i++) {
+                        sherdTagList.add(StringTag.valueOf(sherds.get(randomSource.nextInt(0, sherds.size()))));
+                    }
+                }
+
+                blockEntityTag.put("sherds", sherdTagList);
+                itemStackTag.put("BlockEntityTag", blockEntityTag);
+                itemStack.setTag(itemStackTag);
+
+                return new MerchantOffer(price, itemStack, this.maxUses, this.villagerXp, 0.2F);
+            }
+
+            private static DyeItem getRandomDye(RandomSource randomSource) {
+                return DyeItem.byColor(DyeColor.byId(randomSource.nextInt(16)));
+            }
+        }
+
+    ///  Фарбована броня  //////////////////////////////////////////////////////////////////////////////////////////////
     static class DyedArmorForEmeralds implements VillagerTrades.ItemListing {
         private final Item item;
         private final int value;

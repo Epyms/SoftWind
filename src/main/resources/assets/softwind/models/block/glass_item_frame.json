@@ -1,0 +1,8 @@
+{
+   "parent": "softwind:block/template_glass_item_frame",
+   "render_type": "translucent",
+   "textures": {
+      "particle": "block/glass",
+      "2": "block/glass"
+   }
+}

@@ -15,16 +15,13 @@ public class DataGen {
         System.out.println("DataGen");
         DataGenerator generator = event.getGenerator();
         generator.addProvider(true, new ModRecipeProvider(generator.getPackOutput()));
-        generator.addProvider(true, new ModLootTableProvider(generator.getPackOutput()));
+        generator.addProvider(true, new ModLootTableSubProvider(generator.getPackOutput()));
 
         ModBLockTagsProvider modBLockTagsProvider = new ModBLockTagsProvider(generator.getPackOutput(), event.getLookupProvider(), event.getExistingFileHelper());
         generator.addProvider(true, modBLockTagsProvider);
         generator.addProvider(true, new ModItemTagsProvider(generator.getPackOutput(), event.getLookupProvider(), modBLockTagsProvider.contentsGetter(), event.getExistingFileHelper()));
 
-
         generator.addProvider(true, new VanillaConfiguredFeatureProvider(generator.getPackOutput(), event.getLookupProvider()));
-
-
     }
 
 }

@@ -65,7 +65,7 @@ public class MagicStick extends PickaxeItem {
     }
 
     ///  Методи для мультиінструменту  /////////////////////////////////////////////////////////////////////////////////
-    @Override public float getDestroySpeed(@NotNull ItemStack itemStack, BlockState state) {
+    @Override public float getDestroySpeed(ItemStack itemStack, BlockState state) {
         return state.is(BlockTags.MINEABLE_WITH_AXE) || state.is(BlockTags.MINEABLE_WITH_PICKAXE) || state.is(BlockTags.MINEABLE_WITH_SHOVEL) || state.is(BlockTags.MINEABLE_WITH_HOE)  ? this.speed : 1.0F;
     }
     @Override public boolean hurtEnemy(ItemStack itemStack, LivingEntity livingEntity, LivingEntity livingEntity1) {

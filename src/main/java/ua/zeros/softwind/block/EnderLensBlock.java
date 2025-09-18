@@ -23,7 +23,7 @@ public class EnderLensBlock extends Block {
             ClientHooks.openEnderLensScreen(blockPos);
         } else {
             Vec3 pos = blockPos.getCenter();
-            level.playSound(null, pos.x(), pos.y(), pos.z(), ModSoundEvents.ENDERMAN_TELEPORT.get(), SoundSource.BLOCKS, 0.5F, level.random.nextFloat() * 0.1F + 0.9F);
+            level.playSound(null, pos.x(), pos.y(), pos.z(), ModSoundEvents.USE_ENDER_LENS.get(), SoundSource.BLOCKS, 0.5F, level.random.nextFloat() * 0.1F + 0.9F);
         }
         return InteractionResult.SUCCESS;
     }

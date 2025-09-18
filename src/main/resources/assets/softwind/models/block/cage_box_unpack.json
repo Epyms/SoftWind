@@ -1,0 +1,7 @@
+{
+   "parent": "softwind:block/cage_box",
+   "textures": {
+      "1": "softwind:block/cage_box_top_unpack",
+      "3": "softwind:block/cage_box_side"
+   }
+}

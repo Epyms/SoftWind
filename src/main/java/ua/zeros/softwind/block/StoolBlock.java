@@ -1,0 +1,172 @@
+package ua.zeros.softwind.block;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.vehicle.DismountHelper;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.CollisionGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.pathfinder.PathComputationType;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
+import org.apache.commons.lang3.ArrayUtils;
+import org.jetbrains.annotations.Nullable;
+import ua.zeros.softwind.entity.block.StoolBlockEntity;
+import ua.zeros.softwind.interfaces.ISitting;
+
+import java.util.Optional;
+
+@SuppressWarnings({"NullableProblems", "deprecation"})
+public class StoolBlock extends Block implements EntityBlock {
+    public static final BooleanProperty OCCUPIED = BlockStateProperties.OCCUPIED;
+    private static final VoxelShape SHAPE = Block.box(0.0D, 0.0D, 0.0D, 16.0D, 9.0D, 16.0D);
+
+    public StoolBlock(Properties properties) {
+        super(properties);
+        this.registerDefaultState(this.stateDefinition.any().setValue(OCCUPIED, false));
+    }
+
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> blockBlockStateBuilder) {
+        blockBlockStateBuilder.add(OCCUPIED);
+    }
+
+    @Override
+    public VoxelShape getShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
+        return SHAPE;
+    }
+
+    @Override
+    public boolean isPathfindable(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, PathComputationType pathComputationType) {
+        return false;
+    }
+
+    @Override
+    public @Nullable BlockEntity newBlockEntity(BlockPos blockPos, BlockState blockState) {
+        return new StoolBlockEntity(blockPos, blockState);
+    }
+
+    public static void setOccupied(ServerLevel serverLevel, BlockPos blockPos, LivingEntity livingEntity, boolean isOccupied) {
+        BlockState blockState = serverLevel.getBlockState(blockPos);
+        setOccupied(serverLevel, blockState, blockPos, livingEntity, isOccupied);
+    }
+
+    public static void setOccupied(ServerLevel serverLevel, BlockState blockState, BlockPos blockPos, LivingEntity livingEntity, boolean isOccupied) {
+        BlockEntity blockEntity = serverLevel.getBlockEntity(blockPos);
+        if (blockState.getBlock() instanceof StoolBlock && blockEntity instanceof StoolBlockEntity stoolBlockEntity) {
+            serverLevel.setBlock(blockPos, blockState.setValue(StoolBlock.OCCUPIED, isOccupied), 3);
+            stoolBlockEntity.setSittingUUID(isOccupied ? livingEntity : null);
+        }
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+//    public BlockState getStateForPlacement(BlockPlaceContext blockPlaceContext) {
+//        return this.defaultBlockState().setValue(FACING, blockPlaceContext.getNearestLookingDirection());
+//    }
+
+    public static Optional<Vec3> findStandUpPosition(EntityType<?> entityType, CollisionGetter collisionGetter, BlockPos blockPos, Direction playerLookDirection) {
+        int[][] aint = stoolStandUpOffsets(playerLookDirection);
+        Optional<Vec3> optional = findStandUpPositionAtOffset(entityType, collisionGetter, blockPos, aint, true);
+        optional = optional.isPresent() ? optional : findStandUpPositionAtOffset(entityType, collisionGetter, blockPos, aint, false);
+
+//        if (optional.isEmpty()) {
+//            int[][] aintCorners = stoolCornersStandUpOffsets(playerLookDirection);
+//            optional = findStandUpPositionAtOffset(entityType, collisionGetter, blockPos, aintCorners, true);
+//            optional = optional.isPresent() ? optional : findStandUpPositionAtOffset(entityType, collisionGetter, blockPos, aintCorners, false);
+//        }
+
+        return optional;
+    }
+
+    private static Optional<Vec3> findStandUpPositionAtOffset(EntityType<?> entityType, CollisionGetter collisionGetter, BlockPos blockPos, int[][] offsets, boolean p_49474_) {
+        BlockPos.MutableBlockPos blockpos$mutableblockpos = new BlockPos.MutableBlockPos();
+
+        for(int[] aint : offsets) {
+            blockpos$mutableblockpos.set(blockPos.getX() + aint[0], blockPos.getY(), blockPos.getZ() + aint[1]);
+            Vec3 vec3 = DismountHelper.findSafeDismountLocation(entityType, collisionGetter, blockpos$mutableblockpos, p_49474_);
+            if (vec3 != null) {
+                return Optional.of(vec3);
+            }
+        }
+
+        return Optional.empty();
+    }
+
+    /// Офсети
+    private static int[][] stoolStandUpOffsets(Direction lookDirection) {
+//        return ArrayUtils.addAll(stoolSurroundStandUpOffsets(lookDirection, lookDirection.getClockWise()));
+        return ArrayUtils.addAll(stoolSurroundStandUpOffsets(lookDirection, lookDirection.getClockWise()), stoolAboveStandUpOffsets());
+    }
+
+//    private static int[][] stoolCornersStandUpOffsets(Direction lookDirection) {
+//        return ArrayUtils.addAll(stoolCornersSurroundStandUpOffsets(lookDirection, lookDirection.getClockWise()), stoolAboveStandUpOffsets());
+//    }
+
+    // Офсети спереду, право, ліво та позаду
+    private static int[][] stoolSurroundStandUpOffsets(Direction lookDirection, Direction perpendicular) {
+        return new int[][]{
+                {lookDirection.getStepX(), lookDirection.getStepZ()},
+                {perpendicular.getStepX(), perpendicular.getStepZ()},
+                {-perpendicular.getStepX(), -perpendicular.getStepZ()},
+                {-lookDirection.getStepX(), -lookDirection.getStepZ()}
+        };
+    }
+
+    // Офсети кутів передній правий, передній лівий, задній правий, задній лівий
+//    private static int[][] stoolCornersSurroundStandUpOffsets(Direction lookDirection, Direction perpendicular) {
+//        return new int[][]{
+//                {lookDirection.getStepX(), -perpendicular.getStepZ()},
+//                {lookDirection.getStepX(), perpendicular.getStepZ()},
+//                {-lookDirection.getStepX(), perpendicular.getStepZ()},
+//                {-lookDirection.getStepX(), -perpendicular.getStepZ()}
+//        };
+//    }
+
+    // Позиції зверху пуфіка
+    private static int[][] stoolAboveStandUpOffsets() {
+        return new int[][]{{0, 0}, {-Direction.UP.getStepX(), -Direction.UP.getStepZ()}};
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    @Override
+    public InteractionResult use(BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult) {
+        if (level.isClientSide) {
+            return InteractionResult.CONSUME;
+        } else {
+            if (player instanceof ISitting iSitting) iSitting.softwind$startSitting(blockPos);
+            return InteractionResult.SUCCESS;
+        }
+    }
+
+    /// Підстрибування на пуфіку  //////////////////////////////////////////////////////////////////////////////////////
+    public void updateEntityAfterFallOn(BlockGetter blockGetter, Entity entity) {
+        if (entity.isSuppressingBounce()) {
+            super.updateEntityAfterFallOn(blockGetter, entity);
+        } else {
+            this.bounceUp(entity);
+        }
+    }
+
+    private void bounceUp(Entity entity) {
+        Vec3 vec3 = entity.getDeltaMovement();
+        if (vec3.y < 0.0D) {
+            double d0 = entity instanceof LivingEntity ? 1.0D : 0.8D;
+            entity.setDeltaMovement(vec3.x, -vec3.y * (double)0.66F * d0, vec3.z);
+        }
+    }
+}

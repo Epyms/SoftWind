@@ -40,6 +40,11 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(ModItems.WILLOW_LOG.get())
                 .add(ModItems.STRIPPED_WILLOW_LOG.get());
 
+        // WILLOW_LOGS
+        tag(ModTags.MAPLE_LOGS)
+                .add(ModItems.MAPLE_LOG.get())
+                .add(ModItems.STRIPPED_MAPLE_LOG.get());
+
         // FARLANDS_LOGS
         tag(ModTags.FARLANDS_LOGS)
                 .add(ModItems.FARLANDS_LOG.get())
@@ -48,6 +53,122 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         // LEAVES
         tag(ItemTags.LEAVES)
                 .add(ModItems.JACARANDA_LEAVES.get())
-                .add(ModItems.WILLOW_LEAVES.get());
+                .add(ModItems.WILLOW_LEAVES.get())
+                .add(ModItems.MAPLE_LEAVES.get())
+                .add(ModItems.PALM_LEAVES.get());
+
+        tag(ItemTags.WOODEN_SLABS)
+                .add(ModItems.JACARANDA_SLAB.get())
+                .add(ModItems.WILLOW_SLAB.get())
+                .add(ModItems.MAPLE_SLAB.get())
+                .add(ModItems.FARLANDS_SLAB.get());
+
+        tag(ItemTags.SLABS)
+                .add(ModItems.JACARANDA_SLAB.get())
+                .add(ModItems.WILLOW_SLAB.get())
+                .add(ModItems.MAPLE_SLAB.get())
+                .add(ModItems.FARLANDS_SLAB.get());
+
+        tag(ItemTags.PLANKS)
+                .add(ModItems.JACARANDA_PLANKS.get())
+                .add(ModItems.WILLOW_PLANKS.get())
+                .add(ModItems.MAPLE_PLANKS.get())
+                .add(ModItems.FARLANDS_PLANKS.get());
+
+        tag(ItemTags.WOODEN_STAIRS)
+                .add(ModItems.JACARANDA_STAIRS.get())
+                .add(ModItems.WILLOW_STAIRS.get())
+                .add(ModItems.MAPLE_STAIRS.get())
+                .add(ModItems.FARLANDS_STAIRS.get());
+
+        tag(ItemTags.STAIRS)
+                .add(ModItems.JACARANDA_STAIRS.get())
+                .add(ModItems.WILLOW_STAIRS.get())
+                .add(ModItems.MAPLE_STAIRS.get())
+                .add(ModItems.FARLANDS_STAIRS.get());
+
+        tag(ItemTags.WOODEN_FENCES)
+                .add(ModItems.JACARANDA_FENCE.get())
+                .add(ModItems.WILLOW_FENCE.get())
+                .add(ModItems.MAPLE_FENCE.get())
+                .add(ModItems.FARLANDS_FENCE.get());
+
+        tag(ItemTags.FENCES)
+                .add(ModItems.JACARANDA_FENCE.get())
+                .add(ModItems.WILLOW_FENCE.get())
+                .add(ModItems.MAPLE_FENCE.get())
+                .add(ModItems.FARLANDS_FENCE.get());
+
+        tag(ItemTags.FENCE_GATES)
+                .add(ModItems.JACARANDA_GATE.get())
+                .add(ModItems.WILLOW_GATE.get())
+                .add(ModItems.MAPLE_GATE.get())
+                .add(ModItems.FARLANDS_GATE.get());
+
+        tag(ItemTags.WOODEN_DOORS)
+                .add(ModItems.JACARANDA_DOOR.get())
+                .add(ModItems.WILLOW_DOOR.get())
+                .add(ModItems.MAPLE_DOOR.get())
+                .add(ModItems.FARLANDS_DOOR.get());
+
+        tag(ItemTags.DOORS)
+                .add(ModItems.GLASS_DOOR.get())
+                .add(ModItems.JACARANDA_DOOR.get())
+                .add(ModItems.WILLOW_DOOR.get())
+                .add(ModItems.MAPLE_DOOR.get())
+                .add(ModItems.FARLANDS_DOOR.get());
+
+        tag(ItemTags.WOODEN_TRAPDOORS)
+                .add(ModItems.JACARANDA_TRAPDOOR.get())
+                .add(ModItems.WILLOW_TRAPDOOR.get())
+                .add(ModItems.MAPLE_TRAPDOOR.get())
+                .add(ModItems.FARLANDS_TRAPDOOR.get());
+
+        tag(ItemTags.TRAPDOORS)
+                .add(ModItems.GLASS_TRAPDOOR.get())
+                .add(ModItems.JACARANDA_TRAPDOOR.get())
+                .add(ModItems.WILLOW_TRAPDOOR.get())
+                .add(ModItems.MAPLE_TRAPDOOR.get())
+                .add(ModItems.FARLANDS_TRAPDOOR.get());
+
+        tag(ItemTags.WOODEN_PRESSURE_PLATES)
+                .add(ModItems.JACARANDA_PRESSURE_PLATE.get())
+                .add(ModItems.WILLOW_PRESSURE_PLATE.get())
+                .add(ModItems.MAPLE_PRESSURE_PLATE.get())
+                .add(ModItems.FARLANDS_PRESSURE_PLATE.get());
+
+        tag(ItemTags.WOODEN_BUTTONS)
+                .add(ModItems.JACARANDA_BUTTON.get())
+                .add(ModItems.WILLOW_BUTTON.get())
+                .add(ModItems.MAPLE_BUTTON.get())
+                .add(ModItems.FARLANDS_BUTTON.get());
+
+        tag(ItemTags.BUTTONS)
+                .add(ModItems.JACARANDA_BUTTON.get())
+                .add(ModItems.WILLOW_BUTTON.get())
+                .add(ModItems.MAPLE_BUTTON.get())
+                .add(ModItems.FARLANDS_BUTTON.get());
+
+        tag(ItemTags.SIGNS)
+                .add(ModItems.JACARANDA_SIGN.get())
+                .add(ModItems.WILLOW_SIGN.get())
+                .add(ModItems.MAPLE_SIGN.get())
+                .add(ModItems.FARLANDS_SIGN.get());
+
+        tag(ItemTags.HANGING_SIGNS)
+                .add(ModItems.JACARANDA_HANGING_SIGN.get())
+                .add(ModItems.WILLOW_HANGING_SIGN.get())
+                .add(ModItems.MAPLE_HANGING_SIGN.get())
+                .add(ModItems.FARLANDS_HANGING_SIGN.get());
+
+        tag(ItemTags.LOGS_THAT_BURN)
+                .add(ModItems.JACARANDA_LOG.get())
+                .add(ModItems.STRIPPED_JACARANDA_LOG.get())
+                .add(ModItems.WILLOW_LOG.get())
+                .add(ModItems.STRIPPED_WILLOW_LOG.get())
+                .add(ModItems.MAPLE_LOG.get())
+                .add(ModItems.STRIPPED_MAPLE_LOG.get())
+                .add(ModItems.FARLANDS_LOG.get())
+                .add(ModItems.STRIPPED_FARLANDS_LOG.get());
     }
 }

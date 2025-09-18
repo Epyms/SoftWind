@@ -1,28 +1,26 @@
 package ua.zeros.softwind.mixin.minecraft.fog;
 
+import net.minecraft.util.Mth;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.LivingEntity;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Coerce;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import ua.zeros.softwind.Config;
 
+// Змінює відстань початку туману, для плавного переходу на нормальний туман з ефекту
 @Mixin(targets = "net/minecraft/client/renderer/FogRenderer$BlindnessFogFunction")
 public class MixinBlindnessFogFunction {
-    // TODO спробувати модифікувати значення start та end для ефектів через модифікацію аргументів і доступу до полів start та end через Accessor
-
-//    @ModifyArgs(method = "setupFog", at = @At("RETURN"))
-//    public void setupFog(Args args) {
-//        args.get()
-//    }
-//
-//
-//    @Inject(method = "setupFog", at = @At("HEAD"), cancellable = true)
-//    public void setupFog(FogRenderer.FogData p_234181_, LivingEntity p_234182_, MobEffectInstance p_234183_, float p_234184_, float p_234185_, CallbackInfo ci) {
-//        float f = p_234183_.isInfiniteDuration() ? 5.0F : Mth.lerp(Math.min(1.0F, (float) p_234183_.getDuration() / 20.0F), p_234184_, 5.0F);
-//        if (p_234181_.mode == FogRenderer.FogMode.FOG_SKY) {
-//            p_234181_.start = 0.0F;
-//            p_234181_.end = f * 0.8F;
-//        } else {
-//            p_234181_.start = f * 0.25F;
-//            p_234181_.end = f;
-//        }
-//    }
-
-
+    // Використовується анотація @Coerce для автоматичного приведення типу тому, що FogRenderer.FogData приватний клас, отримується доступ до нього за допомогою FogDataAccessor
+    @Inject(method = "setupFog", at = @At("HEAD"), cancellable = true)
+    public void setupFog(@Coerce Object fogData, LivingEntity livingEntity, MobEffectInstance mobEffectInstance, float renderDistance, float p_234185_, CallbackInfo ci) {
+        if (fogData instanceof FogDataAccessor fogDataAccessor) {
+            float f = mobEffectInstance.isInfiniteDuration() ? 5.0F : Mth.lerp(Math.min(1.0F, (float)mobEffectInstance.getDuration() / 20.0F), renderDistance + Config.FOG_END.get().floatValue(), 5.0F);
+            fogDataAccessor.setStart(0 + Config.FOG_START.get().floatValue());
+            fogDataAccessor.setEnd(f);
+            ci.cancel();
+        }
+    }
 }

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "softwind:item/glow_glass_item_frame"
+  }
+}

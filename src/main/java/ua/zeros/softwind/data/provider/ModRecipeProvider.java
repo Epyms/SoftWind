@@ -61,6 +61,37 @@ public class ModRecipeProvider extends RecipeProvider {
         this.trapdoorRecipe(consumer, Items.CRIMSON_PLANKS, "has_crimson_planks", Items.CRIMSON_TRAPDOOR);
         this.trapdoorRecipe(consumer, Items.WARPED_PLANKS, "has_warped_planks", Items.WARPED_TRAPDOOR);
 
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, Items.RECOVERY_COMPASS, 1)
+                .pattern("###")
+                .pattern("#C#")
+                .pattern("###")
+                .define('#', Items.SOUL_SAND)
+                .define('C', Items.COMPASS)
+                .unlockedBy("has_soul_sand", has(Items.SOUL_SAND))
+                .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.CAGE_BOX.get(), 1)
+                .pattern("#I#")
+                .pattern("I I")
+                .pattern("#I#")
+                .define('#', Items.STRIPPED_OAK_LOG)
+                .define('I', Items.IRON_INGOT)
+                .unlockedBy("has_iron_ingot", has(Items.IRON_INGOT))
+                .save(consumer);
+
+        ///  Блок пір'я  ///////////////////////////////////////////////////////////////////////////////////////////////
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.FEATHER_BLOCK.get(), 1)
+                .pattern("###")
+                .pattern("###")
+                .pattern("###")
+                .define('#', Items.FEATHER)
+                .unlockedBy("has_feather", has(Items.FEATHER))
+                .save(consumer);
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Items.FEATHER, 9).requires(ModItems.FEATHER_BLOCK.get())
+                .unlockedBy("has_feather_block", has(ModItems.FEATHER_BLOCK.get()))
+                .save(consumer);
+
         ///  Заміна міді  //////////////////////////////////////////////////////////////////////////////////////////////
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, Items.LIGHTNING_ROD, 1)
                 .pattern("#")
@@ -306,6 +337,88 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_jacaranda_log", has(ModItems.STRIPPED_JACARANDA_LOG.get()))
                 .save(consumer);
 
+        ///  MAPLE
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, ModItems.MAPLE_LOG.get(), 1)
+                .requires(ModItems.STRIPPED_MAPLE_LOG.get()).requires(Items.BONE_MEAL)
+                .unlockedBy("has_bone_meal", has(Items.BONE_MEAL))
+                .save(consumer);
+
+        planksFromLogs(consumer, ModBlocks.MAPLE_PLANKS.get(), ModTags.MAPLE_LOGS, 4);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.MAPLE_SLAB.get(), 6)
+                .pattern("###")
+                .define('#', ModItems.MAPLE_PLANKS.get())
+                .unlockedBy("has_maple_planks", has(ModItems.MAPLE_PLANKS.get()))
+                .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.MAPLE_STAIRS.get(), 4)
+                .pattern("#  ")
+                .pattern("## ")
+                .pattern("###")
+                .define('#', ModItems.MAPLE_PLANKS.get())
+                .unlockedBy("has_maple_planks", has(ModItems.MAPLE_PLANKS.get()))
+                .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.MAPLE_FENCE.get(), 3)
+                .pattern("#S#")
+                .pattern("#S#")
+                .define('#', ModItems.MAPLE_PLANKS.get())
+                .define('S', Tags.Items.RODS_WOODEN)
+                .unlockedBy("has_maple_planks", has(ModItems.MAPLE_PLANKS.get()))
+                .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.MAPLE_GATE.get(), 1)
+                .pattern("S#S")
+                .pattern("S#S")
+                .define('#', ModItems.MAPLE_PLANKS.get())
+                .define('S', Tags.Items.RODS_WOODEN)
+                .unlockedBy("has_maple_planks", has(ModItems.MAPLE_PLANKS.get()))
+                .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.MAPLE_DOOR.get(), 1)
+                .pattern("##")
+                .pattern("##")
+                .pattern("##")
+                .define('#', ModItems.MAPLE_PLANKS.get())
+                .unlockedBy("has_maple_planks", has(ModItems.MAPLE_PLANKS.get()))
+                .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.MAPLE_TRAPDOOR.get(), 1)
+                .pattern("###")
+                .pattern("###")
+                .define('#', ModItems.MAPLE_PLANKS.get())
+                .unlockedBy("has_maple_planks", has(ModItems.MAPLE_PLANKS.get()))
+                .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.MAPLE_PRESSURE_PLATE.get(), 1)
+                .pattern("##")
+                .define('#', ModItems.MAPLE_PLANKS.get())
+                .unlockedBy("has_maple_planks", has(ModItems.MAPLE_PLANKS.get()))
+                .save(consumer);
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, ModItems.MAPLE_BUTTON.get(), 1)
+                .requires(ModItems.MAPLE_PLANKS.get())
+                .unlockedBy("has_maple_planks", has(ModItems.MAPLE_PLANKS.get()))
+                .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.MAPLE_SIGN.get(), 3)
+                .pattern("###")
+                .pattern("###")
+                .pattern(" S ")
+                .define('#', ModItems.MAPLE_PLANKS.get())
+                .define('S', Tags.Items.RODS_WOODEN)
+                .unlockedBy("has_maple_planks", has(ModItems.MAPLE_PLANKS.get()))
+                .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.MAPLE_HANGING_SIGN.get(), 6)
+                .pattern("C C")
+                .pattern("###")
+                .pattern("###")
+                .define('#', ModItems.STRIPPED_MAPLE_LOG.get())
+                .define('C', Items.CHAIN)
+                .unlockedBy("has_maple_log", has(ModItems.STRIPPED_MAPLE_LOG.get()))
+                .save(consumer);
+
         ///  WILLOW
         // крафт для моховитих блоків
         ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Blocks.MOSSY_COBBLESTONE).requires(Blocks.COBBLESTONE).requires(ModBlocks.WILLOW_VINE.get()).group("mossy_cobblestone").unlockedBy("has_vine", has(Blocks.VINE)).save(consumer, getConversionRecipeName(Blocks.MOSSY_COBBLESTONE, ModItems.WILLOW_VINE.get()));
@@ -474,6 +587,15 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_farlands_log", has(ModItems.STRIPPED_FARLANDS_LOG.get()))
                 .save(consumer);
 
+        ///  Пуфик  ////////////////////////////////////////////////////////////////////////////////////////////////////
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.WHITE_STOOL.get(), 2)
+                .pattern("XXX")
+                .pattern("YYY")
+                .define('X', ModItems.FEATHER_BLOCK.get())
+                .define('Y', ItemTags.WOODEN_SLABS)
+                .unlockedBy("has_feather_block", has(ModItems.FEATHER_BLOCK.get()))
+                .save(consumer);
+
         /// ////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
         ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, Items.BOW, 1)
@@ -493,16 +615,16 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_cloth", has(ModItems.CLOTH.get()))
                 .save(consumer);
 
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, ModItems.CLOTH.get(), 4).requires(ModItems.CLOTH_BLOCK.get())
+                .unlockedBy("has_cloth", has(ModItems.CLOTH_BLOCK.get()))
+                .save(consumer);
+
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.ROUGH_BED.get(), 1)
                 .pattern("XXX")
                 .pattern("YYY")
                 .define('X', Items.HAY_BLOCK)
                 .define('Y', Items.DIRT)
                 .unlockedBy("has_hay", has(Items.HAY_BLOCK))
-                .save(consumer);
-
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, ModItems.CLOTH.get(), 4).requires(ModItems.CLOTH_BLOCK.get())
-                .unlockedBy("has_cloth", has(ModItems.CLOTH_BLOCK.get()))
                 .save(consumer);
 
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.ENDER_LENS.get(), 1)
@@ -514,6 +636,30 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('P', Items.ENDER_PEARL)
                 .unlockedBy("has_ender_pearl", has(Items.ENDER_PEARL))
                 .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.GOLDEN_BARS.get(), 16)
+                .pattern("XXX")
+                .pattern("XXX")
+                .define('X', Items.GOLD_INGOT)
+                .unlockedBy("has_gold_ingot", has(Items.GOLD_INGOT))
+                .save(consumer);
+
+        ///  Glass item frame  /////////////////////////////////////////////////////////////////////////////////////////
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, ModItems.GLASS_ITEM_FRAME.get(), 1).requires(Items.ITEM_FRAME).requires(Tags.Items.GLASS_PANES)
+                .unlockedBy("has_item_frame", has(Items.ITEM_FRAME))
+                .save(consumer);
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, ModItems.GLOW_GLASS_ITEM_FRAME.get(), 1).requires(Items.GLOW_ITEM_FRAME).requires(Tags.Items.GLASS_PANES)
+                .unlockedBy("has_glow_item_frame", has(Items.GLOW_ITEM_FRAME))
+                .save(consumer);
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, ModItems.GLOW_GLASS_ITEM_FRAME.get(), 1).requires(ModItems.GLASS_ITEM_FRAME.get()).requires(Items.GLOW_INK_SAC)
+                .unlockedBy("has_glow_inc_sac", has(Items.GLOW_INK_SAC))
+                .save(consumer,
+                        // змінює id крафту для уникнення конфлікту з основним рецептом
+                        ResourceLocation.fromNamespaceAndPath(SoftWind.MODID, getRecipeResourceLocation(SoftWind.MODID, ModItems.GLOW_GLASS_ITEM_FRAME.get()).getPath() + "_glowed"));
+
+        /// ////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
         armorHelmetRecipe(consumer, Tags.Items.LEATHER, ModItems.CLOTH.get(), Items.LEATHER_HELMET);
         armorChestplateRecipe(consumer, Tags.Items.LEATHER, ModItems.CLOTH.get(), Items.LEATHER_CHESTPLATE);

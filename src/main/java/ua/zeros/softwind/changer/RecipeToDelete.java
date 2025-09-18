@@ -28,6 +28,7 @@ public class RecipeToDelete {
         }
     }
 
+    // Список для видалення тільки рецептів, не чіпаючи предмети
     static {
         addToDelete("minecraft", "bow");
         addToDelete("minecraft", "oak_boat");

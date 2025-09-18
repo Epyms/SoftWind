@@ -7,8 +7,10 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
 import ua.zeros.softwind.SoftWind;
 import ua.zeros.softwind.block.ModBlocks;
+import ua.zeros.softwind.entity.block.CageBoxEntity;
 import ua.zeros.softwind.entity.block.ModHangingSignBlockEntity;
 import ua.zeros.softwind.entity.block.ModSignBlockEntity;
+import ua.zeros.softwind.entity.block.StoolBlockEntity;
 import ua.zeros.softwind.entity.renderer.ModHangingSignRenderer;
 import ua.zeros.softwind.entity.renderer.ModSignRenderer;
 
@@ -16,8 +18,12 @@ import ua.zeros.softwind.entity.renderer.ModSignRenderer;
 public class ModBlockEntityType {
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITY_TYPE = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, SoftWind.MODID);
 
-    public static final RegistryObject<BlockEntityType<ModSignBlockEntity>> SIGN = BLOCK_ENTITY_TYPE.register("sign", () -> BlockEntityType.Builder.of(ModSignBlockEntity::new, ModBlocks.JACARANDA_SIGN.get(), ModBlocks.JACARANDA_WALL_SIGN.get(), ModBlocks.WILLOW_SIGN.get(), ModBlocks.WILLOW_WALL_SIGN.get(), ModBlocks.FARLANDS_SIGN.get(), ModBlocks.FARLANDS_WALL_SIGN.get()).build(null));
-    public static final RegistryObject<BlockEntityType<ModHangingSignBlockEntity>> HANGING_SIGN = BLOCK_ENTITY_TYPE.register("hanging_sign", () -> BlockEntityType.Builder.of(ModHangingSignBlockEntity::new, ModBlocks.JACARANDA_HANGING_SIGN.get(), ModBlocks.JACARANDA_WALL_HANGING_SIGN.get(), ModBlocks.WILLOW_HANGING_SIGN.get(), ModBlocks.WILLOW_WALL_HANGING_SIGN.get(), ModBlocks.FARLANDS_HANGING_SIGN.get(), ModBlocks.FARLANDS_WALL_HANGING_SIGN.get()).build(null));
+    public static final RegistryObject<BlockEntityType<ModSignBlockEntity>> SIGN = BLOCK_ENTITY_TYPE.register("sign", () -> BlockEntityType.Builder.of(ModSignBlockEntity::new, ModBlocks.JACARANDA_SIGN.get(), ModBlocks.JACARANDA_WALL_SIGN.get(), ModBlocks.WILLOW_SIGN.get(), ModBlocks.WILLOW_WALL_SIGN.get(), ModBlocks.MAPLE_SIGN.get(), ModBlocks.MAPLE_WALL_SIGN.get(), ModBlocks.FARLANDS_SIGN.get(), ModBlocks.FARLANDS_WALL_SIGN.get()).build(null));
+    public static final RegistryObject<BlockEntityType<ModHangingSignBlockEntity>> HANGING_SIGN = BLOCK_ENTITY_TYPE.register("hanging_sign", () -> BlockEntityType.Builder.of(ModHangingSignBlockEntity::new, ModBlocks.JACARANDA_HANGING_SIGN.get(), ModBlocks.JACARANDA_WALL_HANGING_SIGN.get(), ModBlocks.WILLOW_HANGING_SIGN.get(), ModBlocks.WILLOW_WALL_HANGING_SIGN.get(), ModBlocks.MAPLE_HANGING_SIGN.get(), ModBlocks.MAPLE_WALL_HANGING_SIGN.get(), ModBlocks.FARLANDS_HANGING_SIGN.get(), ModBlocks.FARLANDS_WALL_HANGING_SIGN.get()).build(null));
+
+    public static final RegistryObject<BlockEntityType<StoolBlockEntity>> STOOL = BLOCK_ENTITY_TYPE.register("stool", () -> BlockEntityType.Builder.of(StoolBlockEntity::new, ModBlocks.WHITE_STOOL.get()).build(null));
+    public static final RegistryObject<BlockEntityType<CageBoxEntity>> CAGE_BOX = BLOCK_ENTITY_TYPE.register("cage_box", () -> BlockEntityType.Builder.of(CageBoxEntity::new, ModBlocks.CAGE_BOX.get()).build(null));
+
 
     // Реєстрація render для blockEntity
     public static void registerEntityRenderers() {

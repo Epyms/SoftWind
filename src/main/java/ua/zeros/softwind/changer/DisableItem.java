@@ -1,12 +1,16 @@
 package ua.zeros.softwind.changer;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 import net.minecraftforge.fml.common.Mod;
 
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Set;
 
+@SuppressWarnings("deprecation")
 @Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD)
 public class DisableItem {
 
@@ -14,13 +18,54 @@ public class DisableItem {
             Items.SNIFFER_EGG,
             Items.SHIELD,
             Items.ECHO_SHARD,
-            Items.RECOVERY_COMPASS, // Видалити з тегів предметів
-            Items.PHANTOM_MEMBRANE, // Видалити з тегів предметів
-            Items.TOTEM_OF_UNDYING, // Видалити з тегів предметів
-            Items.BRUSH, // Видалити з тегів предметів
-            Items.LINGERING_POTION, // Видалити з тегів предметів
-            Items.BIG_DRIPLEAF, // Видалити з тегів предметів
-            Items.WARPED_FUNGUS_ON_A_STICK, // Видалити з тегів предметів
+            Items.PHANTOM_MEMBRANE,
+            Items.TOTEM_OF_UNDYING,
+            Items.BRUSH,
+            Items.LINGERING_POTION,
+            Items.BIG_DRIPLEAF,
+            Items.WARPED_FUNGUS_ON_A_STICK,
+
+            // Таблички й деревина
+            Items.MANGROVE_FENCE,
+            Items.MANGROVE_BUTTON,
+            Items.MANGROVE_DOOR,
+            Items.MANGROVE_FENCE_GATE,
+            Items.MANGROVE_HANGING_SIGN,
+            Items.MANGROVE_LEAVES,
+            Items.MANGROVE_LOG,
+            Items.MANGROVE_PLANKS,
+            Items.MANGROVE_PRESSURE_PLATE,
+            Items.MANGROVE_PROPAGULE,
+            Items.MANGROVE_ROOTS,
+            Items.MANGROVE_SIGN,
+            Items.MANGROVE_SLAB,
+            Items.MANGROVE_STAIRS,
+            Items.MANGROVE_TRAPDOOR,
+            Items.MANGROVE_WOOD,
+            Items.MUDDY_MANGROVE_ROOTS,
+            Items.STRIPPED_MANGROVE_LOG,
+            Items.STRIPPED_MANGROVE_WOOD,
+            Items.DARK_OAK_BUTTON,
+            Items.DARK_OAK_DOOR,
+            Items.DARK_OAK_FENCE,
+            Items.DARK_OAK_FENCE_GATE,
+            Items.DARK_OAK_HANGING_SIGN,
+            Items.DARK_OAK_LEAVES,
+            Items.DARK_OAK_LOG,
+            Items.DARK_OAK_PLANKS,
+            Items.DARK_OAK_PRESSURE_PLATE,
+            Items.DARK_OAK_SAPLING,
+            Items.DARK_OAK_SIGN,
+            Items.DARK_OAK_SLAB,
+            Items.DARK_OAK_STAIRS,
+            Items.DARK_OAK_TRAPDOOR,
+            Items.DARK_OAK_WOOD,
+            Items.STRIPPED_DARK_OAK_LOG,
+            Items.STRIPPED_DARK_OAK_WOOD,
+
+            // Підозрілі блоки з археології
+            Items.SUSPICIOUS_SAND,
+            Items.SUSPICIOUS_GRAVEL,
 
             // Гончарні черепки
             Items.ANGLER_POTTERY_SHERD,
@@ -64,12 +109,12 @@ public class DisableItem {
             Items.HOST_ARMOR_TRIM_SMITHING_TEMPLATE,
 
             // Риба
-            Items.SALMON_SPAWN_EGG, // Видалити з тегів предметів
-            Items.SALMON_BUCKET, // Видалити з тегів предметів
-            Items.TROPICAL_FISH_SPAWN_EGG, // Видалити з тегів предметів
-            Items.TROPICAL_FISH_BUCKET, // Видалити з тегів предметів
-            Items.PUFFERFISH_SPAWN_EGG, // Видалити з тегів предметів
-            Items.PUFFERFISH_BUCKET, // Видалити з тегів предметів
+            Items.SALMON_SPAWN_EGG,
+            Items.SALMON_BUCKET,
+            Items.TROPICAL_FISH_SPAWN_EGG,
+            Items.TROPICAL_FISH_BUCKET,
+            Items.PUFFERFISH_SPAWN_EGG,
+            Items.PUFFERFISH_BUCKET,
 
             // Глазурована кераміка
             Items.WHITE_GLAZED_TERRACOTTA,
@@ -90,58 +135,58 @@ public class DisableItem {
             Items.BLACK_GLAZED_TERRACOTTA,
 
             // Яйця спавну мобів
-            Items.SNIFFER_SPAWN_EGG, // Видалити з тегів предметів
-            Items.CAMEL_SPAWN_EGG, // Видалити з тегів предметів
-            Items.TRADER_LLAMA_SPAWN_EGG, // Видалити з тегів предметів
-            Items.LLAMA_SPAWN_EGG, // Видалити з тегів предметів
-            Items.PHANTOM_SPAWN_EGG, // Видалити з тегів предметів
-            Items.WARDEN_SPAWN_EGG, // Видалити з тегів предметів
-            Items.ENDERMITE_SPAWN_EGG, // Видалити з тегів предметів
-            Items.VINDICATOR_SPAWN_EGG, // Видалити з тегів предметів
-            Items.STRIDER_SPAWN_EGG, // Видалити з тегів предметів
-            Items.RAVAGER_SPAWN_EGG, // Видалити з тегів предметів
-            Items.ALLAY_SPAWN_EGG, // Видалити з тегів предметів
+            Items.SNIFFER_SPAWN_EGG,
+            Items.CAMEL_SPAWN_EGG,
+            Items.TRADER_LLAMA_SPAWN_EGG,
+            Items.LLAMA_SPAWN_EGG,
+            Items.PHANTOM_SPAWN_EGG,
+            Items.WARDEN_SPAWN_EGG,
+            Items.ENDERMITE_SPAWN_EGG,
+            Items.VINDICATOR_SPAWN_EGG,
+            Items.STRIDER_SPAWN_EGG,
+            Items.RAVAGER_SPAWN_EGG,
+            Items.ALLAY_SPAWN_EGG,
 
             // Стріли
-            Items.SPECTRAL_ARROW, // Видалити з тегів предметів
-            Items.TIPPED_ARROW, // Видалити з тегів предметів
+            Items.SPECTRAL_ARROW,
+            Items.TIPPED_ARROW,
 
             // Човни
-            Items.SPRUCE_BOAT, // Видалити з тегів предметів
-            Items.SPRUCE_CHEST_BOAT, // Видалити з тегів предметів
-            Items.BIRCH_BOAT, // Видалити з тегів предметів
-            Items.BIRCH_CHEST_BOAT, // Видалити з тегів предметів
-            Items.JUNGLE_BOAT, // Видалити з тегів предметів
-            Items.JUNGLE_CHEST_BOAT, // Видалити з тегів предметів
-            Items.ACACIA_BOAT, // Видалити з тегів предметів
-            Items.ACACIA_CHEST_BOAT, // Видалити з тегів предметів
-            Items.DARK_OAK_BOAT, // Видалити з тегів предметів
-            Items.DARK_OAK_CHEST_BOAT, // Видалити з тегів предметів
-            Items.MANGROVE_BOAT, // Видалити з тегів предметів
-            Items.MANGROVE_CHEST_BOAT, // Видалити з тегів предметів
-            Items.CHERRY_BOAT, // Видалити з тегів предметів
-            Items.CHERRY_CHEST_BOAT, // Видалити з тегів предметів
+            Items.SPRUCE_BOAT,
+            Items.SPRUCE_CHEST_BOAT,
+            Items.BIRCH_BOAT,
+            Items.BIRCH_CHEST_BOAT,
+            Items.JUNGLE_BOAT,
+            Items.JUNGLE_CHEST_BOAT,
+            Items.ACACIA_BOAT,
+            Items.ACACIA_CHEST_BOAT,
+            Items.DARK_OAK_BOAT,
+            Items.DARK_OAK_CHEST_BOAT,
+            Items.MANGROVE_BOAT,
+            Items.MANGROVE_CHEST_BOAT,
+            Items.CHERRY_BOAT,
+            Items.CHERRY_CHEST_BOAT,
 
             // їжа
-            Items.BEEF, // Видалити з тегів предметів
-            Items.COOKED_BEEF, // Видалити з тегів предметів
-            Items.MUTTON, // Видалити з тегів предметів
-            Items.COOKED_MUTTON, // Видалити з тегів предметів
-            Items.CHICKEN, // Видалити з тегів предметів
-            Items.COOKED_CHICKEN, // Видалити з тегів предметів
-            Items.RABBIT, // Видалити з тегів предметів
-            Items.COOKED_RABBIT, // Видалити з тегів предметів
-            Items.SALMON, // Видалити з тегів предметів
-            Items.COOKED_SALMON, // Видалити з тегів предметів
-            Items.TROPICAL_FISH, // Видалити з тегів предметів
+            Items.BEEF,
+            Items.COOKED_BEEF,
+            Items.MUTTON,
+            Items.COOKED_MUTTON,
+            Items.CHICKEN,
+            Items.COOKED_CHICKEN,
+            Items.RABBIT,
+            Items.COOKED_RABBIT,
+            Items.SALMON,
+            Items.COOKED_SALMON,
+            Items.TROPICAL_FISH,
 
             // Скалк
-            Items.SCULK, // Видалити з тегів предметів
-            Items.SCULK_CATALYST, // Видалити з тегів предметів
-            Items.SCULK_SENSOR, // Видалити з тегів предметів
-            Items.SCULK_SHRIEKER, // Видалити з тегів предметів
-            Items.SCULK_VEIN, // Видалити з тегів предметів
-            Items.CALIBRATED_SCULK_SENSOR, // Видалити з тегів предметів
+            Items.SCULK,
+            Items.SCULK_CATALYST,
+            Items.SCULK_SENSOR,
+            Items.SCULK_SHRIEKER,
+            Items.SCULK_VEIN,
+            Items.CALIBRATED_SCULK_SENSOR,
 
             // Мідь
             Items.COPPER_ORE,
@@ -183,6 +228,8 @@ public class DisableItem {
             Items.COPPER_INGOT
     );
 
+    private static final Set<String> DISABLED_ITEM_ID = copyId();
+
     public static Iterator<ItemLike> getIterator() {
         return DISABLED_ITEM.iterator();
     }
@@ -190,4 +237,12 @@ public class DisableItem {
     public static boolean isDisabled(ItemLike itemLike) {
         return (DISABLED_ITEM.contains(itemLike));
     }
+    public static boolean isDisabled(String id) { return (DISABLED_ITEM_ID.contains(id)); }
+
+    private static Set<String> copyId() {
+        Set<String> set = new HashSet<>();
+        DISABLED_ITEM.forEach((item) -> set.add(BuiltInRegistries.ITEM.getKey((Item) item).toString()));
+        return set;
+    }
+
 }

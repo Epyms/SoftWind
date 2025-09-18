@@ -1,0 +1,34 @@
+{
+    "variants": {
+       "facing=east,packed=false": {
+          "model": "softwind:block/cage_box_unpack",
+          "y": 90
+       },
+       "facing=north,packed=false": {
+          "model": "softwind:block/cage_box_unpack"
+       },
+       "facing=south,packed=false": {
+          "model": "softwind:block/cage_box_unpack",
+          "y": 180
+       },
+       "facing=west,packed=false": {
+          "model": "softwind:block/cage_box_unpack",
+          "y": 270
+       },
+       "facing=east,packed=true": {
+          "model": "softwind:block/cage_box",
+          "y": 90
+       },
+       "facing=north,packed=true": {
+          "model": "softwind:block/cage_box"
+       },
+       "facing=south,packed=true": {
+          "model": "softwind:block/cage_box",
+          "y": 180
+       },
+       "facing=west,packed=true": {
+          "model": "softwind:block/cage_box",
+          "y": 270
+       }
+    }
+}

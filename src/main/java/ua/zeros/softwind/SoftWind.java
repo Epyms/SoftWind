@@ -14,6 +14,7 @@ import ua.zeros.softwind.client.Client;
 import ua.zeros.softwind.client.ModSoundEvents;
 import ua.zeros.softwind.entity.ModBlockEntityType;
 import ua.zeros.softwind.data.DataGen;
+import ua.zeros.softwind.entity.ModEntityType;
 import ua.zeros.softwind.item.ModCreativeTab;
 import ua.zeros.softwind.item.ModItems;
 import ua.zeros.softwind.server.ModDataSerializers;
@@ -40,13 +41,11 @@ public class SoftWind {
         ModGameRules.register();
         ModNetwork.register();
 
-//        Blocks.BIRCH_LOG
-//        Items.BIRCH_LOG
-
         ModItems.ITEMS.register(modEventBus);
         ModBlocks.BLOCKS.register(modEventBus);
         ModSoundEvents.SOUND_EVENTS.register(modEventBus);
         ModCreativeTab.CREATIVE_MODE_TABS.register(modEventBus);
+        ModEntityType.ENTITY_TYPE.register(modEventBus);
         ModBlockEntityType.BLOCK_ENTITY_TYPE.register(modEventBus);
 
         MinecraftForge.EVENT_BUS.register(DataGen.class);

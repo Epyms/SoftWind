@@ -2,11 +2,14 @@
   "values": [
     "softwind:jacaranda_pressure_plate",
     "softwind:willow_pressure_plate",
+    "softwind:maple_pressure_plate",
     "softwind:farlands_pressure_plate",
     "softwind:jacaranda_hanging_sign",
     "softwind:jacaranda_sign",
     "softwind:willow_hanging_sign",
     "softwind:willow_sign",
+    "softwind:maple_hanging_sign",
+    "softwind:maple_sign",
     "softwind:farlands_hanging_sign",
     "softwind:farlands_sign"
   ]
