@@ -92,6 +92,40 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_feather_block", has(ModItems.FEATHER_BLOCK.get()))
                 .save(consumer);
 
+        ///  Лампа з кам'яної цегли  ///////////////////////////////////////////////////////////////////////////////////
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.STONE_BRICK_LAMP.get(), 3)
+                .pattern("###")
+                .pattern("GTG")
+                .pattern("###")
+                .define('#', Items.STONE_BRICKS)
+                .define('G', Items.GLASS)
+                .define('T', Items.TORCH)
+                .unlockedBy("has_glass", has(Items.GLASS))
+                .save(consumer);
+
+        ///  Качине яйце  //////////////////////////////////////////////////////////////////////////////////////////////
+        ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, Items.CAKE, 1)
+                .pattern("###")
+                .pattern("SES")
+                .pattern("WWW")
+                .define('#', Items.MILK_BUCKET)
+                .define('S', Items.SUGAR)
+                .define('E', ModTags.EGGS)
+                .define('W', Items.WHEAT)
+                .unlockedBy("has_chicken_egg", has(ModTags.EGGS))
+                .save(consumer);
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, Items.PUMPKIN_PIE, 1).requires(Items.PUMPKIN).requires(Items.SUGAR).requires(ModTags.EGGS)
+                .unlockedBy("has_carved_pumpkin", has(Items.CARVED_PUMPKIN)).unlockedBy("has_pumpkin", has(Items.PUMPKIN))
+                .save(consumer);
+//
+//        SimpleCookingRecipeBuilder.smelting(
+//                        Ingredient.of(ModItems.DUCK_EGG.get()),
+//                        RecipeCategory.FOOD,
+//                        ModItems.COOKED_EGG.get(), 1.0F, 200)
+//                .unlockedBy("has_egg", has(Items.EGG)).unlockedBy("has_duck_egg", has(ModItems.DUCK_EGG.get()))
+//                .save(consumer);
+
         ///  Заміна міді  //////////////////////////////////////////////////////////////////////////////////////////////
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, Items.LIGHTNING_ROD, 1)
                 .pattern("#")
@@ -133,10 +167,10 @@ public class ModRecipeProvider extends RecipeProvider {
                 .save(consumer);
 
         SimpleCookingRecipeBuilder.smelting(
-                Ingredient.of(Items.EGG),
+                Ingredient.of(ModTags.EGGS),
                 RecipeCategory.FOOD,
                 ModItems.COOKED_EGG.get(), 1.0F, 200)
-                .unlockedBy("has_egg", has(Items.EGG))
+                .unlockedBy("has_chicken_egg", has(ModTags.EGGS))
                 .save(consumer);
 
         ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, ModItems.ICECREAM.get(), 1)
@@ -185,31 +219,13 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_leather", has(Tags.Items.LEATHER))
                 .save(consumer);
 
-        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.WOOLF_ARMOR_IRON.get(), 1)
-                .pattern("  #")
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.WOOLF_ARMOR_TURTLE.get(), 1)
+                .pattern("  H")
                 .pattern("###")
-                .pattern("X X")
-                .define('#', Tags.Items.INGOTS_IRON)
-                .define('X', Items.IRON_BOOTS)
-                .unlockedBy("has_iron", has(Tags.Items.INGOTS_IRON))
-                .save(consumer);
-
-        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.WOOLF_ARMOR_GOLDEN.get(), 1)
-                .pattern("  #")
-                .pattern("###")
-                .pattern("X X")
-                .define('#', Tags.Items.INGOTS_GOLD)
-                .define('X', Items.GOLDEN_BOOTS)
-                .unlockedBy("has_gold", has(Tags.Items.INGOTS_GOLD))
-                .save(consumer);
-
-        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.WOOLF_ARMOR_DIAMONDS.get(), 1)
-                .pattern("  #")
-                .pattern("###")
-                .pattern("X X")
-                .define('#', Tags.Items.GEMS_DIAMOND)
-                .define('X', Items.DIAMOND_BOOTS)
-                .unlockedBy("has_diamonds", has(Tags.Items.GEMS_DIAMOND))
+                .pattern("# #")
+                .define('#', Items.SCUTE)
+                .define('H', Items.TURTLE_HELMET)
+                .unlockedBy("has_scute", has(Items.SCUTE))
                 .save(consumer);
 
         ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.WOOLF_ARMOR_RUBY.get(), 1)
@@ -220,6 +236,40 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('X', Items.NETHERITE_BOOTS)
                 .unlockedBy("has_netherite", has(Tags.Items.INGOTS_NETHERITE))
                 .save(consumer);
+
+        ///  Lapis Bricks  /////////////////////////////////////////////////////////////////////////////////////////////
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.LAPIS_BRICKS.get(), 1)
+                .pattern("##")
+                .pattern("##")
+                .define('#', Tags.Items.GEMS_LAPIS)
+                .unlockedBy("has_lapis", has(Tags.Items.GEMS_LAPIS))
+                .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.LAPIS_BRICKS_STAIRS.get(), 4)
+                .pattern("#  ")
+                .pattern("## ")
+                .pattern("###")
+                .define('#', ModItems.LAPIS_BRICKS.get())
+                .unlockedBy("has_lapis_bricks", has(ModItems.LAPIS_BRICKS.get()))
+                .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.LAPIS_BRICKS_SLAB.get(), 6)
+                .pattern("###")
+                .define('#', ModItems.LAPIS_BRICKS.get())
+                .unlockedBy("has_lapis_bricks", has(ModItems.LAPIS_BRICKS.get()))
+                .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.LAPIS_BRICKS_WALL.get(), 6)
+                .pattern("###")
+                .pattern("###")
+                .define('#', ModItems.LAPIS_BRICKS.get())
+                .unlockedBy("has_lapis_bricks", has(ModItems.LAPIS_BRICKS.get()))
+                .save(consumer);
+
+        stonecutterResultFromBase(consumer, RecipeCategory.BUILDING_BLOCKS, ModItems.LAPIS_BRICKS_STAIRS.get(), ModItems.LAPIS_BRICKS.get());
+        stonecutterResultFromBase(consumer, RecipeCategory.BUILDING_BLOCKS, ModItems.LAPIS_BRICKS_SLAB.get(), ModItems.LAPIS_BRICKS.get(), 2);
+        stonecutterResultFromBase(consumer, RecipeCategory.BUILDING_BLOCKS, ModItems.LAPIS_BRICKS_WALL.get(), ModItems.LAPIS_BRICKS.get());
 
         ///  GLASS  ////////////////////////////////////////////////////////////////////////////////////////////////////
 

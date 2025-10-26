@@ -155,6 +155,7 @@ public class ModVillagerTrades {
                     new DecoratedPosForEmeralds(20, 1, 1)
             },
             2, new VillagerTrades.ItemListing[]{
+                    new ItemsForItems(Items.NETHER_STAR, 1, Items.MUSIC_DISC_5, 1, 1, 3),
                     new ItemsForEmeralds(ModItems.BLACK_STOOL.get(), 16, 1, 4, 3),
                     new ItemsForEmeralds(ModItems.BLUE_STOOL.get(), 16, 1, 4, 3),
                     new ItemsForEmeralds(ModItems.BROWN_STOOL.get(), 16, 1, 4, 3),
@@ -169,7 +170,7 @@ public class ModVillagerTrades {
                     new ItemsForEmeralds(ModItems.PINK_STOOL.get(), 16, 1, 4, 3),
                     new ItemsForEmeralds(ModItems.PURPLE_STOOL.get(), 16, 1, 4, 3),
                     new ItemsForEmeralds(ModItems.RED_STOOL.get(), 16, 1, 4, 3),
-                    new ItemsForEmeralds(ModItems.YELLOW_STOOL.get(), 16, 1, 4, 3)
+                    new ItemsForEmeralds(ModItems.YELLOW_STOOL.get(), 16, 1, 4, 3),
             }
     ));
 

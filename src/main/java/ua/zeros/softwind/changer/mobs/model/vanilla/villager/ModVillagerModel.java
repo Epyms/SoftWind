@@ -1,21 +1,17 @@
 package ua.zeros.softwind.changer.mobs.model.vanilla.villager;
 
-import net.minecraft.client.model.AnimationUtils;
-import net.minecraft.client.model.HeadedModel;
-import net.minecraft.client.model.HierarchicalModel;
-import net.minecraft.client.model.VillagerHeadModel;
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.model.*;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
-import net.minecraft.client.model.geom.builders.CubeDeformation;
-import net.minecraft.client.model.geom.builders.CubeListBuilder;
-import net.minecraft.client.model.geom.builders.MeshDefinition;
-import net.minecraft.client.model.geom.builders.PartDefinition;
+import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.npc.AbstractVillager;
 
 @SuppressWarnings({"NullableProblems", "unused", "FieldCanBeLocal"})
-public class ModVillagerModel <T extends Entity> extends HierarchicalModel<T> implements HeadedModel, VillagerHeadModel {
+public class ModVillagerModel <T extends Entity> extends HierarchicalModel<T> implements HeadedModel, VillagerHeadModel, ArmedModel {
     private final ModelPart root;
     private final ModelPart head;
     private final ModelPart body;
@@ -34,8 +30,8 @@ public class ModVillagerModel <T extends Entity> extends HierarchicalModel<T> im
         this.hatRim = this.hat.getChild("hat_rim");
         this.nose = this.head.getChild("nose");
         this.body = root.getChild("body");
-        this.rightHand = this.body.getChild("arm_right");
-        this.leftHand = this.body.getChild("arm_left");
+        this.rightHand = root.getChild("right_arm");
+        this.leftHand = root.getChild("left_arm");
         this.rightLeg = root.getChild("right_leg");
         this.leftLeg = root.getChild("left_leg");
     }
@@ -51,20 +47,27 @@ public class ModVillagerModel <T extends Entity> extends HierarchicalModel<T> im
         PartDefinition nose = head.addOrReplaceChild("nose", CubeListBuilder.create(), PartPose.offset(0.0F, -2.0F, 0.0F));
         PartDefinition body = partdefinition.addOrReplaceChild("body", CubeListBuilder.create().texOffs(16, 16).addBox(-4.0F, 0.0F, -2.0F, 8.0F, 12.0F, 4.0F, new CubeDeformation(0.001F))
                 .texOffs(16, 32).addBox(-4.0F, 0.0F, -2.0F, 8.0F, 12.0F, 4.0F, new CubeDeformation(0.251F)), PartPose.offset(0.0F, 0.0F, 0.0F));
-        PartDefinition arm_left = body.addOrReplaceChild("arm_left", CubeListBuilder.create().texOffs(32, 48).addBox(0.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.0F))
+
+        PartDefinition left_arm = partdefinition.addOrReplaceChild("left_arm", CubeListBuilder.create()
+                .texOffs(32, 48).addBox(0.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.0F))
                 .texOffs(48, 48).addBox(0.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.25F)), PartPose.offset(4.0F, 2.0F, 0.0F));
-        PartDefinition arm_right = body.addOrReplaceChild("arm_right", CubeListBuilder.create().texOffs(40, 16).addBox(-4.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.0F))
+        PartDefinition right_arm = partdefinition.addOrReplaceChild("right_arm", CubeListBuilder.create()
+                .texOffs(40, 16).addBox(-4.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.0F))
                 .texOffs(40, 32).addBox(-4.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.25F)), PartPose.offset(-4.0F, 2.0F, 0.0F));
-        PartDefinition villagertool = arm_right.addOrReplaceChild("villagertool", CubeListBuilder.create(), PartPose.offsetAndRotation(2.0F, 2.5F, -8.0F, -1.5708F, -0.6981F, 1.5708F));
+
+        PartDefinition villagertool = right_arm.addOrReplaceChild("villagertool", CubeListBuilder.create(), PartPose.offsetAndRotation(2.0F, 2.5F, -8.0F, -1.5708F, -0.6981F, 1.5708F));
         PartDefinition leg_left = body.addOrReplaceChild("leg_left", CubeListBuilder.create(), PartPose.offset(2.0F, 12.0F, 0.0F));
         PartDefinition leg_right = body.addOrReplaceChild("leg_right", CubeListBuilder.create(), PartPose.offset(-2.0F, 12.0F, 0.0F));
         PartDefinition arms = partdefinition.addOrReplaceChild("arms", CubeListBuilder.create(), PartPose.offset(0.0F, 3.5F, 0.3F));
         PartDefinition arms_rotation = arms.addOrReplaceChild("arms_rotation", CubeListBuilder.create(), PartPose.offsetAndRotation(0.0F, -2.0F, 0.05F, -0.7505F, 0.0F, 0.0F));
         PartDefinition arms_flipped = arms_rotation.addOrReplaceChild("arms_flipped", CubeListBuilder.create(), PartPose.offset(0.0F, 24.0F, 0.0F));
-        PartDefinition right_leg = partdefinition.addOrReplaceChild("right_leg", CubeListBuilder.create().texOffs(16, 48).addBox(2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.0F))
+
+        PartDefinition right_leg = partdefinition.addOrReplaceChild("right_leg", CubeListBuilder.create()
+                .texOffs(16, 48).addBox(2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.0F))
                 .texOffs(0, 48).addBox(2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.25F)), PartPose.offset(-2.0F, 12.0F, 0.0F));
 
-        PartDefinition left_leg = partdefinition.addOrReplaceChild("left_leg", CubeListBuilder.create().texOffs(0, 16).addBox(-6.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.0F))
+        PartDefinition left_leg = partdefinition.addOrReplaceChild("left_leg", CubeListBuilder.create()
+                .texOffs(0, 16).addBox(-6.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.0F))
                 .texOffs(0, 32).addBox(-6.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.25F)), PartPose.offset(2.0F, 12.0F, 0.0F));
         return meshdefinition;
     }
@@ -98,12 +101,21 @@ public class ModVillagerModel <T extends Entity> extends HierarchicalModel<T> im
         this.rightHand.zRot = 0.0F;
         this.leftHand.zRot = 0.0F;
 
-        AnimationUtils.bobArms(this.rightHand, this.leftHand, ageInTicks );
+        AnimationUtils.bobArms(this.rightHand, this.leftHand, ageInTicks);
 
         this.rightLeg.xRot = Mth.cos(limbSwing * 0.6662F) * 1.4F * limbSwingAmount * 0.8F;
         this.leftLeg.xRot = Mth.cos(limbSwing * 0.6662F + (float)Math.PI) * 1.4F * limbSwingAmount * 0.8F;
         this.rightLeg.yRot = 0.0F;
         this.leftLeg.yRot = 0.0F;
+    }
+
+    public void translateToHand(HumanoidArm humanoidArm, PoseStack poseStack) {
+        this.getArm(humanoidArm).translateAndRotate(poseStack);
+        poseStack.translate(humanoidArm == HumanoidArm.LEFT ? 0.06F : -0.06F, 0, 0);
+    }
+
+    protected ModelPart getArm(HumanoidArm humanoidArm) {
+        return humanoidArm == HumanoidArm.LEFT ? this.leftHand : this.rightHand;
     }
 
     public ModelPart getHead() {

@@ -1,9 +1,7 @@
 package ua.zeros.softwind.changer.mobs.model.vanilla.wandering_trader;
 
-import net.minecraft.client.model.AnimationUtils;
-import net.minecraft.client.model.HeadedModel;
-import net.minecraft.client.model.HierarchicalModel;
-import net.minecraft.client.model.VillagerHeadModel;
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.model.*;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.CubeDeformation;
@@ -12,10 +10,11 @@ import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.npc.AbstractVillager;
 
 @SuppressWarnings({"NullableProblems", "unused", "FieldCanBeLocal"})
-public class ModWanderingTraderModel<T extends Entity> extends HierarchicalModel<T> implements HeadedModel, VillagerHeadModel {
+public class ModWanderingTraderModel<T extends Entity> extends HierarchicalModel<T> implements HeadedModel, VillagerHeadModel, ArmedModel {
 
     private final ModelPart root;
     private final ModelPart head;
@@ -65,10 +64,21 @@ public class ModWanderingTraderModel<T extends Entity> extends HierarchicalModel
         PartDefinition rotation = headwear2.addOrReplaceChild("rotation", CubeListBuilder.create(), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, -1.5708F, 0.0F, 0.0F));
         PartDefinition nose = partdefinition.addOrReplaceChild("nose", CubeListBuilder.create(), PartPose.offset(0.0F, -2.0F, 0.0F));
         PartDefinition body = partdefinition.addOrReplaceChild("body", CubeListBuilder.create().texOffs(16, 16).addBox(-4.0F, 0.0F, -2.0F, 8.0F, 12.0F, 4.0F, new CubeDeformation(0.001F)), PartPose.offset(0.0F, 0.0F, 0.0F));
-        PartDefinition arm_left = body.addOrReplaceChild("arm_left", CubeListBuilder.create().texOffs(32, 48).addBox(0.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offset(4.0F, 2.0F, 0.0F));
-        PartDefinition arm_right = body.addOrReplaceChild("arm_right", CubeListBuilder.create().texOffs(40, 16).addBox(-4.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offset(-4.0F, 2.0F, 0.0F));
+
+
+
+        PartDefinition arm_left = body.addOrReplaceChild("arm_left", CubeListBuilder.create()
+                .texOffs(32, 48).addBox(0.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offset(4.0F, 2.0F, 0.0F));
+        PartDefinition arm_right = body.addOrReplaceChild("arm_right", CubeListBuilder.create()
+                .texOffs(40, 16).addBox(-4.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offset(-4.0F, 2.0F, 0.0F));
+
+
         PartDefinition leg_left = body.addOrReplaceChild("leg_left", CubeListBuilder.create().texOffs(16, 48).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offset(2.0F, 12.0F, 0.0F));
         PartDefinition leg_right = body.addOrReplaceChild("leg_right", CubeListBuilder.create().texOffs(0, 16).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offset(-2.0F, 12.0F, 0.0F));
+
+
+
+
         PartDefinition bodywear = partdefinition.addOrReplaceChild("bodywear", CubeListBuilder.create(), PartPose.offset(0.0F, 0.0F, 0.0F));
         PartDefinition arms = partdefinition.addOrReplaceChild("arms", CubeListBuilder.create(), PartPose.offset(0.0F, 3.5F, 0.3F));
         PartDefinition arms_rotation = arms.addOrReplaceChild("arms_rotation", CubeListBuilder.create(), PartPose.offsetAndRotation(0.0F, -2.0F, 0.05F, -0.7505F, 0.0F, 0.0F));
@@ -112,6 +122,15 @@ public class ModWanderingTraderModel<T extends Entity> extends HierarchicalModel
         this.leftLeg.xRot = Mth.cos(limbSwing * 0.6662F + (float)Math.PI) * 1.4F * limbSwingAmount * 0.8F;
         this.rightLeg.yRot = 0.0F;
         this.leftLeg.yRot = 0.0F;
+    }
+
+    public void translateToHand(HumanoidArm humanoidArm, PoseStack poseStack) {
+        this.getArm(humanoidArm).translateAndRotate(poseStack);
+        poseStack.translate(humanoidArm == HumanoidArm.LEFT ? -0.18F : 0.18F, 0, 0);
+    }
+
+    protected ModelPart getArm(HumanoidArm humanoidArm) {
+        return humanoidArm == HumanoidArm.LEFT ? this.leftHand : this.rightHand;
     }
 
     public ModelPart getHead() {

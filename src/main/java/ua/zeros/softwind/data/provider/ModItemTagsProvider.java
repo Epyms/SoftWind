@@ -30,6 +30,10 @@ public class ModItemTagsProvider extends ItemTagsProvider {
 
         tag(ModTags.FISHING_BITE).add(Items.ROTTEN_FLESH);
 
+        tag(ModTags.EGGS)
+                .add(Items.EGG)
+                .add(ModItems.DUCK_EGG.get());
+
         // JACARANDA_LOGS
         tag(ModTags.JACARANDA_LOGS)
                 .add(ModItems.JACARANDA_LOG.get())
@@ -67,7 +71,11 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(ModItems.JACARANDA_SLAB.get())
                 .add(ModItems.WILLOW_SLAB.get())
                 .add(ModItems.MAPLE_SLAB.get())
-                .add(ModItems.FARLANDS_SLAB.get());
+                .add(ModItems.FARLANDS_SLAB.get())
+                .add(ModItems.LAPIS_BRICKS_SLAB.get());
+
+        tag(ItemTags.WALLS)
+                .add(ModItems.LAPIS_BRICKS_WALL.get());
 
         tag(ItemTags.PLANKS)
                 .add(ModItems.JACARANDA_PLANKS.get())
@@ -85,7 +93,8 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(ModItems.JACARANDA_STAIRS.get())
                 .add(ModItems.WILLOW_STAIRS.get())
                 .add(ModItems.MAPLE_STAIRS.get())
-                .add(ModItems.FARLANDS_STAIRS.get());
+                .add(ModItems.FARLANDS_STAIRS.get())
+                .add(ModItems.LAPIS_BRICKS_STAIRS.get());
 
         tag(ItemTags.WOODEN_FENCES)
                 .add(ModItems.JACARANDA_FENCE.get())

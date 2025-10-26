@@ -1,7 +1,9 @@
 package ua.zeros.softwind.block;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -146,6 +148,7 @@ public class StoolBlock extends Block implements EntityBlock {
     @Override
     public InteractionResult use(BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult) {
         if (level.isClientSide) {
+            player.displayClientMessage(Component.translatable("mount.onboard",  Minecraft.getInstance().options.keyShift.getTranslatedKeyMessage()), true);
             return InteractionResult.CONSUME;
         } else {
             if (player instanceof ISitting iSitting) iSitting.softwind$startSitting(blockPos);

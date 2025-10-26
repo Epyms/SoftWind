@@ -19,10 +19,17 @@ public class DisabledEntity {
             EntityType.ALLAY,
             EntityType.SALMON,
             EntityType.TROPICAL_FISH,
-            EntityType.PUFFERFISH
+            EntityType.PUFFERFISH,
+            EntityType.PANDA,
+            EntityType.WITCH,
+            EntityType.SLIME
     );
 
+    @SuppressWarnings("DataFlowIssue")
     public static boolean isDisabled(Entity entity) {
+        if (entity == null) {
+            System.out.println("isDisabled == null");
+        }
         return (DISABLED_ENTITY.contains(entity.getType()));
     }
 }

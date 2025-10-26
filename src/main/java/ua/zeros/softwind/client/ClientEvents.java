@@ -22,6 +22,7 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import org.lwjgl.glfw.GLFW;
 import ua.zeros.softwind.SoftWind;
 import ua.zeros.softwind.block.ModBlocks;
+import ua.zeros.softwind.client.particle.SlimeJumpParticle;
 import ua.zeros.softwind.client.render.DebugOverlayRenderer;
 import ua.zeros.softwind.client.render.ModOverlayRenderer;
 import ua.zeros.softwind.client.render.WorldRenderer;
@@ -33,11 +34,18 @@ import ua.zeros.softwind.entity.ModLayerDefinitions;
 import ua.zeros.softwind.item.ModItems;
 import ua.zeros.softwind.server.network.ModNetwork;
 
+
 @SuppressWarnings("unused")
 @Mod.EventBusSubscriber(Dist.CLIENT)
 public class ClientEvents {
 
     public static void init(FMLClientSetupEvent event) {
+        ScreenshotToClipboard.init();
+
+        /// Встановлює назву для вікна
+        Minecraft.getInstance().getWindow().setTitle("SoftWind " + SoftWind.MOD_VERSION);
+
+        /// ItemProperties  ////////////////////////////////////////////////////////////////////////////////////////////
         ItemProperties.register(Items.FISHING_ROD, ResourceLocation.withDefaultNamespace("bite"), (stack, world, entity, seed) -> {
             CompoundTag nbt = stack.getTag();
             if (nbt != null) {
@@ -52,6 +60,15 @@ public class ClientEvents {
             CompoundTag nbt = stack.getTag();
             return nbt != null && !nbt.getCompound("BlockEntityTag").getCompound("entityData").isEmpty() ? 1 : 0;
         });
+    }
+
+    @SubscribeEvent
+    public static void onScreenshot(ScreenshotEvent event) {
+        ScreenshotToClipboard.copyImage(event.getImage());
+    }
+
+    public static void onParticleProviderRegister(RegisterParticleProvidersEvent event) {
+        event.registerSpriteSet(ModParticleType.SLIME_JUMP.get(), SlimeJumpParticle.Provider::new);
     }
 
     public static void onRegisterLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {

@@ -36,6 +36,8 @@ public class Config {
     public static final DoubleValue DOUBLE_3 = new DoubleValue("double3", 0, -900, 900);
     public static final DoubleValue DOUBLE_4 = new DoubleValue("double4", 0, -900, 900);
 
+    public static final DoubleValue MINI_DOUBLE = new DoubleValue("mini_double", 0, -1, 1);
+
     public static final BooleanValue BOOL_1 = new BooleanValue("bool1", true);
     public static final BooleanValue BOOL_2 = new BooleanValue("bool2", true);
     public static final BooleanValue BOOL_3 = new BooleanValue("bool3", true);
@@ -43,6 +45,7 @@ public class Config {
     public static final DoubleValue FLOAT_1 = new DoubleValue("float1", 0, -10, 10);
     public static final DoubleValue FLOAT_2 = new DoubleValue("float2", 0, -10, 10);
     public static final DoubleValue FLOAT_3 = new DoubleValue("float3", 0, -10, 10);
+    public static final DoubleValue FLOAT_4 = new DoubleValue("float4", 0, -10, 10);
 
     public static final DoubleValue THIRD_CAMERA_OFFSET_X = new DoubleValue("third_camera_offset_x",  3.0, -50, 50);
     public static final DoubleValue THIRD_CAMERA_OFFSET_Y = new DoubleValue("third_camera_offset_y",  0.0, -50, 50);

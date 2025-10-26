@@ -8,8 +8,12 @@ import net.minecraft.util.FastColor;
 import net.minecraftforge.client.event.RenderGuiEvent;
 import ua.zeros.softwind.Config;
 
+import java.util.List;
+import java.util.concurrent.atomic.AtomicInteger;
+
 @SuppressWarnings("ALL")
 public class DebugOverlayRenderer {
+    private static List<String> mobActiveGoals;
 
     public static float PlayerYROt = 0;
     public static boolean InputUp    = false;
@@ -24,6 +28,7 @@ public class DebugOverlayRenderer {
     public static void render(RenderGuiEvent.Post event) {
         if (Config.DEBUG_MODE.get() && !Minecraft.getInstance().options.hideGui && !Minecraft.getInstance().options.renderDebug && Minecraft.getInstance().screen == null) {
             int y = 10;
+            y = drawActiveGoals(event.getGuiGraphics(), y);
 
 //            drawStringWithBackdrop(event.getGuiGraphics(), Minecraft.getInstance().fontFilterFishy, Component.literal("SOLID " + SF$SOLID), 10, y, 0, FastColor.ARGB32.color(255, 255, 255, 255));
 //            y += 10;
@@ -46,6 +51,21 @@ public class DebugOverlayRenderer {
 //            y += 10;
 //            drawStringWithBackdrop(event.getGuiGraphics(), Minecraft.getInstance().fontFilterFishy, Component.literal("InputRight: " + InputRight), 10, y, 0, FastColor.ARGB32.color(255, 255, 255, 255));
         }
+    }
+
+    public static void setMobActiveGoals(List<String> goalNameList) {
+        mobActiveGoals = goalNameList;
+    }
+
+    private static int drawActiveGoals(GuiGraphics guiGraphics, int yShift) {
+        if (mobActiveGoals == null || mobActiveGoals.isEmpty()) return yShift;
+
+        AtomicInteger yShift2 = new AtomicInteger(yShift);
+        mobActiveGoals.forEach((goalName) -> {
+            drawStringWithBackdrop(guiGraphics, Minecraft.getInstance().fontFilterFishy, Component.literal("goal: " + goalName), 10, yShift2.get(), 0, FastColor.ARGB32.color(255, 255, 255, 255));
+            yShift2.addAndGet(10);
+        });
+        return yShift2.get();
     }
 
     ///  Метод з minecraft 1.21.1

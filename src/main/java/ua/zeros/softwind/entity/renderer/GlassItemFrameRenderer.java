@@ -86,7 +86,7 @@ public class GlassItemFrameRenderer<T extends GlassItemFrame> extends EntityRend
                 Minecraft.getInstance().gameRenderer.getMapRenderer().render(poseStack, multiBufferSource, entity.getFramedMapId().getAsInt(), mapitemsaveddata, true, i);
             } else {
                 int k = this.getLightVal(entity, 15728880, p_115081_);
-                poseStack.scale(0.5F, 0.5F, 0.5F);
+                poseStack.scale(0.75F , 0.75F, 0.75F);
                 this.itemRenderer.renderStatic(itemstack, ItemDisplayContext.FIXED, k, OverlayTexture.NO_OVERLAY, poseStack, multiBufferSource, entity.level(), entity.getId());
             }
 

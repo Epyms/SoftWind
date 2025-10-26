@@ -1,9 +1,11 @@
 package ua.zeros.softwind.entity;
 
+import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.renderer.blockentity.HangingSignRenderer;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraftforge.client.event.EntityRenderersEvent;
+import ua.zeros.softwind.changer.mobs.model.vanilla.wolf.WolfArmorModel;
 import ua.zeros.softwind.entity.renderer.ModSignRenderer;
 
 @SuppressWarnings("CodeBlock2Expr")
@@ -18,5 +20,7 @@ public class ModLayerDefinitions {
         WoodType.values().forEach((woodType) -> {
             event.registerLayerDefinition(ModModelLayers.createHangingSignModelName(woodType), () -> layerdefinition2);
         });
+
+        event.registerLayerDefinition(ModModelLayers.WOLF_ARMOR, () -> LayerDefinition.create(WolfArmorModel.createBodyLayer(new CubeDeformation(0.2F)), 64, 32));
     }
 }

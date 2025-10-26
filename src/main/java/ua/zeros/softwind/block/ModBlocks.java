@@ -21,7 +21,6 @@ import ua.zeros.softwind.block.sign.ModWallSignBlock;
 import ua.zeros.softwind.interfaces.minecraft.IFireBlock;
 import ua.zeros.softwind.item.ModItems;
 import ua.zeros.softwind.mixin.minecraft.axe_strippables.AxeItemAccessor;
-import ua.zeros.softwind.mixin.minecraft.composter.CompostablesAccessor;
 import ua.zeros.softwind.server.ModWoodType;
 
 @SuppressWarnings({"unused", "SameParameterValue", "deprecation"})
@@ -121,6 +120,13 @@ public class ModBlocks {
     public static final RegistryObject<Block> FARLANDS_HANGING_SIGN = BLOCKS.register("farlands_hanging_sign", () -> new ModCeilingHangingSignBlock(BlockBehaviour.Properties.of().mapColor(FARLANDS_LOG.get().defaultMapColor()).forceSolidOn().instrument(NoteBlockInstrument.BASS).noCollission().strength(1.0F).ignitedByLava(), ModWoodType.FARLANDS));
     public static final RegistryObject<Block> FARLANDS_WALL_HANGING_SIGN = BLOCKS.register("farlands_wall_hanging_sign", () -> new ModWallHangingSignBlock(BlockBehaviour.Properties.of().mapColor(FARLANDS_LOG.get().defaultMapColor()).forceSolidOn().instrument(NoteBlockInstrument.BASS).noCollission().strength(1.0F).ignitedByLava().dropsLike(FARLANDS_HANGING_SIGN.get()), ModWoodType.FARLANDS));
 
+    public static final RegistryObject<Block> LAPIS_BRICKS = BLOCKS.register("lapis_bricks", () -> new Block(BlockBehaviour.Properties.copy(Blocks.STONE).mapColor(MapColor.LAPIS)));
+    public static final RegistryObject<Block> LAPIS_BRICKS_STAIRS = BLOCKS.register("lapis_bricks_stairs", () -> new StairBlock(() -> LAPIS_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.copy(Blocks.STONE).mapColor(MapColor.LAPIS)));
+    public static final RegistryObject<Block> LAPIS_BRICKS_SLAB = BLOCKS.register("lapis_bricks_slab", () -> new SlabBlock(BlockBehaviour.Properties.copy(Blocks.STONE).mapColor(MapColor.LAPIS)));
+    public static final RegistryObject<Block> LAPIS_BRICKS_WALL = BLOCKS.register("lapis_bricks_wall", () -> new WallBlock(BlockBehaviour.Properties.copy(Blocks.STONE).mapColor(MapColor.LAPIS).forceSolidOn()));
+
+    public static final RegistryObject<Block> STONE_BRICK_LAMP = BLOCKS.register("stone_brick_lamp", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).instrument(NoteBlockInstrument.BASEDRUM).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops().lightLevel((blockState) -> 15).isRedstoneConductor(ModBlocks::never)));
+
     public static final RegistryObject<Block> BLACK_STOOL = registerStool("black_stool");
     public static final RegistryObject<Block> BLUE_STOOL = registerStool("blue_stool");
     public static final RegistryObject<Block> BROWN_STOOL = registerStool("brown_stool");
@@ -207,20 +213,6 @@ public class ModBlocks {
         AxeItemAccessor.getStrippables().put(WILLOW_LOG.get(), STRIPPED_WILLOW_LOG.get());
         AxeItemAccessor.getStrippables().put(MAPLE_LOG.get(), STRIPPED_MAPLE_LOG.get());
         AxeItemAccessor.getStrippables().put(FARLANDS_LOG.get(), STRIPPED_FARLANDS_LOG.get());
-    }
-
-    ///  Блоки для компостера  /////////////////////////////////////////////////////////////////////////////////////////
-    public static void registerCompostables() {
-        CompostablesAccessor.add(0.65F, ModItems.CARVED_MELON.get());
-        CompostablesAccessor.add(0.65F, ModItems.TRUE_MELON.get());
-        CompostablesAccessor.add(0.65F, ModItems.CARVED_TRUE_MELON.get());
-        CompostablesAccessor.add(0.3F, ModItems.TRUE_MELON_SEEDS.get());
-        CompostablesAccessor.add(0.5F, ModItems.REED.get());
-        CompostablesAccessor.add(0.3F, ModItems.JACARANDA_LEAVES.get());
-        CompostablesAccessor.add(0.3F, ModItems.WILLOW_LEAVES.get());
-        CompostablesAccessor.add(0.5F, ModItems.WILLOW_VINE.get());
-        CompostablesAccessor.add(0.3F, ModItems.MAPLE_LEAVES.get());
-        CompostablesAccessor.add(0.3F, ModItems.PALM_LEAVES.get());
     }
 
     ///  Методи правил /////////////////////////////////////////////////////////////////////////////////////////////////

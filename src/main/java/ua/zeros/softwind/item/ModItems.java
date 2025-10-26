@@ -1,23 +1,30 @@
 package ua.zeros.softwind.item;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.FastColor;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraftforge.common.ForgeSpawnEggItem;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import ua.zeros.softwind.SoftWind;
 import ua.zeros.softwind.block.ModBlocks;
 import ua.zeros.softwind.entity.ModEntityType;
+import ua.zeros.softwind.mixin.minecraft.composter.CompostablesAccessor;
 import ua.zeros.softwind.server.ModFoodData;
 
 public class ModItems {
 
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, SoftWind.MODID);
 
-    public static final RegistryObject<Item> BEER_HIDE = ITEMS.register("beer_hide", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> BEAR_HIDE = ITEMS.register("bear_hide", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> CLOTH = ITEMS.register("cloth", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> DUCK_EGG = ITEMS.register("duck_egg", () -> new DuckEgg(new Item.Properties().stacksTo(16)));
+    public static final RegistryObject<Item> SLIME_BUCKET = ITEMS.register("slime_bucket", () -> new SlimeBucketItem(EntityType.SLIME, SoundEvents.SLIME_SQUISH_SMALL, new Item.Properties().stacksTo(1)));
 
     public static final RegistryObject<Item> GOLDEN_BARS = registerBlock("golden_bars", ModBlocks.GOLDEN_BARS);
 
@@ -46,9 +53,7 @@ public class ModItems {
     public static final RegistryObject<Item> GLOW_GLASS_ITEM_FRAME = ITEMS.register("glow_glass_item_frame", () -> new GlassItemFrameItem(ModEntityType.GLOW_GLASS_ITEM_FRAME, new Item.Properties()));
 
     public static final RegistryObject<Item> WOOLF_ARMOR_LEATHER = ITEMS.register("wolf_armor_leather", () -> new DyeableWolfArmorItem(7, "leather", new Item.Properties().stacksTo(1)));
-    public static final RegistryObject<Item> WOOLF_ARMOR_IRON = ITEMS.register("wolf_armor_iron", () -> new WolfArmorItem(15, "iron", new Item.Properties().stacksTo(1)));
-    public static final RegistryObject<Item> WOOLF_ARMOR_GOLDEN = ITEMS.register("wolf_armor_golden", () -> new WolfArmorItem(11, "golden", new Item.Properties().stacksTo(1)));
-    public static final RegistryObject<Item> WOOLF_ARMOR_DIAMONDS = ITEMS.register("wolf_armor_diamonds", () -> new WolfArmorItem(20, "diamonds", new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> WOOLF_ARMOR_TURTLE = ITEMS.register("wolf_armor_turtle", () -> new WolfArmorItem(15, "turtle", new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> WOOLF_ARMOR_RUBY = ITEMS.register("wolf_armor_ruby", () -> new WolfArmorItem(20, "ruby", new Item.Properties().stacksTo(1)));
 
     public static final RegistryObject<Item> BOWL_OF_GLASS = ITEMS.register("bowl_of_glass", () -> new BowlFoodItem((new Item.Properties()).food(ModFoodData.BOWL_OF_GLASS).stacksTo(1)));
@@ -129,6 +134,13 @@ public class ModItems {
     public static final RegistryObject<Item> FARLANDS_SIGN = ITEMS.register("farlands_sign", () -> new SignItem((new Item.Properties()).stacksTo(16), ModBlocks.FARLANDS_SIGN.get(), ModBlocks.FARLANDS_WALL_SIGN.get()));
     public static final RegistryObject<Item> FARLANDS_HANGING_SIGN = ITEMS.register("farlands_hanging_sign", () -> new HangingSignItem(ModBlocks.FARLANDS_HANGING_SIGN.get(), ModBlocks.FARLANDS_WALL_HANGING_SIGN.get(), (new Item.Properties()).stacksTo(16)));
 
+    public static final RegistryObject<Item> LAPIS_BRICKS = registerBlock("lapis_bricks", ModBlocks.LAPIS_BRICKS);
+    public static final RegistryObject<Item> LAPIS_BRICKS_STAIRS = registerBlock("lapis_bricks_stairs", ModBlocks.LAPIS_BRICKS_STAIRS);
+    public static final RegistryObject<Item> LAPIS_BRICKS_SLAB = registerBlock("lapis_bricks_slab", ModBlocks.LAPIS_BRICKS_SLAB);
+    public static final RegistryObject<Item> LAPIS_BRICKS_WALL = registerBlock("lapis_bricks_wall", ModBlocks.LAPIS_BRICKS_WALL);
+
+    public static final RegistryObject<Item> STONE_BRICK_LAMP = registerBlock("stone_brick_lamp", ModBlocks.STONE_BRICK_LAMP);
+
     public static final RegistryObject<Item> BLACK_STOOL = registerBlock("black_stool", ModBlocks.BLACK_STOOL);
     public static final RegistryObject<Item> BLUE_STOOL = registerBlock("blue_stool", ModBlocks.BLUE_STOOL);
     public static final RegistryObject<Item> BROWN_STOOL = registerBlock("brown_stool", ModBlocks.BROWN_STOOL);
@@ -145,6 +157,26 @@ public class ModItems {
     public static final RegistryObject<Item> RED_STOOL = registerBlock("red_stool", ModBlocks.RED_STOOL);
     public static final RegistryObject<Item> WHITE_STOOL = registerBlock("white_stool", ModBlocks.WHITE_STOOL);
     public static final RegistryObject<Item> YELLOW_STOOL = registerBlock("yellow_stool", ModBlocks.YELLOW_STOOL);
+
+    /// Яйця спавну  ///////////////////////////////////////////////////////////////////////////////////////////////////
+    public static final RegistryObject<Item> GRIZZLY_BEAR_SPAWN_EGG = ITEMS.register("grizzly_bear_spawn_egg", () -> new ForgeSpawnEggItem(ModEntityType.GRIZZLY_BEAR, FastColor.ARGB32.color(255, 126, 103, 75), FastColor.ARGB32.color(255, 83, 66, 44), new Item.Properties()));
+    public static final RegistryObject<Item> PANDA_BEAR_SPAWN_EGG = ITEMS.register("panda_bear_spawn_egg", () -> new ForgeSpawnEggItem(ModEntityType.PANDA_BEAR, 15198183, 1776418, new Item.Properties()));
+    public static final RegistryObject<Item> DUCK_SPAWN_EGG = ITEMS.register("duck_spawn_egg", () -> new ForgeSpawnEggItem(ModEntityType.DUCK, FastColor.ARGB32.color(255, 111, 97, 69), FastColor.ARGB32.color(255, 45, 57, 8), new Item.Properties()));
+    public static final RegistryObject<Item> GIANT_SPAWN_EGG = ITEMS.register("giant_spawn_egg", () -> new ForgeSpawnEggItem(() -> EntityType.GIANT, 44975, 7969893, new Item.Properties()));
+
+    ///  Блоки для компостера  /////////////////////////////////////////////////////////////////////////////////////////
+    public static void registerCompostables() {
+        CompostablesAccessor.add(0.65F, ModItems.CARVED_MELON.get());
+        CompostablesAccessor.add(0.65F, ModItems.TRUE_MELON.get());
+        CompostablesAccessor.add(0.65F, ModItems.CARVED_TRUE_MELON.get());
+        CompostablesAccessor.add(0.3F, ModItems.TRUE_MELON_SEEDS.get());
+        CompostablesAccessor.add(0.5F, ModItems.REED.get());
+        CompostablesAccessor.add(0.3F, ModItems.JACARANDA_LEAVES.get());
+        CompostablesAccessor.add(0.3F, ModItems.WILLOW_LEAVES.get());
+        CompostablesAccessor.add(0.5F, ModItems.WILLOW_VINE.get());
+        CompostablesAccessor.add(0.3F, ModItems.MAPLE_LEAVES.get());
+        CompostablesAccessor.add(0.3F, ModItems.PALM_LEAVES.get());
+    }
 
     public static final Rarity RED_RARITY = Rarity.create("red", ChatFormatting.RED);
     public static final RegistryObject<MagicStick> MAGIC_STICK = ITEMS.register("magic_stick", () -> new MagicStick(new Item.Properties().rarity(RED_RARITY)));

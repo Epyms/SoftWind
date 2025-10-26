@@ -1,15 +1,25 @@
 package ua.zeros.softwind.entity;
 
 import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
 import ua.zeros.softwind.SoftWind;
+import ua.zeros.softwind.entity.animal.Duck;
+import ua.zeros.softwind.entity.animal.GrizzlyBear;
+import ua.zeros.softwind.entity.animal.PandaBear;
 import ua.zeros.softwind.entity.entityType.GlassItemFrame;
 import ua.zeros.softwind.entity.entityType.GlowGlassItemFrame;
+import ua.zeros.softwind.entity.projectile.ThrownDuckEgg;
 import ua.zeros.softwind.entity.renderer.GlassItemFrameRenderer;
+import ua.zeros.softwind.entity.renderer.animal.DuckRenderer;
+import ua.zeros.softwind.entity.renderer.animal.GrizzlyBearRenderer;
+import ua.zeros.softwind.entity.renderer.animal.PandaBearRenderer;
 
 public class ModEntityType {
     public static final DeferredRegister<EntityType<?>> ENTITY_TYPE = DeferredRegister.create(Registries.ENTITY_TYPE, SoftWind.MODID);
@@ -17,9 +27,32 @@ public class ModEntityType {
     public static final RegistryObject<EntityType<? extends GlassItemFrame>> GLASS_ITEM_FRAME = ENTITY_TYPE.register("glass_item_frame", () -> EntityType.Builder.<GlassItemFrame>of(GlassItemFrame::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(10).updateInterval(Integer.MAX_VALUE).build("glass_item_frame"));
     public static final RegistryObject<EntityType<? extends GlassItemFrame>> GLOW_GLASS_ITEM_FRAME = ENTITY_TYPE.register("glow_glass_item_frame", () -> EntityType.Builder.<GlowGlassItemFrame>of(GlowGlassItemFrame::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(10).updateInterval(Integer.MAX_VALUE).build("glow_glass_item_frame"));
 
+    public static final RegistryObject<EntityType<? extends GrizzlyBear>> GRIZZLY_BEAR = register("grizzly_bear", EntityType.Builder.of(GrizzlyBear::new, MobCategory.CREATURE).sized(1.4F, 1.4F).clientTrackingRange(10));
+    public static final RegistryObject<EntityType<? extends PandaBear>> PANDA_BEAR = register("panda_bear", EntityType.Builder.of(PandaBear::new, MobCategory.CREATURE).sized(1.4F, 1.4F).clientTrackingRange(10));
+    public static final RegistryObject<EntityType<? extends Duck>> DUCK = register("duck", EntityType.Builder.of(Duck::new, MobCategory.CREATURE).sized(0.4F, 0.7F).clientTrackingRange(10));
+
+    public static final RegistryObject<EntityType<? extends ThrownDuckEgg>> DUCK_EGG = register("duck_egg", EntityType.Builder.<ThrownDuckEgg>of(ThrownDuckEgg::new, MobCategory.MISC).sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10));
+
     // Реєстрація render для blockEntity
     public static void registerEntityRenderers() {
         EntityRenderers.register(GLASS_ITEM_FRAME.get(), GlassItemFrameRenderer::new);
         EntityRenderers.register(GLOW_GLASS_ITEM_FRAME.get(), GlassItemFrameRenderer::new);
+
+        EntityRenderers.register(GRIZZLY_BEAR.get(), GrizzlyBearRenderer::new);
+        EntityRenderers.register(PANDA_BEAR.get(), PandaBearRenderer::new);
+        EntityRenderers.register(DUCK.get(), DuckRenderer::new);
+
+        EntityRenderers.register(DUCK_EGG.get(), ThrownItemRenderer::new);
+    }
+
+    // Реєструє атрибути мобів (LivingEntity) за замовчуванням
+    public static void createDefaultAttribute(EntityAttributeCreationEvent event) {
+        event.put(ModEntityType.GRIZZLY_BEAR.get(), GrizzlyBear.createAttributes().build());
+        event.put(ModEntityType.PANDA_BEAR.get(), PandaBear.createAttributes().build());
+        event.put(ModEntityType.DUCK.get(), Duck.createAttributes().build());
+    }
+
+    private static <T extends Entity> RegistryObject<EntityType<? extends T>> register(String id, EntityType.Builder<T> builder) {
+        return ENTITY_TYPE.register(id, () -> builder.build(id));
     }
 }

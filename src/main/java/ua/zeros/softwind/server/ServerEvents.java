@@ -2,20 +2,46 @@ package ua.zeros.softwind.server;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.level.pathfinder.Node;
 import net.minecraft.world.level.pathfinder.Path;
 import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
+import net.minecraftforge.event.entity.EntityAttributeModificationEvent;
 import net.minecraftforge.event.server.ServerStartingEvent;
+import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
+import ua.zeros.softwind.entity.ModEntityType;
 import ua.zeros.softwind.server.network.ModNetwork;
 import ua.zeros.softwind.server.network.packet.LivingEntityPathUpdatePacket.EntityPatch;
 
 import java.util.ArrayList;
 import java.util.List;
 
+@SuppressWarnings("unused")
 public class ServerEvents {
+
+    public static void onCreateServer(IEventBus modEventBus, IEventBus forgeEventBus) {
+        modEventBus.addListener(ServerEvents::onEntityAttributeCreation);
+        modEventBus.addListener(ServerEvents::onEntityAttributeModification);
+        modEventBus.addListener(ModSpawnPlacements::onSpawnPlacementRegisterEvent);
+    }
+
+    ///  IModEventBus  /////////////////////////////////////////////////////////////////////////////////////////////////
+    public static void onEntityAttributeCreation(EntityAttributeCreationEvent event) { ModEntityType.createDefaultAttribute(event); }
+
+    public static void onEntityAttributeModification(EntityAttributeModificationEvent event) {
+        event.add(EntityType.WANDERING_TRADER, Attributes.MAX_HEALTH, 666.13F);
+        event.add(EntityType.WANDERING_TRADER, Attributes.ATTACK_DAMAGE, 2.0F);
+//        event.add(EntityType.WANDERING_TRADER, Attributes.MOVEMENT_SPEED, 20.0F);
+    }
+    /// ////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+
 
     @SubscribeEvent
     public static void onLoadLevel(ServerStartingEvent event) {

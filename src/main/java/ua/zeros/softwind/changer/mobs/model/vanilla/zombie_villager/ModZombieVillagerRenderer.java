@@ -5,8 +5,10 @@ import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.HumanoidMobRenderer;
 import net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer;
+import net.minecraft.client.renderer.entity.layers.ItemInHandLayer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.monster.ZombieVillager;
+import ua.zeros.softwind.entity.layers.ItemInZombieHandLayer;
 import ua.zeros.softwind.enums.VillagerSkinColorVariant;
 import ua.zeros.softwind.interfaces.VillagerVariant;
 import ua.zeros.softwind.changer.mobs.model.vanilla.villager.ModVillagerProfessionLayer;
@@ -21,6 +23,9 @@ public class ModZombieVillagerRenderer extends HumanoidMobRenderer<ZombieVillage
         super(context, new ModZombieVillagerModel<>(context.bakeLayer(ModelLayers.ZOMBIE_VILLAGER)), 0.5F);
         this.addLayer(new HumanoidArmorLayer<>(this, new ZombieVillagerModel<>(context.bakeLayer(ModelLayers.ZOMBIE_VILLAGER_INNER_ARMOR)), new ZombieVillagerModel<>(context.bakeLayer(ModelLayers.ZOMBIE_VILLAGER_OUTER_ARMOR)), context.getModelManager()));
         this.addLayer(new ModVillagerProfessionLayer<>(this, context.getResourceManager(), "zombie_villager"));
+        this.addLayer(new ItemInZombieHandLayer<>(this, context)); // рендер дверей як щита
+        // Видаляє стандартний рендер предметів у руках
+        this.layers.removeIf((renderLayer) -> renderLayer instanceof ItemInHandLayer<ZombieVillager, ModZombieVillagerModel<ZombieVillager>>);
     }
 
     public ResourceLocation getTextureLocation(ZombieVillager zombieVillager) {

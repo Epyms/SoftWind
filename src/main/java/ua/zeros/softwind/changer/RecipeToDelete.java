@@ -13,18 +13,28 @@ import java.util.List;
 public class RecipeToDelete {
 
     private static final List<ResourceLocation> RECIPE_TO_DELETE = new ArrayList<>();
+    private static final List<String> RECIPE_TO_DELETE_ST = new ArrayList<>();
 
     public static boolean contains(ResourceLocation resourceLocation) {
         return RECIPE_TO_DELETE.contains(resourceLocation);
     }
 
+    public static boolean contains(String id) {
+        return RECIPE_TO_DELETE_ST.contains(id);
+    }
+
     private static void addToDelete(String namespace, String path) {
         RECIPE_TO_DELETE.add(ResourceLocation.fromNamespaceAndPath(namespace, path));
+        RECIPE_TO_DELETE_ST.add(namespace + ":" + path);
     }
 
     private static void addAllDisabledItem() {
         for (Iterator<ItemLike> it = DisableItem.getIterator(); it.hasNext(); ) {
-            RECIPE_TO_DELETE.add(ForgeRegistries.ITEMS.getKey((Item) it.next()));
+            ResourceLocation resourceLocation = ForgeRegistries.ITEMS.getKey((Item) it.next());
+            if (resourceLocation != null) {
+                RECIPE_TO_DELETE.add(resourceLocation);
+                RECIPE_TO_DELETE_ST.add(resourceLocation.toString());
+            }
         }
     }
 

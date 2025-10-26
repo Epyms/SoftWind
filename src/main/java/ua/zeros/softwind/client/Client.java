@@ -16,6 +16,7 @@ public class Client {
         modEventBus.addListener(ClientEvents::onRegisterItemColors);
         modEventBus.addListener(ClientEvents::onRegisterRenderers);
         modEventBus.addListener(ClientEvents::onRegisterLayers);
+        modEventBus.addListener(ClientEvents::onParticleProviderRegister);
         //ModResourceManager.Initialize();
     }
 }

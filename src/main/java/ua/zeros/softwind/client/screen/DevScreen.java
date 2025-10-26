@@ -124,9 +124,12 @@ public class DevScreen extends Screen {
         list.addWidgetEntry(slider(Component.literal("DOUBLE_3 "), Config.DOUBLE_3, 0.01, (slider) -> Config.DOUBLE_3.set(slider.getValue())));
         list.addWidgetEntry(slider(Component.literal("DOUBLE_4 "), Config.DOUBLE_4, 0.01, (slider) -> Config.DOUBLE_4.set(slider.getValue())));
 
+        list.addWidgetEntry(slider(Component.literal("MINI_DOUBLE "), Config.MINI_DOUBLE, 0.001, (slider) -> Config.MINI_DOUBLE.set(slider.getValue())));
+
         list.addWidgetEntry(slider(Component.literal("FLOAT_1 "), Config.FLOAT_1, 0.01, (slider) -> Config.FLOAT_1.set(slider.getValue())));
         list.addWidgetEntry(slider(Component.literal("FLOAT_2 "), Config.FLOAT_2, 0.01, (slider) -> Config.FLOAT_2.set(slider.getValue())));
         list.addWidgetEntry(slider(Component.literal("FLOAT_3 "), Config.FLOAT_3, 0.01, (slider) -> Config.FLOAT_3.set(slider.getValue())));
+        list.addWidgetEntry(slider(Component.literal("FLOAT_4 "), Config.FLOAT_4, 0.01, (slider) -> Config.FLOAT_4.set(slider.getValue())));
 
         ListWidget.WidgetEntry sky = new ListWidget.WidgetEntry((sliderWidth - 15) / 3 + 7);
         sky.addWidget(sliderColor(Component.literal("R: ").withStyle(Style.EMPTY.withColor(TextColor.fromRgb(0xFF0000))), Config.COLOR_1.getR(), 0.01, (slider) -> Config.COLOR_1.setR(slider.getValue())));

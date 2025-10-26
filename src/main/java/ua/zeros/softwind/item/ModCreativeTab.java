@@ -39,8 +39,12 @@ public class ModCreativeTab {
         output.accept(ModItems.DIORITE_ORE.get());
         output.accept(ModItems.GRANITE_ORE.get());
 
-        output.accept(ModItems.BEER_HIDE.get());
+        output.accept(ModItems.STONE_BRICK_LAMP.get());
+
+        output.accept(ModItems.BEAR_HIDE.get());
         output.accept(ModItems.CLOTH.get());
+        output.accept(ModItems.DUCK_EGG.get());
+        output.accept(ModItems.SLIME_BUCKET.get());
         output.accept(ModItems.CARVED_MELON.get());
         output.accept(ModItems.TRUE_MELON.get());
         output.accept(ModItems.CARVED_TRUE_MELON.get());
@@ -64,9 +68,7 @@ public class ModCreativeTab {
         output.accept(ModItems.CHOCOLATE_SANDWICH.get());
 
         output.accept(ModItems.WOOLF_ARMOR_LEATHER.get());
-        output.accept(ModItems.WOOLF_ARMOR_IRON.get());
-        output.accept(ModItems.WOOLF_ARMOR_GOLDEN.get());
-        output.accept(ModItems.WOOLF_ARMOR_DIAMONDS.get());
+        output.accept(ModItems.WOOLF_ARMOR_TURTLE.get());
         output.accept(ModItems.WOOLF_ARMOR_RUBY.get());
 
         output.accept(ModItems.WINDOW.get());
@@ -137,6 +139,11 @@ public class ModCreativeTab {
         output.accept(ModItems.FARLANDS_SIGN.get());
         output.accept(ModItems.FARLANDS_HANGING_SIGN.get());
 
+        output.accept(ModItems.LAPIS_BRICKS.get());
+        output.accept(ModItems.LAPIS_BRICKS_STAIRS.get());
+        output.accept(ModItems.LAPIS_BRICKS_SLAB.get());
+        output.accept(ModItems.LAPIS_BRICKS_WALL.get());
+
         output.accept(ModItems.BLACK_STOOL.get());
         output.accept(ModItems.BLUE_STOOL.get());
         output.accept(ModItems.BROWN_STOOL.get());
@@ -153,6 +160,12 @@ public class ModCreativeTab {
         output.accept(ModItems.RED_STOOL.get());
         output.accept(ModItems.WHITE_STOOL.get());
         output.accept(ModItems.YELLOW_STOOL.get());
+
+        // Яйця спавну
+        output.accept(ModItems.GRIZZLY_BEAR_SPAWN_EGG.get());
+        output.accept(ModItems.PANDA_BEAR_SPAWN_EGG.get());
+        output.accept(ModItems.DUCK_SPAWN_EGG.get());
+        output.accept(ModItems.GIANT_SPAWN_EGG.get());
 
         output.accept(getMagickStick());
         output.accept(Items.DEBUG_STICK);

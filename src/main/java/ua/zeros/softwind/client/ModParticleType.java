@@ -1,0 +1,13 @@
+package ua.zeros.softwind.client;
+
+import net.minecraft.core.particles.ParticleType;
+import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+import ua.zeros.softwind.SoftWind;
+
+public class ModParticleType {
+    public static final DeferredRegister<ParticleType<?>> PARTICLES = DeferredRegister.create(ForgeRegistries.PARTICLE_TYPES, SoftWind.MODID);
+    public static final RegistryObject<SimpleParticleType> SLIME_JUMP = PARTICLES.register("slime_jump", () -> new SimpleParticleType(true));
+}

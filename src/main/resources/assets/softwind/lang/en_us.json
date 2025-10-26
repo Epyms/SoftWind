@@ -2,6 +2,10 @@
    "tab.softwind.main": "SoftWind",
    "item.nbt_tags.nbttooltips": "NBT: ",
 
+   "entity.softwind.grizzly_bear": "Grizzly Brear",
+   "entity.softwind.panda_bear": "Panda",
+   "entity.softwind.duck": "Duck",
+
    "item.softwind.cloth": "Cloth",
    "item.softwind.magic_stick": "Wither stick",
 
@@ -15,7 +19,7 @@
    "block.softwind.true_melon_stem": "True Melon Stem",
    "block.softwind.sweet_berry_bush": "Sweet Berry Bush",
 
-   "item.softwind.beer_hide": "Beer Skin",
+   "item.softwind.bear_hide": "Beer Skin",
    "item.softwind.true_melon_seeds": "True Melon Seeds",
 
    "item.softwind.bowl_of_glass": "Bowl of Glass",
@@ -28,10 +32,16 @@
    "item.softwind.honey_sandwich": "Honey Sandwich",
    "item.softwind.chocolate_sandwich": "Chocolate Sandwich",
 
+   "item.softwind.grizzly_bear_spawn_egg": "Grizzly Bear Spawn Egg",
+   "item.softwind.panda_bear_spawn_egg": "Panda Spawn Egg",
+   "item.softwind.duck_spawn_egg": "Duck Spawn Egg",
+   "item.softwind.giant_spawn_egg": "Giant Spawn Egg",
+
+   "item.softwind.slime_bucket": "Bucket of Slime",
+   "item.softwind.duck_egg": "Duck Egg",
+
    "item.softwind.wolf_armor_leather": "Leather Wolf Armor",
-   "item.softwind.wolf_armor_iron": "Iron Wolf Armor",
-   "item.softwind.wolf_armor_golden": "Gold Wolf Armor",
-   "item.softwind.wolf_armor_diamonds": "Diamond Wolf Armor",
+   "item.softwind.wolf_armor_turtle": "Turtle Wolf Armor",
    "item.softwind.wolf_armor_ruby": "Ruby Wolf Armor",
 
    "item.softwind.glass_item_frame": "Glass Item Frame",
@@ -111,6 +121,11 @@
    "block.softwind.farlands_sign": "Farlands Sign",
    "block.softwind.farlands_hanging_sign": "Farlands Hanging Sign",
 
+   "block.softwind.lapis_bricks": "Lapis Bricks",
+   "block.softwind.lapis_bricks_stairs": "Lapis Bricks Stairs",
+   "block.softwind.lapis_bricks_slab": "Lapis Bricks Slab",
+   "block.softwind.lapis_bricks_wall": "Lapis Bricks Wall",
+
    "block.softwind.black_stool": "Black Stool",
    "block.softwind.blue_stool": "Blue Stool",
    "block.softwind.brown_stool": "Brown Stool",
@@ -133,11 +148,18 @@
    "block.softwind.cage_box": "Box (%s)",
    "block.softwind.cage_box_empty": "Empty",
    "block.softwind.feather_block": "Feather Block",
+   "block.softwind.stone_brick_lamp": "Stone Brick Lamp",
 
    "item.softwind.fishing_rod.no_bite": "Fish don't bite without bait... Rotten flesh is the perfect choice.",
    "block.softwind.rough_bed_interact": "This bed is too rough to fall asleep...",
 
+   "tag.item.softwind.eggs": "Eggs",
+
    "subtitles.block.ender_lens.use": "Use EnderLens",
    "subtitles.block.cage_box.unpack": "Unpack Box",
-   "subtitles.block.cage_box.pack": "Pack Box"
+   "subtitles.block.cage_box.pack": "Pack Box",
+   "subtitles.entity.duck.ambient": "Duck quack",
+   "subtitles.entity.duck.death": "Duck dies",
+   "subtitles.entity.duck.egg": "Duck plops",
+   "subtitles.entity.duck.hurt": "Duck hurts"
 }

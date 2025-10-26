@@ -106,8 +106,8 @@ public abstract class MixinPlayer extends LivingEntity implements ISitting {
 
             Optional<Vec3> standUpPosition = StoolBlock.findStandUpPosition(this.getType(), this.level(), this.entityData.get(SITTING_POS_ID).get(), this.getDirection());
             if (standUpPosition.isPresent()) {
-                standUpPosition.ifPresent(this::setPos);
-                Vec3 pos = standUpPosition.get();
+                Vec3 pos = standUpPosition.get().add(0, 0.1F, 0);
+                this.setPos(pos);
                 this.teleportTo(pos.x, pos.y, pos.z);
             }
 

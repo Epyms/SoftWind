@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "softwind:block/lapis_bricks",
+    "side": "softwind:block/lapis_bricks",
+    "top": "softwind:block/lapis_bricks"
+  }
+}

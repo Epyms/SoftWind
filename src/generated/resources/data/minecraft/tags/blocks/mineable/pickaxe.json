@@ -4,6 +4,11 @@
     "softwind:diorite_ore",
     "softwind:granite_ore",
     "softwind:ender_lens",
-    "softwind:golden_bars"
+    "softwind:golden_bars",
+    "softwind:lapis_bricks",
+    "softwind:lapis_bricks_stairs",
+    "softwind:lapis_bricks_slab",
+    "softwind:lapis_bricks_wall",
+    "softwind:stone_brick_lamp"
   ]
 }

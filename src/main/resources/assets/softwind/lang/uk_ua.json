@@ -2,6 +2,10 @@
    "tab.softwind.main": "SoftWind",
    "item.nbt_tags.nbttooltips": "NBT: ",
 
+   "entity.softwind.grizzly_bear": "Ведмідь",
+   "entity.softwind.panda_bear": "Панда",
+   "entity.softwind.duck": "Качка",
+
    "item.softwind.cloth": "Тканина",
    "item.softwind.magic_stick": "Палиця Візера",
 
@@ -15,7 +19,7 @@
    "block.softwind.true_melon_stem": "Стебло Дині",
    "block.softwind.sweet_berry_bush": "Кущ Солодких Ягід",
 
-   "item.softwind.beer_hide": "Шкура Ведмедя",
+   "item.softwind.bear_hide": "Шкура Ведмедя",
    "item.softwind.true_melon_seeds": "Насіння Дині",
 
    "item.softwind.bowl_of_glass": "Миска Битого Скла",
@@ -28,10 +32,16 @@
    "item.softwind.honey_sandwich": "Сендвіч з Медом",
    "item.softwind.chocolate_sandwich": "Сендвіч з Шоколадом",
 
+   "item.softwind.grizzly_bear_spawn_egg": "Яйце Виклику Ведмедя",
+   "item.softwind.panda_bear_spawn_egg": "Яйце Виклику Панди",
+   "item.softwind.duck_spawn_egg": "Яйце Виклику Качки",
+   "item.softwind.giant_spawn_egg": "Яйце Виклику Гіганта",
+
+   "item.softwind.slime_bucket": "Відро з Слимаком",
+   "item.softwind.duck_egg": "Яйце Качки",
+
    "item.softwind.wolf_armor_leather": "Шкіряні Вовчі Обладунки",
-   "item.softwind.wolf_armor_iron": "Залізні Вовчі Обладунки",
-   "item.softwind.wolf_armor_golden": "Золоті Вовчі Обладунки",
-   "item.softwind.wolf_armor_diamonds": "Алмазні Вовчі Обладунки",
+   "item.softwind.wolf_armor_turtle": "Вовчі Обладунки з Панцера Черепахи",
    "item.softwind.wolf_armor_ruby": "Рубінові Вовчі Обладунки",
 
    "item.softwind.glass_item_frame": "Скляна Рамка для Предметів",
@@ -111,6 +121,11 @@
    "block.softwind.farlands_sign": "Далеко-Земельна Табличка",
    "block.softwind.farlands_hanging_sign": "Далеко-Земельна Вивіска",
 
+   "block.softwind.lapis_bricks": "Лазуритова Цегла",
+   "block.softwind.lapis_bricks_stairs": "Сходи з Лазуритової Цегли",
+   "block.softwind.lapis_bricks_slab": "Плита з Лазуритової Цегли",
+   "block.softwind.lapis_bricks_wall": "Стіна з Лазуритової Цегли",
+
    "block.softwind.black_stool": "Чорний Пуфік",
    "block.softwind.blue_stool": "Синій Пуфік",
    "block.softwind.brown_stool": "Коричневий Пуфік",
@@ -133,11 +148,18 @@
    "block.softwind.cage_box": "Коробка (%s)",
    "block.softwind.cage_box_empty": "Пусто",
    "block.softwind.feather_block": "Блок Пір'я",
+   "block.softwind.stone_brick_lamp": "Лампа з Кам'яної Цегли",
 
    "item.softwind.fishing_rod.no_bite": "Риба не клює без наживки... Гнила плоть ідеально підійде.",
    "block.softwind.rough_bed_interact": "Це ліжко занадто грубе, щоб заснути...",
 
+   "tag.item.softwind.eggs": "Яйця",
+
    "subtitles.block.ender_lens.use": "Відкрито Лінзу Енду",
    "subtitles.block.cage_box.unpack": "Розпаковано Коробку",
-   "subtitles.block.cage_box.pack": "Запаковано Коробку"
+   "subtitles.block.cage_box.pack": "Запаковано Коробку",
+   "subtitles.entity.duck.ambient": "Качка крякає",
+   "subtitles.entity.duck.death": "Качка гине",
+   "subtitles.entity.duck.egg": "Качка зносить яйце",
+   "subtitles.entity.duck.hurt": "Качку поранено"
 }

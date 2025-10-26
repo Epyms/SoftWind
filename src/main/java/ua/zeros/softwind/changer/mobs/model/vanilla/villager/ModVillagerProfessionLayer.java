@@ -31,24 +31,24 @@ import java.util.Optional;
 
 // Клас потрібний тільки для того, щоб вимикати рендер капелюха якщо одягнений шолом
 @SuppressWarnings({"NullableProblems", "deprecation", "unused", "DuplicateBranchesInSwitch"})
-public class ModVillagerProfessionLayer <T extends LivingEntity & VillagerDataHolder, M extends EntityModel<T> & VillagerHeadModel> extends RenderLayer<T, M> {
-    private static final Int2ObjectMap<ResourceLocation> LEVEL_LOCATIONS = Util.make(new Int2ObjectOpenHashMap<>(), (p_117657_) -> {
-        p_117657_.put(1, ResourceLocation.withDefaultNamespace("stone"));
-        p_117657_.put(2, ResourceLocation.withDefaultNamespace("iron"));
-        p_117657_.put(3, ResourceLocation.withDefaultNamespace("gold"));
-        p_117657_.put(4, ResourceLocation.withDefaultNamespace("emerald"));
-        p_117657_.put(5, ResourceLocation.withDefaultNamespace("diamond"));
+public class ModVillagerProfessionLayer<T extends LivingEntity & VillagerDataHolder, M extends EntityModel<T> & VillagerHeadModel> extends RenderLayer<T, M> {
+    private static final Int2ObjectMap<ResourceLocation> LEVEL_LOCATIONS = Util.make(new Int2ObjectOpenHashMap<>(), (hashMap) -> {
+        hashMap.put(1, ResourceLocation.withDefaultNamespace("stone"));
+        hashMap.put(2, ResourceLocation.withDefaultNamespace("iron"));
+        hashMap.put(3, ResourceLocation.withDefaultNamespace("gold"));
+        hashMap.put(4, ResourceLocation.withDefaultNamespace("emerald"));
+        hashMap.put(5, ResourceLocation.withDefaultNamespace("diamond"));
     });
     private final ResourceManager resourceManager;
     private final String path;
 
-    public ModVillagerProfessionLayer(RenderLayerParent<T, M> p_174550_, ResourceManager p_174551_, String p_174552_) {
-        super(p_174550_);
-        this.resourceManager = p_174551_;
+    public ModVillagerProfessionLayer(RenderLayerParent<T, M> renderLayerParent, ResourceManager resourceManager, String p_174552_) {
+        super(renderLayerParent);
+        this.resourceManager = resourceManager;
         this.path = p_174552_;
     }
 
-    public void render(PoseStack p_117646_, MultiBufferSource p_117647_, int p_117648_, T entity, float p_117650_, float p_117651_, float p_117652_, float p_117653_, float p_117654_, float p_117655_) {
+    public void render(PoseStack poseStack, MultiBufferSource multiBufferSource, int p_117648_, T entity, float p_117650_, float p_117651_, float p_117652_, float p_117653_, float p_117654_, float p_117655_) {
         if (!entity.isInvisible()) {
             M m = this.getParentModel();
             m.hatVisible(entity.getItemBySlot(EquipmentSlot.HEAD).equals(ItemStack.EMPTY));
@@ -58,14 +58,14 @@ public class ModVillagerProfessionLayer <T extends LivingEntity & VillagerDataHo
             VillagerProfession villagerprofession = villagerdata.getProfession();
 
             ResourceLocation resourcelocation = this.getResourceLocation("type", BuiltInRegistries.VILLAGER_TYPE.getKey(villagertype));
-            renderColoredCutoutModel(m, resourcelocation, p_117646_, p_117647_, p_117648_, entity, 1.0F, 1.0F, 1.0F);
+            renderColoredCutoutModel(m, resourcelocation, poseStack, multiBufferSource, p_117648_, entity, 1.0F, 1.0F, 1.0F);
             if (villagerprofession != VillagerProfession.NONE && !entity.isBaby()) {
 //                ResourceLocation resourcelocation1 = this.getResourceLocation("profession", BuiltInRegistries.VILLAGER_PROFESSION.getKey(villagerprofession));
                 ResourceLocation resourcelocation1 = this.getResourceLocation(entity, BuiltInRegistries.VILLAGER_PROFESSION.getKey(villagerprofession));
-                renderColoredCutoutModel(m, resourcelocation1, p_117646_, p_117647_, p_117648_, entity, 1.0F, 1.0F, 1.0F);
+                renderColoredCutoutModel(m, resourcelocation1, poseStack, multiBufferSource, p_117648_, entity, 1.0F, 1.0F, 1.0F);
                 if (villagerprofession != VillagerProfession.NITWIT) {
                     ResourceLocation resourcelocation2 = this.getResourceLocation("profession_level", LEVEL_LOCATIONS.get(Mth.clamp(villagerdata.getLevel(), 1, LEVEL_LOCATIONS.size())));
-                    renderColoredCutoutModel(m, resourcelocation2, p_117646_, p_117647_, p_117648_, entity, 1.0F, 1.0F, 1.0F);
+                    renderColoredCutoutModel(m, resourcelocation2, poseStack, multiBufferSource, p_117648_, entity, 1.0F, 1.0F, 1.0F);
                 }
             }
 

@@ -23,6 +23,8 @@ import net.minecraft.world.phys.AABB;
 import org.jetbrains.annotations.NotNull;
 import ua.zeros.softwind.block.CageBoxBlock;
 import ua.zeros.softwind.client.ModSoundEvents;
+import ua.zeros.softwind.interfaces.IMob;
+import ua.zeros.softwind.utils.CompoundTagUtil;
 
 import javax.annotation.Nullable;
 import javax.annotation.ParametersAreNonnullByDefault;
@@ -56,6 +58,13 @@ public class CageBoxItem extends BlockItem {
                 entityData.putString("name", translatableContents.getKey());
             } else {
                 entityData.putString("name", name.getString());
+            }
+
+            if (livingEntity instanceof IMob iMob) {
+                CompoundTag ambientSound = CompoundTagUtil.createNbtFromSoundEvent(iMob.softwind$getAmbientSound());
+                ambientSound.putFloat("volume", iMob.softwind$getSoundVolume());
+                ambientSound.putFloat("pitch", iMob.softwind$getVoicePitch());
+                entityData.put("ambientSound", ambientSound);
             }
 
             if (livingEntity instanceof Bee bee && !player.isCreative()) {

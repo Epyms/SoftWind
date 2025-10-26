@@ -1,4 +1,58 @@
 {
+
+   "entity.duck.ambient": {
+      "sounds": [
+         {
+            "name": "softwind:duck_ambient",
+            "pitch": 1.0
+         }
+      ],
+      "subtitle": "subtitles.entity.duck.ambient"
+   },
+   "entity.duck.death": {
+      "sounds": [
+         {
+            "name": "softwind:duck_ambient",
+            "pitch": 0.9
+         }
+      ],
+      "subtitle": "subtitles.entity.duck.death"
+   },
+   "entity.duck.egg": {
+      "sounds": [
+         "mob/chicken/plop"
+      ],
+      "subtitle": "subtitles.entity.duck.egg"
+   },
+   "entity.duck.hurt": {
+      "sounds": [
+         {
+            "name": "softwind:duck_ambient",
+            "pitch": 0.9
+         }
+      ],
+      "subtitle": "subtitles.entity.duck.hurt"
+   },
+   "entity.duck.step": {
+      "sounds": [
+         "mob/chicken/step1",
+         "mob/chicken/step2"
+      ],
+      "subtitle": "subtitles.block.generic.footsteps"
+   },
+
+
+   "item.iron_door_shield.block": {
+      "sounds": [
+         {
+            "name": "softwind:iron_shield_block",
+            "pitch": 1.0
+         }
+      ],
+      "subtitle": "subtitles.block.ender_lens.use"
+   },
+
+
    "block.ender_lens.use": {
       "sounds": [
          "mob/endermen/portal2"

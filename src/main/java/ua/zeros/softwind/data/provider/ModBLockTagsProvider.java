@@ -3,6 +3,7 @@ package ua.zeros.softwind.data.provider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraftforge.common.data.BlockTagsProvider;
 import net.minecraftforge.common.data.ExistingFileHelper;
 import org.jetbrains.annotations.NotNull;
@@ -20,6 +21,34 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.@NotNull Provider provider) {
+        tag(BlockTags.NEEDS_DIAMOND_TOOL)
+                .add(Blocks.DEEPSLATE)
+                .add(Blocks.DEEPSLATE_COAL_ORE)
+                .add(Blocks.DEEPSLATE_IRON_ORE)
+                .add(Blocks.DEEPSLATE_GOLD_ORE)
+                .add(Blocks.DEEPSLATE_REDSTONE_ORE)
+                .add(Blocks.DEEPSLATE_EMERALD_ORE)
+                .add(Blocks.DEEPSLATE_LAPIS_ORE)
+                .add(Blocks.DEEPSLATE_DIAMOND_ORE).replace();
+
+        tag(BlockTags.NEEDS_IRON_TOOL)
+                .add(Blocks.DIAMOND_BLOCK)
+                .add(Blocks.DIAMOND_ORE)
+                .add(Blocks.EMERALD_BLOCK)
+                .add(Blocks.EMERALD_BLOCK)
+                .add(Blocks.GOLD_BLOCK)
+                .add(Blocks.RAW_GOLD_BLOCK)
+                .add(Blocks.GOLD_ORE)
+                .add(Blocks.REDSTONE_ORE).replace();
+
+        tag(BlockTags.NEEDS_STONE_TOOL)
+                .add(Blocks.IRON_BLOCK)
+                .add(Blocks.RAW_IRON_BLOCK)
+                .add(Blocks.IRON_ORE)
+                .add(Blocks.LAPIS_BLOCK)
+                .add(Blocks.LAPIS_ORE)
+                .add(Blocks.LIGHTNING_ROD).replace();
+
         tag(BlockTags.MINEABLE_WITH_HOE)
                 .add(ModBlocks.JACARANDA_LEAVES.get())
                 .add(ModBlocks.PALM_LEAVES.get())
@@ -31,7 +60,12 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.DIORITE_ORE.get())
                 .add(ModBlocks.GRANITE_ORE.get())
                 .add(ModBlocks.ENDER_LENS.get())
-                .add(ModBlocks.GOLDEN_BARS.get());
+                .add(ModBlocks.GOLDEN_BARS.get())
+                .add(ModBlocks.LAPIS_BRICKS.get())
+                .add(ModBlocks.LAPIS_BRICKS_STAIRS.get())
+                .add(ModBlocks.LAPIS_BRICKS_SLAB.get())
+                .add(ModBlocks.LAPIS_BRICKS_WALL.get())
+                .add(ModBlocks.STONE_BRICK_LAMP.get());
 
         tag(BlockTags.MINEABLE_WITH_AXE)
                 .add(ModBlocks.WILLOW_VINE.get())
@@ -262,7 +296,8 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.JACARANDA_SLAB.get())
                 .add(ModBlocks.WILLOW_SLAB.get())
                 .add(ModBlocks.MAPLE_SLAB.get())
-                .add(ModBlocks.FARLANDS_SLAB.get());
+                .add(ModBlocks.FARLANDS_SLAB.get())
+                .add(ModBlocks.LAPIS_BRICKS_SLAB.get());
 
         tag(BlockTags.WOODEN_SLABS)
                 .add(ModBlocks.JACARANDA_SLAB.get())
@@ -275,7 +310,8 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.JACARANDA_STAIRS.get())
                 .add(ModBlocks.WILLOW_STAIRS.get())
                 .add(ModBlocks.MAPLE_STAIRS.get())
-                .add(ModBlocks.FARLANDS_STAIRS.get());
+                .add(ModBlocks.FARLANDS_STAIRS.get())
+                .add(ModBlocks.LAPIS_BRICKS_STAIRS.get());
 
         /// GATES
         tag(BlockTags.FENCE_GATES)
@@ -335,6 +371,10 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.WILLOW_BUTTON.get())
                 .add(ModBlocks.MAPLE_BUTTON.get())
                 .add(ModBlocks.FARLANDS_BUTTON.get());
+
+        ///  WALLS
+        tag(BlockTags.WALLS)
+                .add(ModBlocks.LAPIS_BRICKS_WALL.get());
 
         /// SIGNS
         tag(BlockTags.SIGNS)

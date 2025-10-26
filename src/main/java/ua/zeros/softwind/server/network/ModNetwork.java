@@ -2,6 +2,7 @@ package ua.zeros.softwind.server.network;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.ai.goal.GoalSelector;
 import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.PacketDistributor;
@@ -9,6 +10,7 @@ import net.minecraftforge.network.simple.SimpleChannel;
 import ua.zeros.softwind.SoftWind;
 import ua.zeros.softwind.server.network.packet.*;
 import ua.zeros.softwind.server.network.packet.devmenu.*;
+import ua.zeros.softwind.utils.ModGoalUtil;
 
 import java.util.List;
 
@@ -39,6 +41,7 @@ public class ModNetwork {
 
         // Develop
         INSTANCE.registerMessage(id++, SpawnVillagerPacket.class, SpawnVillagerPacket::encode, SpawnVillagerPacket::decode, SpawnVillagerPacket::handle);
+        INSTANCE.registerMessage(id++, MobActiveGoalsDebugPacket.class, MobActiveGoalsDebugPacket::encode, MobActiveGoalsDebugPacket::decode, MobActiveGoalsDebugPacket::handle);
     }
 
     ///  Пакети для розробки  //////////////////////////////////////////////////////////////////////////////////////////
@@ -77,5 +80,10 @@ public class ModNetwork {
     // Dev
     public static void sendSpawnVillagerPacket(VillagerProfession profession) {
         INSTANCE.send(PacketDistributor.SERVER.noArg(), new SpawnVillagerPacket(profession));
+    }
+
+    public static void sendMobActiveGoalsDebugPacket(ServerPlayer serverPlayer, GoalSelector goalSelector) {
+        if (serverPlayer == null || goalSelector == null) return;
+        INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer), new MobActiveGoalsDebugPacket(ModGoalUtil.getActiveGoals(goalSelector)));
     }
 }

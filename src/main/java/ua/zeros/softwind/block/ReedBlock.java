@@ -48,7 +48,7 @@ public class ReedBlock extends DoublePlantBlock implements SimpleWaterloggedBloc
     }
 
     protected boolean mayPlaceOn(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos) {
-        return blockState.is(BlockTags.DIRT);
+        return blockState.is(BlockTags.DIRT) || blockState.is(BlockTags.SAND);
     }
 
     public boolean canSurvive(BlockState blockState, LevelReader levelReader, BlockPos blockPos) {

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": {
+      "item": "minecraft:stone_bricks"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "T": {
+      "item": "minecraft:torch"
+    }
+  },
+  "pattern": [
+    "###",
+    "GTG",
+    "###"
+  ],
+  "result": {
+    "count": 3,
+    "item": "softwind:stone_brick_lamp"
+  },
+  "show_notification": true
+}

@@ -5,6 +5,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import ua.zeros.softwind.SoftWind;
 
+@SuppressWarnings("SameParameterValue")
 public class ModModelLayers {
     public static ModelLayerLocation createSignModelName(WoodType woodType) {
         ResourceLocation location = ResourceLocation.fromNamespaceAndPath(SoftWind.MODID, woodType.name());
@@ -14,5 +15,16 @@ public class ModModelLayers {
     public static ModelLayerLocation createHangingSignModelName(WoodType woodType) {
         ResourceLocation location = ResourceLocation.fromNamespaceAndPath(SoftWind.MODID, woodType.name());
         return new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(location.getNamespace(), "hanging_sign/" + location.getPath()), "main");
+    }
+
+    public static final ModelLayerLocation WOLF_ARMOR = register("woolf_armor");
+//    public static final ModelLayerLocation VILLAGER_PROFESSION = register("profession");
+
+    private static ModelLayerLocation register(String id) {
+        return register(id, "main");
+    }
+
+    private static ModelLayerLocation register(String id, String p_171297_) {
+        return new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(SoftWind.MODID, id), p_171297_);
     }
 }

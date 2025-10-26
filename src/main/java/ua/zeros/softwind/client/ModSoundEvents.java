@@ -10,8 +10,20 @@ import ua.zeros.softwind.SoftWind;
 public class ModSoundEvents {
     public static final DeferredRegister<SoundEvent> SOUND_EVENTS = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, SoftWind.MODID);
 
-    public static final RegistryObject<SoundEvent> USE_ENDER_LENS = SOUND_EVENTS.register("block.ender_lens.use", () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(SoftWind.MODID, "block.ender_lens.use")));
+    public static final RegistryObject<SoundEvent> DUCK_AMBIENT = register("entity.duck.ambient");
+    public static final RegistryObject<SoundEvent> DUCK_DEATH = register("entity.duck.death");
+    public static final RegistryObject<SoundEvent> DUCK_HURT = register("entity.duck.hurt");
+    public static final RegistryObject<SoundEvent> DUCK_STEP = register("entity.duck.step");
 
-    public static final RegistryObject<SoundEvent> CAGE_BOX_PACK = SOUND_EVENTS.register("block.cage_box.pack", () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(SoftWind.MODID, "block.cage_box.pack")));
-    public static final RegistryObject<SoundEvent> CAGE_BOX_UNPACK = SOUND_EVENTS.register("block.cage_box.unpack", () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(SoftWind.MODID, "block.cage_box.unpack")));
+    public static final RegistryObject<SoundEvent> USE_ENDER_LENS = register("block.ender_lens.use");
+
+    public static final RegistryObject<SoundEvent> IRON_DOOR_SHIELD_BLOCK = register("item.iron_door_shield.block");
+
+    public static final RegistryObject<SoundEvent> CAGE_BOX_PACK = register("block.cage_box.pack");
+    public static final RegistryObject<SoundEvent> CAGE_BOX_UNPACK = register("block.cage_box.unpack");
+
+
+    private static RegistryObject<SoundEvent> register(String id) {
+        return SOUND_EVENTS.register(id, () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(SoftWind.MODID, id)));
+    }
 }

@@ -4,7 +4,7 @@
   "cookingtime": 200,
   "experience": 1.0,
   "ingredient": {
-    "item": "minecraft:egg"
+    "tag": "softwind:eggs"
   },
   "result": "softwind:cooked_egg"
 }

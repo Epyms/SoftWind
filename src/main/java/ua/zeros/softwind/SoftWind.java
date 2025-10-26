@@ -11,13 +11,13 @@ import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import ua.zeros.softwind.block.ModBlocks;
 import ua.zeros.softwind.client.Client;
+import ua.zeros.softwind.client.ModParticleType;
 import ua.zeros.softwind.client.ModSoundEvents;
 import ua.zeros.softwind.entity.ModBlockEntityType;
 import ua.zeros.softwind.data.DataGen;
 import ua.zeros.softwind.entity.ModEntityType;
 import ua.zeros.softwind.item.ModCreativeTab;
 import ua.zeros.softwind.item.ModItems;
-import ua.zeros.softwind.server.ModDataSerializers;
 import ua.zeros.softwind.server.ModGameRules;
 import ua.zeros.softwind.server.ServerEvents;
 import ua.zeros.softwind.server.network.ModNetwork;
@@ -35,11 +35,14 @@ public class SoftWind {
         IEventBus forgeEventBus = MinecraftForge.EVENT_BUS;
 
         modEventBus.addListener(this::commonSetup);
+//        modEventBus.addListener(this::onEntityAttributeCreation);
         MinecraftForge.EVENT_BUS.register(ServerEvents.class);
 
-        ModDataSerializers.register();
+
         ModGameRules.register();
         ModNetwork.register();
+
+//        ModEntityDataSerializers.ENTITY_DATA_SERIALIZERS.register(modEventBus);
 
         ModItems.ITEMS.register(modEventBus);
         ModBlocks.BLOCKS.register(modEventBus);
@@ -47,17 +50,24 @@ public class SoftWind {
         ModCreativeTab.CREATIVE_MODE_TABS.register(modEventBus);
         ModEntityType.ENTITY_TYPE.register(modEventBus);
         ModBlockEntityType.BLOCK_ENTITY_TYPE.register(modEventBus);
+        ModParticleType.PARTICLES.register(modEventBus);
+
 
         MinecraftForge.EVENT_BUS.register(DataGen.class);
 
         context.registerConfig(ModConfig.Type.COMMON, Config.SPEC, String.format(Locale.ROOT, "%s.toml", MODID));
         DistExecutor.unsafeRunWhenOn( Dist.CLIENT, () -> () -> Client.onCreateClient(modEventBus, forgeEventBus));
+        ServerEvents.onCreateServer(modEventBus, forgeEventBus);
     }
+
+//    static {
+//        EntityDataSerializer<Byte> BYTE = EntityDataSerializers.BYTE;
+//        ModEntityDataSerializers.register();// TODO виправити розсинхрон серіалізаторів
+//    }
 
     private void commonSetup(final FMLCommonSetupEvent event) {
         ModBlocks.registerFlammable();
-        ModBlocks.registerCompostables();
+        ModItems.registerCompostables();
         ModBlocks.registerAxeStrippables();
     }
-
 }

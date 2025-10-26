@@ -14,6 +14,12 @@ import java.util.Set;
 @Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD)
 public class DisableItem {
 
+    private static final String TAG_DIRECTORY = "tags/items";
+
+    public static boolean isItemTagDirectory(String directory) {
+        return TAG_DIRECTORY.equals(directory);
+    }
+
     private static final Set<ItemLike> DISABLED_ITEM = Set.of(
             Items.SNIFFER_EGG,
             Items.SHIELD,
@@ -24,6 +30,18 @@ public class DisableItem {
             Items.LINGERING_POTION,
             Items.BIG_DRIPLEAF,
             Items.WARPED_FUNGUS_ON_A_STICK,
+
+            Items.DISC_FRAGMENT_5,
+
+            // Деревина з корою зі всіх сторін
+            Items.OAK_WOOD,
+            Items.SPRUCE_WOOD,
+            Items.BIRCH_WOOD,
+            Items.JUNGLE_WOOD,
+            Items.ACACIA_WOOD,
+            Items.CHERRY_WOOD,
+            Items.CRIMSON_HYPHAE,
+            Items.WARPED_HYPHAE,
 
             // Таблички й деревина
             Items.MANGROVE_FENCE,
@@ -146,6 +164,7 @@ public class DisableItem {
             Items.STRIDER_SPAWN_EGG,
             Items.RAVAGER_SPAWN_EGG,
             Items.ALLAY_SPAWN_EGG,
+            Items.PANDA_SPAWN_EGG,
 
             // Стріли
             Items.SPECTRAL_ARROW,

@@ -1,0 +1,27 @@
+{
+   "block.minecraft.ancient_debris": "Рубінова Руда",
+   "block.minecraft.netherite_block": "Рубіновий Блок",
+
+   "item.minecraft.netherite_boots": "Рубінові Чоботи",
+   "item.minecraft.netherite_chestplate": "Рубіновий Нагрудник",
+   "item.minecraft.netherite_helmet": "Рубіновий Шолом",
+   "item.minecraft.netherite_hoe": "Рубінова Мотика",
+   "item.minecraft.netherite_ingot": "Рубіновий Злиток",
+   "item.minecraft.netherite_leggings": "Рубінові Наголінники",
+   "item.minecraft.netherite_pickaxe": "Рубінове Кайло",
+   "item.minecraft.netherite_scrap": "Рубін",
+   "item.minecraft.netherite_shovel": "Рубінова Лопата",
+   "item.minecraft.netherite_sword": "Рубіновий Меч",
+   "item.minecraft.netherite_axe": "Рубінова Сокира",
+
+   "subtitles.item.armor.equip_netherite": "Рубінові обладунки бряжчать",
+
+   "advancements.nether.netherite_armor.description": "Отримайте повний комплект Рубінових обладунків",
+   "advancements.nether.netherite_armor.title": "Укрий мене Рубінами",
+
+   "advancements.husbandry.netherite_hoe.description": "Використайте Рубінові блоки для створення мотики, а потім обдумайте свої життєві рішення",
+   "advancements.husbandry.netherite_hoe.title": "Серйозні наміри",
+
+   "advancements.nether.obtain_ancient_debris.description": "Отримайте Рубіни",
+   "advancements.nether.obtain_ancient_debris.title": "Сховані в глибинах"
+}

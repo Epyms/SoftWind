@@ -116,6 +116,11 @@ public class ModBLockLootTableProvider extends BlockLootSubProvider {
         this.dropSelf(ModBlocks.FARLANDS_SIGN.get());
         this.dropSelf(ModBlocks.FARLANDS_HANGING_SIGN.get());
 
+        this.dropSelf(ModBlocks.LAPIS_BRICKS.get());
+        this.dropSelf(ModBlocks.LAPIS_BRICKS_STAIRS.get());
+        this.dropSelf(ModBlocks.LAPIS_BRICKS_SLAB.get());
+        this.dropSelf(ModBlocks.LAPIS_BRICKS_WALL.get());
+
         this.dropSelf(ModBlocks.BLACK_STOOL.get());
         this.dropSelf(ModBlocks.BLUE_STOOL.get());
         this.dropSelf(ModBlocks.BROWN_STOOL.get());
@@ -137,18 +142,19 @@ public class ModBLockLootTableProvider extends BlockLootSubProvider {
 
         this.dropSelf(ModBlocks.ENDER_LENS.get());
         this.dropSelf(ModBlocks.GOLDEN_BARS.get());
+        this.dropSelf(ModBlocks.STONE_BRICK_LAMP.get());
         this.add(ModBlocks.CAGE_BOX.get(), this::createCageBoxDrop);
 
-        add(ModBlocks.ATTACHED_TRUE_MELON_STEM.get(), LootTable.lootTable()
+        this.add(ModBlocks.ATTACHED_TRUE_MELON_STEM.get(), LootTable.lootTable()
                 .withPool(LootPool.lootPool()
                         .setRolls(ConstantValue.exactly(1))
                         .add(LootItem.lootTableItem(ModItems.TRUE_MELON_SEEDS.get())
                                 .apply(SetItemCountFunction.setCount(BinomialDistributionGenerator.binomial(3, 0.53333336F))))
                 ));
 
-        add(ModBlocks.TRUE_MELON_STEM.get(), LootTable.lootTable().withPool(this.applyExplosionDecay(ModBlocks.TRUE_MELON_STEM.get(), LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(LootItem.lootTableItem(ModItems.TRUE_MELON_SEEDS.get()).apply(StemBlock.AGE.getPossibleValues(), (p_249795_) -> SetItemCountFunction.setCount(BinomialDistributionGenerator.binomial(3, (float)(p_249795_ + 1) / 15.0F)).when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(ModBlocks.TRUE_MELON_STEM.get()).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(StemBlock.AGE, p_249795_))))))));
+        this.add(ModBlocks.TRUE_MELON_STEM.get(), LootTable.lootTable().withPool(this.applyExplosionDecay(ModBlocks.TRUE_MELON_STEM.get(), LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(LootItem.lootTableItem(ModItems.TRUE_MELON_SEEDS.get()).apply(StemBlock.AGE.getPossibleValues(), (p_249795_) -> SetItemCountFunction.setCount(BinomialDistributionGenerator.binomial(3, (float)(p_249795_ + 1) / 15.0F)).when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(ModBlocks.TRUE_MELON_STEM.get()).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(StemBlock.AGE, p_249795_))))))));
 
-        add(ModBlocks.SWEET_BERRY_BUSH.get(), LootTable.lootTable()
+        this.add(ModBlocks.SWEET_BERRY_BUSH.get(), LootTable.lootTable()
                 .withPool(LootPool.lootPool()
                         .setRolls(ConstantValue.exactly(1))
                         .add(LootItem.lootTableItem(ModItems.SWEET_BERRY_BUSH.get())
@@ -163,16 +169,16 @@ public class ModBLockLootTableProvider extends BlockLootSubProvider {
                                         )).apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 2.0F))))
                 ));
 
-        add(ModBlocks.REED.get(), BlockLootSubProvider::createShearsOnlyDrop);
+        this.add(ModBlocks.REED.get(), BlockLootSubProvider::createShearsOnlyDrop);
 
-        add(ModBlocks.ANDESITE_ORE.get(), (block) -> createOreDrop(block, Blocks.ANDESITE.asItem(), 1, 4));
-        add(ModBlocks.DIORITE_ORE.get(), (block) -> createOreDrop(block, Blocks.DIORITE.asItem(), 1, 4));
-        add(ModBlocks.GRANITE_ORE.get(), (block) -> createOreDrop(block, Blocks.GRANITE.asItem(), 1, 4));
+        this.add(ModBlocks.ANDESITE_ORE.get(), (block) -> createOreDrop(block, Blocks.ANDESITE.asItem(), 1, 4));
+        this.add(ModBlocks.DIORITE_ORE.get(), (block) -> createOreDrop(block, Blocks.DIORITE.asItem(), 1, 4));
+        this.add(ModBlocks.GRANITE_ORE.get(), (block) -> createOreDrop(block, Blocks.GRANITE.asItem(), 1, 4));
 
-        dropWhenSilkTouch(ModBlocks.WINDOW.get());
-        dropWhenSilkTouch(ModBlocks.WINDOW_PANE.get());
-        dropWhenSilkTouch(ModBlocks.GLASS_DOOR.get());
-        dropWhenSilkTouch(ModBlocks.GLASS_TRAPDOOR.get());
+        this.dropWhenSilkTouch(ModBlocks.WINDOW.get());
+        this.dropWhenSilkTouch(ModBlocks.WINDOW_PANE.get());
+        this.dropWhenSilkTouch(ModBlocks.GLASS_DOOR.get());
+        this.dropWhenSilkTouch(ModBlocks.GLASS_TRAPDOOR.get());
     }
 
     @SuppressWarnings("SameParameterValue")

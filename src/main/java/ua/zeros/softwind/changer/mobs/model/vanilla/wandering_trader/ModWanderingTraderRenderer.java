@@ -4,8 +4,8 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
-import net.minecraft.client.renderer.entity.layers.CrossedArmsItemLayer;
 import net.minecraft.client.renderer.entity.layers.CustomHeadLayer;
+import net.minecraft.client.renderer.entity.layers.ItemInHandLayer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.npc.WanderingTrader;
 
@@ -13,10 +13,11 @@ import net.minecraft.world.entity.npc.WanderingTrader;
 public class ModWanderingTraderRenderer extends MobRenderer<WanderingTrader, ModWanderingTraderModel<WanderingTrader>> {
     private static final ResourceLocation VILLAGER_BASE_SKIN = ResourceLocation.withDefaultNamespace("textures/entity/wandering_trader.png");
 
-    public ModWanderingTraderRenderer(EntityRendererProvider.Context p_174441_) {
-        super(p_174441_, new ModWanderingTraderModel<>(p_174441_.bakeLayer(ModelLayers.WANDERING_TRADER)), 0.5F);
-        this.addLayer(new CustomHeadLayer<>(this, p_174441_.getModelSet(), p_174441_.getItemInHandRenderer()));
-        this.addLayer(new CrossedArmsItemLayer<>(this, p_174441_.getItemInHandRenderer()));
+    public ModWanderingTraderRenderer(EntityRendererProvider.Context context) {
+        super(context, new ModWanderingTraderModel<>(context.bakeLayer(ModelLayers.WANDERING_TRADER)), 0.5F);
+        this.addLayer(new CustomHeadLayer<>(this, context.getModelSet(), context.getItemInHandRenderer()));
+//        this.addLayer(new CrossedArmsItemLayer<>(this, p_174441_.getItemInHandRenderer()));
+        this.addLayer(new ItemInHandLayer<>(this, context.getItemInHandRenderer()));
     }
 
     public ResourceLocation getTextureLocation(WanderingTrader wanderingTrader) {
