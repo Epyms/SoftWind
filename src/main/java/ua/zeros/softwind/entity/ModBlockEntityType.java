@@ -7,10 +7,7 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
 import ua.zeros.softwind.SoftWind;
 import ua.zeros.softwind.block.ModBlocks;
-import ua.zeros.softwind.entity.block.CageBoxEntity;
-import ua.zeros.softwind.entity.block.ModHangingSignBlockEntity;
-import ua.zeros.softwind.entity.block.ModSignBlockEntity;
-import ua.zeros.softwind.entity.block.StoolBlockEntity;
+import ua.zeros.softwind.entity.block.*;
 import ua.zeros.softwind.entity.renderer.ModHangingSignRenderer;
 import ua.zeros.softwind.entity.renderer.ModSignRenderer;
 
@@ -23,6 +20,8 @@ public class ModBlockEntityType {
 
     public static final RegistryObject<BlockEntityType<StoolBlockEntity>> STOOL = BLOCK_ENTITY_TYPE.register("stool", () -> BlockEntityType.Builder.of(StoolBlockEntity::new, ModBlocks.WHITE_STOOL.get()).build(null));
     public static final RegistryObject<BlockEntityType<CageBoxEntity>> CAGE_BOX = BLOCK_ENTITY_TYPE.register("cage_box", () -> BlockEntityType.Builder.of(CageBoxEntity::new, ModBlocks.CAGE_BOX.get()).build(null));
+
+    public static final RegistryObject<BlockEntityType<FanBlockEntity>> FAN_BLOCK = BLOCK_ENTITY_TYPE.register("fan_block", () -> BlockEntityType.Builder.of(FanBlockEntity::new, ModBlocks.FAN_BLOCK.get()).build(null));
 
 
     // Реєстрація render для blockEntity

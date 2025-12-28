@@ -65,6 +65,7 @@ public abstract class MixinOcelot extends Animal {
         cat.setYRot(this.getYRot());
         cat.setYHeadRot(this.getYHeadRot());
         cat.setYBodyRot(this.yBodyRot);
+        cat.setCustomName(this.getCustomName());
 
         // Отримуємо випадковий варіант кота, будь-який крім повністю чорного кота, цей кіт тільки в відьми має знаходитися або розмноженням котів
         for (int i = 0; i < 4; i++) {

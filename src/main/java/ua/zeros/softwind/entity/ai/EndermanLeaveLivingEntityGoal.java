@@ -25,7 +25,7 @@ public class EndermanLeaveLivingEntityGoal extends Goal {
         } else if (!net.minecraftforge.event.ForgeEventFactory.getMobGriefingEvent(this.enderman.level(), this.enderman)) {
             return false;
         } else {
-            return this.enderman.getRandom().nextInt(reducedTickDelay(20)) == 0;
+            return this.enderman.getRandom().nextInt(reducedTickDelay(2000)) == 0;
         }
     }
 

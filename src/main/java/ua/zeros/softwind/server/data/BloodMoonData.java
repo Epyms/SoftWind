@@ -54,7 +54,7 @@ public class BloodMoonData extends SavedData {
 
     public void setBloodMoon(boolean enabled) {
         // TODO відправити додатково пакет синхронізації на клієнти, плюс відправляти пакет при завантаженні світу
-        Component msg = enabled ? Component.literal("Кривавий Місяць з'являється на горизонті!").withStyle(Style.EMPTY.withColor(ChatFormatting.RED)) : Component.literal("Кривавий Місяць розчинився у світлі сонця!");
+        Component msg = enabled ? Component.translatable("event.softwind.blood_moon_rise").withStyle(Style.EMPTY.withColor(ChatFormatting.RED)) : Component.translatable("event.softwind.blood_moon_end");
         for (ServerPlayer player : level.players()) {
             player.displayClientMessage(msg, true);
         }

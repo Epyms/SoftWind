@@ -153,6 +153,10 @@
    "item.softwind.fishing_rod.no_bite": "Fish don't bite without bait... Rotten flesh is the perfect choice.",
    "block.softwind.rough_bed_interact": "This bed is too rough to fall asleep...",
 
+   "event.softwind.blood_moon_rise": "The Blood Moon appears on the horizon!",
+   "event.softwind.blood_moon_end": "The Blood Moon dissolved in the light of the sun!",
+   "block.softwind.blood_moon_bed_problem": "Something in the darkness is keeping you awake tonight...",
+
    "tag.item.softwind.eggs": "Eggs",
 
    "subtitles.block.ender_lens.use": "Use EnderLens",

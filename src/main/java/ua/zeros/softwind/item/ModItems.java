@@ -28,6 +28,8 @@ public class ModItems {
 
     public static final RegistryObject<Item> GOLDEN_BARS = registerBlock("golden_bars", ModBlocks.GOLDEN_BARS);
 
+    public static final RegistryObject<Item> FAN_BLOCK = registerBlock("fan_block", ModBlocks.FAN_BLOCK);
+
     public static final RegistryObject<Item> ANDESITE_ORE = registerBlock("andesite_ore", ModBlocks.ANDESITE_ORE);
     public static final RegistryObject<Item> DIORITE_ORE = registerBlock("diorite_ore", ModBlocks.DIORITE_ORE);
     public static final RegistryObject<Item> GRANITE_ORE = registerBlock("granite_ore", ModBlocks.GRANITE_ORE);

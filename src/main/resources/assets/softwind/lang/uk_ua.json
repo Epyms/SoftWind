@@ -153,6 +153,10 @@
    "item.softwind.fishing_rod.no_bite": "Риба не клює без наживки... Гнила плоть ідеально підійде.",
    "block.softwind.rough_bed_interact": "Це ліжко занадто грубе, щоб заснути...",
 
+   "event.softwind.blood_moon_rise": "Кривавий Місяць з'являється на горизонті!",
+   "event.softwind.blood_moon_end": "Кривавий Місяць розчинився у світлі сонця!",
+   "block.softwind.blood_moon_bed_problem": "Щось у темряві заважає Вам спати цієї ночі...",
+
    "tag.item.softwind.eggs": "Яйця",
 
    "subtitles.block.ender_lens.use": "Відкрито Лінзу Енду",

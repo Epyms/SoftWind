@@ -20,8 +20,9 @@ public class ScreenshotToClipboard {
 
     // Вимикає headless режим для того, щоб був доступ до getSystemClipboard()
     public static void init() {
-        boolean isWindows = System.getProperty("os.name").toLowerCase().contains("win");
-        if (isWindows) {
+        String osName = System.getProperty("os.name").toLowerCase();
+        boolean isSupportOS = osName.contains("win") || osName.contains("linux");
+        if (isSupportOS) {
             System.setProperty("java.awt.headless", "false");
         }
     }

@@ -22,6 +22,8 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import org.lwjgl.glfw.GLFW;
 import ua.zeros.softwind.SoftWind;
 import ua.zeros.softwind.block.ModBlocks;
+import ua.zeros.softwind.client.particle.FanWindParticle;
+import ua.zeros.softwind.client.particle.NetherPortalParticle;
 import ua.zeros.softwind.client.particle.SlimeJumpParticle;
 import ua.zeros.softwind.client.render.DebugOverlayRenderer;
 import ua.zeros.softwind.client.render.ModOverlayRenderer;
@@ -68,7 +70,9 @@ public class ClientEvents {
     }
 
     public static void onParticleProviderRegister(RegisterParticleProvidersEvent event) {
+        event.registerSpriteSet(ModParticleType.NETHER_PORTAL.get(), NetherPortalParticle.Provider::new);
         event.registerSpriteSet(ModParticleType.SLIME_JUMP.get(), SlimeJumpParticle.Provider::new);
+        event.registerSpriteSet(ModParticleType.FAN_WIND.get(), FanWindParticle.Provider::new);
     }
 
     public static void onRegisterLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {

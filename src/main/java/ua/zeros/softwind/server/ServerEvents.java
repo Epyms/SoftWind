@@ -41,10 +41,8 @@ public class ServerEvents {
     /// ////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 
-
-
     @SubscribeEvent
-    public static void onLoadLevel(ServerStartingEvent event) {
+    public static void onServerStartingEvent(ServerStartingEvent event) {
         new ServerData();
     }
 

@@ -84,7 +84,7 @@ public class MixinWanderingTrader extends PathfinderMob implements NeutralMob, I
     private void aiTick(CallbackInfo ci) {
         if (!this.level().isClientSide) this.updatePersistentAnger((ServerLevel)this.level(), true);
         if (this.isAngry() || this.getTarget() != null) {
-            if (this.getItemInHand(InteractionHand.MAIN_HAND).isEmpty()) this.setItemSlot(EquipmentSlot.MAINHAND, Items.STICK.getDefaultInstance());
+            if (this.getItemInHand(InteractionHand.MAIN_HAND).isEmpty()) this.setItemSlot(EquipmentSlot.MAINHAND, Items.NETHERITE_HOE.getDefaultInstance());
         }
     }
 

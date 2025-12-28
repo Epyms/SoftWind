@@ -110,10 +110,11 @@ public abstract class MixinZombie extends Monster {
         if (!damageSource.is(DamageTypeTags.BYPASSES_SHIELD) && this.softwind$isBlocking() && !flag) {
             Vec3 vec32 = damageSource.getSourcePosition();
             if (vec32 != null) {
-                Vec3 vec3 = this.calculateViewVector(this.getXRot(), this.getYRot()); // Отримання вектора на основі повороту тіла моба замість його погляду
+//                Vec3 vec3 = this.calculateViewVector(this.getXRot(), this.getYRot()); // Отримання вектора на основі повороту тіла моба замість його погляду
+                Vec3 vec3 = this.calculateViewVector(0, this.getVisualRotationYInDegrees()); // Отримання вектора на основі повороту тіла моба замість його погляду
                 Vec3 vec31 = vec32.vectorTo(this.position()).normalize();
                 vec31 = new Vec3(vec31.x, 0.0D, vec31.z);
-                return vec31.dot(vec3) < -0.30D;
+                return vec31.dot(vec3) < -0.70D;
             }
         }
 
@@ -142,20 +143,8 @@ public abstract class MixinZombie extends Monster {
         return super.hurt(damageSource, damage);
     }
 
-//    @Override
-//    protected void pickUpItem(ItemEntity itemEntity) {
-//
-////        this.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue();
-//
-//        System.out.println("start damage: " + this.getAttribute(Attributes.ATTACK_DAMAGE).getValue());
-//        super.pickUpItem(itemEntity);
-//        System.out.println("final damage: " + this.getAttribute(Attributes.ATTACK_DAMAGE).getValue());
-//    }
-
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-    @SuppressWarnings("RedundantIfStatement")
-    @Override
+    @Override @SuppressWarnings("RedundantIfStatement")
     protected boolean canReplaceCurrentItem(ItemStack newItemStack, ItemStack equipedItemStack) {
         if (equipedItemStack.isEmpty()) {
             return true;

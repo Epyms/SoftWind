@@ -246,6 +246,7 @@ public class Duck extends Animal {
     /// ////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     // Контроль руху качки, змінює тільки швидкість моба на воді
     static class DuckMoveControl extends MoveControl {
+        protected double defaultSpeedModifier;
         private final Duck duck;
 
         DuckMoveControl(Duck duck) {
@@ -255,13 +256,18 @@ public class Duck extends Animal {
 
         public void tick() {
             if (this.duck.isInWater()) {
-                this.speedModifier = Math.max(this.speedModifier * (this.duck.isBaby() ?  2.3F : 3.0F), 1.0F);
+                this.speedModifier = this.defaultSpeedModifier * (this.duck.isBaby() ?  2.3F : 3.0F);
                 if (!this.duck.isSitting()) this.duck.setSittingState(true);
             } else {
+                this.speedModifier = this.defaultSpeedModifier;
                 if (this.duck.isSitting()) this.duck.setSittingState(false);
             }
-
             super.tick();
+        }
+
+        public void setWantedPosition(double wantedX, double wantedY, double wantedZ, double speedModifier) {
+            super.setWantedPosition(wantedX, wantedY, wantedZ, speedModifier);
+            this.defaultSpeedModifier = speedModifier;
         }
     }
 

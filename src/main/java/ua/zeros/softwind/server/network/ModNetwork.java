@@ -14,7 +14,6 @@ import ua.zeros.softwind.utils.ModGoalUtil;
 
 import java.util.List;
 
-
 @SuppressWarnings({"InstantiationOfUtilityClass", "UnusedAssignment"})
 public class ModNetwork {
 
@@ -30,6 +29,8 @@ public class ModNetwork {
     public static void register() {
         int id = 0;
         INSTANCE.registerMessage(id++, LivingEntityPathUpdatePacket.class, LivingEntityPathUpdatePacket::encode, LivingEntityPathUpdatePacket::decode, LivingEntityPathUpdatePacket::handle);
+
+        // Game packed
 
         // Dev menu packet
         INSTANCE.registerMessage(id++, TimeSetPacket.class, TimeSetPacket::encode, TimeSetPacket::decode, TimeSetPacket::handle);
