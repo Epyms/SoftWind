@@ -8,6 +8,7 @@ import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FastColor;
+import net.minecraft.util.FormattedCharSequence;
 
 @SuppressWarnings("NullableProblems")
 public class TextWidget extends AbstractWidget {
@@ -18,8 +19,15 @@ public class TextWidget extends AbstractWidget {
     private final int xOffset;
     private final int yOffset;
 
+    private final boolean centered;
+
     public TextWidget(int x, int y, int width, int height, Component text, int xOffset, int yOffset, float scale) {
+        this(x, y, width, height, text, xOffset, yOffset, scale, false);
+    }
+
+    public TextWidget(int x, int y, int width, int height, Component text, int xOffset, int yOffset, float scale,  boolean centered) {
         super(x, y, width, height, text);
+        this.centered = centered;
         this.xOffset = xOffset;
         this.yOffset = yOffset;
         this.scale = scale;
@@ -29,7 +37,23 @@ public class TextWidget extends AbstractWidget {
     @Override
     protected void renderWidget(GuiGraphics guiGraphics, int x, int y, float p_268085_) {
         Font font = Minecraft.getInstance().font;
-        drawStringWithBackdrop(guiGraphics, font, this.text, this.getX() + this.xOffset, this.getY() + this.yOffset, 0, FastColor.ARGB32.color(255, 255, 255, 255));
+        if (this.centered) {
+            this.drawCenteredString(guiGraphics, font, this.getX() + this.xOffset, this.getY() + this.yOffset, FastColor.ARGB32.color(255, 255, 255, 255));
+        } else {
+            this.drawStringWithBackdrop(guiGraphics, font, this.text, this.getX() + this.xOffset, this.getY() + this.yOffset, 0, FastColor.ARGB32.color(255, 255, 255, 255));
+        }
+    }
+
+    public void drawCenteredString(GuiGraphics guiGraphics, Font font, int x, int y, int color) {
+        PoseStack poseStack =  guiGraphics.pose();
+        poseStack.pushPose();
+        poseStack.scale(this.scale, this.scale, 1);
+
+        FormattedCharSequence formattedcharsequence = this.text.getVisualOrderText();
+
+//        guiGraphics.drawCenteredString(font, this.text, this.getX() + this.xOffset, this.getY() + this.yOffset, FastColor.ARGB32.color(255, 255, 255, 255));
+        guiGraphics.drawCenteredString(font, this.text, (int)(x / this.scale) + this.width - font.width(formattedcharsequence) / 2, (int)(y / this.scale), color);
+        poseStack.popPose();
     }
 
     ///  Метод з minecraft 1.21.1

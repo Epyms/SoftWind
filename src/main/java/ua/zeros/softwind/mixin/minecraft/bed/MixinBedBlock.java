@@ -15,14 +15,14 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import ua.zeros.softwind.interfaces.IBloodMoon;
+import ua.zeros.softwind.interfaces.SWBloodMoon;
 
 // Скасовує можливість лягти на ліжко під час Кривавого Місяця
 @Mixin(BedBlock.class)
 public class MixinBedBlock {
     @Inject(method = "use", at = @At("HEAD"), cancellable = true)
     public void onUse(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit, CallbackInfoReturnable<InteractionResult> cir) {
-        if (!level.isClientSide() && level instanceof IBloodMoon iBloodMoon && iBloodMoon.softwind$isBloodMoon()) {
+        if (!level.isClientSide() && level instanceof SWBloodMoon iBloodMoon && iBloodMoon.softwind$isBloodMoon()) {
             player.displayClientMessage(Component.translatable("block.softwind.blood_moon_bed_problem").withStyle(Style.EMPTY.withColor(ChatFormatting.RED)), true);
             cir.setReturnValue(InteractionResult.CONSUME);
         }

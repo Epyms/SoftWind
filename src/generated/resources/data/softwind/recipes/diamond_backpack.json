@@ -1,0 +1,27 @@
+{
+  "type": "softwind:backpack_shaped",
+  "category": "equipment",
+  "key": {
+    "#": {
+      "item": "minecraft:diamond"
+    },
+    "C": {
+      "item": "softwind:bear_hide"
+    },
+    "S": {
+      "item": "minecraft:string"
+    },
+    "X": {
+      "item": "softwind:golden_backpack"
+    }
+  },
+  "pattern": [
+    "CSC",
+    "#X#",
+    "###"
+  ],
+  "result": {
+    "item": "softwind:diamond_backpack"
+  },
+  "show_notification": true
+}

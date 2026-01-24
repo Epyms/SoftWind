@@ -4,6 +4,7 @@ import com.mojang.blaze3d.Blaze3D;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.MouseHandler;
 import net.minecraft.client.player.Input;
+import net.minecraft.util.Mth;
 import net.minecraft.util.SmoothDouble;
 import net.minecraft.world.entity.player.Player;
 import org.spongepowered.asm.mixin.Final;
@@ -71,49 +72,13 @@ public abstract class MixinMouseHandler {
                     iEntity.softwind$setCameraRot((float) d2, (float) (d3 * i));
 
                     Input input = this.minecraft.player.input;
-
                     float forward = softwind$calculateImpulse(input.up, input.down);
                     float left = softwind$calculateImpulse(input.left, input.right);
 
-
-                    if (forward == 1 && left == 0) {
-                        this.minecraft.player.turn(0, d3 * (double) i);
-                        softwind$smoothRotate(this.minecraft.player, iEntity.softwind$getCameraXRot(1));
-                    }
-
-                    if (forward == -1 && left == 0) {
-                        this.minecraft.player.turn(0, d3 * (double) i);
-                        softwind$smoothRotate(this.minecraft.player, iEntity.softwind$getCameraXRot(1) - 180);
-                    }
-
-                    if (forward == 1 && left == 1) {
-                        this.minecraft.player.turn(0, d3 * (double) i);
-                        softwind$smoothRotate(this.minecraft.player, iEntity.softwind$getCameraXRot(1) - 45);
-                    }
-
-                    if (forward == 1 && left == -1) {
-                        this.minecraft.player.turn(0, d3 * (double) i);
-                        softwind$smoothRotate(this.minecraft.player, iEntity.softwind$getCameraXRot(1) + 45);
-                    }
-
-                    if (forward == -1 && left == 1) {
-                        this.minecraft.player.turn(0, d3 * (double) i);
-                        softwind$smoothRotate(this.minecraft.player, iEntity.softwind$getCameraXRot(1) - 180 + 45);
-                    }
-
-                    if (forward == -1 && left == -1) {
-                        this.minecraft.player.turn(0, d3 * (double) i);
-                        softwind$smoothRotate(this.minecraft.player, iEntity.softwind$getCameraXRot(1) - 180 - 45);
-                    }
-
-                    if (forward == 0 && left == 1) {
-                        this.minecraft.player.turn(0, d3 * (double) i);
-                        softwind$smoothRotate(this.minecraft.player, iEntity.softwind$getCameraXRot(1) - 90);
-                    }
-
-                    if (forward == 0 && left == -1) {
-                        this.minecraft.player.turn(0, d3 * (double) i);
-                        softwind$smoothRotate(this.minecraft.player, iEntity.softwind$getCameraXRot(1) + 90);
+                    this.minecraft.player.turn(0, d3 * (double) i);
+                    if (forward != 0 || left != 0) {
+                        float targetAngle = (float) Math.toDegrees(Mth.atan2(-left, forward));
+                        softwind$smoothRotate(this.minecraft.player, iEntity.softwind$getCameraXRot(1) + targetAngle);
                     }
                 }
                 /// ////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -129,24 +94,13 @@ public abstract class MixinMouseHandler {
 
     @Unique
     private static void softwind$smoothRotate(Player player, float angle) {
-        float r = angle - player.getYRot();
-        player.setYRot(player.getYRot() + r * 0.15F);
+        // Отримуємо поточний поворот гравця
+        float currentYRot = player.getYRot();
+        // Обчислюємо найкоротшу різницю між кутами
+        // Mth.wrapDegrees повертає значення в межах [-180, 180]
+        float delta = Mth.wrapDegrees(angle - currentYRot);
+        player.setYRot(currentYRot + delta * 0.15F);
     }
-
-//    @Unique
-//    private static void softwind$smoothRotate(Player player, float angle) {
-//        float r = angle - player.getYRot() % 360;
-//
-//        player.setYRot(player.getYRot() + r * 0.15F);
-//
-//        System.out.println("player: " + player.getYRot() + " input: " + r);
-//
-////        if (r > 180) {
-////            player.setYRot(player.getYRot() - r * 0.15F);
-////        } else {
-////            player.setYRot(player.getYRot() + r * 0.15F);
-////        }
-//    }
 
     @Unique
     private static float softwind$calculateImpulse(boolean key1, boolean key2) {

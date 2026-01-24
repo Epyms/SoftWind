@@ -1,0 +1,27 @@
+{
+  "type": "softwind:backpack_shaped",
+  "category": "equipment",
+  "key": {
+    "#": {
+      "item": "softwind:bear_hide"
+    },
+    "C": {
+      "item": "softwind:cloth"
+    },
+    "S": {
+      "item": "minecraft:string"
+    },
+    "X": {
+      "item": "minecraft:chest"
+    }
+  },
+  "pattern": [
+    "CSC",
+    "#X#",
+    "###"
+  ],
+  "result": {
+    "item": "softwind:grizzly_backpack"
+  },
+  "show_notification": true
+}

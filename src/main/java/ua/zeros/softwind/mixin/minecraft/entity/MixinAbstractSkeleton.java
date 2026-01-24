@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
-import ua.zeros.softwind.interfaces.IBloodMoon;
+import ua.zeros.softwind.interfaces.SWBloodMoon;
 
 // Зменшує точність скелетів, також збільшує точність під час Кривавого Місяця
 @Mixin(AbstractSkeleton.class)
@@ -24,6 +24,6 @@ public abstract class MixinAbstractSkeleton extends Monster {
 
     @Unique
     private float softwind$getBloodMoonMultiplier() {
-        return this.level() instanceof IBloodMoon iBloodMoon && iBloodMoon.softwind$isBloodMoon() ? 0 : 1;
+        return this.level() instanceof SWBloodMoon iBloodMoon && iBloodMoon.softwind$isBloodMoon() ? 0 : 1;
     }
 }

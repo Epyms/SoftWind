@@ -1,6 +1,6 @@
 package ua.zeros.softwind.client.screen;
 
-import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -14,14 +14,16 @@ import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.GameRules;
 import org.jetbrains.annotations.NotNull;
-import org.lwjgl.opengl.GL11;
 import ua.zeros.softwind.Config;
 import ua.zeros.softwind.SoftWind;
+import ua.zeros.softwind.client.render.GuiNearestTexture;
 import ua.zeros.softwind.client.screen.widget.*;
 import ua.zeros.softwind.mixin.LightTextureAccessor;
 import ua.zeros.softwind.server.network.ModNetwork;
 import ua.zeros.softwind.server.network.packet.devmenu.WeatherSetPacket;
 
+import java.io.IOException;
+import java.nio.file.Path;
 
 @SuppressWarnings("unused")
 public class DevScreen extends Screen {
@@ -47,16 +49,6 @@ public class DevScreen extends Screen {
 
         LightTexture lightTexture = Minecraft.getInstance().gameRenderer.lightTexture();
         this.lightTextureId = lightTexture instanceof LightTextureAccessor accessor ? Minecraft.getInstance().getTextureManager().register("lightmap_debug", accessor.getLightTexture()) : null;
-
-        // зберігає текстуру освітлення до png зображення
-//        if (lightTexture instanceof LightTextureAccessor accessor) {
-//            try {
-//                accessor.getLightTexture().getPixels().writeToFile(Path.of("lightTexture.png"));
-//            } catch (IOException e) {
-//                throw new RuntimeException(e);
-//            }
-//        }
-
     }
 
     @Override
@@ -103,6 +95,58 @@ public class DevScreen extends Screen {
         list.addWidgetEntry(slider(Component.literal("Fog start: "), Config.FOG_START, 1, (slider) -> Config.FOG_START.set(slider.getValue())));
         list.addWidgetEntry(slider(Component.literal("Fog end: "), Config.FOG_END, 1, (slider) -> Config.FOG_END.set(slider.getValue())));
 
+        ListWidget.NamedWidgetEntry bloodMoonColor = new ListWidget.NamedWidgetEntry(sliderWidth, (sliderWidth - 15) / 3 + 7);
+        bloodMoonColor.setTitle(Component.literal("Колір Кривавого Місяця"));
+        bloodMoonColor.addWidget(sliderColor(Component.literal("R: ").withStyle(Style.EMPTY.withColor(TextColor.fromRgb(0xFF0000))), Config.BLOOD_MOON_COLOR.getR(), 0.01, (slider) -> Config.BLOOD_MOON_COLOR.setR(slider.getValue())));
+        bloodMoonColor.addWidget(sliderColor(Component.literal("G: ").withStyle(Style.EMPTY.withColor(TextColor.fromRgb(0x00FF00))), Config.BLOOD_MOON_COLOR.getG(), 0.01, (slider) -> Config.BLOOD_MOON_COLOR.setG(slider.getValue())));
+        bloodMoonColor.addWidget(sliderColor(Component.literal("B: ").withStyle(Style.EMPTY.withColor(TextColor.fromRgb(0x0000FF))), Config.BLOOD_MOON_COLOR.getB(), 0.01, (slider) -> Config.BLOOD_MOON_COLOR.setB(slider.getValue())));
+        list.addWidgetEntry(bloodMoonColor);
+
+        ListWidget.NamedWidgetEntry skyColor = new ListWidget.NamedWidgetEntry(sliderWidth, (sliderWidth - 15) / 3 + 7);
+        skyColor.setTitle(Component.literal("Колір неба"));
+        skyColor.addWidget(sliderColor(Component.literal("R: ").withStyle(Style.EMPTY.withColor(TextColor.fromRgb(0xFF0000))), Config.SKY_COLOR.getR(), 0.01, (slider) -> Config.SKY_COLOR.setR(slider.getValue())));
+        skyColor.addWidget(sliderColor(Component.literal("G: ").withStyle(Style.EMPTY.withColor(TextColor.fromRgb(0x00FF00))), Config.SKY_COLOR.getG(), 0.01, (slider) -> Config.SKY_COLOR.setG(slider.getValue())));
+        skyColor.addWidget(sliderColor(Component.literal("B: ").withStyle(Style.EMPTY.withColor(TextColor.fromRgb(0x0000FF))), Config.SKY_COLOR.getB(), 0.01, (slider) -> Config.SKY_COLOR.setB(slider.getValue())));
+        list.addWidgetEntry(skyColor);
+
+        list.addWidgetEntry(smartButton(Component.literal("Власний колір нічного неба: "), Config.ENABLE_CUSTOM_NIGHT_SKY_COLOR::get, (button) -> { Config.ENABLE_CUSTOM_NIGHT_SKY_COLOR.set(!Config.ENABLE_CUSTOM_NIGHT_SKY_COLOR.get()); this.rebuildWidgets(); }));
+        if (Config.ENABLE_CUSTOM_NIGHT_SKY_COLOR.get()) {
+            ListWidget.WidgetEntry sky = new ListWidget.WidgetEntry((sliderWidth - 15) / 3 + 7);
+            sky.addWidget(sliderColor(Component.literal("R: ").withStyle(Style.EMPTY.withColor(TextColor.fromRgb(0xFF0000))), Config.NIGHT_SKY_COLOR.getR(), 0.01, (slider) -> Config.NIGHT_SKY_COLOR.setR(slider.getValue())));
+            sky.addWidget(sliderColor(Component.literal("G: ").withStyle(Style.EMPTY.withColor(TextColor.fromRgb(0x00FF00))), Config.NIGHT_SKY_COLOR.getG(), 0.01, (slider) -> Config.NIGHT_SKY_COLOR.setG(slider.getValue())));
+            sky.addWidget(sliderColor(Component.literal("B: ").withStyle(Style.EMPTY.withColor(TextColor.fromRgb(0x0000FF))), Config.NIGHT_SKY_COLOR.getB(), 0.01, (slider) -> Config.NIGHT_SKY_COLOR.setB(slider.getValue())));
+            list.addWidgetEntry(sky);
+        }
+
+        list.addWidgetEntry(smartButton(Component.literal("Нова текстура освітлення: "), Config.ENABLE_CUSTOM_LIGHT_TEXTURE::get, (button) -> Config.ENABLE_CUSTOM_LIGHT_TEXTURE.set(!Config.ENABLE_CUSTOM_LIGHT_TEXTURE.get())));
+
+        ListWidget.NamedWidgetEntry lightTextureSettings = new ListWidget.NamedWidgetEntry(sliderWidth, (sliderWidth - 15) / 3 + 7);
+        lightTextureSettings.setTitle(Component.literal("Текстура освітлення"));
+        lightTextureSettings.addWidget(miniSliderColor(Component.literal("X: "), Config.LIGHT_MAP_DARK_X_SIZE, 1, (slider) -> Config.LIGHT_MAP_DARK_X_SIZE.set(slider.getValueInt())));
+        lightTextureSettings.addWidget(miniSliderColor(Component.literal("Y: "), Config.LIGHT_MAP_DARK_Y_SIZE, 1, (slider) -> Config.LIGHT_MAP_DARK_Y_SIZE.set(slider.getValueInt())));
+        lightTextureSettings.addWidget(sliderColor(Component.literal("C: "), Config.LIGHT_MAP_DARK_COLOR.get(), 0.01, (slider) -> Config.LIGHT_MAP_DARK_COLOR.set(slider.getValue())));
+        list.addWidgetEntry(lightTextureSettings);
+
+        list.addWidgetEntry(slider(Component.literal("Leaves AO Shadow: "), Config.LEAVES_AMBIENT_OCCLUSION, 0.01, (slider) -> {
+            Config.LEAVES_AMBIENT_OCCLUSION.set(slider.getValue());
+            this.rerenderWorld();
+        }));
+
+//        list.addWidgetEntry(slider(Component.literal("LightMaoDarkSize: "), Config.LIGHT_MAP_DARK_X_SIZE, 1, (slider) -> Config.LIGHT_MAP_DARK_X_SIZE.set(slider.getValueInt())));
+
+        list.addWidgetEntry(simpleButton(Component.literal("Save light texture"), (button) -> {
+            // зберігає текстуру освітлення до png зображення
+            LightTexture lightTexture = Minecraft.getInstance().gameRenderer.lightTexture();
+            if (lightTexture instanceof LightTextureAccessor accessor) {
+                try {
+                    NativeImage lightImage = accessor.getLightTexture().getPixels();
+                    if(lightImage != null) lightImage.writeToFile(Path.of("lightTexture.png"));
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            }
+        }));
+
         list.addWidgetEntry(slider(Component.literal("INT_1 "), Config.INT_1, 1, (slider) -> Config.INT_1.set(slider.getValueInt())));
         list.addWidgetEntry(slider(Component.literal("INT_2 "), Config.INT_2, 1, (slider) -> Config.INT_2.set(slider.getValueInt())));
         list.addWidgetEntry(slider(Component.literal("INT_3 "), Config.INT_3, 1, (slider) -> Config.INT_3.set(slider.getValueInt())));
@@ -146,6 +190,10 @@ public class DevScreen extends Screen {
         return new SimpleImageButton(0, 0, 20, 20, ResourceLocation.fromNamespaceAndPath(SoftWind.MODID, imagePath), onPress);
     }
 
+    public static SimpleButton simpleButton(Component component, Button.OnPress onPress) {
+        return new SimpleButton(0, 0, sliderWidth, 20, component, () -> false, onPress);
+    }
+
     public static SmartButton smartButton(Component component, SmartButton.OnCondition onCondition, Button.OnPress onPress) {
         return new SmartButton(0, 0, sliderWidth, 20, component, onCondition, onPress);
     }
@@ -164,6 +212,10 @@ public class DevScreen extends Screen {
 
     public static Slider slider(Component prefix, Config.IntValue value, int stepSize, Slider.OnPress onPress) {
         return new Slider(0, 0, sliderWidth, 20, prefix, Component.empty(), value.getMinValue(), value.getMaxValue(), value.get(), stepSize, 0, true, onPress);
+    }
+
+    public static Slider miniSliderColor(Component prefix, Config.IntValue value, double stepSize, Slider.OnPress onPress) {
+        return new Slider(0, 0, (sliderWidth - 5) / 3, 20, prefix, Component.empty(), value.getMinValue(), value.getMaxValue(), value.get(), stepSize, 0, true, onPress);
     }
 
     public static Slider sliderColor(Component prefix, double value, double stepSize, Slider.OnPress onPress) {
@@ -188,18 +240,8 @@ public class DevScreen extends Screen {
 
     @Override
     public void render(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
-
         // малюємо текстуру освітлення в лівому верхньому кутку
-        if (this.lightTextureId != null) {
-            GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MIN_FILTER, GL11.GL_NEAREST);
-            GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MAG_FILTER, GL11.GL_NEAREST);
-            RenderSystem.texParameter(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MIN_FILTER, GL11.GL_NEAREST);
-            RenderSystem.texParameter(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MAG_FILTER, GL11.GL_NEAREST);
-
-            //graphics.blit(lightTextureId, 10, 10, 0, 0, 100, 100, 100, 100);
-            graphics.blitInscribed(lightTextureId, 10, 10, 100, 100, 100, 100);
-        }
-
+        GuiNearestTexture.draw(graphics, this.lightTextureId, 10, 10, 200, 200);
 
         graphics.fillGradient(this.width - panelWidth, 0, this.width, this.height, -1072689136, -804253680);
         super.render(graphics, mouseX, mouseY, partialTicks);
@@ -207,7 +249,10 @@ public class DevScreen extends Screen {
 
     private void onDebugMode(Button button) {
         Config.DEBUG_MODE.set(!Config.DEBUG_MODE.get());
+        this.rerenderWorld();
+    }
 
+    private void rerenderWorld() {
         Minecraft.getInstance().execute(() -> {
             Minecraft client = Minecraft.getInstance();
             if (client.level != null) {

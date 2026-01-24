@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": {
+      "item": "softwind:bear_hide"
+    },
+    "S": {
+      "item": "minecraft:nether_star"
+    },
+    "X": {
+      "item": "softwind:diamond_backpack"
+    }
+  },
+  "pattern": [
+    "#S#",
+    "#X#",
+    "###"
+  ],
+  "result": {
+    "item": "softwind:nether_backpack"
+  },
+  "show_notification": true
+}

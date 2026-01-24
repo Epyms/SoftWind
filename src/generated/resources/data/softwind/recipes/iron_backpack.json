@@ -1,0 +1,27 @@
+{
+  "type": "softwind:backpack_shaped",
+  "category": "equipment",
+  "key": {
+    "#": {
+      "item": "minecraft:iron_ingot"
+    },
+    "C": {
+      "item": "softwind:bear_hide"
+    },
+    "S": {
+      "item": "minecraft:string"
+    },
+    "X": {
+      "item": "softwind:grizzly_backpack"
+    }
+  },
+  "pattern": [
+    "CSC",
+    "#X#",
+    "###"
+  ],
+  "result": {
+    "item": "softwind:iron_backpack"
+  },
+  "show_notification": true
+}

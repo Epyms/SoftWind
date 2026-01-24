@@ -47,6 +47,13 @@
    "item.softwind.glass_item_frame": "Glass Item Frame",
    "item.softwind.glow_glass_item_frame": "Glow Glass Item Frame",
 
+   "item.softwind.grizzly_backpack": "Grizzly Backpack",
+   "item.softwind.iron_backpack": "Iron Backpack",
+   "item.softwind.golden_backpack": "Golden Backpack",
+   "item.softwind.diamond_backpack": "Diamond Backpack",
+   "item.softwind.nether_backpack": "Nether Backpack",
+   "item.softwind.endless_backpack": "Endless Backpack",
+
    "block.softwind.reed": "Reed",
    "block.softwind.andesite_ore": "Andesite Ore",
    "block.softwind.diorite_ore": "Diorite_Ore",
@@ -159,11 +166,29 @@
 
    "tag.item.softwind.eggs": "Eggs",
 
+   "screen.softwind.exp_component.level": "XP:%s",
+   "screen.softwind.exp_component.progress": "Level progress %s%%",
+
+   "key.categories.softwind": "SoftWind",
+   "key.softwind.open_backpack": "Open Backpack",
+
    "subtitles.block.ender_lens.use": "Use EnderLens",
    "subtitles.block.cage_box.unpack": "Unpack Box",
    "subtitles.block.cage_box.pack": "Pack Box",
    "subtitles.entity.duck.ambient": "Duck quack",
    "subtitles.entity.duck.death": "Duck dies",
    "subtitles.entity.duck.egg": "Duck plops",
-   "subtitles.entity.duck.hurt": "Duck hurts"
+   "subtitles.entity.duck.hurt": "Duck hurts",
+
+   "command.softwind.bloodmoon.enable_for_all": "Enable",
+   "command.softwind.bloodmoon.disable_for_all": "Disable",
+   "command.softwind.bloodmoon.err_enable_for_all": "enable",
+   "command.softwind.bloodmoon.err_disable_for_all": "disable",
+   "command.softwind.bloodmoon.err_enable_equals_state": "enabled",
+   "command.softwind.bloodmoon.err_disable_equals_state": "disabled",
+   "command.softwind.bloodmoon.togle_for_all_msg": "%s Blood Moon for all dimension",
+   "command.softwind.bloodmoon.err_togle_for_all_msg": "Failed %s Blood Moon for any dimension",
+   "command.softwind.bloodmoon.togle_for_one": "%s Blood Moon for %s dimension",
+   "command.softwind.bloodmoon.err_togle_for_one": "The command could not be executed due to an internal error",
+   "command.softwind.bloodmoon.equals_togle_state": "The blood moon is already %s in %s dimension"
 }

@@ -162,6 +162,14 @@ public class ModCreativeTab {
         output.accept(ModItems.WHITE_STOOL.get());
         output.accept(ModItems.YELLOW_STOOL.get());
 
+        // Наплічники
+        output.accept(ModItems.GRIZZLY_BACKPACK.get());
+        output.accept(ModItems.IRON_BACKPACK.get());
+        output.accept(ModItems.GOLDEN_BACKPACK.get());
+        output.accept(ModItems.DIAMOND_BACKPACK.get());
+        output.accept(ModItems.NETHER_BACKPACK.get());
+        output.accept(ModItems.ENDLESS_BACKPACK.get());
+
         // Яйця спавну
         output.accept(ModItems.GRIZZLY_BEAR_SPAWN_EGG.get());
         output.accept(ModItems.PANDA_BEAR_SPAWN_EGG.get());

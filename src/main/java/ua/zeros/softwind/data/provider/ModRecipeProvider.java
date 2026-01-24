@@ -13,6 +13,7 @@ import net.minecraftforge.common.Tags;
 import net.minecraftforge.registries.ForgeRegistries;
 import ua.zeros.softwind.SoftWind;
 import ua.zeros.softwind.block.ModBlocks;
+import ua.zeros.softwind.data.custom.ShapedBackpackRecipeBuilder;
 import ua.zeros.softwind.item.ModItems;
 import ua.zeros.softwind.server.ModTags;
 
@@ -78,6 +79,93 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('I', Items.IRON_INGOT)
                 .unlockedBy("has_iron_ingot", has(Items.IRON_INGOT))
                 .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.FAN_BLOCK.get(), 1)
+                .pattern("#I#")
+                .pattern("#R#")
+                .pattern("###")
+                .define('I', Items.IRON_INGOT)
+                .define('R', Items.REDSTONE)
+                .define('#', ItemTags.PLANKS)
+                .unlockedBy("has_redstone", has(Items.REDSTONE))
+                .save(consumer);
+
+
+        ///  Рубінова броня та інструменти  ////////////////////////////////////////////////////////////////////////////
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, Items.NETHERITE_HELMET, 1)
+                .pattern("XXX")
+                .pattern("X X")
+                .define('X', Items.NETHERITE_BLOCK)
+                .unlockedBy("has_netherite_block", has(Items.NETHERITE_BLOCK))
+                .save(consumer, getRecipeResourceLocation(SoftWind.MODID, Items.NETHERITE_HELMET));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, Items.NETHERITE_CHESTPLATE, 1)
+                .pattern("X X")
+                .pattern("XXX")
+                .pattern("XXX")
+                .define('X', Items.NETHERITE_BLOCK)
+                .unlockedBy("has_netherite_block", has(Items.NETHERITE_BLOCK))
+                .save(consumer, getRecipeResourceLocation(SoftWind.MODID, Items.NETHERITE_CHESTPLATE));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, Items.NETHERITE_LEGGINGS, 1)
+                .pattern("XXX")
+                .pattern("X X")
+                .pattern("X X")
+                .define('X', Items.NETHERITE_BLOCK)
+                .unlockedBy("has_netherite_block", has(Items.NETHERITE_BLOCK))
+                .save(consumer, getRecipeResourceLocation(SoftWind.MODID, Items.NETHERITE_LEGGINGS));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, Items.NETHERITE_BOOTS, 1)
+                .pattern("X X")
+                .pattern("X X")
+                .define('X', Items.NETHERITE_BLOCK)
+                .unlockedBy("has_netherite_block", has(Items.NETHERITE_BLOCK))
+                .save(consumer, getRecipeResourceLocation(SoftWind.MODID, Items.NETHERITE_BOOTS));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, Items.NETHERITE_SWORD, 1)
+                .pattern("X")
+                .pattern("X")
+                .pattern("S")
+                .define('X', Items.NETHERITE_BLOCK)
+                .define('S', Items.STICK)
+                .unlockedBy("has_netherite_block", has(Items.NETHERITE_BLOCK))
+                .save(consumer, getRecipeResourceLocation(SoftWind.MODID, Items.NETHERITE_SWORD));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, Items.NETHERITE_SHOVEL, 1)
+                .pattern("X")
+                .pattern("S")
+                .pattern("S")
+                .define('X', Items.NETHERITE_BLOCK)
+                .define('S', Items.STICK)
+                .unlockedBy("has_netherite_block", has(Items.NETHERITE_BLOCK))
+                .save(consumer, getRecipeResourceLocation(SoftWind.MODID, Items.NETHERITE_SHOVEL));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, Items.NETHERITE_PICKAXE, 1)
+                .pattern("XXX")
+                .pattern(" S ")
+                .pattern(" S ")
+                .define('X', Items.NETHERITE_BLOCK)
+                .define('S', Items.STICK)
+                .unlockedBy("has_netherite_block", has(Items.NETHERITE_BLOCK))
+                .save(consumer, getRecipeResourceLocation(SoftWind.MODID, Items.NETHERITE_PICKAXE));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, Items.NETHERITE_AXE, 1)
+                .pattern("XX")
+                .pattern("XS")
+                .pattern(" S")
+                .define('X', Items.NETHERITE_BLOCK)
+                .define('S', Items.STICK)
+                .unlockedBy("has_netherite_block", has(Items.NETHERITE_BLOCK))
+                .save(consumer, getRecipeResourceLocation(SoftWind.MODID, Items.NETHERITE_AXE));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, Items.NETHERITE_HOE, 1)
+                .pattern("XX")
+                .pattern(" S")
+                .pattern(" S")
+                .define('X', Items.NETHERITE_BLOCK)
+                .define('S', Items.STICK)
+                .unlockedBy("has_netherite_block", has(Items.NETHERITE_BLOCK))
+                .save(consumer, getRecipeResourceLocation(SoftWind.MODID, Items.NETHERITE_HOE));
 
         ///  Блок пір'я  ///////////////////////////////////////////////////////////////////////////////////////////////
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.FEATHER_BLOCK.get(), 1)
@@ -237,8 +325,72 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_netherite", has(Tags.Items.INGOTS_NETHERITE))
                 .save(consumer);
 
-        ///  Lapis Bricks  /////////////////////////////////////////////////////////////////////////////////////////////
+        ///  Наплічники  ////////////////////////////////////////////////////////////////////////////////////////////////
+        ShapedBackpackRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.GRIZZLY_BACKPACK.get(), 1)
+                .pattern("CSC")
+                .pattern("#X#")
+                .pattern("###")
+                .define('C', ModItems.CLOTH.get())
+                .define('S', Items.STRING)
+                .define('#', ModItems.BEAR_HIDE.get())
+                .define('X', Items.CHEST)
+                .unlockedBy("has_bear_hide", has(ModItems.BEAR_HIDE.get()))
+                .save(consumer);
 
+        ShapedBackpackRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.IRON_BACKPACK.get(), 1)
+                .pattern("CSC")
+                .pattern("#X#")
+                .pattern("###")
+                .define('C', ModItems.BEAR_HIDE.get())
+                .define('S', Items.STRING)
+                .define('#', Items.IRON_INGOT)
+                .define('X', ModItems.GRIZZLY_BACKPACK.get())
+                .unlockedBy("has_grizzly_backpack", has(ModItems.GRIZZLY_BACKPACK.get()))
+                .save(consumer);
+
+        ShapedBackpackRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.GOLDEN_BACKPACK.get(), 1)
+                .pattern("CSC")
+                .pattern("#X#")
+                .pattern("###")
+                .define('C', ModItems.BEAR_HIDE.get())
+                .define('S', Items.STRING)
+                .define('#', Items.GOLD_INGOT)
+                .define('X', ModItems.IRON_BACKPACK.get())
+                .unlockedBy("has_iron_backpack", has(ModItems.IRON_BACKPACK.get()))
+                .save(consumer);
+
+        ShapedBackpackRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.DIAMOND_BACKPACK.get(), 1)
+                .pattern("CSC")
+                .pattern("#X#")
+                .pattern("###")
+                .define('C', ModItems.BEAR_HIDE.get())
+                .define('S', Items.STRING)
+                .define('#', Items.DIAMOND)
+                .define('X', ModItems.GOLDEN_BACKPACK.get())
+                .unlockedBy("has_golden_backpack", has(ModItems.GOLDEN_BACKPACK.get()))
+                .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.NETHER_BACKPACK.get(), 1)
+                .pattern("#S#")
+                .pattern("#X#")
+                .pattern("###")
+                .define('S', Items.NETHER_STAR)
+                .define('#', ModItems.BEAR_HIDE.get())
+                .define('X', ModItems.DIAMOND_BACKPACK.get())
+                .unlockedBy("has_diamond_backpack", has(ModItems.DIAMOND_BACKPACK.get()))
+                .save(consumer);
+
+        ShapedBackpackRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.ENDLESS_BACKPACK.get(), 1)
+                .pattern("#H#")
+                .pattern("#X#")
+                .pattern("###")
+                .define('H', Items.DRAGON_HEAD)
+                .define('#', Items.END_STONE)
+                .define('X', ModItems.NETHER_BACKPACK.get())
+                .unlockedBy("has_nether_backpack", has(ModItems.NETHER_BACKPACK.get()))
+                .save(consumer);
+
+        ///  Lapis Bricks  /////////////////////////////////////////////////////////////////////////////////////////////
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.LAPIS_BRICKS.get(), 1)
                 .pattern("##")
                 .pattern("##")

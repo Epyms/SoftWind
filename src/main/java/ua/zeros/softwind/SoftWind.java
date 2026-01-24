@@ -13,12 +13,14 @@ import ua.zeros.softwind.block.ModBlocks;
 import ua.zeros.softwind.client.Client;
 import ua.zeros.softwind.client.ModParticleType;
 import ua.zeros.softwind.client.ModSoundEvents;
+import ua.zeros.softwind.data.custom.ModRecipeSerializers;
 import ua.zeros.softwind.entity.ModBlockEntityType;
 import ua.zeros.softwind.data.DataGen;
 import ua.zeros.softwind.entity.ModEntityType;
 import ua.zeros.softwind.item.ModCreativeTab;
 import ua.zeros.softwind.item.ModItems;
 import ua.zeros.softwind.server.ModGameRules;
+import ua.zeros.softwind.server.ModMenuType;
 import ua.zeros.softwind.server.ServerEvents;
 import ua.zeros.softwind.server.network.ModNetwork;
 
@@ -46,12 +48,13 @@ public class SoftWind {
 
         ModItems.ITEMS.register(modEventBus);
         ModBlocks.BLOCKS.register(modEventBus);
+        ModMenuType.MENU_TYPE.register(modEventBus);
         ModSoundEvents.SOUND_EVENTS.register(modEventBus);
         ModCreativeTab.CREATIVE_MODE_TABS.register(modEventBus);
         ModEntityType.ENTITY_TYPE.register(modEventBus);
         ModBlockEntityType.BLOCK_ENTITY_TYPE.register(modEventBus);
         ModParticleType.PARTICLES.register(modEventBus);
-
+        ModRecipeSerializers.RECIPE_SERIALIZERS.register(modEventBus);
 
         MinecraftForge.EVENT_BUS.register(DataGen.class);
 
@@ -59,11 +62,6 @@ public class SoftWind {
         DistExecutor.unsafeRunWhenOn( Dist.CLIENT, () -> () -> Client.onCreateClient(modEventBus, forgeEventBus));
         ServerEvents.onCreateServer(modEventBus, forgeEventBus);
     }
-
-//    static {
-//        EntityDataSerializer<Byte> BYTE = EntityDataSerializers.BYTE;
-//        ModEntityDataSerializers.register();// TODO виправити розсинхрон серіалізаторів
-//    }
 
     private void commonSetup(final FMLCommonSetupEvent event) {
         ModBlocks.registerFlammable();

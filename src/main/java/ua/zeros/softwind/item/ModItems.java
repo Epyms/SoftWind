@@ -16,6 +16,7 @@ import ua.zeros.softwind.block.ModBlocks;
 import ua.zeros.softwind.entity.ModEntityType;
 import ua.zeros.softwind.mixin.minecraft.composter.CompostablesAccessor;
 import ua.zeros.softwind.server.ModFoodData;
+import ua.zeros.softwind.server.ModMenuType;
 
 public class ModItems {
 
@@ -159,6 +160,14 @@ public class ModItems {
     public static final RegistryObject<Item> RED_STOOL = registerBlock("red_stool", ModBlocks.RED_STOOL);
     public static final RegistryObject<Item> WHITE_STOOL = registerBlock("white_stool", ModBlocks.WHITE_STOOL);
     public static final RegistryObject<Item> YELLOW_STOOL = registerBlock("yellow_stool", ModBlocks.YELLOW_STOOL);
+
+    ///  Наплічники  ///////////////////////////////////////////////////////////////////////////////////////////////////
+    public static final RegistryObject<Item> GRIZZLY_BACKPACK = ITEMS.register("grizzly_backpack", () -> new DyeableBackpackItem(new Item.Properties().stacksTo(1), ModMenuType.BACKPACK_1X9, 1, 9));
+    public static final RegistryObject<Item> IRON_BACKPACK = ITEMS.register("iron_backpack", () -> new BackpackItem(new Item.Properties().stacksTo(1), ModMenuType.BACKPACK_2X9, 2, 9));
+    public static final RegistryObject<Item> GOLDEN_BACKPACK = ITEMS.register("golden_backpack", () -> new BackpackItem(new Item.Properties().stacksTo(1), ModMenuType.BACKPACK_3X9, 3, 9));
+    public static final RegistryObject<Item> DIAMOND_BACKPACK = ITEMS.register("diamond_backpack", () -> new BackpackItem(new Item.Properties().stacksTo(1), ModMenuType.BACKPACK_5X9, 5, 9));
+    public static final RegistryObject<Item> NETHER_BACKPACK = ITEMS.register("nether_backpack", () -> new BackpackItem(new Item.Properties().stacksTo(1), ModMenuType.BACKPACK_6X11, 6, 11));
+    public static final RegistryObject<Item> ENDLESS_BACKPACK = ITEMS.register("endless_backpack", () -> new BackpackItem(new Item.Properties().stacksTo(1), ModMenuType.BACKPACK_6X15, 6, 15));
 
     /// Яйця спавну  ///////////////////////////////////////////////////////////////////////////////////////////////////
     public static final RegistryObject<Item> GRIZZLY_BEAR_SPAWN_EGG = ITEMS.register("grizzly_bear_spawn_egg", () -> new ForgeSpawnEggItem(ModEntityType.GRIZZLY_BEAR, FastColor.ARGB32.color(255, 126, 103, 75), FastColor.ARGB32.color(255, 83, 66, 44), new Item.Properties()));

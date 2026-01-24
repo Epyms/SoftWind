@@ -1,9 +1,11 @@
 package ua.zeros.softwind.server.network;
 
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ai.goal.GoalSelector;
 import net.minecraft.world.entity.npc.VillagerProfession;
+import net.minecraft.world.level.Level;
 import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.network.simple.SimpleChannel;
@@ -31,6 +33,8 @@ public class ModNetwork {
         INSTANCE.registerMessage(id++, LivingEntityPathUpdatePacket.class, LivingEntityPathUpdatePacket::encode, LivingEntityPathUpdatePacket::decode, LivingEntityPathUpdatePacket::handle);
 
         // Game packed
+        INSTANCE.registerMessage(id++, SWClientboundGameEventPacket.class, SWClientboundGameEventPacket::encode, SWClientboundGameEventPacket::decode, SWClientboundGameEventPacket::handle);
+        INSTANCE.registerMessage(id++, OpenBackpackPacket.class, OpenBackpackPacket::encode, OpenBackpackPacket::decode, OpenBackpackPacket::handle);
 
         // Dev menu packet
         INSTANCE.registerMessage(id++, TimeSetPacket.class, TimeSetPacket::encode, TimeSetPacket::decode, TimeSetPacket::handle);
@@ -43,6 +47,20 @@ public class ModNetwork {
         // Develop
         INSTANCE.registerMessage(id++, SpawnVillagerPacket.class, SpawnVillagerPacket::encode, SpawnVillagerPacket::decode, SpawnVillagerPacket::handle);
         INSTANCE.registerMessage(id++, MobActiveGoalsDebugPacket.class, MobActiveGoalsDebugPacket::encode, MobActiveGoalsDebugPacket::decode, MobActiveGoalsDebugPacket::handle);
+    }
+
+    ///  Ігровий пакет  ////////////////////////////////////////////////////////////////////////////////////////////////
+    public static void sendModClientboundGameEventPacket(SWClientboundGameEventPacket.Type eventType, float param, ResourceKey<Level> dimension) {
+        INSTANCE.send(PacketDistributor.DIMENSION.with(() -> dimension), new SWClientboundGameEventPacket(eventType, param));
+    }
+
+    // надсилає пакет Кривавого Місяця до конкретного гравця
+    public static void sendModClientboundGameEventPacket(SWClientboundGameEventPacket.Type eventType, float param, ServerPlayer serverPlayer) {
+        INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer), new SWClientboundGameEventPacket(eventType, param));
+    }
+
+    public static void sendOpenBackpackPacket() {
+        INSTANCE.send(PacketDistributor.SERVER.noArg(), new OpenBackpackPacket());
     }
 
     ///  Пакети для розробки  //////////////////////////////////////////////////////////////////////////////////////////

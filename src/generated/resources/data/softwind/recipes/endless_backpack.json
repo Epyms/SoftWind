@@ -1,0 +1,24 @@
+{
+  "type": "softwind:backpack_shaped",
+  "category": "equipment",
+  "key": {
+    "#": {
+      "item": "minecraft:end_stone"
+    },
+    "H": {
+      "item": "minecraft:dragon_head"
+    },
+    "X": {
+      "item": "softwind:nether_backpack"
+    }
+  },
+  "pattern": [
+    "#H#",
+    "#X#",
+    "###"
+  ],
+  "result": {
+    "item": "softwind:endless_backpack"
+  },
+  "show_notification": true
+}

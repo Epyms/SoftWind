@@ -5,6 +5,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractSelectionList;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
+import net.minecraft.network.chat.Component;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -51,9 +52,9 @@ public class ListWidget extends AbstractSelectionList<ListWidget.WidgetEntry> {
     ///  EntryClass  ///////////////////////////////////////////////////////////////////////////////////////////////////
     public static class WidgetEntry extends Entry<WidgetEntry> {
 
-        private final List<AbstractWidget> widget;
-        private AbstractWidget focused;
-        private final int padding;
+        protected final List<AbstractWidget> widget;
+        protected AbstractWidget focused;
+        protected final int padding;
 
         public WidgetEntry(AbstractWidget widget, int padding) {
             this.widget = new ArrayList<>();
@@ -126,6 +127,42 @@ public class ListWidget extends AbstractSelectionList<ListWidget.WidgetEntry> {
                 return this.focused.keyPressed(keyCode, scanCode, modifiers);
             }
             return false;
+        }
+    }
+
+    ///  Widget з заголовком  //////////////////////////////////////////////////////////////////////////////////////////
+    public static class NamedWidgetEntry extends WidgetEntry {
+        protected TextWidget nameWidget;
+        protected int width;
+
+        public NamedWidgetEntry(int width, int padding) {
+            super(padding);
+            this.width = width;
+        }
+
+        public void setTitle(Component component) {
+            this.nameWidget = new TextWidget(0, 0, this.width, 7, component, 2, 0, 0.7F, true);
+        }
+
+        @Override
+        public void render(GuiGraphics graphics, int index, int y, int x, int width, int height, int mouseX, int mouseY, boolean hovered, float partialTicks) {
+            int xp = 0;
+            int yp = 0;
+
+            if (this.nameWidget != null) {
+                this.nameWidget.setX(x);
+                this.nameWidget.setY(y);
+                this.nameWidget.render(graphics, mouseX, mouseY, partialTicks);
+                yp += this.nameWidget.getHeight();
+            }
+
+            for (AbstractWidget w : this.widget) {
+                w.setX(x + xp);
+                w.setY(y + yp);
+                w.setHeight(14);
+                w.render(graphics, mouseX, mouseY, partialTicks);
+                xp += this.padding;
+            }
         }
     }
 }

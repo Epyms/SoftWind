@@ -27,14 +27,28 @@ public class Config {
     public static final DoubleValue FOG_START = new DoubleValue("fog_start", 0, -1000, 1000);
     public static final DoubleValue FOG_END = new DoubleValue("fog_end", 0, -1000, 1000);
 
-    public static final IntValue INT_1 = new IntValue("int1", 0, -1000, 1000);
-    public static final IntValue INT_2 = new IntValue("int2", 0, -1000, 1000);
-    public static final IntValue INT_3 = new IntValue("int3", 0, -1000, 1000);
+    public static final IntValue LIGHT_MAP_DARK_X_SIZE = new IntValue("light_map_dark_x_size", 0, 0, 15);
+    public static final IntValue LIGHT_MAP_DARK_Y_SIZE = new IntValue("light_map_dark_y_size", 7, 0, 15);
+    public static final DoubleValue LIGHT_MAP_DARK_COLOR = new DoubleValue("light_map_dark_color", 0.06F, 0.0F, 1.0F); // 0.117647F
 
-    public static final DoubleValue DOUBLE_1 = new DoubleValue("double1", 0, -900, 900);
-    public static final DoubleValue DOUBLE_2 = new DoubleValue("double2", 0, -900, 900);
-    public static final DoubleValue DOUBLE_3 = new DoubleValue("double3", 0, -900, 900);
-    public static final DoubleValue DOUBLE_4 = new DoubleValue("double4", 0, -900, 900);
+    public static final ColorValue BLOOD_MOON_COLOR = new ColorValue("blood_moon_color", new Vector3f(0.8F, 0.0F, 0.0F));
+
+    public static final BooleanValue ENABLE_CUSTOM_NIGHT_SKY_COLOR = new BooleanValue("enableCustomNightSkyColor", false);
+    public static final ColorValue SKY_COLOR = new ColorValue("skyColor", new Vector3f(111 / 255F, 192 / 255F, 1.0F)); // Колір неба з бета 1.7.3
+    public static final ColorValue NIGHT_SKY_COLOR = new ColorValue("nightSkyColor", new Vector3f(0, 0, 0.0F));
+
+    public static final DoubleValue LEAVES_AMBIENT_OCCLUSION = new DoubleValue("leavesAmbientOcclusion", 1, 0, 1);
+
+    public static final BooleanValue ENABLE_CUSTOM_LIGHT_TEXTURE = new BooleanValue("enableCustomLightTexture", true);
+
+    public static final IntValue INT_1 = new IntValue("int1", 0, -100, 100);
+    public static final IntValue INT_2 = new IntValue("int2", 0, -100, 100);
+    public static final IntValue INT_3 = new IntValue("int3", 0, -100, 100);
+
+    public static final DoubleValue DOUBLE_1 = new DoubleValue("double1", 0, -100, 100);
+    public static final DoubleValue DOUBLE_2 = new DoubleValue("double2", 0, -100, 100);
+    public static final DoubleValue DOUBLE_3 = new DoubleValue("double3", 0, -100, 100);
+    public static final DoubleValue DOUBLE_4 = new DoubleValue("double4", 0, -100, 100);
 
     public static final DoubleValue MINI_DOUBLE = new DoubleValue("mini_double", 0, -1, 1);
 
@@ -72,6 +86,7 @@ public class Config {
             FileLock lock = channel.tryLock();
 
             DEBUG_MODE.saveSafe();
+            BLOOD_MOON_COLOR.saveSafe();
             DOUBLE_1.saveSafe();
             DOUBLE_2.saveSafe();
             DOUBLE_3.saveSafe();

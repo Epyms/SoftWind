@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import ua.zeros.softwind.interfaces.IBloodMoon;
+import ua.zeros.softwind.interfaces.SWBloodMoon;
 
 @Mixin(ServerPlayer.class)
 public abstract class MixinServerPlayer extends Player {
@@ -60,6 +60,6 @@ public abstract class MixinServerPlayer extends Player {
 
     @Unique
     protected boolean softwind$isBloodMoon() {
-        return this.level() instanceof IBloodMoon iBloodMoon && iBloodMoon.softwind$isBloodMoon();
+        return this.level() instanceof SWBloodMoon iBloodMoon && iBloodMoon.softwind$isBloodMoon();
     }
 }

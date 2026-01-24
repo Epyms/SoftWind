@@ -6,6 +6,7 @@ import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.npc.VillagerProfession;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.DyeableLeatherItem;
 import net.minecraft.world.item.Items;
@@ -15,6 +16,7 @@ import net.minecraft.world.level.block.StemBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.*;
+import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.level.LevelEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -30,9 +32,11 @@ import ua.zeros.softwind.client.render.ModOverlayRenderer;
 import ua.zeros.softwind.client.render.WorldRenderer;
 import ua.zeros.softwind.client.screen.DevScreen;
 import ua.zeros.softwind.client.screen.EnderLensScreen;
+import ua.zeros.softwind.client.screen.ModMenuScreens;
 import ua.zeros.softwind.entity.ModBlockEntityType;
 import ua.zeros.softwind.entity.ModEntityType;
 import ua.zeros.softwind.entity.ModLayerDefinitions;
+import ua.zeros.softwind.item.BackpackItem;
 import ua.zeros.softwind.item.ModItems;
 import ua.zeros.softwind.server.network.ModNetwork;
 
@@ -43,6 +47,7 @@ public class ClientEvents {
 
     public static void init(FMLClientSetupEvent event) {
         ScreenshotToClipboard.init();
+        ModMenuScreens.register();
 
         /// Встановлює назву для вікна
         Minecraft.getInstance().getWindow().setTitle("SoftWind " + SoftWind.MOD_VERSION);
@@ -105,6 +110,7 @@ public class ClientEvents {
     // Реєструє предмети які фарбуються
     public static void onRegisterItemColors(RegisterColorHandlersEvent.Item event) {
         event.register((itemStack, i) -> i > 0 ? -1 : ((DyeableLeatherItem)itemStack.getItem()).getColor(itemStack), ModItems.WOOLF_ARMOR_LEATHER.get());
+        event.register((itemStack, i) -> i > 0 ? -1 : ((DyeableLeatherItem)itemStack.getItem()).getColor(itemStack), ModItems.GRIZZLY_BACKPACK.get());
         event.register((itemStack, i) -> {
             BlockState blockstate = ((BlockItem)itemStack.getItem()).getBlock().defaultBlockState();
             return event.getBlockColors().getColor(blockstate, null, null, i);
@@ -118,6 +124,11 @@ public class ClientEvents {
 //        RenderSystem.setShaderFogStart(0 + Config.FOG_START.get().floatValue());
 //        RenderSystem.setShaderFogEnd(16 * renderDistance + Config.FOG_END.get().floatValue());
 //    }
+
+    @SubscribeEvent
+    public static void onRegisterKeys(RegisterKeyMappingsEvent event) {
+        event.register(ModKeyMapping.OPEN_BACKPACK);
+    }
 
     @SuppressWarnings("DataFlowIssue")
     @SubscribeEvent
@@ -181,6 +192,19 @@ public class ClientEvents {
         }
         if (event.getAction() == GLFW.GLFW_PRESS && event.getKey() == GLFW.GLFW_KEY_BACKSPACE && notHaveOpenedScreen) {
             ModNetwork.sendSpawnVillagerPacket(VillagerProfession.MASON);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onClientTick(TickEvent.ClientTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) return;
+
+        while (ModKeyMapping.OPEN_BACKPACK.consumeClick()) {
+            Player player = Minecraft.getInstance().player;
+            if (player != null) {
+                ModNetwork.sendOpenBackpackPacket();
+                BackpackItem.tryLockBackpackSlot(Minecraft.getInstance().player);
+            }
         }
     }
 

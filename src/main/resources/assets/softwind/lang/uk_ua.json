@@ -47,6 +47,13 @@
    "item.softwind.glass_item_frame": "Скляна Рамка для Предметів",
    "item.softwind.glow_glass_item_frame": "Сяйна Скляна Рамка для Предметів",
 
+   "item.softwind.grizzly_backpack": "Ведмежий Наплічник",
+   "item.softwind.iron_backpack": "Залізний Наплічник",
+   "item.softwind.golden_backpack": "Золотий Наплічник",
+   "item.softwind.diamond_backpack": "Діамантовий Наплічник",
+   "item.softwind.nether_backpack": "Незерський Наплічник",
+   "item.softwind.endless_backpack": "Наплічник Енду",
+
    "block.softwind.reed": "Очерет",
    "block.softwind.andesite_ore": "Андезитова Руда",
    "block.softwind.diorite_ore": "Діоритова Руда",
@@ -159,11 +166,29 @@
 
    "tag.item.softwind.eggs": "Яйця",
 
+   "screen.softwind.exp_component.level": "XP:%s",
+   "screen.softwind.exp_component.progress": "Здобуття рівня %s%%",
+
+   "key.categories.softwind": "SoftWind",
+   "key.softwind.open_backpack": "Відкрити наплічник",
+
    "subtitles.block.ender_lens.use": "Відкрито Лінзу Енду",
    "subtitles.block.cage_box.unpack": "Розпаковано Коробку",
    "subtitles.block.cage_box.pack": "Запаковано Коробку",
    "subtitles.entity.duck.ambient": "Качка крякає",
    "subtitles.entity.duck.death": "Качка гине",
    "subtitles.entity.duck.egg": "Качка зносить яйце",
-   "subtitles.entity.duck.hurt": "Качку поранено"
+   "subtitles.entity.duck.hurt": "Качку поранено",
+
+   "command.softwind.bloodmoon.enable_for_all": "Увімкнено",
+   "command.softwind.bloodmoon.disable_for_all": "Вимкнено",
+   "command.softwind.bloodmoon.err_enable_for_all": "увімкнути",
+   "command.softwind.bloodmoon.err_disable_for_all": "вимкнути",
+   "command.softwind.bloodmoon.err_enable_equals_state": "увімкнено",
+   "command.softwind.bloodmoon.err_disable_equals_state": "вимкнено",
+   "command.softwind.bloodmoon.togle_for_all_msg": "%s Кривавий Місяць для усіх вимірів",
+   "command.softwind.bloodmoon.err_togle_for_all_msg": "Для жодного виміру не вдалося %s Кривавий Місяць",
+   "command.softwind.bloodmoon.togle_for_one": "%s Кривавий Місяць для виміру %s",
+   "command.softwind.bloodmoon.err_togle_for_one": "Не вдалося виконати команду через внутрішню помилку",
+   "command.softwind.bloodmoon.equals_togle_state": "Кривавий місяць уже %s у вимірі %s"
 }

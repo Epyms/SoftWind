@@ -49,6 +49,7 @@ public class ModBLockLootTableProvider extends BlockLootSubProvider {
         this.dropSelf(ModBlocks.TRUE_MELON.get());
         this.dropSelf(ModBlocks.CARVED_MELON.get());
         this.dropSelf(ModBlocks.CARVED_TRUE_MELON.get());
+        this.dropSelf(ModBlocks.FAN_BLOCK.get());
 
         // TODO замінити саджанець на жакарандовий
         this.add(ModBlocks.JACARANDA_LEAVES.get(), (block) -> createLeavesDrops(block, Blocks.BIRCH_SAPLING, NORMAL_LEAVES_SAPLING_CHANCES));

@@ -11,6 +11,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import ua.zeros.softwind.SoftWind;
 import ua.zeros.softwind.changer.RecipeToDelete;
 
 
@@ -27,31 +28,43 @@ public abstract class DeleteRecipeMixin {
             return;
         }
 
-        // Перевірка за результатом
-        JsonElement jsonElement = jsonObject.get("result");
-        if (jsonElement instanceof JsonObject result) {
-            if (RecipeToDelete.contains(GsonHelper.getAsString(result, "item"))) {
-                cir.cancel();
-                return;
-            }
-        } else if(jsonElement instanceof JsonPrimitive result) {
-            if (RecipeToDelete.contains(result.getAsString())) {
-                cir.cancel();
-                return;
-            }
-        }
-
-        // Перевірка за інгредієнтами
-        if (jsonObject.has("ingredients") && jsonObject.isJsonArray()) {
-            GsonHelper.getAsJsonArray(jsonObject, "ingredients").asList().forEach((element)->{
-                if (element instanceof JsonObject objectElement) {
-                    if (RecipeToDelete.contains(GsonHelper.getAsString(objectElement, "item"))) cir.cancel();
+        // якщо це кастомний рецепт ванільного предмета, то не видаляти його (рецепти броні, лука тощо)
+        if (!resourceLocation.getNamespace().equals(SoftWind.MODID)) {
+            // Перевірка за результатом
+            JsonElement jsonElement = jsonObject.get("result");
+            if (jsonElement instanceof JsonObject result) {
+                if (RecipeToDelete.contains(GsonHelper.getAsString(result, "item"))) {
+                    cir.cancel();
+                    return;
                 }
-            });
-        } else if (jsonObject.has("ingredient")) {
-            if (jsonObject.get("ingredient") instanceof JsonObject ingredient) {
-                if (ingredient.has("item")) {
-                    if (RecipeToDelete.contains(GsonHelper.getAsString(ingredient, "item"))) cir.cancel();
+            } else if(jsonElement instanceof JsonPrimitive result) {
+                if (RecipeToDelete.contains(result.getAsString())) {
+                    cir.cancel();
+                    return;
+                }
+            }
+
+            // Перевірка за інгредієнтами ковальського стола
+            String type = GsonHelper.getAsString(jsonObject, "type");
+            if (type.equals("minecraft:smithing_transform")) {
+                if (RecipeToDelete.contains(GsonHelper.getAsString(jsonObject, "template"))) { cir.cancel(); return; }
+                if (RecipeToDelete.contains(GsonHelper.getAsString(jsonObject, "base"))) { cir.cancel(); return; }
+                if (RecipeToDelete.contains(GsonHelper.getAsString(jsonObject, "addition"))) { cir.cancel(); return; }
+            }
+
+            // Усі інші рецепти
+            // Перевірка за інгредієнтами
+            if (jsonObject.has("ingredients") && jsonObject.isJsonArray()) {
+                GsonHelper.getAsJsonArray(jsonObject, "ingredients").asList().forEach((element)->{
+                    if (element instanceof JsonObject objectElement) {
+                        if (RecipeToDelete.contains(GsonHelper.getAsString(objectElement, "item"))) cir.cancel();
+                    }
+                });
+            } else if (jsonObject.has("ingredient")) {
+                if (jsonObject.get("ingredient") instanceof JsonObject ingredient) {
+                    if (ingredient.has("item")) {
+                        if (RecipeToDelete.contains(GsonHelper.getAsString(ingredient, "item"))) cir.cancel();
+                    }
                 }
             }
         }

@@ -7,8 +7,8 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class SmartButton extends Button {
 
-    private final Component component;
-    private final OnCondition onCondition;
+    protected final Component component;
+    protected final OnCondition onCondition;
 
     public SmartButton(int x, int y, int width, int height, Component component, OnCondition onCondition, OnPress onPress) {
         super(x, y, width, height, component, onPress, Button.DEFAULT_NARRATION);
@@ -23,7 +23,7 @@ public class SmartButton extends Button {
         this.setName();
     }
 
-    private void setName() {
+    protected void setName() {
         this.setMessage(this.component.copy().append(Component.literal(this.onCondition.onCondition() ? "on" : "off")));
     }
 
