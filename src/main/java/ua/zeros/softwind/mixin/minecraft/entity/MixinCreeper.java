@@ -19,14 +19,29 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import ua.zeros.softwind.entity.ai.CreeperNearestAttackableTargetGoal;
 import ua.zeros.softwind.entity.ai.CreeperRemoveBedGoal;
 import ua.zeros.softwind.entity.ai.CreeperSwellAndJumpGoal;
+import ua.zeros.softwind.interfaces.ICreeperBedTarget;
 import ua.zeros.softwind.interfaces.SWBloodMoon;
 
-
 // Кріпери тепер відчувають гравців крізь стіни, змінено радіус пошуку гравця
-@SuppressWarnings("DataFlowIssue")
+@SuppressWarnings({"DataFlowIssue"})
 @Mixin(Creeper.class)
-public class MixinCreeper extends Monster {
+public class MixinCreeper extends Monster implements ICreeperBedTarget {
     protected MixinCreeper(EntityType<? extends Monster> entityType, Level level) { super(entityType, level); }
+
+    ///   DATA   ///////////////////////////////////////////////////////////////////////////////////////////////////////
+    // чи є додаткова ціль (ліжко), а не тільки LiveEntity цілі, потрібно для правильного вибору та активації CreeperSwellAndJumpGoal та CreeperRemoveBedGoal
+    @Unique private boolean sw$additionalTarget = false;
+
+    @Override
+    public boolean sw$haveBedTarget() {
+        return this.sw$additionalTarget;
+    }
+
+    @Override
+    public void sw$setHaveBedTarget(boolean have) {
+        this.sw$additionalTarget = have;
+    }
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
     // Заміна поведінки пошуку гравців та поведінку вибуху поруч
     @Override

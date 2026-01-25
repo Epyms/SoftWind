@@ -5,12 +5,13 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.phys.Vec3;
+import ua.zeros.softwind.interfaces.ICreeperBedTarget;
 
 import java.util.EnumSet;
 
 // Поліпшена версія поведінки кріпера для підриву гравця
 // кріпер не зупиняється коли близько, але знаходиться за стіною та з певною ймовірністю стрибає в ціль коли вибухає
-public class CreeperSwellAndJumpGoal extends Goal{
+public class CreeperSwellAndJumpGoal extends Goal {
     private final RandomSource randomSource = RandomSource.create();
     private final Creeper creeper;
     private LivingEntity target;
@@ -22,15 +23,22 @@ public class CreeperSwellAndJumpGoal extends Goal{
 
     // Додає перевірку на пряму видимість цілі, щоб навігація не зупинялася коли ціль за стінкою і в зоні дії цього goal
     public boolean canUse() {
-        LivingEntity livingentity = this.creeper.getTarget();
-        boolean flag = livingentity != null && this.creeper.distanceToSqr(livingentity) < 9.0D && this.creeper.getSensing().hasLineOfSight(livingentity);
-        return this.creeper.getSwellDir() > 0 && flag;
+        if (this.creeper instanceof ICreeperBedTarget iCreeper) {
+            LivingEntity livingentity = this.creeper.getTarget();
+            boolean flag = livingentity != null && this.creeper.distanceToSqr(livingentity) < 9.0D && this.creeper.getSensing().hasLineOfSight(livingentity);
+            return (!iCreeper.sw$haveBedTarget() && this.creeper.getSwellDir() > 0) || flag;
+        }
+        return false;
+    }
+
+    public boolean canContinueToUse() {
+        return this.canUse();
     }
 
     public void start() {
         this.creeper.getNavigation().stop();
         this.target = this.creeper.getTarget();
-        if (this.randomSource.nextFloat() < 0.75 && this.creeper.distanceToSqr(this.target) > 5.0D) this.jumpToTarget();
+        if (this.target != null && this.randomSource.nextFloat() < 0.75 && this.creeper.distanceToSqr(this.target) > 5.0D) this.jumpToTarget();
     }
 
     public void stop() {

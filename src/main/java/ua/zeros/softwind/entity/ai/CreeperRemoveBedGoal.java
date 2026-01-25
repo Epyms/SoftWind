@@ -12,6 +12,7 @@ import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import ua.zeros.softwind.interfaces.ICreeperBedTarget;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 import java.util.EnumSet;
@@ -35,6 +36,22 @@ public class CreeperRemoveBedGoal extends MoveToBlockGoal {
     public boolean canUse() {
         if (!net.minecraftforge.event.ForgeEventFactory.getMobGriefingEvent(this.creeper.level(), this.creeper)) return false;
         return this.creeper.getTarget() == null && super.canUse();
+    }
+
+    @Override
+    public void start() {
+        super.start();
+        if (this.creeper instanceof ICreeperBedTarget ICreeper) {
+            ICreeper.sw$setHaveBedTarget(true);
+        }
+    }
+
+    @Override
+    public void stop() {
+        super.stop();
+        if (this.creeper instanceof ICreeperBedTarget ICreeper) {
+            ICreeper.sw$setHaveBedTarget(false);
+        }
     }
 
     @Override
