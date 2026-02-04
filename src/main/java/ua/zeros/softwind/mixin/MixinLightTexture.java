@@ -44,6 +44,7 @@ public abstract class MixinLightTexture {
             int offsetX = Config.LIGHT_MAP_DARK_X_SIZE.get();
             int offsetY = Config.LIGHT_MAP_DARK_Y_SIZE.get();
             int whiteSize = 3; // Math.max(0, Math.min(15, Config.INT_1.get()));
+            int skyWhiteSize = 0;
 
             float bloodMoonR = Config.BLOOD_MOON_COLOR.getR();
             float bloodMoonG = Config.BLOOD_MOON_COLOR.getG();
@@ -55,7 +56,7 @@ public abstract class MixinLightTexture {
             Vector3f tmpColor = new Vector3f();
             for (int y = 0; y < 16; ++y) {
 
-                float stepY = y >= offsetY ? Mth.clamp((y - offsetY) / (15F - offsetY), 0, 1.0F) : 0.0F;
+                float stepY = y >= offsetY ? Mth.clamp((y - offsetY) / (15F - skyWhiteSize - offsetY), 0, 1.0F) : 0.0F;
                 Vector3f tmpSkyTarget = new Vector3f(baseShadowColor).lerp(targetSkyColor, sw$easeInQuad(stepY));
 
                 float sky = y > 2 ? (y - 2) / (15F - 2) : 0;

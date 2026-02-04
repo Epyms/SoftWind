@@ -1,12 +1,16 @@
 package ua.zeros.softwind.client.screen;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
+import ua.zeros.softwind.utils.PlayerHealthUtil;
 
 import javax.annotation.ParametersAreNonnullByDefault;
+import java.util.ArrayList;
+import java.util.List;
 
 @ParametersAreNonnullByDefault
 public class ExperienceComponent implements Renderable {
@@ -43,8 +47,16 @@ public class ExperienceComponent implements Renderable {
 
     public void renderTooltip(GuiGraphics guiGraphics, int x, int y) {
         if (this.minecraft.player == null) return;
-        Component xpProgress = Component.translatable("screen.softwind.exp_component.progress", String.format("%.2f", minecraft.player.experienceProgress * 100F));
-        guiGraphics.renderTooltip(this.minecraft.font, xpProgress, x, y);
+
+        List<Component> list = new ArrayList<>(2);
+        list.add(Component.translatable("screen.softwind.exp_component.progress", String.format("%.2f", minecraft.player.experienceProgress * 100F)));
+        int levelsToNextHeart =PlayerHealthUtil.getLevelsToNextHeart(this.minecraft.player);
+        if (levelsToNextHeart == -1) {
+            list.add(Component.translatable("screen.softwind.exp_lvl_to_next_heart_reached").withStyle(Style.EMPTY.withColor(4013373)));
+        } else {
+            list.add(Component.translatable("screen.softwind.exp_lvl_to_next_heart", levelsToNextHeart).withStyle(ChatFormatting.GRAY));
+        }
+        guiGraphics.renderComponentTooltip(this.minecraft.font, list, x, y);
     }
 
     protected boolean isHovering(double mouseX, double mouseY) {

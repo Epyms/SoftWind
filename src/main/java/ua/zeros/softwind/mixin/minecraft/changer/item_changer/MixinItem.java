@@ -1,4 +1,4 @@
-package ua.zeros.softwind.mixin.minecraft.item_changer;
+package ua.zeros.softwind.mixin.minecraft.changer.item_changer;
 
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;

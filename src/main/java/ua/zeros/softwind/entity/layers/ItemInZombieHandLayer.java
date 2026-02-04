@@ -65,7 +65,7 @@ public class ItemInZombieHandLayer<T extends LivingEntity, M extends EntityModel
             poseStack.pushPose();
 
             if (entity.getMainHandItem().is(ItemTags.DOORS)) {
-                this.renderDoorShield(poseStack, multiBufferSource, p_117206_, itemstack1.getItem());
+                this.renderDoorShield(poseStack, multiBufferSource, p_117206_, entity.getMainHandItem().getItem());
             } else {
                 this.renderItem(poseStack, multiBufferSource, p_117206_, entity, itemstack, itemstack1);
             }

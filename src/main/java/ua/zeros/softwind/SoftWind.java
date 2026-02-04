@@ -14,6 +14,7 @@ import ua.zeros.softwind.client.Client;
 import ua.zeros.softwind.client.ModParticleType;
 import ua.zeros.softwind.client.ModSoundEvents;
 import ua.zeros.softwind.data.custom.ModRecipeSerializers;
+import ua.zeros.softwind.enchantments.ModEnchantments;
 import ua.zeros.softwind.entity.ModBlockEntityType;
 import ua.zeros.softwind.data.DataGen;
 import ua.zeros.softwind.entity.ModEntityType;
@@ -50,6 +51,7 @@ public class SoftWind {
         ModBlocks.BLOCKS.register(modEventBus);
         ModMenuType.MENU_TYPE.register(modEventBus);
         ModSoundEvents.SOUND_EVENTS.register(modEventBus);
+        ModEnchantments.ENCHANTMENTS.register(modEventBus);
         ModCreativeTab.CREATIVE_MODE_TABS.register(modEventBus);
         ModEntityType.ENTITY_TYPE.register(modEventBus);
         ModBlockEntityType.BLOCK_ENTITY_TYPE.register(modEventBus);

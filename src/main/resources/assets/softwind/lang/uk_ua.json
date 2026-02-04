@@ -6,6 +6,8 @@
    "entity.softwind.panda_bear": "Панда",
    "entity.softwind.duck": "Качка",
 
+   "enchantment.softwind.soul_fire": "Вогонь Душ",
+
    "item.softwind.cloth": "Тканина",
    "item.softwind.magic_stick": "Палиця Візера",
 
@@ -168,6 +170,11 @@
 
    "screen.softwind.exp_component.level": "XP:%s",
    "screen.softwind.exp_component.progress": "Здобуття рівня %s%%",
+   "screen.softwind.exp_lvl_to_next_heart": "Рівнів до наступного серця: %s",
+   "screen.softwind.exp_lvl_to_next_heart_reached": "Досягнуто максимальної кількості сердець",
+
+   "screen.softwind.compas_coord_x": "X: %s",
+   "screen.softwind.compas_coord_z": "Z: %s",
 
    "key.categories.softwind": "SoftWind",
    "key.softwind.open_backpack": "Відкрити наплічник",

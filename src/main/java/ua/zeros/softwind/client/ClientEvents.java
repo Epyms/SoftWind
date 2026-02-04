@@ -220,7 +220,7 @@ public class ClientEvents {
     }
 
     @SubscribeEvent
-    public static void onRenderGameOverlay(RenderGuiEvent.Post event) {
+    public static void onRenderGameOverlay(RenderGuiEvent.Pre event) {
         ModOverlayRenderer.render(event);
         DebugOverlayRenderer.render(event);
     }

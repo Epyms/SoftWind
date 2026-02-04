@@ -1,4 +1,4 @@
-package ua.zeros.softwind.mixin.minecraft.disable_items;
+package ua.zeros.softwind.mixin.minecraft.changer.disable_items;
 
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;

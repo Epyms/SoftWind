@@ -1,37 +1,39 @@
 package ua.zeros.softwind.client.render;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.FastColor;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraftforge.client.event.RenderGuiEvent;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @SuppressWarnings("unused")
 public class ModOverlayRenderer {
 
-    public static void render(RenderGuiEvent.Post event) {
+    public static void render(RenderGuiEvent.Pre event) {
         renderCompasCords(event);
     }
 
-    private static void renderCompasCords(RenderGuiEvent.Post event) {
+    private static void renderCompasCords(RenderGuiEvent.Pre event) {
         Player player = Minecraft.getInstance().player;
         if (player == null) return;
         ItemStack mainHand = player.getItemInHand(InteractionHand.MAIN_HAND);
         ItemStack offHand = player.getItemInHand(InteractionHand.OFF_HAND);
-        if (!(mainHand.is(Items.COMPASS) || offHand.is(Items.COMPASS))) return;
+        if (!(mainHand.is(ItemTags.COMPASSES) || offHand.is(ItemTags.COMPASSES))) return;
 
-        int x = 11;
-        int y = event.getWindow().getGuiScaledHeight() - 42;
-        drawStringWithDebugBackdrop(event.getGuiGraphics(), Minecraft.getInstance().fontFilterFishy, Component.literal("X: " + player.getBlockX()), x, y, FastColor.ARGB32.color(255, 255, 255, 255));
-        y += 11;
-        drawStringWithDebugBackdrop(event.getGuiGraphics(), Minecraft.getInstance().fontFilterFishy, Component.literal("Y: " + player.getBlockY()), x, y, FastColor.ARGB32.color(255, 255, 255, 255));
-        y += 11;
-        drawStringWithDebugBackdrop(event.getGuiGraphics(), Minecraft.getInstance().fontFilterFishy, Component.literal("Z: " + player.getBlockZ()), x, y, FastColor.ARGB32.color(255, 255, 255, 255));
+        GuiGraphics guiGraphics = event.getGuiGraphics();
+        List<Component> list = new ArrayList<>();
+        list.add(Component.translatable("screen.softwind.compas_coord_x", player.getBlockX()).withStyle(ChatFormatting.RED));
+        list.add(Component.translatable("screen.softwind.compas_coord_z", player.getBlockZ()).withStyle(ChatFormatting.BLUE));
+
+        guiGraphics.renderComponentTooltip(Minecraft.getInstance().font, list, 5, guiGraphics.guiHeight() - 25);
     }
 
     public static void drawStringWithBackdrop(GuiGraphics guiGraphics, Font font, Component text, int x, int y, int color) {

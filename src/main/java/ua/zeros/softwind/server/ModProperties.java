@@ -1,6 +1,8 @@
 package ua.zeros.softwind.server;
 
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
+import ua.zeros.softwind.enums.FluidLoggedType;
 
 public class ModProperties {
     public static final BooleanProperty VILLAGER = BooleanProperty.create("villager");
@@ -9,4 +11,6 @@ public class ModProperties {
 
     public static final BooleanProperty INFINITY_SPAWNER = BooleanProperty.create("infinity_spawner");
     public static final BooleanProperty CAGE_BOX_PACKED = BooleanProperty.create("packed");
+
+    public static final EnumProperty<FluidLoggedType> FLUIDLOGGED = EnumProperty.create("fluidlogged", FluidLoggedType.class);
 }

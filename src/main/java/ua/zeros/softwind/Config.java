@@ -72,10 +72,10 @@ public class Config {
     @SubscribeEvent
     static void onLoad(ModConfigEvent.Loading event) {
         DEBUG_MODE.load();
-        DOUBLE_1.load();
-        DOUBLE_2.load();
-        DOUBLE_3.load();
-        DOUBLE_4.load();
+//        DOUBLE_1.load();
+//        DOUBLE_2.load();
+//        DOUBLE_3.load();
+//        DOUBLE_4.load();
     }
 
     public static void save() {
@@ -87,10 +87,10 @@ public class Config {
 
             DEBUG_MODE.saveSafe();
             BLOOD_MOON_COLOR.saveSafe();
-            DOUBLE_1.saveSafe();
-            DOUBLE_2.saveSafe();
-            DOUBLE_3.saveSafe();
-            DOUBLE_4.saveSafe();
+//            DOUBLE_1.saveSafe();
+//            DOUBLE_2.saveSafe();
+//            DOUBLE_3.saveSafe();
+//            DOUBLE_4.saveSafe();
 
             lock.close();
             file.close();

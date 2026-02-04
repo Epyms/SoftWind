@@ -1,4 +1,4 @@
-package ua.zeros.softwind.mixin.minecraft.disable_items;
+package ua.zeros.softwind.mixin.minecraft.changer.disable_items;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.Item;

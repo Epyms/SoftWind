@@ -4,14 +4,14 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.CreativeModeTabs;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
+import net.minecraft.world.item.*;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
 import ua.zeros.softwind.SoftWind;
+import ua.zeros.softwind.enchantments.ModEnchantments;
 
 @SuppressWarnings("unused")
 public class ModCreativeTab {
@@ -170,14 +170,28 @@ public class ModCreativeTab {
         output.accept(ModItems.NETHER_BACKPACK.get());
         output.accept(ModItems.ENDLESS_BACKPACK.get());
 
-        // Яйця спавну
+        // Яйця спавна
         output.accept(ModItems.GRIZZLY_BEAR_SPAWN_EGG.get());
         output.accept(ModItems.PANDA_BEAR_SPAWN_EGG.get());
         output.accept(ModItems.DUCK_SPAWN_EGG.get());
         output.accept(ModItems.GIANT_SPAWN_EGG.get());
 
+        addEnchantedBooks(output);
+
         output.accept(getMagickStick());
         output.accept(Items.DEBUG_STICK);
+    }
+
+    // просто щоб всі книги зачарування, що додаються модом також були в вкладці креативу мода
+    private static void addEnchantedBooks(CreativeModeTab.Output output) {
+        for (RegistryObject<Enchantment> entry : ModEnchantments.ENCHANTMENTS.getEntries()) {
+            Enchantment enchantment = entry.get();
+            for (int l = 1; l <= enchantment.getMaxLevel(); l++) {
+                ItemStack itemStack = Items.ENCHANTED_BOOK.getDefaultInstance();
+                EnchantedBookItem.addEnchantment(itemStack, new EnchantmentInstance(enchantment, l));
+                output.accept(itemStack);
+            }
+        }
     }
 
     private static ItemStack getMagickStick() {

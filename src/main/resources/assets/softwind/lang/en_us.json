@@ -6,6 +6,8 @@
    "entity.softwind.panda_bear": "Panda",
    "entity.softwind.duck": "Duck",
 
+   "enchantment.softwind.soul_fire": "Soul Fire",
+
    "item.softwind.cloth": "Cloth",
    "item.softwind.magic_stick": "Wither stick",
 
@@ -168,6 +170,11 @@
 
    "screen.softwind.exp_component.level": "XP:%s",
    "screen.softwind.exp_component.progress": "Level progress %s%%",
+   "screen.softwind.exp_lvl_to_next_heart": "%s levels to next heart",
+   "screen.softwind.exp_lvl_to_next_heart_reached": "reached maximum hearts count",
+
+   "screen.softwind.compas_coord_x": "X: %s",
+   "screen.softwind.compas_coord_z": "Z: %s",
 
    "key.categories.softwind": "SoftWind",
    "key.softwind.open_backpack": "Open Backpack",

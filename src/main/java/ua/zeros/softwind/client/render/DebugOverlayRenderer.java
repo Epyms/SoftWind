@@ -25,7 +25,7 @@ public class DebugOverlayRenderer {
     public static int SF$CUTOUT_MIPPED  = 0;
     public static int SF$CUTOUT  = 0;
 
-    public static void render(RenderGuiEvent.Post event) {
+    public static void render(RenderGuiEvent.Pre event) {
         if (Config.DEBUG_MODE.get() && !Minecraft.getInstance().options.hideGui && !Minecraft.getInstance().options.renderDebug && Minecraft.getInstance().screen == null) {
             int y = 10;
             y = drawActiveGoals(event.getGuiGraphics(), y);

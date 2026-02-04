@@ -1,6 +1,7 @@
 package ua.zeros.softwind.mixin.minecraft.gui;
 
 import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
@@ -62,28 +63,37 @@ public class MixinForgeGui {
     @Inject(method = "renderArmor", at = @At("HEAD"), cancellable = true, remap = false)
     protected void renderArmor(GuiGraphics guiGraphics, int width, int height, CallbackInfo ci) {
         if (this.softwind$playerIsPassenger()) {
-            Minecraft.getInstance().getProfiler().push("armor");
+            Minecraft minecraft = Minecraft.getInstance();
+            minecraft.getProfiler().push("armor");
 
             RenderSystem.enableBlend();
             int left = width / 2 + 10;
             int top = height - rightHeight;
             rightHeight += 10;
 
-            int level = Minecraft.getInstance().player.getArmorValue();
+            int armorValue = minecraft.player.getArmorValue();
 
-            for (int i = 1; level > 0 && i < 20; i += 2) {
-                if (i < level) {
-                    guiGraphics.blit(SW$GUI_ICONS_LOCATION, left, top, 34, 9, 9, 9);
-                } else if (i == level) {
-                    guiGraphics.blit(SW$GUI_ICONS_LOCATION, left, top, 25, 9, 9, 9);
+            // малює віддзеркалене по горизонталі значення броні
+            for (int i = 19; armorValue > 0 && i > 0; i -= 2) {
+                if (i < armorValue) {
+                    guiGraphics.blit(SW$GUI_ICONS_LOCATION, left, top, 34, 9, 9, 9); // повний елемент броні
+                } else if (i == armorValue) {
+                    float u1 = (25F + 9.0F) / 256F;
+                    float u2 = (25F + 0F) / 256F;
+                    float v1 = (9F + 0.0F) / 256F;
+                    float v2 = (9F + 9F) / 256F;
+                    // не повний елемент броні
+                    // віддзеркалений по горизонталі
+                    ((GuiGraphicsAccessor)guiGraphics).innerBlitAccessor(SW$GUI_ICONS_LOCATION, left, left + 9, top, top + 9, 0, u1, u2, v1, v2);
                 } else {
-                    guiGraphics.blit(SW$GUI_ICONS_LOCATION, left, top, 16, 9, 9, 9);
+                    guiGraphics.blit(SW$GUI_ICONS_LOCATION, left, top, 16, 9, 9, 9);  // пустий елемент броні
                 }
+
                 left += 8;
             }
 
             RenderSystem.disableBlend();
-            Minecraft.getInstance().getProfiler().pop();
+            minecraft.getProfiler().pop();
 
             ci.cancel();
         }

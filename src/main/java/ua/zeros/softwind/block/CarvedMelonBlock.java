@@ -1,14 +1,17 @@
 package ua.zeros.softwind.block;
 
 import net.minecraft.core.Direction;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.Equipable;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import org.jetbrains.annotations.NotNull;
 
-public class CarvedMelonBlock extends HorizontalDirectionalBlock {
+public class CarvedMelonBlock extends HorizontalDirectionalBlock implements Equipable {
 
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
 
@@ -24,4 +27,6 @@ public class CarvedMelonBlock extends HorizontalDirectionalBlock {
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> blockStateBuilder) {
         blockStateBuilder.add(FACING);
     }
+
+    @Override public @NotNull EquipmentSlot getEquipmentSlot() { return EquipmentSlot.HEAD; }
 }
