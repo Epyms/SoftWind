@@ -2,9 +2,13 @@ package ua.zeros.softwind.client;
 
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModList;
+import ua.zeros.softwind.client.render.ModOverlayRenderer;
 
 @SuppressWarnings({"unused"})
 public class Client {
+
+    private ModOverlayRenderer modOverlayRenderer;
+
 
     public static boolean EMBEDDIUM_LOADED = ModList.get().isLoaded("embeddium");
     //public static boolean COSY_CRITTERS_LOADED = ModList.get().isLoaded("cosycritters"); // Мод на 2D пташок та павучків https://www.curseforge.com/minecraft/mc-mods/cosy-critters-creepy-crawlies

@@ -14,6 +14,7 @@
     },
     "sky_color": 7255039,
     "fog_color": 12638463,
+    "grass_color": 6991980,
     "water_color": 4159204,
     "water_fog_color": 329011
   },
@@ -28,7 +29,8 @@
     [],
     [
       "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "minecraft:lake_lava_surface",
+      "softwind:lake_water_surface"
     ],
     [
       "minecraft:amethyst_geode",
@@ -64,7 +66,6 @@
       "minecraft:ore_diamond_buried",
       "minecraft:ore_lapis",
       "minecraft:ore_lapis_buried",
-      "minecraft:ore_copper",
       "minecraft:underwater_magma"
     ],
     [],
@@ -74,19 +75,18 @@
     ],
     [
       "minecraft:glow_lichen",
-      "minecraft:patch_large_fern",
-      "hybrid_beta:trees_old_growth_pine_taiga",
-      "minecraft:flower_default",
-      "minecraft:patch_grass_taiga",
-      "minecraft:patch_dead_bush",
+      "minecraft:patch_grass_taiga_2",
+      "minecraft:trees_old_growth_pine_taiga",
       "minecraft:brown_mushroom_old_growth",
       "minecraft:red_mushroom_old_growth",
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
       "minecraft:patch_sugar_cane",
       "minecraft:patch_pumpkin",
-      "minecraft:patch_berry_common",
-      "minecraft:seagrass_normal"
+      "minecraft:seagrass_normal",
+
+      "softwind:patch_reed",
+      "softwind:patch_old_growth"
     ],
     [
       "minecraft:freeze_top_layer"

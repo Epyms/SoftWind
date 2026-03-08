@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "tag": "softwind:willow_logs"
+            "tag": "softwind:name"
           }
         ]
       },

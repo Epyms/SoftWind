@@ -57,7 +57,6 @@
       "minecraft:ore_diamond_buried",
       "minecraft:ore_lapis",
       "minecraft:ore_lapis_buried",
-      "minecraft:ore_copper",
       "minecraft:underwater_magma"
     ],
     [],
@@ -74,7 +73,9 @@
       "minecraft:red_mushroom_normal",
       "minecraft:patch_sugar_cane",
       "minecraft:patch_pumpkin",
-      "minecraft:seagrass_river"
+      "minecraft:seagrass_river",
+
+      "softwind:patch_reed"
     ],
     [
       "minecraft:freeze_top_layer"

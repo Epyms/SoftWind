@@ -9,8 +9,8 @@
   "downfall": 0.8,
   "effects": {
     "fog_color": 12638463,
-    "foliage_color": 11983713,
-    "grass_color": 11983713,
+    "foliage_color": 10601325,
+    "grass_color": 10601325,
     "mood_sound": {
       "block_search_extent": 8,
       "offset": 2.0,
@@ -24,14 +24,15 @@
       "sound": "minecraft:music.overworld.cherry_grove"
     },
     "sky_color": 8103167,
-    "water_color": 6141935,
-    "water_fog_color": 6141935
+    "water_color": 4159204,
+    "water_fog_color": 329011
   },
   "features": [
     [],
     [
       "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "minecraft:lake_lava_surface",
+      "softwind:lake_water_surface"
     ],
     [
       "minecraft:amethyst_geode"
@@ -66,7 +67,6 @@
       "minecraft:ore_diamond_buried",
       "minecraft:ore_lapis",
       "minecraft:ore_lapis_buried",
-      "minecraft:ore_copper",
       "minecraft:underwater_magma",
       "minecraft:ore_emerald"
     ],
@@ -79,11 +79,15 @@
     ],
     [
       "minecraft:glow_lichen",
-      "minecraft:patch_tall_grass_2",
-      "hybrid_beta:patch_grass_plain",
+      "minecraft:patch_grass_plain",
+      "minecraft:brown_mushroom_normal",
+      "minecraft:red_mushroom_normal",
       "minecraft:flower_cherry",
       "minecraft:trees_cherry",
-      "minecraft:seagrass_normal"
+      "minecraft:seagrass_normal",
+
+      "softwind:patch_reed",
+      "softwind:patch_cherry_carpet_2"
     ],
     [
       "minecraft:freeze_top_layer"

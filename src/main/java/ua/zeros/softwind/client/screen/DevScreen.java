@@ -17,6 +17,7 @@ import org.jetbrains.annotations.NotNull;
 import ua.zeros.softwind.Config;
 import ua.zeros.softwind.SoftWind;
 import ua.zeros.softwind.client.render.GuiNearestTexture;
+import ua.zeros.softwind.client.render.ModOverlayRenderer;
 import ua.zeros.softwind.client.screen.widget.*;
 import ua.zeros.softwind.mixin.LightTextureAccessor;
 import ua.zeros.softwind.server.network.ModNetwork;
@@ -45,7 +46,8 @@ public class DevScreen extends Screen {
     private final ResourceLocation lightTextureId;
 
     public DevScreen() {
-        super(Component.literal("Dev screen")); this.initTimeCycleRule();
+        super(Component.literal("Dev screen"));
+        this.initTimeCycleRule();
 
         LightTexture lightTexture = Minecraft.getInstance().gameRenderer.lightTexture();
         this.lightTextureId = lightTexture instanceof LightTextureAccessor accessor ? Minecraft.getInstance().getTextureManager().register("lightmap_debug", accessor.getLightTexture()) : null;
@@ -225,7 +227,14 @@ public class DevScreen extends Screen {
     public static Slider slider(Component prefix, Component suffix, Config.IntValue value, int stepSize, Slider.OnPress onPress) {
         return new Slider(0, 0, sliderWidth, 20, prefix, suffix, value.getMinValue(), value.getMaxValue(), value.get(), stepSize, 0, true, onPress);
     }
+
+
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+    @Override
+    public void tick() {
+        ModOverlayRenderer.getInstance().climateRenderer.tick();
+    }
 
     @Override
     protected void rebuildWidgets() {
@@ -244,6 +253,7 @@ public class DevScreen extends Screen {
         GuiNearestTexture.draw(graphics, this.lightTextureId, 10, 10, 200, 200);
 
         graphics.fillGradient(this.width - panelWidth, 0, this.width, this.height, -1072689136, -804253680);
+        ModOverlayRenderer.getInstance().climateRenderer.render(graphics, 15, graphics.guiHeight() - 70);
         super.render(graphics, mouseX, mouseY, partialTicks);
     }
 

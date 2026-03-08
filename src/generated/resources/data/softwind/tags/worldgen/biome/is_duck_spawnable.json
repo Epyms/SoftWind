@@ -1,0 +1,16 @@
+{
+  "values": [
+    "minecraft:forest",
+    "minecraft:plains",
+    "minecraft:swamp",
+    "minecraft:taiga",
+    "minecraft:savanna",
+    "minecraft:flower_forest",
+    "minecraft:birch_forest",
+    "minecraft:old_growth_birch_forest",
+    "minecraft:sunflower_plains",
+    "softwind:jacaranda_grove",
+    "softwind:maple_forest",
+    "softwind:palm_beach"
+  ]
+}

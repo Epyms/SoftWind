@@ -19,7 +19,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import ua.zeros.softwind.server.ModTags;
+import ua.zeros.softwind.tags.SwTags;
 
 @Mixin(FishingRodItem.class)
 public class MixinFishingRodItem extends Item {
@@ -103,13 +103,13 @@ public class MixinFishingRodItem extends Item {
 
         if (!SW$ONLY_LEFT_HAND) {
             for (ItemStack stack : user.getInventory().items) {
-                if (stack.is(ModTags.FISHING_BITE)) {
+                if (stack.is(SwTags.FISHING_BITE)) {
                     return stack;
                 }
             }
         }
 
-        if (offHandStack.is(ModTags.FISHING_BITE)) {
+        if (offHandStack.is(SwTags.FISHING_BITE)) {
             return offHandStack;
         }
 

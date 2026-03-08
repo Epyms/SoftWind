@@ -1,0 +1,84 @@
+package ua.zeros.softwind.data.worldgen.features.placement;
+
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderGetter;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.data.worldgen.BootstapContext;
+import net.minecraft.data.worldgen.placement.PlacementUtils;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.placement.PlacedFeature;
+import ua.zeros.softwind.SoftWind;
+import ua.zeros.softwind.block.ModBlocks;
+import ua.zeros.softwind.data.worldgen.features.configured.SwTreeFeatures;
+
+// ця генерація data використовується тільки для вирощування дерев з саджанців
+public class SwTreePlacements {
+    public static final ResourceKey<PlacedFeature> FANCY_FLOWERING_OAK = create("fancy_flowering_oak");
+    public static final ResourceKey<PlacedFeature> FLOWERING_OAK = create("flowering_oak");
+    public static final ResourceKey<PlacedFeature> FANCY_JACARANDA = create("fancy_jacaranda");
+    public static final ResourceKey<PlacedFeature> JACARANDA = create("jacaranda");
+    public static final ResourceKey<PlacedFeature> WILLOW = create("willow");
+    public static final ResourceKey<PlacedFeature> FANCY_MAPLE = create("fancy_maple");
+    public static final ResourceKey<PlacedFeature> MAPLE = create("maple");
+    public static final ResourceKey<PlacedFeature> PALM = create("palm");
+
+    public static final ResourceKey<PlacedFeature> MEGA_JUNGLE = create("mega_jungle");
+    public static final ResourceKey<PlacedFeature> YELLOW_BIRCH = create("yellow_birch");
+    public static final ResourceKey<PlacedFeature> FANCY_YELLOW_BIRCH = create("fancy_yellow_birch");
+
+    public static final ResourceKey<PlacedFeature> BETA_BIG_OAK = create("beta_big_oak");
+    public static final ResourceKey<PlacedFeature> BETA_BIG_OAK_BEES_0002 = create("beta_big_oak_bees_0002");
+    public static final ResourceKey<PlacedFeature> BETA_BIG_OAK_BEES_002 = create("beta_big_oak_bees_002");
+    public static final ResourceKey<PlacedFeature> BETA_BIG_OAK_BEES_005 = create("beta_big_oak_bees_005");
+    public static final ResourceKey<PlacedFeature> BETA_BIG_OAK_BEES = create("beta_big_oak_bees");
+
+    private static ResourceKey<PlacedFeature> create(String id) {
+        return ResourceKey.create(Registries.PLACED_FEATURE, ResourceLocation.fromNamespaceAndPath(SoftWind.MODID, id));
+    }
+
+    public static void bootstrap(BootstapContext<PlacedFeature> context) {
+        HolderGetter<ConfiguredFeature<?, ?>> holdergetter = context.lookup(Registries.CONFIGURED_FEATURE);
+
+        Holder<ConfiguredFeature<?, ?>> fancyFloweringOak = holdergetter.getOrThrow(SwTreeFeatures.FANCY_FLOWERING_OAK);
+        Holder<ConfiguredFeature<?, ?>> floweringOak = holdergetter.getOrThrow(SwTreeFeatures.FLOWERING_OAK);
+        Holder<ConfiguredFeature<?, ?>> fancyJacaranda = holdergetter.getOrThrow(SwTreeFeatures.FANCY_JACARANDA);
+        Holder<ConfiguredFeature<?, ?>> jacaranda = holdergetter.getOrThrow(SwTreeFeatures.JACARANDA);
+        Holder<ConfiguredFeature<?, ?>> willow = holdergetter.getOrThrow(SwTreeFeatures.WILLOW);
+        Holder<ConfiguredFeature<?, ?>> fancyMaple = holdergetter.getOrThrow(SwTreeFeatures.FANCY_MAPLE);
+        Holder<ConfiguredFeature<?, ?>> maple = holdergetter.getOrThrow(SwTreeFeatures.MAPLE);
+        Holder<ConfiguredFeature<?, ?>> palm = holdergetter.getOrThrow(SwTreeFeatures.PALM);
+
+        Holder<ConfiguredFeature<?, ?>> megaJungle = holdergetter.getOrThrow(SwTreeFeatures.MEGA_JUNGLE);
+        Holder<ConfiguredFeature<?, ?>> yellowBirch = holdergetter.getOrThrow(SwTreeFeatures.YELLOW_BIRCH);
+        Holder<ConfiguredFeature<?, ?>> fancyYellowBirch = holdergetter.getOrThrow(SwTreeFeatures.FANCY_YELLOW_BIRCH);
+
+        Holder<ConfiguredFeature<?, ?>> betaBigOak = holdergetter.getOrThrow(SwTreeFeatures.BETA_BIG_OAK);
+        Holder<ConfiguredFeature<?, ?>> betaBigOakBees0002 = holdergetter.getOrThrow(SwTreeFeatures.BETA_BIG_OAK_BEES_0002);
+        Holder<ConfiguredFeature<?, ?>> betaBigOakBees002 = holdergetter.getOrThrow(SwTreeFeatures.BETA_BIG_OAK_BEES_002);
+        Holder<ConfiguredFeature<?, ?>> betaBigOakBees005 = holdergetter.getOrThrow(SwTreeFeatures.BETA_BIG_OAK_BEES_005);
+        Holder<ConfiguredFeature<?, ?>> betaBigOakBees = holdergetter.getOrThrow(SwTreeFeatures.BETA_BIG_OAK_BEES);
+
+        PlacementUtils.register(context, MEGA_JUNGLE, megaJungle, PlacementUtils.filteredByBlockSurvival(Blocks.JUNGLE_SAPLING));
+
+        PlacementUtils.register(context, BETA_BIG_OAK, betaBigOak, PlacementUtils.filteredByBlockSurvival(Blocks.OAK_SAPLING));
+        PlacementUtils.register(context, BETA_BIG_OAK_BEES_0002, betaBigOakBees0002, PlacementUtils.filteredByBlockSurvival(Blocks.OAK_SAPLING));
+        PlacementUtils.register(context, BETA_BIG_OAK_BEES_002, betaBigOakBees002, PlacementUtils.filteredByBlockSurvival(Blocks.OAK_SAPLING));
+        PlacementUtils.register(context, BETA_BIG_OAK_BEES_005, betaBigOakBees005, PlacementUtils.filteredByBlockSurvival(Blocks.OAK_SAPLING));
+        PlacementUtils.register(context, BETA_BIG_OAK_BEES, betaBigOakBees, PlacementUtils.filteredByBlockSurvival(Blocks.OAK_SAPLING));
+
+        PlacementUtils.register(context, MEGA_JUNGLE, megaJungle, PlacementUtils.filteredByBlockSurvival(Blocks.JUNGLE_SAPLING));
+        PlacementUtils.register(context, FANCY_FLOWERING_OAK, fancyFloweringOak, PlacementUtils.filteredByBlockSurvival(ModBlocks.FLOWERING_OAK_SAPLING.get()));
+        PlacementUtils.register(context, FLOWERING_OAK, floweringOak, PlacementUtils.filteredByBlockSurvival(ModBlocks.FLOWERING_OAK_SAPLING.get()));
+        PlacementUtils.register(context, FANCY_YELLOW_BIRCH, fancyYellowBirch, PlacementUtils.filteredByBlockSurvival(Blocks.BIRCH_SAPLING));
+        PlacementUtils.register(context, YELLOW_BIRCH, yellowBirch, PlacementUtils.filteredByBlockSurvival(Blocks.BIRCH_SAPLING));
+        PlacementUtils.register(context, FANCY_JACARANDA, fancyJacaranda, PlacementUtils.filteredByBlockSurvival(ModBlocks.JACARANDA_SAPLING.get()));
+        PlacementUtils.register(context, JACARANDA, jacaranda, PlacementUtils.filteredByBlockSurvival(ModBlocks.JACARANDA_SAPLING.get()));
+        PlacementUtils.register(context, WILLOW, willow, PlacementUtils.filteredByBlockSurvival(ModBlocks.WILLOW_SAPLING.get()));
+        PlacementUtils.register(context, FANCY_MAPLE, fancyMaple, PlacementUtils.filteredByBlockSurvival(ModBlocks.MAPLE_SAPLING.get()));
+        PlacementUtils.register(context, MAPLE, maple, PlacementUtils.filteredByBlockSurvival(ModBlocks.MAPLE_SAPLING.get()));
+        PlacementUtils.register(context, PALM, palm, PlacementUtils.filteredByBlockSurvival(ModBlocks.PALM_SAPLING.get()));
+    }
+}

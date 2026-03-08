@@ -1,6 +1,11 @@
 {
   "values": [
     "softwind:willow_vine",
+    "softwind:flowering_oak_sapling",
+    "softwind:palm_sapling",
+    "softwind:jacaranda_sapling",
+    "softwind:maple_sapling",
+    "softwind:willow_sapling",
     "softwind:jacaranda_log",
     "softwind:willow_log",
     "softwind:maple_log",

@@ -195,6 +195,11 @@ public class Config {
         public float getR() { return this.get().x; }
         public float getG() { return this.get().y; }
         public float getB() { return this.get().z; }
+
+        public int getIntR() { return Mth.clamp((int)(255 * this.get().x), 0, 255); }
+        public int getIntG() { return Mth.clamp((int)(255 * this.get().y), 0, 255); }
+        public int getIntB() { return Mth.clamp((int)(255 * this.get().z), 0, 255); }
+
         public Vector3f get() { return this.currentValue == null ? this.defaultColor : this.currentValue; }
     }
 

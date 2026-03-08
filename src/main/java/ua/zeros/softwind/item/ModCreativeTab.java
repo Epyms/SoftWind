@@ -78,7 +78,10 @@ public class ModCreativeTab {
         output.accept(ModItems.GLASS_TRAPDOOR.get());
 
         ///  Дерева  ///////////////////////////////////////////////////////////////////////////////////////////////////
+        output.accept(ModItems.YELLOW_BIRCH_LEAVES.get());
+
         output.accept(ModItems.PALM_LEAVES.get());
+        output.accept(ModItems.PALM_SAPLING.get());
 
         output.accept(ModItems.JACARANDA_LEAVES.get());
         output.accept(ModItems.JACARANDA_LOG.get());
@@ -94,6 +97,7 @@ public class ModCreativeTab {
         output.accept(ModItems.JACARANDA_BUTTON.get());
         output.accept(ModItems.JACARANDA_SIGN.get());
         output.accept(ModItems.JACARANDA_HANGING_SIGN.get());
+        output.accept(ModItems.JACARANDA_SAPLING.get());
 
         output.accept(ModItems.WILLOW_LEAVES.get());
         output.accept(ModItems.WILLOW_VINE.get());
@@ -110,6 +114,7 @@ public class ModCreativeTab {
         output.accept(ModItems.WILLOW_BUTTON.get());
         output.accept(ModItems.WILLOW_SIGN.get());
         output.accept(ModItems.WILLOW_HANGING_SIGN.get());
+        output.accept(ModItems.WILLOW_SAPLING.get());
 
         output.accept(ModItems.MAPLE_LEAVES.get());
         output.accept(ModItems.MAPLE_LOG.get());
@@ -125,6 +130,7 @@ public class ModCreativeTab {
         output.accept(ModItems.MAPLE_BUTTON.get());
         output.accept(ModItems.MAPLE_SIGN.get());
         output.accept(ModItems.MAPLE_HANGING_SIGN.get());
+        output.accept(ModItems.MAPLE_SAPLING.get());
 
         output.accept(ModItems.FARLANDS_LOG.get());
         output.accept(ModItems.STRIPPED_FARLANDS_LOG.get());
@@ -139,6 +145,9 @@ public class ModCreativeTab {
         output.accept(ModItems.FARLANDS_BUTTON.get());
         output.accept(ModItems.FARLANDS_SIGN.get());
         output.accept(ModItems.FARLANDS_HANGING_SIGN.get());
+
+        output.accept(ModItems.FLOWERING_OAK_LEAVES.get());
+        output.accept(ModItems.FLOWERING_OAK_SAPLING.get());
 
         output.accept(ModItems.LAPIS_BRICKS.get());
         output.accept(ModItems.LAPIS_BRICKS_STAIRS.get());

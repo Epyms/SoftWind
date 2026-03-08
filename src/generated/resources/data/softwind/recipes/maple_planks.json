@@ -4,7 +4,7 @@
   "group": "planks",
   "ingredients": [
     {
-      "tag": "softwind:maple_logs"
+      "tag": "softwind:name"
     }
   ],
   "result": {

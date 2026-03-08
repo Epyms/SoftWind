@@ -1,0 +1,7 @@
+{
+   "parent": "softwind:block/overlay_block",
+   "textures": {
+      "base": "softwind:block/flowering_oak_leaves",
+      "overlay": "softwind:block/flowering_oak_leaves_flowers"
+   }
+}

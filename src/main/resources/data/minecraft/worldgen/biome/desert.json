@@ -13,6 +13,7 @@
       "sound": "minecraft:music.overworld.desert"
     },
     "sky_color": 9018367,
+    "foliage_color": 7319612,
     "fog_color": 12638463,
     "water_color": 4159204,
     "water_fog_color": 329011
@@ -67,7 +68,6 @@
       "minecraft:ore_diamond_buried",
       "minecraft:ore_lapis",
       "minecraft:ore_lapis_buried",
-      "minecraft:ore_copper",
       "minecraft:underwater_magma"
     ],
     [],
@@ -80,8 +80,6 @@
       "minecraft:flower_default",
       "minecraft:patch_grass_badlands",
       "minecraft:patch_dead_bush_2",
-      "minecraft:brown_mushroom_normal",
-      "minecraft:red_mushroom_normal",
       "minecraft:patch_sugar_cane_desert",
       "minecraft:patch_pumpkin",
       "minecraft:patch_cactus_desert",

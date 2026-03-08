@@ -50,6 +50,8 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
                 .add(Blocks.LIGHTNING_ROD).replace();
 
         tag(BlockTags.MINEABLE_WITH_HOE)
+                .add(ModBlocks.FLOWERING_OAK_LEAVES.get())
+                .add(ModBlocks.YELLOW_BIRCH_LEAVES.get())
                 .add(ModBlocks.JACARANDA_LEAVES.get())
                 .add(ModBlocks.PALM_LEAVES.get())
                 .add(ModBlocks.WILLOW_LEAVES.get())
@@ -69,6 +71,12 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
 
         tag(BlockTags.MINEABLE_WITH_AXE)
                 .add(ModBlocks.WILLOW_VINE.get())
+
+                .add(ModBlocks.FLOWERING_OAK_SAPLING.get())
+                .add(ModBlocks.PALM_SAPLING.get())
+                .add(ModBlocks.JACARANDA_SAPLING.get())
+                .add(ModBlocks.MAPLE_SAPLING.get())
+                .add(ModBlocks.WILLOW_SAPLING.get())
 
                 .add(ModBlocks.JACARANDA_LOG.get())
                 .add(ModBlocks.WILLOW_LOG.get())
@@ -232,16 +240,36 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.MAPLE_PRESSURE_PLATE.get())
                 .add(ModBlocks.FARLANDS_PRESSURE_PLATE.get());
 
+        tag(BlockTags.SAPLINGS)
+                .add(ModBlocks.FLOWERING_OAK_SAPLING.get())
+                .add(ModBlocks.PALM_SAPLING.get())
+                .add(ModBlocks.JACARANDA_SAPLING.get())
+                .add(ModBlocks.MAPLE_SAPLING.get())
+                .add(ModBlocks.WILLOW_SAPLING.get());
+
+        tag(BlockTags.FLOWERS)
+                .add(ModBlocks.FLOWERING_OAK_SAPLING.get())
+                .add(ModBlocks.FLOWERING_OAK_LEAVES.get());
+
         tag(BlockTags.LEAVES)
+                .add(ModBlocks.FLOWERING_OAK_LEAVES.get())
+                .add(ModBlocks.YELLOW_BIRCH_LEAVES.get())
                 .add(ModBlocks.JACARANDA_LEAVES.get())
                 .add(ModBlocks.WILLOW_LEAVES.get())
                 .add(ModBlocks.MAPLE_LEAVES.get())
                 .add(ModBlocks.PALM_LEAVES.get());
 
         tag(BlockTags.SWORD_EFFICIENT)
-                .add(ModBlocks.WILLOW_VINE.get());
+                .add(ModBlocks.WILLOW_VINE.get())
+                .add(ModBlocks.FLOWERING_OAK_SAPLING.get())
+                .add(ModBlocks.PALM_SAPLING.get())
+                .add(ModBlocks.JACARANDA_SAPLING.get())
+                .add(ModBlocks.MAPLE_SAPLING.get())
+                .add(ModBlocks.WILLOW_SAPLING.get());
 
         tag(BlockTags.REPLACEABLE_BY_TREES)
+                .add(ModBlocks.FLOWERING_OAK_LEAVES.get())
+                .add(ModBlocks.YELLOW_BIRCH_LEAVES.get())
                 .add(ModBlocks.JACARANDA_LEAVES.get())
                 .add(ModBlocks.PALM_LEAVES.get())
                 .add(ModBlocks.WILLOW_LEAVES.get())
@@ -261,18 +289,24 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.WILLOW_VINE.get());
 
         tag(BlockTags.PARROTS_SPAWNABLE_ON)
+                .add(ModBlocks.FLOWERING_OAK_LEAVES.get())
+                .add(ModBlocks.YELLOW_BIRCH_LEAVES.get())
                 .add(ModBlocks.JACARANDA_LEAVES.get())
                 .add(ModBlocks.WILLOW_LEAVES.get())
                 .add(ModBlocks.MAPLE_LEAVES.get())
                 .add(ModBlocks.PALM_LEAVES.get());
 
         tag(BlockTags.COMPLETES_FIND_TREE_TUTORIAL)
+                .add(ModBlocks.FLOWERING_OAK_LEAVES.get())
+                .add(ModBlocks.YELLOW_BIRCH_LEAVES.get())
                 .add(ModBlocks.JACARANDA_LEAVES.get())
                 .add(ModBlocks.WILLOW_LEAVES.get())
                 .add(ModBlocks.MAPLE_LEAVES.get())
                 .add(ModBlocks.PALM_LEAVES.get());
 
         tag(BlockTags.LAVA_POOL_STONE_CANNOT_REPLACE)
+                .add(ModBlocks.FLOWERING_OAK_LEAVES.get())
+                .add(ModBlocks.YELLOW_BIRCH_LEAVES.get())
                 .add(ModBlocks.JACARANDA_LEAVES.get())
                 .add(ModBlocks.WILLOW_LEAVES.get())
                 .add(ModBlocks.MAPLE_LEAVES.get())

@@ -5,32 +5,47 @@ import net.minecraft.tags.FluidTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.SpawnPlacements;
+import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.WaterAnimal;
 
+import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraftforge.event.entity.SpawnPlacementRegisterEvent;
+import ua.zeros.softwind.entity.ModEntityType;
+import ua.zeros.softwind.entity.animal.Duck;
 
 
-// TODO дописати спавн для спрутів
 @SuppressWarnings("deprecation")
 public class ModSpawnPlacements {
 
     public static void onSpawnPlacementRegisterEvent(SpawnPlacementRegisterEvent event) {
         event.register(EntityType.SQUID, ModSpawnPlacements::checkSquidSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(EntityType.GIANT, ModSpawnPlacements::checkGiantSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
+
+        event.register(ModEntityType.DUCK.get(), SpawnPlacements.Type.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, ModSpawnPlacements::checkDuckSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(ModEntityType.GRIZZLY_BEAR.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules, SpawnPlacementRegisterEvent.Operation.OR);
+        event.register(ModEntityType.PANDA_BEAR.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules, SpawnPlacementRegisterEvent.Operation.OR);
+    }
+
+    public static boolean checkDuckSpawnRules(EntityType<Duck> entityType, ServerLevelAccessor levelAccessor, MobSpawnType mobSpawnType, BlockPos blockPos, RandomSource randomSource) {
+//        System.out.println("checkDuckSpawnRules: " + levelAccessor.getFluidState(blockPos.below()).is(Fluids.WATER) + " pos: " + blockPos.getX() + " " + blockPos.getY() + " " + blockPos.getZ());
+        return levelAccessor.getFluidState(blockPos.below()).is(Fluids.WATER);
+    }
+
+
+    public static boolean checkGiantSpawnRules(EntityType<? extends Monster> entityType, ServerLevelAccessor levelAccessor, MobSpawnType mobSpawnType, BlockPos blockPos, RandomSource randomSource) {
+        return Monster.checkMonsterSpawnRules(entityType, levelAccessor, mobSpawnType, blockPos, randomSource) && levelAccessor.canSeeSky(blockPos);
     }
 
     public static boolean checkSquidSpawnRules(EntityType<? extends WaterAnimal> entityType, LevelAccessor levelAccessor, MobSpawnType mobSpawnType, BlockPos blockPos, RandomSource randomSource) {
-        int i = levelAccessor.getSeaLevel();
-        int j = i - 13;
-
-        boolean minHeight = blockPos.getY() >= j;
-        boolean maxHeight = blockPos.getY() <= i;
-        boolean belowWater = levelAccessor.getFluidState(blockPos.below()).is(FluidTags.WATER);
-        boolean aboveWater = levelAccessor.getBlockState(blockPos.above()).is(Blocks.WATER);
-
-        System.out.printf("SQUID SPAWN TEST: minHeight: %s, maxHeight: %s, belowWater: %s, aboveWater: %s \n", minHeight, maxHeight, belowWater, aboveWater);
-
-        return blockPos.getY() >= j && blockPos.getY() <= i && levelAccessor.getFluidState(blockPos.below()).is(FluidTags.WATER) && levelAccessor.getBlockState(blockPos.above()).is(Blocks.WATER);
+        int seaLevel = levelAccessor.getSeaLevel();
+        int seaLevelOffset = seaLevel - 13;
+        return blockPos.getY() >= seaLevelOffset && blockPos.getY() <= seaLevel && levelAccessor.getFluidState(blockPos.below()).is(FluidTags.WATER) && levelAccessor.getBlockState(blockPos.above()).is(Blocks.WATER);
+//        System.out.printf("SQUID SPAWN TEST %s: minHeight: %s, maxHeight: %s, belowWater: %s, aboveWater: %s, pos: %s %s %s  \n", flag, minHeight, maxHeight, belowWater, aboveWater, blockPos.getX(), blockPos.getY(), blockPos.getZ());
     }
 }

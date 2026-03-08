@@ -9,6 +9,7 @@ public class DisabledEnchantments {
 
     private static final Set<Enchantment> DISABLED_ENCHANTMENTS = Set.of(
             Enchantments.INFINITY_ARROWS,
+            Enchantments.SWEEPING_EDGE,
             Enchantments.MENDING
     );
 

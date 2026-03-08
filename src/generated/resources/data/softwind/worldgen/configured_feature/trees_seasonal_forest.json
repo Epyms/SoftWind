@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:random_selector",
+  "config": {
+    "default": "minecraft:oak_checked",
+    "features": [
+      {
+        "chance": 0.05,
+        "feature": "softwind:beta_big_oak_bees_0002"
+      },
+      {
+        "chance": 0.2,
+        "feature": "softwind:beta_big_oak_bees_002"
+      },
+      {
+        "chance": 0.2,
+        "feature": "softwind:maple"
+      },
+      {
+        "chance": 0.3,
+        "feature": "softwind:yellow_birch"
+      },
+      {
+        "chance": 0.1,
+        "feature": "softwind:fancy_maple"
+      },
+      {
+        "chance": 0.1,
+        "feature": "softwind:fancy_yellow_birch"
+      }
+    ]
+  }
+}

@@ -4,7 +4,7 @@
   "group": "planks",
   "ingredients": [
     {
-      "tag": "softwind:willow_logs"
+      "tag": "softwind:name"
     }
   ],
   "result": {

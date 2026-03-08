@@ -5,9 +5,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.EntityDimensions;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.Pose;
+import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.*;
@@ -16,6 +14,8 @@ import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.*;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -101,6 +101,15 @@ public class MixinGiant extends Monster {
 //        return Mth.lerp(p_20999_, this.swimAmountO, this.swimAmount);
 //    }
 
+    ///  Spawn  ////////////////////////////////////////////////////////////////////////////////////////////////////////
+//    @Override
+//    public SpawnGroupData finalizeSpawn(ServerLevelAccessor p_34297_, DifficultyInstance p_34298_, MobSpawnType p_34299_, @Nullable SpawnGroupData p_34300_, @Nullable CompoundTag p_34301_) {
+//        return super.finalizeSpawn(p_34297_, p_34298_, p_34299_, p_34300_, p_34301_);
+//    }
+
+    @Override public boolean checkSpawnRules(LevelAccessor levelAccessor, MobSpawnType mobSpawnType) { return true; }
+    @Override public boolean checkSpawnObstruction(LevelReader levelReader) { return true; }
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
     @Override
     protected float nextStep() {

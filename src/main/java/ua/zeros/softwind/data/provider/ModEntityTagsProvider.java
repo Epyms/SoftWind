@@ -10,7 +10,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import ua.zeros.softwind.SoftWind;
 import ua.zeros.softwind.entity.ModEntityType;
-import ua.zeros.softwind.server.ModTags;
+import ua.zeros.softwind.tags.SwTags;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -25,7 +25,7 @@ public class ModEntityTagsProvider extends EntityTypeTagsProvider {
         tag(EntityTypeTags.FALL_DAMAGE_IMMUNE)
                 .add(ModEntityType.DUCK.get());
 
-        tag(ModTags.ENDERMAN_CAN_TAKE)
+        tag(SwTags.ENDERMAN_CAN_TAKE)
                 .add(EntityType.CHICKEN)
                 .add(EntityType.PIG)
                 .add(EntityType.SHEEP)

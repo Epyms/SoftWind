@@ -67,6 +67,7 @@
    "block.softwind.glass_trapdoor": "Скляний Люк",
 
 
+   "block.softwind.yellow_birch_leaves": "Жовте Березове Листя",
    "block.softwind.palm_leaves": "Пальмове Листя",
 
    "block.softwind.jacaranda_leaves": "Листя Жакаранди",
@@ -186,6 +187,8 @@
    "subtitles.entity.duck.death": "Качка гине",
    "subtitles.entity.duck.egg": "Качка зносить яйце",
    "subtitles.entity.duck.hurt": "Качку поранено",
+
+   "command.softwind.summon.is_disabled": "Сутність %s вимкнено",
 
    "command.softwind.bloodmoon.enable_for_all": "Увімкнено",
    "command.softwind.bloodmoon.disable_for_all": "Вимкнено",

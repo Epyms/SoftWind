@@ -10,7 +10,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraftforge.common.data.ExistingFileHelper;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import ua.zeros.softwind.server.ModTags;
+import ua.zeros.softwind.tags.SwTags;
 import ua.zeros.softwind.SoftWind;
 import ua.zeros.softwind.item.ModItems;
 
@@ -28,34 +28,35 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(ItemTags.SHOVELS).add(ModItems.MAGIC_STICK.get());
         tag(ItemTags.AXES).add(ModItems.MAGIC_STICK.get());
 
-        tag(ModTags.FISHING_BITE).add(Items.ROTTEN_FLESH);
+        tag(SwTags.FISHING_BITE).add(Items.ROTTEN_FLESH);
 
-        tag(ModTags.EGGS)
+        tag(SwTags.EGGS)
                 .add(Items.EGG)
                 .add(ModItems.DUCK_EGG.get());
 
         // JACARANDA_LOGS
-        tag(ModTags.JACARANDA_LOGS)
+        tag(SwTags.JACARANDA_LOGS)
                 .add(ModItems.JACARANDA_LOG.get())
                 .add(ModItems.STRIPPED_JACARANDA_LOG.get());
 
         // WILLOW_LOGS
-        tag(ModTags.WILLOW_LOGS)
+        tag(SwTags.WILLOW_LOGS)
                 .add(ModItems.WILLOW_LOG.get())
                 .add(ModItems.STRIPPED_WILLOW_LOG.get());
 
         // WILLOW_LOGS
-        tag(ModTags.MAPLE_LOGS)
+        tag(SwTags.MAPLE_LOGS)
                 .add(ModItems.MAPLE_LOG.get())
                 .add(ModItems.STRIPPED_MAPLE_LOG.get());
 
         // FARLANDS_LOGS
-        tag(ModTags.FARLANDS_LOGS)
+        tag(SwTags.FARLANDS_LOGS)
                 .add(ModItems.FARLANDS_LOG.get())
                 .add(ModItems.STRIPPED_FARLANDS_LOG.get());
 
         // LEAVES
         tag(ItemTags.LEAVES)
+                .add(ModItems.FLOWERING_OAK_LEAVES.get())
                 .add(ModItems.JACARANDA_LEAVES.get())
                 .add(ModItems.WILLOW_LEAVES.get())
                 .add(ModItems.MAPLE_LEAVES.get())

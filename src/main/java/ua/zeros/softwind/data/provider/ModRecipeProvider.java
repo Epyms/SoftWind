@@ -15,7 +15,7 @@ import ua.zeros.softwind.SoftWind;
 import ua.zeros.softwind.block.ModBlocks;
 import ua.zeros.softwind.data.custom.ShapedBackpackRecipeBuilder;
 import ua.zeros.softwind.item.ModItems;
-import ua.zeros.softwind.server.ModTags;
+import ua.zeros.softwind.tags.SwTags;
 
 import java.util.function.Consumer;
 
@@ -198,12 +198,12 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("WWW")
                 .define('#', Items.MILK_BUCKET)
                 .define('S', Items.SUGAR)
-                .define('E', ModTags.EGGS)
+                .define('E', SwTags.EGGS)
                 .define('W', Items.WHEAT)
-                .unlockedBy("has_chicken_egg", has(ModTags.EGGS))
+                .unlockedBy("has_chicken_egg", has(SwTags.EGGS))
                 .save(consumer);
 
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, Items.PUMPKIN_PIE, 1).requires(Items.PUMPKIN).requires(Items.SUGAR).requires(ModTags.EGGS)
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, Items.PUMPKIN_PIE, 1).requires(Items.PUMPKIN).requires(Items.SUGAR).requires(SwTags.EGGS)
                 .unlockedBy("has_carved_pumpkin", has(Items.CARVED_PUMPKIN)).unlockedBy("has_pumpkin", has(Items.PUMPKIN))
                 .save(consumer);
 //
@@ -255,10 +255,10 @@ public class ModRecipeProvider extends RecipeProvider {
                 .save(consumer);
 
         SimpleCookingRecipeBuilder.smelting(
-                Ingredient.of(ModTags.EGGS),
+                Ingredient.of(SwTags.EGGS),
                 RecipeCategory.FOOD,
                 ModItems.COOKED_EGG.get(), 1.0F, 200)
-                .unlockedBy("has_chicken_egg", has(ModTags.EGGS))
+                .unlockedBy("has_chicken_egg", has(SwTags.EGGS))
                 .save(consumer);
 
         ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, ModItems.ICECREAM.get(), 1)
@@ -463,7 +463,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_bone_meal", has(Items.BONE_MEAL))
                 .save(consumer);
 
-        planksFromLogs(consumer, ModBlocks.JACARANDA_PLANKS.get(), ModTags.JACARANDA_LOGS, 4);
+        planksFromLogs(consumer, ModBlocks.JACARANDA_PLANKS.get(), SwTags.JACARANDA_LOGS, 4);
 
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.JACARANDA_SLAB.get(), 6)
                 .pattern("###")
@@ -545,7 +545,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_bone_meal", has(Items.BONE_MEAL))
                 .save(consumer);
 
-        planksFromLogs(consumer, ModBlocks.MAPLE_PLANKS.get(), ModTags.MAPLE_LOGS, 4);
+        planksFromLogs(consumer, ModBlocks.MAPLE_PLANKS.get(), SwTags.MAPLE_LOGS, 4);
 
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.MAPLE_SLAB.get(), 6)
                 .pattern("###")
@@ -631,7 +631,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_bone_meal", has(Items.BONE_MEAL))
                 .save(consumer);
 
-        planksFromLogs(consumer, ModBlocks.WILLOW_PLANKS.get(), ModTags.WILLOW_LOGS, 4);
+        planksFromLogs(consumer, ModBlocks.WILLOW_PLANKS.get(), SwTags.WILLOW_LOGS, 4);
 
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.WILLOW_SLAB.get(), 6)
                 .pattern("###")
@@ -713,7 +713,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_bone_meal", has(Items.BONE_MEAL))
                 .save(consumer);
 
-        planksFromLogs(consumer, ModBlocks.FARLANDS_PLANKS.get(), ModTags.FARLANDS_LOGS, 4);
+        planksFromLogs(consumer, ModBlocks.FARLANDS_PLANKS.get(), SwTags.FARLANDS_LOGS, 4);
 
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.FARLANDS_SLAB.get(), 6)
                 .pattern("###")

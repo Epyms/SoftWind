@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "tag": "softwind:farlands_logs"
+            "tag": "softwind:name"
           }
         ]
       },

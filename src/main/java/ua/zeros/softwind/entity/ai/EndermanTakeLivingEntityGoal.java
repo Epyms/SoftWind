@@ -5,7 +5,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.monster.EnderMan;
 import ua.zeros.softwind.interfaces.IEnderMan;
-import ua.zeros.softwind.server.ModTags;
+import ua.zeros.softwind.tags.SwTags;
 
 import java.util.List;
 
@@ -28,7 +28,7 @@ public class EndermanTakeLivingEntityGoal extends Goal {
 
     public void tick() {
         List<LivingEntity> list = this.enderman.level().getEntitiesOfClass(LivingEntity.class, this.enderman.getBoundingBox().inflate(1),
-                (livingEntity) -> !this.enderman.equals(livingEntity) && !livingEntity.hasCustomName() && livingEntity.getType().is(ModTags.ENDERMAN_CAN_TAKE));
+                (livingEntity) -> !this.enderman.equals(livingEntity) && !livingEntity.hasCustomName() && livingEntity.getType().is(SwTags.ENDERMAN_CAN_TAKE));
 
         if (!list.isEmpty() && this.enderman instanceof IEnderMan iEnderMan) {
             LivingEntity livingEntity = list.get(list.size() == 1 ? 0 : this.enderman.getRandom().nextInt(0, list.size()));

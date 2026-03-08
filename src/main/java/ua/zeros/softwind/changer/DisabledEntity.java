@@ -25,11 +25,7 @@ public class DisabledEntity {
             EntityType.SLIME
     );
 
-    @SuppressWarnings("DataFlowIssue")
     public static boolean isDisabled(Entity entity) {
-        if (entity == null) {
-            System.out.println("isDisabled == null");
-        }
-        return (DISABLED_ENTITY.contains(entity.getType()));
+        return entity == null || (DISABLED_ENTITY.contains(entity.getType()));
     }
 }

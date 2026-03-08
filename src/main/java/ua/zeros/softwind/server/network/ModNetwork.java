@@ -47,6 +47,7 @@ public class ModNetwork {
         // Develop
         INSTANCE.registerMessage(id++, SpawnVillagerPacket.class, SpawnVillagerPacket::encode, SpawnVillagerPacket::decode, SpawnVillagerPacket::handle);
         INSTANCE.registerMessage(id++, MobActiveGoalsDebugPacket.class, MobActiveGoalsDebugPacket::encode, MobActiveGoalsDebugPacket::decode, MobActiveGoalsDebugPacket::handle);
+        INSTANCE.registerMessage(id++, BiomeParameterPacket.class, BiomeParameterPacket::encode, BiomeParameterPacket::decode, BiomeParameterPacket::handle);
     }
 
     ///  Ігровий пакет  ////////////////////////////////////////////////////////////////////////////////////////////////
@@ -104,5 +105,13 @@ public class ModNetwork {
     public static void sendMobActiveGoalsDebugPacket(ServerPlayer serverPlayer, GoalSelector goalSelector) {
         if (serverPlayer == null || goalSelector == null) return;
         INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer), new MobActiveGoalsDebugPacket(ModGoalUtil.getActiveGoals(goalSelector)));
+    }
+
+    public static void sendGetBiomeParameterPacket() {
+        INSTANCE.send(PacketDistributor.SERVER.noArg(), new BiomeParameterPacket());
+    }
+
+    public static void sendBiomeParameterReplyPacket(ServerPlayer serverPlayer, float temperature, float humidity, float continentalness, float erosion, float depth, float weirdness) {
+        INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer), new BiomeParameterPacket(temperature, humidity, continentalness, erosion, depth, weirdness));
     }
 }

@@ -104,7 +104,7 @@ public class ClientEvents {
         event.register((state, world, pos, tintIndex) ->{
             //noinspection CodeBlock2Expr
             return world != null && pos != null ? BiomeColors.getAverageFoliageColor(world, pos) : FoliageColor.getDefaultColor();
-        }, ModBlocks.PALM_LEAVES.get(), ModBlocks.WILLOW_LEAVES.get(), ModBlocks.WILLOW_VINE.get());
+        }, ModBlocks.PALM_LEAVES.get(), ModBlocks.FLOWERING_OAK_LEAVES.get(), ModBlocks.WILLOW_LEAVES.get(), ModBlocks.WILLOW_VINE.get());
     }
 
     // Реєструє предмети які фарбуються
@@ -114,7 +114,7 @@ public class ClientEvents {
         event.register((itemStack, i) -> {
             BlockState blockstate = ((BlockItem)itemStack.getItem()).getBlock().defaultBlockState();
             return event.getBlockColors().getColor(blockstate, null, null, i);
-        }, ModItems.PALM_LEAVES.get(), ModItems.WILLOW_LEAVES.get(), ModItems.WILLOW_VINE.get());
+        }, ModItems.PALM_LEAVES.get(), ModItems.FLOWERING_OAK_LEAVES.get(), ModItems.WILLOW_LEAVES.get(), ModItems.WILLOW_VINE.get());
     }
 
 //    @SubscribeEvent
@@ -209,9 +209,16 @@ public class ClientEvents {
     }
 
     @SubscribeEvent
+    public static void onLevelTick(TickEvent.LevelTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) return;
+        if ( ModOverlayRenderer.getInstance() != null) ModOverlayRenderer.getInstance().tick();
+    }
+
+    @SubscribeEvent
     public static void onLoadLevel(LevelEvent.Load event) {
         if (!event.getLevel().isClientSide()) return;
         new WorldRenderer(Minecraft.getInstance());
+        new ModOverlayRenderer(Minecraft.getInstance());
     }
 
     @SubscribeEvent
@@ -221,7 +228,7 @@ public class ClientEvents {
 
     @SubscribeEvent
     public static void onRenderGameOverlay(RenderGuiEvent.Pre event) {
-        ModOverlayRenderer.render(event);
+        ModOverlayRenderer.getInstance().render(event);
         DebugOverlayRenderer.render(event);
     }
 }

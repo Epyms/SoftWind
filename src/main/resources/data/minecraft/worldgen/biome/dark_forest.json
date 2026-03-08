@@ -12,9 +12,9 @@
       "replace_current_music": false,
       "sound": "minecraft:music.overworld.forest"
     },
-    "grass_color_modifier": "dark_forest",
-    "sky_color": 7255039,
+    "sky_color": 9803519,
     "fog_color": 12638463,
+    "grass_color": 7913808,
     "water_color": 4159204,
     "water_fog_color": 329011
   },
@@ -29,7 +29,8 @@
     [],
     [
       "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "minecraft:lake_lava_surface",
+      "softwind:lake_water_surface"
     ],
     [
       "minecraft:amethyst_geode"
@@ -64,7 +65,6 @@
       "minecraft:ore_diamond_buried",
       "minecraft:ore_lapis",
       "minecraft:ore_lapis_buried",
-      "minecraft:ore_copper",
       "minecraft:underwater_magma"
     ],
     [],

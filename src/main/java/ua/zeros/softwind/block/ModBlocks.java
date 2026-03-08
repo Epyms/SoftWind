@@ -4,6 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.grower.AbstractTreeGrower;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
@@ -18,10 +19,13 @@ import ua.zeros.softwind.block.sign.ModCeilingHangingSignBlock;
 import ua.zeros.softwind.block.sign.ModStandingSignBlock;
 import ua.zeros.softwind.block.sign.ModWallHangingSignBlock;
 import ua.zeros.softwind.block.sign.ModWallSignBlock;
+import ua.zeros.softwind.data.worldgen.tree.*;
 import ua.zeros.softwind.interfaces.minecraft.IFireBlock;
 import ua.zeros.softwind.item.ModItems;
 import ua.zeros.softwind.mixin.minecraft.axe_strippables.AxeItemAccessor;
 import ua.zeros.softwind.server.ModWoodType;
+
+import java.util.function.BiFunction;
 
 @SuppressWarnings({"unused", "SameParameterValue", "deprecation"})
 public class ModBlocks {
@@ -50,7 +54,10 @@ public class ModBlocks {
     public static final RegistryObject<Block> GLASS_TRAPDOOR = BLOCKS.register("glass_trapdoor", () -> new TrapDoorBlock(BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).strength(0.3F).noOcclusion().isValidSpawn(ModBlocks::never), ModBlockSetType.GLASS));
 
     ///  Дерева  ///////////////////////////////////////////////////////////////////////////////////////////////////////
+    public static final RegistryObject<Block> YELLOW_BIRCH_LEAVES = BLOCKS.register("yellow_birch_leaves", () -> leaves(SoundType.GRASS));
+
     public static final RegistryObject<Block> PALM_LEAVES = BLOCKS.register("palm_leaves", () -> leaves(SoundType.GRASS));
+    public static final RegistryObject<Block> FLOWERING_OAK_LEAVES = BLOCKS.register("flowering_oak_leaves", () -> leaves(SoundType.GRASS));
 
     public static final RegistryObject<Block> JACARANDA_LEAVES = BLOCKS.register("jacaranda_leaves", () -> leaves(SoundType.GRASS));
     public static final RegistryObject<Block> JACARANDA_LOG = BLOCKS.register("jacaranda_log", () -> new RotatedPillarBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PODZOL).instrument(NoteBlockInstrument.BASS).strength(2.0F).sound(SoundType.WOOD).ignitedByLava()));
@@ -120,6 +127,13 @@ public class ModBlocks {
     public static final RegistryObject<Block> FARLANDS_HANGING_SIGN = BLOCKS.register("farlands_hanging_sign", () -> new ModCeilingHangingSignBlock(BlockBehaviour.Properties.of().mapColor(FARLANDS_LOG.get().defaultMapColor()).forceSolidOn().instrument(NoteBlockInstrument.BASS).noCollission().strength(1.0F).ignitedByLava(), ModWoodType.FARLANDS));
     public static final RegistryObject<Block> FARLANDS_WALL_HANGING_SIGN = BLOCKS.register("farlands_wall_hanging_sign", () -> new ModWallHangingSignBlock(BlockBehaviour.Properties.of().mapColor(FARLANDS_LOG.get().defaultMapColor()).forceSolidOn().instrument(NoteBlockInstrument.BASS).noCollission().strength(1.0F).ignitedByLava().dropsLike(FARLANDS_HANGING_SIGN.get()), ModWoodType.FARLANDS));
 
+    ///  Саджанці  /////////////////////////////////////////////////////////////////////////////////////////////////////
+    public static final RegistryObject<Block> FLOWERING_OAK_SAPLING = registerSapling("flowering_oak_sapling", new FloweringOakTreeGrower());
+    public static final RegistryObject<Block> JACARANDA_SAPLING = registerSapling("jacaranda_sapling", new JacarandaTreeGrower());
+    public static final RegistryObject<Block> WILLOW_SAPLING = registerSapling("willow_sapling", new WillowTreeGrower());
+    public static final RegistryObject<Block> MAPLE_SAPLING = registerSapling("maple_sapling", new MapleTreeGrower());
+    public static final RegistryObject<Block> PALM_SAPLING = registerSapling("palm_sapling", PalmSaplingBlock::new, new PalmTreeGrower());
+
     public static final RegistryObject<Block> LAPIS_BRICKS = BLOCKS.register("lapis_bricks", () -> new Block(BlockBehaviour.Properties.copy(Blocks.STONE).mapColor(MapColor.LAPIS)));
     public static final RegistryObject<Block> LAPIS_BRICKS_STAIRS = BLOCKS.register("lapis_bricks_stairs", () -> new StairBlock(() -> LAPIS_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.copy(Blocks.STONE).mapColor(MapColor.LAPIS)));
     public static final RegistryObject<Block> LAPIS_BRICKS_SLAB = BLOCKS.register("lapis_bricks_slab", () -> new SlabBlock(BlockBehaviour.Properties.copy(Blocks.STONE).mapColor(MapColor.LAPIS)));
@@ -163,6 +177,14 @@ public class ModBlocks {
         return BLOCKS.register(name, () -> new StoolBlock(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS).noOcclusion().isViewBlocking(ModBlocks::never)));
     }
 
+    private static RegistryObject<Block> registerSapling(String id, AbstractTreeGrower treeGrower) {
+        return BLOCKS.register(id, () -> new SaplingBlock(treeGrower, BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().randomTicks().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY)));
+    }
+
+    private static RegistryObject<Block> registerSapling(String id, BiFunction<AbstractTreeGrower, BlockBehaviour.Properties, Block> consumer, AbstractTreeGrower treeGrower) {
+        return BLOCKS.register(id, () -> consumer.apply(treeGrower, BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().randomTicks().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY)));
+    }
+
     ///  Для встановлення блоку горючості  /////////////////////////////////////////////////////////////////////////////
     public static void registerFlammable() {
         IFireBlock fire = (IFireBlock) Blocks.FIRE;
@@ -170,6 +192,8 @@ public class ModBlocks {
         fire.softwind$setFlammable(ModBlocks.REED.get(), 60, 100);
         fire.softwind$setFlammable(ModBlocks.SWEET_BERRY_BUSH.get(), 60, 100);
 
+        fire.softwind$setFlammable(YELLOW_BIRCH_LEAVES.get(), 30, 60);
+        fire.softwind$setFlammable(FLOWERING_OAK_LEAVES.get(), 30, 60);
         fire.softwind$setFlammable(PALM_LEAVES.get(), 30, 60);
         fire.softwind$setFlammable(JACARANDA_LEAVES.get(), 30, 60);
         fire.softwind$setFlammable(JACARANDA_LOG.get(), 5, 5);

@@ -67,6 +67,7 @@
    "block.softwind.glass_trapdoor": "Glass Trapdoor",
 
 
+   "block.softwind.yellow_birch_leaves": "Yellow Birch Leaves",
    "block.softwind.palm_leaves": "Palm Leaves",
 
    "block.softwind.jacaranda_leaves": "Jacaranda Leaves",
@@ -186,6 +187,8 @@
    "subtitles.entity.duck.death": "Duck dies",
    "subtitles.entity.duck.egg": "Duck plops",
    "subtitles.entity.duck.hurt": "Duck hurts",
+
+   "command.softwind.summon.is_disabled": "entity %s is disabled",
 
    "command.softwind.bloodmoon.enable_for_all": "Enable",
    "command.softwind.bloodmoon.disable_for_all": "Disable",

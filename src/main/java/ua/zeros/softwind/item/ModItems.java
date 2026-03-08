@@ -75,7 +75,10 @@ public class ModItems {
     public static final RegistryObject<Item> GLASS_TRAPDOOR = ITEMS.register("glass_trapdoor", () -> new BlockItem(ModBlocks.GLASS_TRAPDOOR.get(), new Item.Properties()));
 
     ///  Дерева  ///////////////////////////////////////////////////////////////////////////////////////////////////////
+    public static final RegistryObject<Item> YELLOW_BIRCH_LEAVES = ITEMS.register("yellow_birch_leaves", () -> new BlockItem(ModBlocks.YELLOW_BIRCH_LEAVES.get(), new Item.Properties()));
+
     public static final RegistryObject<Item> PALM_LEAVES = ITEMS.register("palm_leaves", () -> new BlockItem(ModBlocks.PALM_LEAVES.get(), new Item.Properties()));
+    public static final RegistryObject<Item> FLOWERING_OAK_LEAVES = ITEMS.register("flowering_oak_leaves", () -> new BlockItem(ModBlocks.FLOWERING_OAK_LEAVES.get(), new Item.Properties()));
 
     public static final RegistryObject<Item> JACARANDA_LEAVES = ITEMS.register("jacaranda_leaves", () -> new BlockItem(ModBlocks.JACARANDA_LEAVES.get(), new Item.Properties()));
     public static final RegistryObject<Item> JACARANDA_LOG = ITEMS.register("jacaranda_log", () -> new BlockItem(ModBlocks.JACARANDA_LOG.get(), new Item.Properties()));
@@ -137,6 +140,13 @@ public class ModItems {
     public static final RegistryObject<Item> FARLANDS_SIGN = ITEMS.register("farlands_sign", () -> new SignItem((new Item.Properties()).stacksTo(16), ModBlocks.FARLANDS_SIGN.get(), ModBlocks.FARLANDS_WALL_SIGN.get()));
     public static final RegistryObject<Item> FARLANDS_HANGING_SIGN = ITEMS.register("farlands_hanging_sign", () -> new HangingSignItem(ModBlocks.FARLANDS_HANGING_SIGN.get(), ModBlocks.FARLANDS_WALL_HANGING_SIGN.get(), (new Item.Properties()).stacksTo(16)));
 
+    ///  Саджанці  /////////////////////////////////////////////////////////////////////////////////////////////////////
+    public static final RegistryObject<Item> FLOWERING_OAK_SAPLING = registerBlock("flowering_oak_sapling", ModBlocks.FLOWERING_OAK_SAPLING);
+    public static final RegistryObject<Item> JACARANDA_SAPLING = registerBlock("jacaranda_sapling", ModBlocks.JACARANDA_SAPLING);
+    public static final RegistryObject<Item> WILLOW_SAPLING = registerBlock("willow_sapling", ModBlocks.WILLOW_SAPLING);
+    public static final RegistryObject<Item> MAPLE_SAPLING = registerBlock("maple_sapling", ModBlocks.MAPLE_SAPLING);
+    public static final RegistryObject<Item> PALM_SAPLING = registerBlock("palm_sapling", ModBlocks.PALM_SAPLING);
+
     public static final RegistryObject<Item> LAPIS_BRICKS = registerBlock("lapis_bricks", ModBlocks.LAPIS_BRICKS);
     public static final RegistryObject<Item> LAPIS_BRICKS_STAIRS = registerBlock("lapis_bricks_stairs", ModBlocks.LAPIS_BRICKS_STAIRS);
     public static final RegistryObject<Item> LAPIS_BRICKS_SLAB = registerBlock("lapis_bricks_slab", ModBlocks.LAPIS_BRICKS_SLAB);
@@ -182,6 +192,8 @@ public class ModItems {
         CompostablesAccessor.add(0.65F, ModItems.CARVED_TRUE_MELON.get());
         CompostablesAccessor.add(0.3F, ModItems.TRUE_MELON_SEEDS.get());
         CompostablesAccessor.add(0.5F, ModItems.REED.get());
+        CompostablesAccessor.add(0.3F, ModItems.YELLOW_BIRCH_LEAVES.get());
+        CompostablesAccessor.add(0.3F, ModItems.FLOWERING_OAK_LEAVES.get());
         CompostablesAccessor.add(0.3F, ModItems.JACARANDA_LEAVES.get());
         CompostablesAccessor.add(0.3F, ModItems.WILLOW_LEAVES.get());
         CompostablesAccessor.add(0.5F, ModItems.WILLOW_VINE.get());

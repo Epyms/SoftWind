@@ -30,6 +30,8 @@
       "minecraft.changer.MixinCreativeModeTabs",
       "minecraft.changer.MixinEnchantmentHelper",
       "minecraft.changer.MixinItemStack",
+      "minecraft.changer.disable_entity_spawn.MixinPersistentEntitySectionManager",
+      "minecraft.changer.disable_entity_spawn.MixinSummonCommand",
       "minecraft.changer.disable_items.DeleteRecipeMixin",
       "minecraft.changer.disable_items.MixinForgeHooks",
       "minecraft.changer.disable_items.MixinItemStack",
@@ -65,7 +67,6 @@
       "minecraft.entity.MixinWanderingTrader",
       "minecraft.entity.MixinZombie",
       "minecraft.entity.ai.MixinBreakDoorGoal",
-      "minecraft.entity.disable_entity_spawn.MixinServerLevel",
       "minecraft.entity.goal.MixinEndermanTakeBlockGoal",
       "minecraft.entity.goaldebugger.MixinMob",
       "minecraft.entity.pets.MixinCat",
@@ -104,7 +105,10 @@
       "minecraft.stool.MixinPlayer",
       "minecraft.stool.MixinServerGamePacketListenerImpl",
       "minecraft.sweet_berry_bush.MixinSweetBerryBushBlock",
-      "minecraft.tooltip.MixinItemStack"
+      "minecraft.tooltip.MixinItemStack",
+      "minecraft.worldgen.MixinOverworldBiomeBuilder",
+      "minecraft.worldgen.MixinRegistrySetBuilder",
+      "minecraft.worldgen.TreeFeatureAccessor"
    ],
    "client": [
       "LightTextureAccessor",

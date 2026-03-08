@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:random_selector",
+  "config": {
+    "default": "softwind:maple",
+    "features": [
+      {
+        "chance": 0.1,
+        "feature": "minecraft:spruce_checked"
+      },
+      {
+        "chance": 0.3,
+        "feature": "softwind:fancy_maple"
+      }
+    ]
+  }
+}

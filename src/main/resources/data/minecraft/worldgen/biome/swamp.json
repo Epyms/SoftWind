@@ -14,6 +14,8 @@
     },
     "sky_color": 8887551,
     "fog_color": 12638463,
+    "grass_color": 7915600,
+    "foliage_color": 5877296,
     "water_color": 4159204,
     "water_fog_color": 329011
   },
@@ -28,7 +30,9 @@
     [],
     [
       "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "minecraft:lake_lava_surface",
+      "softwind:lake_water_surface_extra",
+      "softwind:lake_water_surface_extra_two"
     ],
     [
       "minecraft:amethyst_geode"
@@ -65,7 +69,6 @@
       "minecraft:ore_diamond_buried",
       "minecraft:ore_lapis",
       "minecraft:ore_lapis_buried",
-      "minecraft:ore_copper",
       "minecraft:underwater_magma"
     ],
     [],
@@ -75,10 +78,7 @@
     ],
     [
       "minecraft:glow_lichen",
-      "hybrid_beta:trees_swamp",
       "minecraft:flower_swamp",
-      "minecraft:patch_grass_normal",
-      "minecraft:patch_dead_bush",
       "minecraft:patch_waterlily",
       "minecraft:brown_mushroom_swamp",
       "minecraft:red_mushroom_swamp",
@@ -86,7 +86,10 @@
       "minecraft:red_mushroom_normal",
       "minecraft:patch_sugar_cane_swamp",
       "minecraft:patch_pumpkin",
-      "minecraft:seagrass_swamp"
+      "minecraft:seagrass_swamp",
+
+      "softwind:patch_reed",
+      "softwind:trees_swamp"
     ],
     [
       "minecraft:freeze_top_layer"
@@ -150,6 +153,12 @@
       }
     ],
     "creature": [
+      {
+        "type": "softwind:duck",
+        "weight": 120,
+        "minCount": 4,
+        "maxCount": 4
+      },
       {
         "type": "minecraft:sheep",
         "weight": 12,

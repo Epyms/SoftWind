@@ -14,7 +14,9 @@
     },
     "sky_color": 7255039,
     "fog_color": 12638463,
-    "water_color": 937679,
+    "grass_color": 9551193,
+    "foliage_color": 7842607,
+    "water_color": 4159204,
     "water_fog_color": 329011
   },
   "carvers": {
@@ -28,7 +30,8 @@
     [],
     [
       "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "minecraft:lake_lava_surface",
+      "softwind:lake_water_surface"
     ],
     [
       "minecraft:amethyst_geode"
@@ -63,7 +66,6 @@
       "minecraft:ore_diamond_buried",
       "minecraft:ore_lapis",
       "minecraft:ore_lapis_buried",
-      "minecraft:ore_copper",
       "minecraft:underwater_magma",
       "minecraft:ore_emerald"
     ],
@@ -76,10 +78,8 @@
     ],
     [
       "minecraft:glow_lichen",
-      "minecraft:patch_tall_grass_2",
-      "hybrid_beta:patch_grass_plain",
-      "minecraft:flower_meadow",
-      "minecraft:trees_meadow"
+      "minecraft:patch_grass_plain",
+      "minecraft:flower_meadow"
     ],
     [
       "minecraft:freeze_top_layer"

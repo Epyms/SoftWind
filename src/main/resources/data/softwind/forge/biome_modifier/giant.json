@@ -1,0 +1,11 @@
+{
+   "type": "forge:add_spawns",
+   "biomes": "#softwind:is_giant_spawnable",
+   "spawners": {
+      "type": "minecraft:giant",
+      "category": "monster",
+      "weight": 90,
+      "minCount": 1,
+      "maxCount": 1
+   }
+}

@@ -27,11 +27,11 @@ public class ModEntityType {
     public static final RegistryObject<EntityType<? extends GlassItemFrame>> GLASS_ITEM_FRAME = ENTITY_TYPE.register("glass_item_frame", () -> EntityType.Builder.<GlassItemFrame>of(GlassItemFrame::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(10).updateInterval(Integer.MAX_VALUE).build("glass_item_frame"));
     public static final RegistryObject<EntityType<? extends GlassItemFrame>> GLOW_GLASS_ITEM_FRAME = ENTITY_TYPE.register("glow_glass_item_frame", () -> EntityType.Builder.<GlowGlassItemFrame>of(GlowGlassItemFrame::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(10).updateInterval(Integer.MAX_VALUE).build("glow_glass_item_frame"));
 
-    public static final RegistryObject<EntityType<? extends GrizzlyBear>> GRIZZLY_BEAR = register("grizzly_bear", EntityType.Builder.of(GrizzlyBear::new, MobCategory.CREATURE).sized(1.4F, 1.4F).clientTrackingRange(10));
-    public static final RegistryObject<EntityType<? extends PandaBear>> PANDA_BEAR = register("panda_bear", EntityType.Builder.of(PandaBear::new, MobCategory.CREATURE).sized(1.4F, 1.4F).clientTrackingRange(10));
-    public static final RegistryObject<EntityType<? extends Duck>> DUCK = register("duck", EntityType.Builder.of(Duck::new, MobCategory.CREATURE).sized(0.4F, 0.7F).clientTrackingRange(10));
+    public static final RegistryObject<EntityType<GrizzlyBear>> GRIZZLY_BEAR = register("grizzly_bear", EntityType.Builder.of(GrizzlyBear::new, MobCategory.CREATURE).sized(1.4F, 1.4F).clientTrackingRange(10));
+    public static final RegistryObject<EntityType<PandaBear>> PANDA_BEAR = register("panda_bear", EntityType.Builder.of(PandaBear::new, MobCategory.CREATURE).sized(1.4F, 1.4F).clientTrackingRange(10));
+    public static final RegistryObject<EntityType<Duck>> DUCK = register("duck", EntityType.Builder.of(Duck::new, MobCategory.CREATURE).sized(0.4F, 0.7F).clientTrackingRange(10));
 
-    public static final RegistryObject<EntityType<? extends ThrownDuckEgg>> DUCK_EGG = register("duck_egg", EntityType.Builder.<ThrownDuckEgg>of(ThrownDuckEgg::new, MobCategory.MISC).sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10));
+    public static final RegistryObject<EntityType<ThrownDuckEgg>> DUCK_EGG = register("duck_egg", EntityType.Builder.<ThrownDuckEgg>of(ThrownDuckEgg::new, MobCategory.MISC).sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10));
 
     // Реєстрація render для blockEntity
     public static void registerEntityRenderers() {
@@ -52,7 +52,7 @@ public class ModEntityType {
         event.put(ModEntityType.DUCK.get(), Duck.createAttributes().build());
     }
 
-    private static <T extends Entity> RegistryObject<EntityType<? extends T>> register(String id, EntityType.Builder<T> builder) {
+    private static <T extends Entity> RegistryObject<EntityType<T>> register(String id, EntityType.Builder<T> builder) {
         return ENTITY_TYPE.register(id, () -> builder.build(id));
     }
 }

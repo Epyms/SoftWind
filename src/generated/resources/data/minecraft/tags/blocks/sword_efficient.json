@@ -1,5 +1,10 @@
 {
   "values": [
-    "softwind:willow_vine"
+    "softwind:willow_vine",
+    "softwind:flowering_oak_sapling",
+    "softwind:palm_sapling",
+    "softwind:jacaranda_sapling",
+    "softwind:maple_sapling",
+    "softwind:willow_sapling"
   ]
 }

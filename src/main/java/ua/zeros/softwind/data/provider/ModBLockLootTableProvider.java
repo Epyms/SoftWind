@@ -51,8 +51,11 @@ public class ModBLockLootTableProvider extends BlockLootSubProvider {
         this.dropSelf(ModBlocks.CARVED_TRUE_MELON.get());
         this.dropSelf(ModBlocks.FAN_BLOCK.get());
 
-        // TODO замінити саджанець на жакарандовий
-        this.add(ModBlocks.JACARANDA_LEAVES.get(), (block) -> createLeavesDrops(block, Blocks.BIRCH_SAPLING, NORMAL_LEAVES_SAPLING_CHANCES));
+        this.add(ModBlocks.FLOWERING_OAK_LEAVES.get(), (block) -> createLeavesDrops(block, ModBlocks.FLOWERING_OAK_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
+        this.add(ModBlocks.YELLOW_BIRCH_LEAVES.get(), (block) -> createLeavesDrops(block, Blocks.BIRCH_SAPLING, NORMAL_LEAVES_SAPLING_CHANCES));
+        this.add(ModBlocks.PALM_LEAVES.get(), (block) -> createLeavesDrops(block, ModBlocks.PALM_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
+
+        this.add(ModBlocks.JACARANDA_LEAVES.get(), (block) -> createLeavesDrops(block, ModBlocks.JACARANDA_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
         this.dropSelf(ModBlocks.JACARANDA_LOG.get());
         this.dropSelf(ModBlocks.STRIPPED_JACARANDA_LOG.get());
         this.dropSelf(ModBlocks.JACARANDA_PLANKS.get());
@@ -67,11 +70,7 @@ public class ModBLockLootTableProvider extends BlockLootSubProvider {
         this.dropSelf(ModBlocks.JACARANDA_SIGN.get());
         this.dropSelf(ModBlocks.JACARANDA_HANGING_SIGN.get());
 
-        // TODO замінити саджанець на пальмовий
-        this.add(ModBlocks.PALM_LEAVES.get(), (block) -> createLeavesDrops(block, Blocks.BIRCH_SAPLING, NORMAL_LEAVES_SAPLING_CHANCES));
-
-        // TODO замінити саджанець на вербовий
-        this.add(ModBlocks.WILLOW_LEAVES.get(), (block) -> createLeavesDrops(block, Blocks.BIRCH_SAPLING, NORMAL_LEAVES_SAPLING_CHANCES));
+        this.add(ModBlocks.WILLOW_LEAVES.get(), (block) -> createLeavesDrops(block, ModBlocks.WILLOW_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
         this.add(ModBlocks.WILLOW_VINE.get(), BlockLootSubProvider::createShearsOnlyDrop);
         this.dropSelf(ModBlocks.WILLOW_LOG.get());
         this.dropSelf(ModBlocks.STRIPPED_WILLOW_LOG.get());
@@ -87,8 +86,7 @@ public class ModBLockLootTableProvider extends BlockLootSubProvider {
         this.dropSelf(ModBlocks.WILLOW_SIGN.get());
         this.dropSelf(ModBlocks.WILLOW_HANGING_SIGN.get());
 
-        // TODO замінити саджанець на кленовий
-        this.add(ModBlocks.MAPLE_LEAVES.get(), (block) -> createLeavesDrops(block, Blocks.BIRCH_SAPLING, NORMAL_LEAVES_SAPLING_CHANCES));
+        this.add(ModBlocks.MAPLE_LEAVES.get(), (block) -> createLeavesDrops(block, ModBlocks.MAPLE_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
         this.dropSelf(ModBlocks.MAPLE_LOG.get());
         this.dropSelf(ModBlocks.STRIPPED_MAPLE_LOG.get());
         this.dropSelf(ModBlocks.MAPLE_PLANKS.get());
@@ -116,6 +114,13 @@ public class ModBLockLootTableProvider extends BlockLootSubProvider {
         this.dropSelf(ModBlocks.FARLANDS_BUTTON.get());
         this.dropSelf(ModBlocks.FARLANDS_SIGN.get());
         this.dropSelf(ModBlocks.FARLANDS_HANGING_SIGN.get());
+
+        ///  Саджанці  /////////////////////////////////////////////////////////////////////////////////////////////////////
+        this.dropSelf(ModBlocks.FLOWERING_OAK_SAPLING.get());
+        this.dropSelf(ModBlocks.PALM_SAPLING.get());
+        this.dropSelf(ModBlocks.JACARANDA_SAPLING.get());
+        this.dropSelf(ModBlocks.MAPLE_SAPLING.get());
+        this.dropSelf(ModBlocks.WILLOW_SAPLING.get());
 
         this.dropSelf(ModBlocks.LAPIS_BRICKS.get());
         this.dropSelf(ModBlocks.LAPIS_BRICKS_STAIRS.get());

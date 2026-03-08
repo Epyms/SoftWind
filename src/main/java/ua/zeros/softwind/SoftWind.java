@@ -14,6 +14,9 @@ import ua.zeros.softwind.client.Client;
 import ua.zeros.softwind.client.ModParticleType;
 import ua.zeros.softwind.client.ModSoundEvents;
 import ua.zeros.softwind.data.custom.ModRecipeSerializers;
+import ua.zeros.softwind.data.worldgen.features.SwFoliagePlacerType;
+import ua.zeros.softwind.data.worldgen.features.SwTreeDecoratorType;
+import ua.zeros.softwind.data.worldgen.features.SwTrunkPlacerType;
 import ua.zeros.softwind.enchantments.ModEnchantments;
 import ua.zeros.softwind.entity.ModBlockEntityType;
 import ua.zeros.softwind.data.DataGen;
@@ -23,6 +26,7 @@ import ua.zeros.softwind.item.ModItems;
 import ua.zeros.softwind.server.ModGameRules;
 import ua.zeros.softwind.server.ModMenuType;
 import ua.zeros.softwind.server.ServerEvents;
+import ua.zeros.softwind.server.levelgen.feature.SwGenFeatures;
 import ua.zeros.softwind.server.network.ModNetwork;
 
 import java.util.Locale;
@@ -41,11 +45,17 @@ public class SoftWind {
 //        modEventBus.addListener(this::onEntityAttributeCreation);
         MinecraftForge.EVENT_BUS.register(ServerEvents.class);
 
-
         ModGameRules.register();
         ModNetwork.register();
 
 //        ModEntityDataSerializers.ENTITY_DATA_SERIALIZERS.register(modEventBus);
+
+        SwGenFeatures.GEN_FEATURES.register(modEventBus);
+
+        // data gen
+        SwTrunkPlacerType.TRUNK_PLACER_TYPE.register(modEventBus);
+        SwTreeDecoratorType.TREE_DECORATORS.register(modEventBus);
+        SwFoliagePlacerType.FOLIAGE_PLACER_TYPE.register(modEventBus);
 
         ModItems.ITEMS.register(modEventBus);
         ModBlocks.BLOCKS.register(modEventBus);

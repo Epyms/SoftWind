@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "tag": "softwind:maple_logs"
+            "tag": "softwind:name"
           }
         ]
       },

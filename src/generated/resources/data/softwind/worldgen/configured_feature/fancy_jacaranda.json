@@ -1,0 +1,36 @@
+{
+  "type": "softwind:beta_big_oak_tree",
+  "config": {
+    "decorators": [],
+    "dirt_provider": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:dirt"
+      }
+    },
+    "foliageDensity": 1.0,
+    "foliage_provider": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "softwind:jacaranda_leaves",
+        "Properties": {
+          "distance": "7",
+          "persistent": "false",
+          "waterlogged": "false"
+        }
+      }
+    },
+    "force_dirt": false,
+    "height": 12,
+    "trunk_provider": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "softwind:jacaranda_log",
+        "Properties": {
+          "axis": "y"
+        }
+      }
+    },
+    "width": 1.0
+  }
+}

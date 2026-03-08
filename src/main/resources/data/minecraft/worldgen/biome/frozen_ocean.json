@@ -8,7 +8,7 @@
     },
     "sky_color": 9803519,
     "fog_color": 12638463,
-    "water_color": 3750089,
+    "water_color": 4159204,
     "water_fog_color": 329011
   },
   "carvers": {
@@ -61,7 +61,6 @@
       "minecraft:ore_diamond_buried",
       "minecraft:ore_lapis",
       "minecraft:ore_lapis_buried",
-      "minecraft:ore_copper",
       "minecraft:underwater_magma"
     ],
     [],

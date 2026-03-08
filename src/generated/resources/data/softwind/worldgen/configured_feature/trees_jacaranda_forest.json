@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:random_selector",
+  "config": {
+    "default": "softwind:fancy_jacaranda",
+    "features": [
+      {
+        "chance": 0.3,
+        "feature": "softwind:fancy_flowering_oak"
+      }
+    ]
+  }
+}

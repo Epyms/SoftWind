@@ -117,36 +117,6 @@ public class Duck extends Animal {
             this.setDeltaMovement(this.getDeltaMovement().add(0.0D, 0.02D, 0.0D)); // щоб качка автоматично випливала з води
         }
         super.travel(travelVector);
-
-//        Suspected Mod:
-//        Soft Wind (softwind), Version: 0.0.10
-//        at TRANSFORMER/softwind@0.0.10/ua.zeros.softwind.entity.animal.Duck.travel(Duck.java:98)
-//        Stacktrace:
-//        at it.unimi.dsi.fastutil.longs.LongAVLTreeSet$Subset.<init>(LongAVLTreeSet.java:1080) ~[fastutil-8.5.9.jar%23152!/:?] {}
-//        at it.unimi.dsi.fastutil.longs.LongAVLTreeSet.subSet(LongAVLTreeSet.java:1047) ~[fastutil-8.5.9.jar%23152!/:?] {}
-//        at net.minecraft.world.level.entity.EntitySectionStorage.forEachAccessibleNonEmptySection(EntitySectionStorage.java:47) ~[forge-1.20.1-47.4.0_mapped_official_1.20.1-recomp.jar%23191!/:?] {re:classloading}
-//        at net.minecraft.world.level.entity.EntitySectionStorage.getEntities(EntitySectionStorage.java:115) ~[forge-1.20.1-47.4.0_mapped_official_1.20.1-recomp.jar%23191!/:?] {re:classloading}
-//        at net.minecraft.world.level.entity.LevelEntityGetterAdapter.get(LevelEntityGetterAdapter.java:37) ~[forge-1.20.1-47.4.0_mapped_official_1.20.1-recomp.jar%23191!/:?] {re:classloading}
-//        at net.minecraft.world.level.Level.getEntities(Level.java:641) ~[forge-1.20.1-47.4.0_mapped_official_1.20.1-recomp.jar%23191!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
-//        at net.minecraft.world.level.EntityGetter.getEntityCollisions(EntityGetter.java:58) ~[forge-1.20.1-47.4.0_mapped_official_1.20.1-recomp.jar%23191!/:?] {re:classloading,re:mixin}
-//        at net.minecraft.world.level.CommonLevelAccessor.getEntityCollisions(CommonLevelAccessor.java:20) ~[forge-1.20.1-47.4.0_mapped_official_1.20.1-recomp.jar%23191!/:?] {re:classloading,re:mixin}
-//        at net.minecraft.world.entity.Entity.collide(Entity.java:890) ~[forge-1.20.1-47.4.0_mapped_official_1.20.1-recomp.jar%23191!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:softwind.mixins.json:minecraft.camera.MixinEntity,pl:mixin:APP:softwind.mixins.json:minecraft.farmland_trample.MixinEntity,pl:mixin:A}
-//        at net.minecraft.world.entity.Entity.move(Entity.java:632) ~[forge-1.20.1-47.4.0_mapped_official_1.20.1-recomp.jar%23191!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:softwind.mixins.json:minecraft.camera.MixinEntity,pl:mixin:APP:softwind.mixins.json:minecraft.farmland_trample.MixinEntity,pl:mixin:A}
-//        at net.minecraft.world.entity.LivingEntity.handleRelativeFrictionAndCalculateMovement(LivingEntity.java:2195) ~[forge-1.20.1-47.4.0_mapped_official_1.20.1-recomp.jar%23191!/:?] {re:mixin,re:computing_frames,re:classloading,pl:mixin:APP:softwind.mixins.json:minecraft.combat.MixinLivingEntity,pl:mixin:APP:softwind.mixins.json:minecraft.devmenu.MixinLivingEntity,pl:mixin:APP:softwind.mixins.json:minecraft.entityknock.MixinLivingEntity,pl:mixin:APP:softwind.mixins.json:minecraft.food.MixinLivingEntity,pl:mixin:A}
-//        at net.minecraft.world.entity.LivingEntity.travel(LivingEntity.java:2132) ~[forge-1.20.1-47.4.0_mapped_official_1.20.1-recomp.jar%23191!/:?] {re:mixin,re:computing_frames,re:classloading,pl:mixin:APP:softwind.mixins.json:minecraft.combat.MixinLivingEntity,pl:mixin:APP:softwind.mixins.json:minecraft.devmenu.MixinLivingEntity,pl:mixin:APP:softwind.mixins.json:minecraft.entityknock.MixinLivingEntity,pl:mixin:APP:softwind.mixins.json:minecraft.food.MixinLivingEntity,pl:mixin:A}
-//        at ua.zeros.softwind.entity.animal.Duck.travel(Duck.java:98) ~[%23196!/:?] {re:classloading}
-//        at net.minecraft.world.entity.LivingEntity.aiStep(LivingEntity.java:2605) ~[forge-1.20.1-47.4.0_mapped_official_1.20.1-recomp.jar%23191!/:?] {re:mixin,re:computing_frames,re:classloading,pl:mixin:APP:softwind.mixins.json:minecraft.combat.MixinLivingEntity,pl:mixin:APP:softwind.mixins.json:minecraft.devmenu.MixinLivingEntity,pl:mixin:APP:softwind.mixins.json:minecraft.entityknock.MixinLivingEntity,pl:mixin:APP:softwind.mixins.json:minecraft.food.MixinLivingEntity,pl:mixin:A}
-//        at net.minecraft.world.entity.Mob.aiStep(Mob.java:536) ~[forge-1.20.1-47.4.0_mapped_official_1.20.1-recomp.jar%23191!/:?] {re:computing_frames,pl:accesstransformer:B,re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
-//        at net.minecraft.world.entity.AgeableMob.aiStep(AgeableMob.java:118) ~[forge-1.20.1-47.4.0_mapped_official_1.20.1-recomp.jar%23191!/:?] {re:mixin,re:classloading}
-//        at net.minecraft.world.entity.animal.Animal.aiStep(Animal.java:54) ~[forge-1.20.1-47.4.0_mapped_official_1.20.1-recomp.jar%23191!/:?] {re:classloading,re:mixin}
-//        at ua.zeros.softwind.entity.animal.Duck.aiStep(Duck.java:110) ~[%23196!/:?] {re:classloading}
-//        at net.minecraft.world.entity.LivingEntity.tick(LivingEntity.java:2298) ~[forge-1.20.1-47.4.0_mapped_official_1.20.1-recomp.jar%23191!/:?] {re:mixin,re:computing_frames,re:classloading,pl:mixin:APP:softwind.mixins.json:minecraft.combat.MixinLivingEntity,pl:mixin:APP:softwind.mixins.json:minecraft.devmenu.MixinLivingEntity,pl:mixin:APP:softwind.mixins.json:minecraft.entityknock.MixinLivingEntity,pl:mixin:APP:softwind.mixins.json:minecraft.food.MixinLivingEntity,pl:mixin:A}
-//        at net.minecraft.world.entity.Mob.tick(Mob.java:337) ~[forge-1.20.1-47.4.0_mapped_official_1.20.1-recomp.jar%23191!/:?] {re:computing_frames,pl:accesstransformer:B,re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
-//        at net.minecraft.server.level.ServerLevel.tickNonPassenger(ServerLevel.java:694) ~[forge-1.20.1-47.4.0_mapped_official_1.20.1-recomp.jar%23191!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:softwind.mixins.json:minecraft.MixinServerLevel,pl:mixin:APP:softwind.mixins.json:minecraft.disable_entity_spawn.MixinServerLevel,pl:mixin:A}
-//        at net.minecraft.world.level.Level.guardEntityTick(Level.java:479) ~[forge-1.20.1-47.4.0_mapped_official_1.20.1-recomp.jar%23191!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
-//        at net.minecraft.server.level.ServerLevel.lambda$tick$6(ServerLevel.java:343) ~[forge-1.20.1-47.4.0_mapped_official_1.20.1-recomp.jar%23191!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:softwind.mixins.json:minecraft.MixinServerLevel,pl:mixin:APP:softwind.mixins.json:minecraft.disable_entity_spawn.MixinServerLevel,pl:mixin:A}
-//        at net.minecraft.world.level.entity.EntityTickList.forEach(EntityTickList.java:53) ~[forge-1.20.1-47.4.0_mapped_official_1.20.1-recomp.jar%23191!/:?] {re:classloading}
-//        at net.minecraft.server.level.ServerLevel.tick(ServerLevel.java:323) ~[forge-1.20.1-47.4.0_mapped_official_1.20.1-recomp.jar%23191!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:softwind.mixins.json:minecraft.MixinServerLevel,pl:mixin:APP:softwind.mixins.json:minecraft.disable_entity_spawn.MixinServerLevel,pl:mixin:A}
     }
 
     // Підміна навігації, щоб качка могла шукати шлях як на воді, так і на суші

@@ -22,7 +22,8 @@
     [],
     [
       "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "minecraft:lake_lava_surface",
+      "softwind:lake_water_surface"
     ],
     [
       "minecraft:amethyst_geode"
@@ -57,7 +58,6 @@
       "minecraft:ore_diamond_buried",
       "minecraft:ore_lapis",
       "minecraft:ore_lapis_buried",
-      "minecraft:ore_copper",
       "minecraft:underwater_magma"
     ],
     [],
@@ -67,8 +67,6 @@
     ],
     [
       "minecraft:glow_lichen",
-      "minecraft:patch_large_fern",
-      "hybrid_beta:trees_taiga",
       "minecraft:flower_default",
       "minecraft:patch_grass_taiga_2",
       "minecraft:brown_mushroom_taiga",
@@ -76,7 +74,10 @@
       "minecraft:patch_sugar_cane",
       "minecraft:patch_pumpkin",
       "minecraft:patch_berry_common",
-      "minecraft:seagrass_normal"
+      "minecraft:seagrass_normal",
+
+      "softwind:patch_reed",
+      "softwind:trees_taiga"
     ],
     [
       "minecraft:freeze_top_layer"
