@@ -96,6 +96,7 @@ public class DevScreen extends Screen {
 
         list.addWidgetEntry(slider(Component.literal("Fog start: "), Config.FOG_START, 1, (slider) -> Config.FOG_START.set(slider.getValue())));
         list.addWidgetEntry(slider(Component.literal("Fog end: "), Config.FOG_END, 1, (slider) -> Config.FOG_END.set(slider.getValue())));
+        list.addWidgetEntry(smartButton(Component.literal("Beta fog color: "), Config.BETA_FOG_COLOR::get, (btn) -> Config.BETA_FOG_COLOR.set(!Config.BETA_FOG_COLOR.get())));
 
         ListWidget.NamedWidgetEntry bloodMoonColor = new ListWidget.NamedWidgetEntry(sliderWidth, (sliderWidth - 15) / 3 + 7);
         bloodMoonColor.setTitle(Component.literal("Колір Кривавого Місяця"));
@@ -134,6 +135,8 @@ public class DevScreen extends Screen {
             this.rerenderWorld();
         }));
 
+        list.addWidgetEntry(slider(Component.literal("Third person turn speed: "), Config.THIRD_PERSON_TURN_SPEED, 0.01, (slider) -> Config.THIRD_PERSON_TURN_SPEED.set( (float) slider.getValue() )));
+
 //        list.addWidgetEntry(slider(Component.literal("LightMaoDarkSize: "), Config.LIGHT_MAP_DARK_X_SIZE, 1, (slider) -> Config.LIGHT_MAP_DARK_X_SIZE.set(slider.getValueInt())));
 
         list.addWidgetEntry(simpleButton(Component.literal("Save light texture"), (button) -> {
@@ -161,9 +164,9 @@ public class DevScreen extends Screen {
         bool.addWidget(smartButtonBool(Component.literal("B_3 "), Config.BOOL_3::get, (btn) -> Config.BOOL_3.set(!Config.BOOL_3.get())));
         list.addWidgetEntry(bool);
 
-        list.addWidgetEntry(slider(Component.literal("Camera offset X: "), Config.THIRD_CAMERA_OFFSET_X, 0.01, (slider) -> Config.THIRD_CAMERA_OFFSET_X.set(slider.getValue())));
-        list.addWidgetEntry(slider(Component.literal("Camera offset Y: "), Config.THIRD_CAMERA_OFFSET_Y, 0.01, (slider) -> Config.THIRD_CAMERA_OFFSET_Y.set(slider.getValue())));
-        list.addWidgetEntry(slider(Component.literal("Camera offset Z: "), Config.THIRD_CAMERA_OFFSET_Z, 0.01, (slider) -> Config.THIRD_CAMERA_OFFSET_Z.set(slider.getValue())));
+        list.addWidgetEntry(slider(Component.literal("Camera offset X: "), Config.THIRD_CAMERA_OFFSET_X, 0.01, (slider) -> Config.THIRD_CAMERA_OFFSET_X.set( (float) slider.getValue())));
+        list.addWidgetEntry(slider(Component.literal("Camera offset Y: "), Config.THIRD_CAMERA_OFFSET_Y, 0.01, (slider) -> Config.THIRD_CAMERA_OFFSET_Y.set( (float) slider.getValue())));
+        list.addWidgetEntry(slider(Component.literal("Camera offset Z: "), Config.THIRD_CAMERA_OFFSET_Z, 0.01, (slider) -> Config.THIRD_CAMERA_OFFSET_Z.set( (float) slider.getValue())));
 
         list.addWidgetEntry(slider(Component.literal("DOUBLE_1 "), Config.DOUBLE_1, 0.01, (slider) -> Config.DOUBLE_1.set(slider.getValue())));
         list.addWidgetEntry(slider(Component.literal("DOUBLE_2 "), Config.DOUBLE_2, 0.01, (slider) -> Config.DOUBLE_2.set(slider.getValue())));
@@ -172,10 +175,10 @@ public class DevScreen extends Screen {
 
         list.addWidgetEntry(slider(Component.literal("MINI_DOUBLE "), Config.MINI_DOUBLE, 0.001, (slider) -> Config.MINI_DOUBLE.set(slider.getValue())));
 
-        list.addWidgetEntry(slider(Component.literal("FLOAT_1 "), Config.FLOAT_1, 0.01, (slider) -> Config.FLOAT_1.set(slider.getValue())));
-        list.addWidgetEntry(slider(Component.literal("FLOAT_2 "), Config.FLOAT_2, 0.01, (slider) -> Config.FLOAT_2.set(slider.getValue())));
-        list.addWidgetEntry(slider(Component.literal("FLOAT_3 "), Config.FLOAT_3, 0.01, (slider) -> Config.FLOAT_3.set(slider.getValue())));
-        list.addWidgetEntry(slider(Component.literal("FLOAT_4 "), Config.FLOAT_4, 0.01, (slider) -> Config.FLOAT_4.set(slider.getValue())));
+        list.addWidgetEntry(slider(Component.literal("FLOAT_1 "), Config.FLOAT_1, 0.01, (slider) -> Config.FLOAT_1.set( (float) slider.getValue() )));
+        list.addWidgetEntry(slider(Component.literal("FLOAT_2 "), Config.FLOAT_2, 0.01, (slider) -> Config.FLOAT_2.set( (float) slider.getValue() )));
+        list.addWidgetEntry(slider(Component.literal("FLOAT_3 "), Config.FLOAT_3, 0.01, (slider) -> Config.FLOAT_3.set( (float) slider.getValue() )));
+        list.addWidgetEntry(slider(Component.literal("FLOAT_4 "), Config.FLOAT_4, 0.01, (slider) -> Config.FLOAT_4.set( (float) slider.getValue() )));
 
         ListWidget.WidgetEntry sky = new ListWidget.WidgetEntry((sliderWidth - 15) / 3 + 7);
         sky.addWidget(sliderColor(Component.literal("R: ").withStyle(Style.EMPTY.withColor(TextColor.fromRgb(0xFF0000))), Config.COLOR_1.getR(), 0.01, (slider) -> Config.COLOR_1.setR(slider.getValue())));
@@ -206,6 +209,11 @@ public class DevScreen extends Screen {
 
     public static SmartButton smartButtonBool(Component component, SmartButton.OnCondition onCondition, Button.OnPress onPress) {
         return new SmartButton(0, 0, (sliderWidth - 5) / 3, 20, component, onCondition, onPress);
+    }
+
+    ///  Слайдери  /////////////////////////////////////////////////////////////////////////////////////////////////////
+    public static Slider slider(Component prefix, Config.FloatValue value, double stepSize, Slider.OnPress onPress) {
+        return new Slider(0, 0, sliderWidth, 20, prefix, Component.empty(), value.getMinValue(), value.getMaxValue(), value.get(), stepSize, 0, true, onPress);
     }
 
     public static Slider slider(Component prefix, Config.DoubleValue value, double stepSize, Slider.OnPress onPress) {

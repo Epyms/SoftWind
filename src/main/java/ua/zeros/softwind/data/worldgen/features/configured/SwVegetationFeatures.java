@@ -1,9 +1,6 @@
 package ua.zeros.softwind.data.worldgen.features.configured;
 
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.core.Holder;
-import net.minecraft.core.HolderGetter;
+import net.minecraft.core.*;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstapContext;
 import net.minecraft.data.worldgen.features.FeatureUtils;
@@ -34,7 +31,7 @@ import ua.zeros.softwind.data.worldgen.features.placement.SwTreePlacements;
 import java.util.List;
 
 public class SwVegetationFeatures {
-    public static final ResourceKey<ConfiguredFeature<?, ?>> PATH_REED = create("patch_reed");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_REED = create("patch_reed");
     public static final ResourceKey<ConfiguredFeature<?, ?>> TREES_JACARANDA_FOREST = create("trees_jacaranda_forest");
     public static final ResourceKey<ConfiguredFeature<?, ?>> TREES_SEASONAL_FOREST = create("trees_seasonal_forest");
     public static final ResourceKey<ConfiguredFeature<?, ?>> TREES_MAPLE_FOREST = create("trees_maple_forest");
@@ -48,6 +45,10 @@ public class SwVegetationFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_POPPY = create("patch_poppy");
     public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_DANDELION = create("patch_dandelion");
     public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_TRUE_MELON = create("patch_true_melon");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_BROWN_MUSHROOM_CAVE = create("patch_brown_mushroom_cave");
+
+    public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_CHERRY_LEAF_CARPET = create("patch_cherry_leaf_carpet");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_JACARANDA_LEAF_CARPET = create("patch_jacaranda_leaf_carpet");
 
     private static ResourceKey<ConfiguredFeature<?, ?>> create(String id) {
         return ResourceKey.create(Registries.CONFIGURED_FEATURE, ResourceLocation.fromNamespaceAndPath(SoftWind.MODID, id));
@@ -84,12 +85,32 @@ public class SwVegetationFeatures {
         FeatureUtils.register(context, TREES_MAPLE_FOREST, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(holder6, 0.1F), new WeightedPlacedFeature(holder4, 0.3F)), holder5));
         FeatureUtils.register(context, TREES_CHERRY_FOREST, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(fancyFloweringOak, 0.3F)), holder3));
         FeatureUtils.register(context, TREES_FLOWER_FOREST, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(birchBees002, 0.2F), new WeightedPlacedFeature(fancyFloweringOak, 0.2F), new WeightedPlacedFeature(betaBigOakBees002, 0.1F)), oakBees002));
-        FeatureUtils.register(context, TREES_JUNGLE, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(fancyOakChecked, 0.1F), new WeightedPlacedFeature(jungleBush, 0.1F)), megaJungleTree));
+        FeatureUtils.register(context, TREES_JUNGLE, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(fancyOakChecked, 0.2F), new WeightedPlacedFeature(jungleBush, 0.5F)), megaJungleTree));
 
         FeatureUtils.register(context, TREES_SNOWY_FOREST, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(betaBigOak, 0.3F), new WeightedPlacedFeature(fancyOakChecked, 0.1F), new WeightedPlacedFeature(birch, 0.1F)), oak));
         FeatureUtils.register(context, TREES_BIRCH_FOREST, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(birchBees0002, 0.2F)), birch));
         FeatureUtils.register(context, TREES_BIRCH_AND_OAK, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(birchBees0002, 0.2F), new WeightedPlacedFeature(betaBigOakBees0002, 0.1F)), betaBigOakBees0002));
 
+        ///  Килимки з листя  //////////////////////////////////////////////////////////////////////////////////////////
+        FeatureUtils.register(context, PATCH_CHERRY_LEAF_CARPET, Feature.FLOWER, new RandomPatchConfiguration(96, 7, 7, PlacementUtils.filtered(Feature.SIMPLE_BLOCK,
+                new SimpleBlockConfiguration(BlockStateProvider.simple(ModBlocks.CHERRY_LEAF_CARPET.get())), BlockPredicate.allOf(
+                        BlockPredicate.ONLY_IN_AIR_PREDICATE,
+                        BlockPredicate.anyOf(
+                                BlockPredicate.matchesFluids(new BlockPos(0, -1, 0), Fluids.WATER),
+                                BlockPredicate.solid(new BlockPos(0, -1, 0))
+                        )
+                ))));
+        FeatureUtils.register(context, PATCH_JACARANDA_LEAF_CARPET, Feature.FLOWER, new RandomPatchConfiguration(96, 7, 7, PlacementUtils.filtered(Feature.SIMPLE_BLOCK,
+                new SimpleBlockConfiguration(BlockStateProvider.simple(ModBlocks.JACARANDA_LEAF_CARPET.get())), BlockPredicate.allOf(
+                        BlockPredicate.ONLY_IN_AIR_PREDICATE,
+                        BlockPredicate.anyOf(
+                                BlockPredicate.matchesFluids(new BlockPos(0, -1, 0), Fluids.WATER),
+                                BlockPredicate.solid(new BlockPos(0, -1, 0))
+                        )
+                ))));
+        ////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+        FeatureUtils.register(context, PATCH_BROWN_MUSHROOM_CAVE, Feature.RANDOM_PATCH, FeatureUtils.simplePatchConfiguration(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(Blocks.BROWN_MUSHROOM))));
         FeatureUtils.register(context, PATCH_POPPY, Feature.FLOWER, new RandomPatchConfiguration(64, 7, 3, PlacementUtils.filtered(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(Blocks.POPPY)), BlockPredicate.ONLY_IN_AIR_PREDICATE)));
         FeatureUtils.register(context, PATCH_DANDELION, Feature.FLOWER, new RandomPatchConfiguration(64, 7, 3, PlacementUtils.filtered(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(Blocks.DANDELION)), BlockPredicate.ONLY_IN_AIR_PREDICATE)));
         FeatureUtils.register(context, PATCH_TRUE_MELON, Feature.RANDOM_PATCH, new RandomPatchConfiguration(96, 7, 3, PlacementUtils.filtered(Feature.SIMPLE_BLOCK,
@@ -108,7 +129,7 @@ public class SwVegetationFeatures {
                 BlockPredicate.ONLY_IN_AIR_PREDICATE
         )));
 
-        FeatureUtils.register(context, PATH_REED, Feature.RANDOM_PATCH, new RandomPatchConfiguration(64, 7, 3, PlacementUtils.filtered(Feature.SIMPLE_BLOCK,
+        FeatureUtils.register(context, PATCH_REED, Feature.RANDOM_PATCH, new RandomPatchConfiguration(64, 7, 3, PlacementUtils.filtered(Feature.SIMPLE_BLOCK,
                 new SimpleBlockConfiguration(BlockStateProvider.simple(ModBlocks.REED.get().defaultBlockState().setValue(ReedBlock.WATERLOGGED, true))),
                 BlockPredicate.allOf(
                         BlockPredicate.matchesFluids(Fluids.WATER),

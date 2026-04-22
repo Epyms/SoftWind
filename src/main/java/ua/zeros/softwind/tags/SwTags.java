@@ -18,6 +18,7 @@ public class SwTags {
     public static final TagKey<Item> MAPLE_LOGS = createItem("maple_logs");
     public static final TagKey<Item> FARLANDS_LOGS = createItem("farlands_logs");
     public static final TagKey<Item> EGGS = createItem("eggs");
+    public static final TagKey<Item> ELYTRA_REPAIRABLE = createItem("elytra_repairable");
 
     ///  Biome tags  ///////////////////////////////////////////////////////////////////////////////////////////////////
     public static final TagKey<Biome> IS_DUCK_SPAWNABLE = createBiome("is_duck_spawnable");

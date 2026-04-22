@@ -74,6 +74,9 @@ public class ModItems {
     public static final RegistryObject<Item> GLASS_DOOR = ITEMS.register("glass_door", () -> new DoubleHighBlockItem(ModBlocks.GLASS_DOOR.get(), new Item.Properties()));
     public static final RegistryObject<Item> GLASS_TRAPDOOR = ITEMS.register("glass_trapdoor", () -> new BlockItem(ModBlocks.GLASS_TRAPDOOR.get(), new Item.Properties()));
 
+    public static final RegistryObject<Item> CHERRY_LEAF_CARPET = ITEMS.register("cherry_leaf_carpet", () -> new PlaceOnWaterBlockItem(ModBlocks.CHERRY_LEAF_CARPET.get(), new Item.Properties()));
+    public static final RegistryObject<Item> JACARANDA_LEAF_CARPET = ITEMS.register("jacaranda_leaf_carpet", () -> new PlaceOnWaterBlockItem(ModBlocks.JACARANDA_LEAF_CARPET.get(), new Item.Properties()));
+
     ///  Дерева  ///////////////////////////////////////////////////////////////////////////////////////////////////////
     public static final RegistryObject<Item> YELLOW_BIRCH_LEAVES = ITEMS.register("yellow_birch_leaves", () -> new BlockItem(ModBlocks.YELLOW_BIRCH_LEAVES.get(), new Item.Properties()));
 
@@ -185,6 +188,9 @@ public class ModItems {
     public static final RegistryObject<Item> DUCK_SPAWN_EGG = ITEMS.register("duck_spawn_egg", () -> new ForgeSpawnEggItem(ModEntityType.DUCK, FastColor.ARGB32.color(255, 111, 97, 69), FastColor.ARGB32.color(255, 45, 57, 8), new Item.Properties()));
     public static final RegistryObject<Item> GIANT_SPAWN_EGG = ITEMS.register("giant_spawn_egg", () -> new ForgeSpawnEggItem(() -> EntityType.GIANT, 44975, 7969893, new Item.Properties()));
 
+    ///  Шапочки  //////////////////////////////////////////////////////////////////////////////////////////////////////
+    public static final RegistryObject<Item> VILLAGER_HAT = ITEMS.register("villager_hat", () -> new HatItem(new Item.Properties().stacksTo(1)));
+
     ///  Блоки для компостера  /////////////////////////////////////////////////////////////////////////////////////////
     public static void registerCompostables() {
         CompostablesAccessor.add(0.65F, ModItems.CARVED_MELON.get());
@@ -199,6 +205,8 @@ public class ModItems {
         CompostablesAccessor.add(0.5F, ModItems.WILLOW_VINE.get());
         CompostablesAccessor.add(0.3F, ModItems.MAPLE_LEAVES.get());
         CompostablesAccessor.add(0.3F, ModItems.PALM_LEAVES.get());
+        CompostablesAccessor.add(0.2F, ModItems.CHERRY_LEAF_CARPET.get());
+        CompostablesAccessor.add(0.2F, ModItems.JACARANDA_LEAF_CARPET.get());
     }
 
     public static final Rarity RED_RARITY = Rarity.create("red", ChatFormatting.RED);

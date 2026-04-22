@@ -156,7 +156,7 @@ public class DisableItem {
             Items.SNIFFER_SPAWN_EGG,
             Items.CAMEL_SPAWN_EGG,
             Items.TRADER_LLAMA_SPAWN_EGG,
-            Items.LLAMA_SPAWN_EGG,
+//            Items.LLAMA_SPAWN_EGG,
             Items.PHANTOM_SPAWN_EGG,
             Items.WARDEN_SPAWN_EGG,
             Items.ENDERMITE_SPAWN_EGG,

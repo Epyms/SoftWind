@@ -10,6 +10,7 @@
 
    "item.softwind.cloth": "Cloth",
    "item.softwind.magic_stick": "Wither stick",
+   "item.softwind.villager_hat": "Villager Hat",
 
    "item.softwind.rough_bed": "Rough Bed",
    "block.softwind.cloth": "Block of Cloth",
@@ -66,6 +67,8 @@
    "block.softwind.glass_door": "Glass Door",
    "block.softwind.glass_trapdoor": "Glass Trapdoor",
 
+   "block.softwind.cherry_leaf_carpet": "Cherry Leaf Carpet",
+   "block.softwind.jacaranda_leaf_carpet": "Jacaranda Leaf Carpet",
 
    "block.softwind.yellow_birch_leaves": "Yellow Birch Leaves",
    "block.softwind.palm_leaves": "Palm Leaves",

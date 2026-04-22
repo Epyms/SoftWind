@@ -62,6 +62,27 @@ public class ModRecipeProvider extends RecipeProvider {
         this.trapdoorRecipe(consumer, Items.CRIMSON_PLANKS, "has_crimson_planks", Items.CRIMSON_TRAPDOOR);
         this.trapdoorRecipe(consumer, Items.WARPED_PLANKS, "has_warped_planks", Items.WARPED_TRAPDOOR);
 
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, Items.LEATHER_HORSE_ARMOR, 1)
+                .pattern("# #")
+                .pattern("###")
+                .pattern("#L#")
+                .define('#', Items.LEATHER)
+                .define('L', Items.LEAD)
+                .unlockedBy("has_leather", has(Items.LEATHER))
+                .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.CHERRY_LEAF_CARPET.get(), 3)
+                .pattern("##")
+                .define('#', Items.CHERRY_LEAVES)
+                .unlockedBy("has_cherry_leaves", has(Items.CHERRY_LEAVES))
+                .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.JACARANDA_LEAF_CARPET.get(), 3)
+                .pattern("##")
+                .define('#', ModItems.JACARANDA_LEAVES.get())
+                .unlockedBy("has_jacaranda_leaves", has(ModItems.JACARANDA_LEAVES.get()))
+                .save(consumer);
+
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, Items.RECOVERY_COMPASS, 1)
                 .pattern("###")
                 .pattern("#C#")

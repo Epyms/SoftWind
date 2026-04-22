@@ -205,10 +205,11 @@ public class SwBiomes {
 
         // minecraft
         builder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, VegetationPlacements.PATCH_GRASS_PLAIN);
-        builder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, VegetationPlacements.FLOWER_CHERRY);
+//        builder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, VegetationPlacements.FLOWER_CHERRY);
 
         // softwind
         builder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, SwVegetationPlacements.PATCH_REED);
+        builder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, SwVegetationPlacements.PATCH_JACARANDA_LEAF_CARPET);
         builder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, SwVegetationPlacements.TREES_JACARANDA_FOREST);
 
         BiomeDefaultFeatures.addExtraEmeralds(builder);

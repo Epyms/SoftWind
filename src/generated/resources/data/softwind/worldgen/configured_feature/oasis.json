@@ -1,0 +1,39 @@
+{
+  "type": "softwind:better_lake",
+  "config": {
+    "barrier": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:grass_block",
+        "Properties": {
+          "snowy": "false"
+        }
+      }
+    },
+    "barrier_radius": 3.0,
+    "decorators": [
+      {
+        "type": "softwind:trees_on_lake",
+        "count": 3,
+        "tree": "softwind:palm",
+        "tree_radius": 8
+      }
+    ],
+    "fluid": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:water",
+        "Properties": {
+          "level": "0"
+        }
+      }
+    },
+    "min_depth": 4,
+    "surface": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:dirt"
+      }
+    }
+  }
+}

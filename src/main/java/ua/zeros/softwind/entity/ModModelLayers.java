@@ -18,6 +18,7 @@ public class ModModelLayers {
     }
 
     public static final ModelLayerLocation WOLF_ARMOR = register("woolf_armor");
+    public static final ModelLayerLocation FARMER_HAT = register("farmer_hat");
 //    public static final ModelLayerLocation VILLAGER_PROFESSION = register("profession");
 
     private static ModelLayerLocation register(String id) {

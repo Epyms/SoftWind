@@ -2,19 +2,30 @@ package ua.zeros.softwind.server;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.animal.horse.Horse;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.Node;
 import net.minecraft.world.level.pathfinder.Path;
+import net.minecraftforge.event.AttachCapabilitiesEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.event.entity.EntityAttributeModificationEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.server.ServerStartingEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 import ua.zeros.softwind.entity.ModEntityType;
+import ua.zeros.softwind.entity.decoration.HorseLeashFenceKnotEntity;
+import ua.zeros.softwind.item.ModItems;
+import ua.zeros.softwind.item.capability.HatItemCapabilityProvider;
 import ua.zeros.softwind.server.network.ModNetwork;
 import ua.zeros.softwind.server.network.packet.LivingEntityPathUpdatePacket.EntityPatch;
 
@@ -40,6 +51,26 @@ public class ServerEvents {
     }
     /// ////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
+    @SubscribeEvent
+    public static void onBlockClick(PlayerInteractEvent.RightClickBlock event) {
+        if (event.getLevel().isClientSide()) return;
+
+        Player player = event.getEntity();
+        BlockPos hitPos = event.getHitVec().getBlockPos();
+        BlockState state = player.level().getBlockState(hitPos);
+        boolean isOffHand = event.getHand() == InteractionHand.MAIN_HAND;
+        if (isOffHand && state.is(BlockTags.FENCES) && player.getVehicle() instanceof Horse horse && !horse.isLeashed() && !horse.getArmor().isEmpty()) {
+            horse.setLeashedTo(player, true);
+            HorseLeashFenceKnotEntity.bindPlayerMobs(player, player.level(), hitPos);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onAttachCapabilities(AttachCapabilitiesEvent<ItemStack> event) {
+        if (event.getObject().getItem() == ModItems.VILLAGER_HAT.get()) {
+            event.addCapability(HatItemCapabilityProvider.HAT_CAPABILITY_ID, new HatItemCapabilityProvider());
+        }
+    }
 
     @SubscribeEvent
     public static void onServerStartingEvent(ServerStartingEvent event) {

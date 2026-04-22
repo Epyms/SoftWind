@@ -12,6 +12,7 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
 import ua.zeros.softwind.SoftWind;
 import ua.zeros.softwind.enchantments.ModEnchantments;
+import ua.zeros.softwind.registries.ProfessionVisualsType;
 
 @SuppressWarnings("unused")
 public class ModCreativeTab {
@@ -76,6 +77,9 @@ public class ModCreativeTab {
         output.accept(ModItems.WINDOW_PANE.get());
         output.accept(ModItems.GLASS_DOOR.get());
         output.accept(ModItems.GLASS_TRAPDOOR.get());
+
+        output.accept(ModItems.CHERRY_LEAF_CARPET.get());
+        output.accept(ModItems.JACARANDA_LEAF_CARPET.get());
 
         ///  Дерева  ///////////////////////////////////////////////////////////////////////////////////////////////////
         output.accept(ModItems.YELLOW_BIRCH_LEAVES.get());
@@ -186,6 +190,7 @@ public class ModCreativeTab {
         output.accept(ModItems.GIANT_SPAWN_EGG.get());
 
         addEnchantedBooks(output);
+        addVillagerHats(output);
 
         output.accept(getMagickStick());
         output.accept(Items.DEBUG_STICK);
@@ -203,6 +208,13 @@ public class ModCreativeTab {
         }
     }
 
+    private static void addVillagerHats(CreativeModeTab.Output output) {
+        ProfessionVisualsType.VISUAL_TYPE_REGISTRY.get().getEntries().forEach(entry -> {
+           ProfessionVisualsType visualsType = entry.getValue();
+           if (visualsType.haveHat) output.accept(HatItem.getHatStack(visualsType));
+        });
+    }
+
     private static ItemStack getMagickStick() {
         ItemStack stack = new ItemStack(ModItems.MAGIC_STICK.get());
         stack.enchant(Enchantments.BLOCK_EFFICIENCY, 5);
@@ -213,6 +225,7 @@ public class ModCreativeTab {
 
         String[] lore = {
                 "",
+                "ПКМ по мобу відображає його поточні цілі (goal)",
                 "ПКМ по рослині миттєво вирощує її",
         };
 

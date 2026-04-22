@@ -25,7 +25,7 @@ public class ModVillagerRenderer extends MobRenderer<Villager, ModVillagerModel<
 
     public ResourceLocation getTextureLocation(Villager villager) {
         if (villager instanceof VillagerVariant villagerWoolVariant) {
-            return switch (villagerWoolVariant.softwind$getVillagerWoolVariant()) {
+            return switch (villagerWoolVariant.sw$getVillagerWoolVariant()) {
                 case WHITE -> VILLAGER_BASE_SKIN_1;
                 case BROWN -> VILLAGER_BASE_SKIN_2;
                 case GRAY -> VILLAGER_BASE_SKIN_3;

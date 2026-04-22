@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": "softwind:patch_decorated_pot",
+  "step": "underground_decoration"
+}

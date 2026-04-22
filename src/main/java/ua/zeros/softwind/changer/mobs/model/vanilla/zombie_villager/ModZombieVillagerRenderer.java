@@ -8,6 +8,7 @@ import net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer;
 import net.minecraft.client.renderer.entity.layers.ItemInHandLayer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.monster.ZombieVillager;
+import ua.zeros.softwind.entity.layers.HatLayer;
 import ua.zeros.softwind.entity.layers.ItemInZombieHandLayer;
 import ua.zeros.softwind.enums.VillagerSkinColorVariant;
 import ua.zeros.softwind.interfaces.VillagerVariant;
@@ -24,19 +25,20 @@ public class ModZombieVillagerRenderer extends HumanoidMobRenderer<ZombieVillage
         this.addLayer(new HumanoidArmorLayer<>(this, new ZombieVillagerModel<>(context.bakeLayer(ModelLayers.ZOMBIE_VILLAGER_INNER_ARMOR)), new ZombieVillagerModel<>(context.bakeLayer(ModelLayers.ZOMBIE_VILLAGER_OUTER_ARMOR)), context.getModelManager()));
         this.addLayer(new ModVillagerProfessionLayer<>(this, context.getResourceManager(), "zombie_villager"));
         this.addLayer(new ItemInZombieHandLayer<>(this, context)); // рендер дверей як щита
+        this.addLayer(new HatLayer<>(this, context.getModelSet())); // рендер шапочки селян
         // Видаляє стандартний рендер предметів у руках
         this.layers.removeIf((renderLayer) -> renderLayer instanceof ItemInHandLayer<ZombieVillager, ModZombieVillagerModel<ZombieVillager>>);
     }
 
     public ResourceLocation getTextureLocation(ZombieVillager zombieVillager) {
         if (zombieVillager instanceof VillagerVariant villagerWoolVariant) {
-            if (villagerWoolVariant.softwind$getVillagerWoolVariant() == VillagerSkinColorVariant.WHITE) {
+            if (villagerWoolVariant.sw$getVillagerWoolVariant() == VillagerSkinColorVariant.WHITE) {
                 return ZOMBIE_VILLAGER_BASE_SKIN_1;
             }
-            if (villagerWoolVariant.softwind$getVillagerWoolVariant() == VillagerSkinColorVariant.BROWN) {
+            if (villagerWoolVariant.sw$getVillagerWoolVariant() == VillagerSkinColorVariant.BROWN) {
                 return ZOMBIE_VILLAGER_BASE_SKIN_2;
             }
-            if (villagerWoolVariant.softwind$getVillagerWoolVariant() == VillagerSkinColorVariant.GRAY) {
+            if (villagerWoolVariant.sw$getVillagerWoolVariant() == VillagerSkinColorVariant.GRAY) {
                 return ZOMBIE_VILLAGER_BASE_SKIN_3;
             }
         }

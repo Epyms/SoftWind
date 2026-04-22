@@ -23,11 +23,14 @@ import ua.zeros.softwind.data.DataGen;
 import ua.zeros.softwind.entity.ModEntityType;
 import ua.zeros.softwind.item.ModCreativeTab;
 import ua.zeros.softwind.item.ModItems;
+import ua.zeros.softwind.registries.LakeDecoratorType;
+import ua.zeros.softwind.registries.ProfessionVisualsType;
 import ua.zeros.softwind.server.ModGameRules;
 import ua.zeros.softwind.server.ModMenuType;
 import ua.zeros.softwind.server.ServerEvents;
 import ua.zeros.softwind.server.levelgen.feature.SwGenFeatures;
 import ua.zeros.softwind.server.network.ModNetwork;
+import ua.zeros.softwind.server.sync.ModEntityDataSerializers;
 
 import java.util.Locale;
 
@@ -68,6 +71,9 @@ public class SoftWind {
         ModParticleType.PARTICLES.register(modEventBus);
         ModRecipeSerializers.RECIPE_SERIALIZERS.register(modEventBus);
 
+        ProfessionVisualsType.VISUAL_TYPES.register(modEventBus);
+        LakeDecoratorType.DECORATOR_TYPE.register(modEventBus);
+
         MinecraftForge.EVENT_BUS.register(DataGen.class);
 
         context.registerConfig(ModConfig.Type.COMMON, Config.SPEC, String.format(Locale.ROOT, "%s.toml", MODID));
@@ -79,5 +85,8 @@ public class SoftWind {
         ModBlocks.registerFlammable();
         ModItems.registerCompostables();
         ModBlocks.registerAxeStrippables();
+
+        ProfessionVisualsType.debug();
+        ModEntityDataSerializers.register();
     }
 }

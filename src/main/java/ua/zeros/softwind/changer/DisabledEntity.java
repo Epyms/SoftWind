@@ -2,6 +2,7 @@ package ua.zeros.softwind.changer;
 
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+
 import java.util.Set;
 
 public class DisabledEntity {
@@ -9,7 +10,7 @@ public class DisabledEntity {
             EntityType.SNIFFER,
             EntityType.CAMEL,
             EntityType.TRADER_LLAMA,
-            EntityType.LLAMA,
+//            EntityType.LLAMA,
             EntityType.PHANTOM,
             EntityType.WARDEN,
             EntityType.ENDERMITE,

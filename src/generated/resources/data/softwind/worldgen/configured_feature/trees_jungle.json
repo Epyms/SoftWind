@@ -4,11 +4,11 @@
     "default": "softwind:mega_jungle",
     "features": [
       {
-        "chance": 0.1,
+        "chance": 0.2,
         "feature": "minecraft:fancy_oak_checked"
       },
       {
-        "chance": 0.1,
+        "chance": 0.5,
         "feature": "minecraft:jungle_bush"
       }
     ]

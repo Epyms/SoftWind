@@ -31,6 +31,10 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
                 .add(Blocks.DEEPSLATE_LAPIS_ORE)
                 .add(Blocks.DEEPSLATE_DIAMOND_ORE).replace();
 
+        tag(BlockTags.SWORD_EFFICIENT)
+                .add(ModBlocks.CHERRY_LEAF_CARPET.get())
+                .add(ModBlocks.JACARANDA_LEAF_CARPET.get());
+
         tag(BlockTags.NEEDS_IRON_TOOL)
                 .add(Blocks.DIAMOND_BLOCK)
                 .add(Blocks.DIAMOND_ORE)
@@ -71,6 +75,9 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
 
         tag(BlockTags.MINEABLE_WITH_AXE)
                 .add(ModBlocks.WILLOW_VINE.get())
+
+                .add(ModBlocks.CHERRY_LEAF_CARPET.get())
+                .add(ModBlocks.JACARANDA_LEAF_CARPET.get())
 
                 .add(ModBlocks.FLOWERING_OAK_SAPLING.get())
                 .add(ModBlocks.PALM_SAPLING.get())

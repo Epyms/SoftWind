@@ -10,6 +10,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import ua.zeros.softwind.entity.layers.BackpackLayer;
+import ua.zeros.softwind.entity.layers.HatLayer;
 
 @Mixin(PlayerRenderer.class)
 public abstract class MixinPlayerRenderer  extends LivingEntityRenderer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
@@ -18,5 +19,6 @@ public abstract class MixinPlayerRenderer  extends LivingEntityRenderer<Abstract
     @Inject(method = "<init>", at = @At("RETURN"))
     protected void AbstractZombieRenderer(EntityRendererProvider.Context context, boolean p_174558_, CallbackInfo ci) {
         this.addLayer(new BackpackLayer(this, context));
+        this.addLayer(new HatLayer<>(this, context.getModelSet()));
     }
 }

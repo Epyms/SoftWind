@@ -180,5 +180,8 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(ModItems.STRIPPED_MAPLE_LOG.get())
                 .add(ModItems.FARLANDS_LOG.get())
                 .add(ModItems.STRIPPED_FARLANDS_LOG.get());
+
+        tag(SwTags.ELYTRA_REPAIRABLE)
+                .add(ModItems.BEAR_HIDE.get());
     }
 }

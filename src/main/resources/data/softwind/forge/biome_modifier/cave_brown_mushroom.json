@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": "softwind:patch_brown_mushroom_cave",
+  "step": "underground_decoration"
+}

@@ -23,14 +23,13 @@ import net.minecraft.world.entity.npc.VillagerDataHolder;
 import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.entity.npc.VillagerType;
 import net.minecraft.world.item.ItemStack;
-import ua.zeros.softwind.enums.VillagerProfessionVariant;
 import ua.zeros.softwind.interfaces.VillagerVariant;
 
 import java.io.IOException;
 import java.util.Optional;
 
 // Клас потрібний тільки для того, щоб вимикати рендер капелюха якщо одягнений шолом
-@SuppressWarnings({"NullableProblems", "deprecation", "unused", "DuplicateBranchesInSwitch"})
+@SuppressWarnings({"NullableProblems", "deprecation", "unused"})
 public class ModVillagerProfessionLayer<T extends LivingEntity & VillagerDataHolder, M extends EntityModel<T> & VillagerHeadModel> extends RenderLayer<T, M> {
     private static final Int2ObjectMap<ResourceLocation> LEVEL_LOCATIONS = Util.make(new Int2ObjectOpenHashMap<>(), (hashMap) -> {
         hashMap.put(1, ResourceLocation.withDefaultNamespace("stone"));
@@ -55,17 +54,20 @@ public class ModVillagerProfessionLayer<T extends LivingEntity & VillagerDataHol
 
             VillagerData villagerdata = entity.getVillagerData();
             VillagerType villagertype = villagerdata.getType();
-            VillagerProfession villagerprofession = villagerdata.getProfession();
+            VillagerProfession villagerProfession = villagerdata.getProfession();
 
-            ResourceLocation resourcelocation = this.getResourceLocation("type", BuiltInRegistries.VILLAGER_TYPE.getKey(villagertype));
-            renderColoredCutoutModel(m, resourcelocation, poseStack, multiBufferSource, p_117648_, entity, 1.0F, 1.0F, 1.0F);
-            if (villagerprofession != VillagerProfession.NONE && !entity.isBaby()) {
-//                ResourceLocation resourcelocation1 = this.getResourceLocation("profession", BuiltInRegistries.VILLAGER_PROFESSION.getKey(villagerprofession));
-                ResourceLocation resourcelocation1 = this.getResourceLocation(entity, BuiltInRegistries.VILLAGER_PROFESSION.getKey(villagerprofession));
-                renderColoredCutoutModel(m, resourcelocation1, poseStack, multiBufferSource, p_117648_, entity, 1.0F, 1.0F, 1.0F);
-                if (villagerprofession != VillagerProfession.NITWIT) {
-                    ResourceLocation resourcelocation2 = this.getResourceLocation("profession_level", LEVEL_LOCATIONS.get(Mth.clamp(villagerdata.getLevel(), 1, LEVEL_LOCATIONS.size())));
-                    renderColoredCutoutModel(m, resourcelocation2, poseStack, multiBufferSource, p_117648_, entity, 1.0F, 1.0F, 1.0F);
+            ResourceLocation typeTexture = this.getResourceLocation("type", BuiltInRegistries.VILLAGER_TYPE.getKey(villagertype));
+            renderColoredCutoutModel(m, typeTexture, poseStack, multiBufferSource, p_117648_, entity, 1.0F, 1.0F, 1.0F);
+            if (villagerProfession != VillagerProfession.NONE && !entity.isBaby()) {
+                ResourceLocation professionTexture = this.getResourceLocation(entity, BuiltInRegistries.VILLAGER_PROFESSION.getKey(villagerProfession));
+
+                if (professionTexture != null) {
+                    renderColoredCutoutModel(m, professionTexture, poseStack, multiBufferSource, p_117648_, entity, 1.0F, 1.0F, 1.0F);
+                }
+
+                if (villagerProfession != VillagerProfession.NITWIT) {
+                    ResourceLocation professionLevelTexture = this.getResourceLocation("profession_level", LEVEL_LOCATIONS.get(Mth.clamp(villagerdata.getLevel(), 1, LEVEL_LOCATIONS.size())));
+                    renderColoredCutoutModel(m, professionLevelTexture, poseStack, multiBufferSource, p_117648_, entity, 1.0F, 1.0F, 1.0F);
                 }
             }
 
@@ -73,7 +75,7 @@ public class ModVillagerProfessionLayer<T extends LivingEntity & VillagerDataHol
     }
 
     private ResourceLocation getResourceLocation(T entity, ResourceLocation resourceLocation) {
-        return resourceLocation.withPath((name) -> "textures/entity/" + this.path + "/profession/" + getProfessionVariant(entity, name) + ".png");
+        return entity instanceof VillagerVariant villagerVariant ? villagerVariant.sw$getVillagerProfessionVisual().texture : null;
     }
 
     private ResourceLocation getResourceLocation(String p_117669_, ResourceLocation p_117670_) {
@@ -88,133 +90,5 @@ public class ModVillagerProfessionLayer<T extends LivingEntity & VillagerDataHol
                 return Optional.empty();
             }
         }).orElse(VillagerMetaDataSection.Hat.NONE));
-    }
-
-
-    /// ////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-    private String getProfessionVariant(T entity, String profession) {
-        if (profession.equals("none")) return profession;
-
-        if (entity instanceof VillagerVariant villagerVariant) {
-            VillagerProfessionVariant pv = villagerVariant.softwind$getVillagerProfessionVariant();
-
-            switch (profession) {
-                case "armorer" -> {
-                    return switch (pv) {
-                        case VARIANT_1 -> profession;
-                        case VARIANT_2 -> profession + "2";
-                        case VARIANT_3 -> profession + "3";
-                        case VARIANT_4 -> profession + "4";
-                        default -> profession;
-                    };
-                }
-                case "butcher" -> {
-                    return profession;
-                }
-                case "cartographer" -> {
-                    return switch (pv) {
-                        case VARIANT_1 -> profession;
-                        case VARIANT_2 -> profession + "2";
-                        case VARIANT_3 -> profession + "3";
-                        case VARIANT_4 -> profession + "4";
-                        default -> profession;
-                    };
-                }
-                case "cleric" -> {
-                    return switch (pv) {
-                        case VARIANT_1 -> profession;
-                        case VARIANT_2 -> profession + "2";
-                        default -> profession;
-                    };
-                }
-                case "farmer" -> {
-                    return switch (pv) {
-                        case VARIANT_1 -> profession;
-                        case VARIANT_2 -> profession + "2";
-                        case VARIANT_3 -> profession + "3";
-                        case VARIANT_4 -> profession + "4";
-                        default -> profession;
-                    };
-                }
-                case "fisherman" -> {
-                    return switch (pv) {
-                        case VARIANT_1 -> profession;
-                        case VARIANT_2 -> profession + "2";
-                        default -> profession;
-                    };
-                }
-                case "fletcher" -> {
-                    return switch (pv) {
-                        case VARIANT_1 -> profession;
-                        case VARIANT_2 -> profession + "2";
-                        case VARIANT_3 -> profession + "3";
-                        default -> profession;
-                    };
-                }
-                case "leatherworker" -> {
-                    return switch (pv) {
-                        case VARIANT_1 -> profession;
-                        case VARIANT_2 -> profession + "2";
-                        default -> profession;
-                    };
-                }
-                case "librarian" -> {
-                    return switch (pv) {
-                        case VARIANT_1 -> profession;
-                        case VARIANT_2 -> profession + "2";
-                        case VARIANT_3 -> profession + "3";
-                        case VARIANT_4 -> profession + "4";
-                        case VARIANT_5 -> profession + "5";
-                        case VARIANT_6 -> profession + "6";
-                        case VARIANT_7 -> profession + "7";
-                    };
-                }
-                case "mason" -> {
-                    return switch (pv) {
-                        case VARIANT_1 -> profession;
-                        case VARIANT_2 -> profession + "2";
-                        case VARIANT_3 -> profession + "3";
-                        case VARIANT_4 -> profession + "4";
-                        default -> profession;
-                    };
-                }
-                case "nitwit" -> {
-                    return switch (pv) {
-                        case VARIANT_1 -> profession;
-                        case VARIANT_2 -> profession + "2";
-                        default -> profession;
-                    };
-                }
-                case "shepherd" -> {
-                    return switch (pv) {
-                        case VARIANT_1 -> profession;
-                        case VARIANT_2 -> profession + "2";
-                        case VARIANT_3 -> profession + "3";
-                        case VARIANT_4 -> profession + "4";
-                        case VARIANT_5 -> profession + "5";
-                        default -> profession;
-                    };
-                }
-                case "toolsmith" -> {
-                    return switch (pv) {
-                        case VARIANT_1 -> profession;
-                        case VARIANT_2 -> profession + "2";
-                        default -> profession;
-                    };
-                }
-                case "weaponsmith" -> {
-                    return switch (pv) {
-                        case VARIANT_1 -> profession;
-                        case VARIANT_2 -> profession + "2";
-                        case VARIANT_3 -> profession + "3";
-                        case VARIANT_4 -> profession + "4";
-                        case VARIANT_5 -> profession + "5";
-                        default -> profession;
-                    };
-                }
-            }
-
-        }
-        return profession;
     }
 }

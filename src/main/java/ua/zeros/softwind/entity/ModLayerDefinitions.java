@@ -6,6 +6,7 @@ import net.minecraft.client.renderer.blockentity.HangingSignRenderer;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import ua.zeros.softwind.changer.mobs.model.vanilla.wolf.WolfArmorModel;
+import ua.zeros.softwind.entity.layers.models.HatModel;
 import ua.zeros.softwind.entity.renderer.ModSignRenderer;
 
 @SuppressWarnings("CodeBlock2Expr")
@@ -22,5 +23,6 @@ public class ModLayerDefinitions {
         });
 
         event.registerLayerDefinition(ModModelLayers.WOLF_ARMOR, () -> LayerDefinition.create(WolfArmorModel.createBodyLayer(new CubeDeformation(0.2F)), 64, 32));
+        event.registerLayerDefinition(ModModelLayers.FARMER_HAT, () -> LayerDefinition.create(HatModel.createBodyLayer(), 64, 80));
     }
 }

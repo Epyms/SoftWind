@@ -1,6 +1,7 @@
 package ua.zeros.softwind.entity;
 
 import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.client.renderer.entity.LeashKnotRenderer;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.Entity;
@@ -13,6 +14,7 @@ import ua.zeros.softwind.SoftWind;
 import ua.zeros.softwind.entity.animal.Duck;
 import ua.zeros.softwind.entity.animal.GrizzlyBear;
 import ua.zeros.softwind.entity.animal.PandaBear;
+import ua.zeros.softwind.entity.decoration.HorseLeashFenceKnotEntity;
 import ua.zeros.softwind.entity.entityType.GlassItemFrame;
 import ua.zeros.softwind.entity.entityType.GlowGlassItemFrame;
 import ua.zeros.softwind.entity.projectile.ThrownDuckEgg;
@@ -33,6 +35,8 @@ public class ModEntityType {
 
     public static final RegistryObject<EntityType<ThrownDuckEgg>> DUCK_EGG = register("duck_egg", EntityType.Builder.<ThrownDuckEgg>of(ThrownDuckEgg::new, MobCategory.MISC).sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10));
 
+    public static final RegistryObject<EntityType<HorseLeashFenceKnotEntity>> HORSE_LEASH_FENCE_KNOT = register("horse_leash_knot", EntityType.Builder.<HorseLeashFenceKnotEntity>of(HorseLeashFenceKnotEntity::new, MobCategory.MISC).sized(0.375F, 0.5F).clientTrackingRange(10).updateInterval(Integer.MAX_VALUE));
+
     // Реєстрація render для blockEntity
     public static void registerEntityRenderers() {
         EntityRenderers.register(GLASS_ITEM_FRAME.get(), GlassItemFrameRenderer::new);
@@ -43,6 +47,8 @@ public class ModEntityType {
         EntityRenderers.register(DUCK.get(), DuckRenderer::new);
 
         EntityRenderers.register(DUCK_EGG.get(), ThrownItemRenderer::new);
+
+        EntityRenderers.register(HORSE_LEASH_FENCE_KNOT.get(), LeashKnotRenderer::new);
     }
 
     // Реєструє атрибути мобів (LivingEntity) за замовчуванням

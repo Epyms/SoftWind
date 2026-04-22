@@ -11,6 +11,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import ua.zeros.softwind.entity.layers.HatLayer;
 import ua.zeros.softwind.entity.layers.ItemInZombieHandLayer;
 
 // Додає шар ItemInZombieHandLayer рендеру дверей як щита перед зомбі
@@ -20,7 +21,8 @@ public abstract class MixinAbstractZombieRenderer<T extends Mob, M extends Human
 
     @Inject(method = "<init>", at = @At("RETURN"))
     protected void AbstractZombieRenderer(EntityRendererProvider.Context context, ZombieModel<?> p_173911_, ZombieModel<?> p_173912_, ZombieModel<?> p_173913_, CallbackInfo ci) {
-        this.addLayer(new ItemInZombieHandLayer<>(this, context));
+        this.addLayer(new ItemInZombieHandLayer<>(this, context)); // рендер дверей як щита
+        this.addLayer(new HatLayer<>(this, context.getModelSet())); // рендер шапочки селян
         // Видаляє стандартний рендер предметів у руках
         this.layers.removeIf((renderLayer) -> renderLayer instanceof ItemInHandLayer<T,M>);
     }

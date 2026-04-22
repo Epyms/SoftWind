@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": {
+      "item": "minecraft:leather"
+    },
+    "L": {
+      "item": "minecraft:lead"
+    }
+  },
+  "pattern": [
+    "# #",
+    "###",
+    "#L#"
+  ],
+  "result": {
+    "item": "minecraft:leather_horse_armor"
+  },
+  "show_notification": true
+}

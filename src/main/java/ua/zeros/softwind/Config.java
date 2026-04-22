@@ -38,9 +38,16 @@ public class Config {
     public static final ColorValue NIGHT_SKY_COLOR = new ColorValue("nightSkyColor", new Vector3f(0, 0, 0.0F));
 
     public static final DoubleValue LEAVES_AMBIENT_OCCLUSION = new DoubleValue("leavesAmbientOcclusion", 1, 0, 1);
+    public static final FloatValue THIRD_PERSON_TURN_SPEED = new FloatValue("thirdPersonTurnSpeed", 8, 0, 100);
 
     public static final BooleanValue ENABLE_CUSTOM_LIGHT_TEXTURE = new BooleanValue("enableCustomLightTexture", true);
+    public static final BooleanValue BETA_FOG_COLOR = new BooleanValue("betaFogColor", false);
 
+    public static final FloatValue THIRD_CAMERA_OFFSET_X = new FloatValue("third_camera_offset_x",  3.0F, -50, 50);
+    public static final FloatValue THIRD_CAMERA_OFFSET_Y = new FloatValue("third_camera_offset_y",  0.0F, -50, 50);
+    public static final FloatValue THIRD_CAMERA_OFFSET_Z = new FloatValue("third_camera_offset_z", -1.0F, -50, 50);
+
+    /// ////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     public static final IntValue INT_1 = new IntValue("int1", 0, -100, 100);
     public static final IntValue INT_2 = new IntValue("int2", 0, -100, 100);
     public static final IntValue INT_3 = new IntValue("int3", 0, -100, 100);
@@ -56,14 +63,10 @@ public class Config {
     public static final BooleanValue BOOL_2 = new BooleanValue("bool2", true);
     public static final BooleanValue BOOL_3 = new BooleanValue("bool3", true);
 
-    public static final DoubleValue FLOAT_1 = new DoubleValue("float1", 0, -10, 10);
-    public static final DoubleValue FLOAT_2 = new DoubleValue("float2", 0, -10, 10);
-    public static final DoubleValue FLOAT_3 = new DoubleValue("float3", 0, -10, 10);
-    public static final DoubleValue FLOAT_4 = new DoubleValue("float4", 0, -10, 10);
-
-    public static final DoubleValue THIRD_CAMERA_OFFSET_X = new DoubleValue("third_camera_offset_x",  3.0, -50, 50);
-    public static final DoubleValue THIRD_CAMERA_OFFSET_Y = new DoubleValue("third_camera_offset_y",  0.0, -50, 50);
-    public static final DoubleValue THIRD_CAMERA_OFFSET_Z = new DoubleValue("third_camera_offset_z", -1.0, -50, 50);
+    public static final FloatValue FLOAT_1 = new FloatValue("float1", 0, -10, 10);
+    public static final FloatValue FLOAT_2 = new FloatValue("float2", 0, -10, 10);
+    public static final FloatValue FLOAT_3 = new FloatValue("float3", 0, -10, 10);
+    public static final FloatValue FLOAT_4 = new FloatValue("float4", 0, -10, 10);
 
     public static final ColorValue COLOR_1 = new ColorValue("color1", new Vector3f(1));
     /// /////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -114,6 +117,12 @@ public class Config {
     public static class DoubleValue extends ValueRange<Double> {
         public DoubleValue(String path, double defaultValue, double min, double max) {
             super(path, defaultValue, min, max, Double.class);
+        }
+    }
+
+    public static class FloatValue extends ValueRange<Float> {
+        public FloatValue(String path, float defaultValue, float min, float max) {
+            super(path, defaultValue, min, max, Float.class);
         }
     }
 
@@ -259,6 +268,8 @@ public class Config {
                 this.value = (ForgeConfigSpec.ConfigValue<T>)BUILDER.defineInRange(path, (Integer) defaultValue, (Integer) min, (Integer) max, Integer.class);
             } else if (clazz == Double.class) {
                 this.value = (ForgeConfigSpec.ConfigValue<T>)BUILDER.defineInRange(path, (Double) defaultValue, (Double) min, (Double) max, Double.class);
+            } else if (clazz == Float.class) {
+                this.value = (ForgeConfigSpec.ConfigValue<T>)BUILDER.defineInRange(path, (Float) defaultValue, (Float) min, (Float) max, Float.class);
             } else {
                 throw new IllegalArgumentException("Unsupported type: " + clazz.getName());
             }

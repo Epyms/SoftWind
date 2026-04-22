@@ -1,12 +1,12 @@
 package ua.zeros.softwind.interfaces;
 
-import ua.zeros.softwind.enums.VillagerProfessionVariant;
 import ua.zeros.softwind.enums.VillagerSkinColorVariant;
+import ua.zeros.softwind.registries.ProfessionVisualsType;
 
 public interface VillagerVariant {
-    void softwind$setVillagerWoolVariant(VillagerSkinColorVariant variant);
-    VillagerSkinColorVariant softwind$getVillagerWoolVariant();
+    void sw$setVillagerWoolVariant(VillagerSkinColorVariant variant);
+    VillagerSkinColorVariant sw$getVillagerWoolVariant();
 
-    void softwind$setVillagerProfessionVariant(VillagerProfessionVariant variant);
-    VillagerProfessionVariant softwind$getVillagerProfessionVariant();
+   ProfessionVisualsType sw$getVillagerProfessionVisual();
+   void sw$setVillagerProfessionVisual(ProfessionVisualsType visuals);
 }

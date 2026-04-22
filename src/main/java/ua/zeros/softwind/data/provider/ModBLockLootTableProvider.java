@@ -51,6 +51,9 @@ public class ModBLockLootTableProvider extends BlockLootSubProvider {
         this.dropSelf(ModBlocks.CARVED_TRUE_MELON.get());
         this.dropSelf(ModBlocks.FAN_BLOCK.get());
 
+        this.dropSelf(ModBlocks.CHERRY_LEAF_CARPET.get());
+        this.dropSelf(ModBlocks.JACARANDA_LEAF_CARPET.get());
+
         this.add(ModBlocks.FLOWERING_OAK_LEAVES.get(), (block) -> createLeavesDrops(block, ModBlocks.FLOWERING_OAK_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
         this.add(ModBlocks.YELLOW_BIRCH_LEAVES.get(), (block) -> createLeavesDrops(block, Blocks.BIRCH_SAPLING, NORMAL_LEAVES_SAPLING_CHANCES));
         this.add(ModBlocks.PALM_LEAVES.get(), (block) -> createLeavesDrops(block, ModBlocks.PALM_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));

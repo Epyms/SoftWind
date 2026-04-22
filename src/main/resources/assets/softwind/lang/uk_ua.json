@@ -10,6 +10,7 @@
 
    "item.softwind.cloth": "Тканина",
    "item.softwind.magic_stick": "Палиця Візера",
+   "item.softwind.villager_hat": "Шапочка Селянина",
 
    "item.softwind.rough_bed": "Грубе Ліжко",
    "block.softwind.cloth": "Блок Тканини",
@@ -40,7 +41,7 @@
    "item.softwind.giant_spawn_egg": "Яйце Виклику Гіганта",
 
    "item.softwind.slime_bucket": "Відро з Слимаком",
-   "item.softwind.duck_egg": "Яйце Качки",
+   "item.softwind.duck_egg": "Качине Яйце",
 
    "item.softwind.wolf_armor_leather": "Шкіряні Вовчі Обладунки",
    "item.softwind.wolf_armor_turtle": "Вовчі Обладунки з Панцера Черепахи",
@@ -66,6 +67,8 @@
    "block.softwind.glass_door": "Скляні Двері",
    "block.softwind.glass_trapdoor": "Скляний Люк",
 
+   "block.softwind.cherry_leaf_carpet": "Килимок з Вишневого Листя",
+   "block.softwind.jacaranda_leaf_carpet": "Килимок з Листя Жакаранди",
 
    "block.softwind.yellow_birch_leaves": "Жовте Березове Листя",
    "block.softwind.palm_leaves": "Пальмове Листя",
