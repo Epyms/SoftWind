@@ -41,7 +41,7 @@ public class Config {
     public static final FloatValue THIRD_PERSON_TURN_SPEED = new FloatValue("thirdPersonTurnSpeed", 8, 0, 100);
 
     public static final BooleanValue ENABLE_CUSTOM_LIGHT_TEXTURE = new BooleanValue("enableCustomLightTexture", true);
-    public static final BooleanValue BETA_FOG_COLOR = new BooleanValue("betaFogColor", false);
+//    public static final BooleanValue BETA_FOG_COLOR = new BooleanValue("betaFogColor", false);
 
     public static final FloatValue THIRD_CAMERA_OFFSET_X = new FloatValue("third_camera_offset_x",  3.0F, -50, 50);
     public static final FloatValue THIRD_CAMERA_OFFSET_Y = new FloatValue("third_camera_offset_y",  0.0F, -50, 50);

@@ -96,7 +96,7 @@ public class DevScreen extends Screen {
 
         list.addWidgetEntry(slider(Component.literal("Fog start: "), Config.FOG_START, 1, (slider) -> Config.FOG_START.set(slider.getValue())));
         list.addWidgetEntry(slider(Component.literal("Fog end: "), Config.FOG_END, 1, (slider) -> Config.FOG_END.set(slider.getValue())));
-        list.addWidgetEntry(smartButton(Component.literal("Beta fog color: "), Config.BETA_FOG_COLOR::get, (btn) -> Config.BETA_FOG_COLOR.set(!Config.BETA_FOG_COLOR.get())));
+//        list.addWidgetEntry(smartButton(Component.literal("Beta fog color: "), Config.BETA_FOG_COLOR::get, (btn) -> Config.BETA_FOG_COLOR.set(!Config.BETA_FOG_COLOR.get())));
 
         ListWidget.NamedWidgetEntry bloodMoonColor = new ListWidget.NamedWidgetEntry(sliderWidth, (sliderWidth - 15) / 3 + 7);
         bloodMoonColor.setTitle(Component.literal("Колір Кривавого Місяця"));

@@ -4,12 +4,10 @@ import com.mojang.blaze3d.shaders.FogShape;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.FogRenderer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.material.FogType;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -22,20 +20,20 @@ import java.lang.reflect.Method;
 @Mixin(FogRenderer.class)
 public abstract class MixinFogRenderer {
 
-    @Shadow private static float fogRed;
-    @Shadow private static float fogGreen;
-    @Shadow private static float fogBlue;
-
-    @Inject(method = "setupColor", at = @At("RETURN"))
-    private static void setupColor(Camera p_109019_, float p_109020_, ClientLevel p_109021_, int p_109022_, float p_109023_, CallbackInfo ci) {
-        if (Config.BETA_FOG_COLOR.get()) {
-            // 170, 209, 255 колір туману в беті
-            fogRed = 0.67F;
-            fogGreen = 0.82F;
-            fogBlue = 1.0F;
-            RenderSystem.clearColor(fogRed, fogGreen, fogBlue, 0.0F);
-        }
-    }
+//    @Shadow private static float fogRed;
+//    @Shadow private static float fogGreen;
+//    @Shadow private static float fogBlue;
+//
+//    @Inject(method = "setupColor", at = @At("RETURN"))
+//    private static void setupColor(Camera p_109019_, float p_109020_, ClientLevel p_109021_, int p_109022_, float p_109023_, CallbackInfo ci) {
+//        if (Config.BETA_FOG_COLOR.get()) {
+//            // 170, 209, 255 колір туману в беті
+//            fogRed = 0.67F;
+//            fogGreen = 0.82F;
+//            fogBlue = 1.0F;
+//            RenderSystem.clearColor(fogRed, fogGreen, fogBlue, 0.0F);
+//        }
+//    }
 
     // Заміна туману для трьох останніх в оригінальній умові (p_234176_, FogRenderer.FogMode.FOG_SKY та default)
     @Inject(method = "setupFog", at = @At(value = "INVOKE", target = "Lnet/minecraftforge/client/ForgeHooksClient;onFogRender(Lnet/minecraft/client/renderer/FogRenderer$FogMode;Lnet/minecraft/world/level/material/FogType;Lnet/minecraft/client/Camera;FFFFLcom/mojang/blaze3d/shaders/FogShape;)V"))
