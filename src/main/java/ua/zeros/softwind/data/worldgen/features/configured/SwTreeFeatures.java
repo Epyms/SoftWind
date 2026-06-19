@@ -20,6 +20,7 @@ import net.minecraft.world.level.levelgen.feature.configurations.TreeConfigurati
 import net.minecraft.world.level.levelgen.feature.featuresize.TwoLayersFeatureSize;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.BlobFoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FancyFoliagePlacer;
+import net.minecraft.world.level.levelgen.feature.foliageplacers.SpruceFoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 import net.minecraft.world.level.levelgen.feature.stateproviders.WeightedStateProvider;
 import net.minecraft.world.level.levelgen.feature.treedecorators.BeehiveDecorator;
@@ -27,7 +28,6 @@ import net.minecraft.world.level.levelgen.feature.treedecorators.LeaveVineDecora
 import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecorator;
 import net.minecraft.world.level.levelgen.feature.treedecorators.TrunkVineDecorator;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.DarkOakTrunkPlacer;
-import net.minecraft.world.level.levelgen.feature.trunkplacers.FancyTrunkPlacer;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.StraightTrunkPlacer;
 import ua.zeros.softwind.SoftWind;
 import ua.zeros.softwind.block.ModBlocks;
@@ -38,7 +38,6 @@ import ua.zeros.softwind.server.levelgen.feature.BetaBigTreeConfiguration;
 import ua.zeros.softwind.server.levelgen.feature.SwGenFeatures;
 
 import java.util.List;
-import java.util.OptionalInt;
 
 public class SwTreeFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> FANCY_FLOWERING_OAK = create("fancy_flowering_oak");
@@ -52,6 +51,7 @@ public class SwTreeFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> MEGA_JUNGLE = create("mega_jungle");
     public static final ResourceKey<ConfiguredFeature<?, ?>> YELLOW_BIRCH = create("yellow_birch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> FANCY_YELLOW_BIRCH = create("fancy_yellow_birch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> TALL_SPRUCE = create("tall_spruce");
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> BETA_BIG_OAK = create("beta_big_oak");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BETA_BIG_OAK_BEES_0002 = create("beta_big_oak_bees_0002");
@@ -101,6 +101,13 @@ public class SwTreeFeatures {
 //                new TwoLayersFeatureSize(1, 0, 2)
 //        )).ignoreVines().build());
 
+        FeatureUtils.register(context, TALL_SPRUCE, Feature.TREE, (new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(Blocks.SPRUCE_LOG),
+                new StraightTrunkPlacer(14, 4, 2),
+                BlockStateProvider.simple(Blocks.SPRUCE_LEAVES),
+                new SpruceFoliagePlacer(UniformInt.of(2, 2), UniformInt.of(1, 1), UniformInt.of(2, 3)),
+                new TwoLayersFeatureSize(2, 0, 4)
+        )).ignoreVines().build());
 
         FeatureUtils.register(context, PALM, Feature.TREE, (new TreeConfiguration.TreeConfigurationBuilder(
                 BlockStateProvider.simple(Blocks.JUNGLE_LOG),

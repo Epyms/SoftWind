@@ -8,12 +8,16 @@ import ua.zeros.softwind.SoftWind;
 @SuppressWarnings("SameParameterValue")
 public class ModModelLayers {
     public static ModelLayerLocation createSignModelName(WoodType woodType) {
-        ResourceLocation location = ResourceLocation.fromNamespaceAndPath(SoftWind.MODID, woodType.name());
+        String woodName = woodType.name();
+        if (woodName.contains("aether:")) woodName = "aether";
+        ResourceLocation location = ResourceLocation.fromNamespaceAndPath(SoftWind.MODID, woodName);
         return new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(location.getNamespace(), "sign/" + location.getPath()), "main");
     }
 
     public static ModelLayerLocation createHangingSignModelName(WoodType woodType) {
-        ResourceLocation location = ResourceLocation.fromNamespaceAndPath(SoftWind.MODID, woodType.name());
+        String woodName = woodType.name();
+        if (woodName.contains("aether:")) woodName = "aether";
+        ResourceLocation location = ResourceLocation.fromNamespaceAndPath(SoftWind.MODID, woodName);
         return new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(location.getNamespace(), "hanging_sign/" + location.getPath()), "main");
     }
 

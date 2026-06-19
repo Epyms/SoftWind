@@ -34,7 +34,7 @@ public class SwOverworldBiomesBuilder {
 
         // замінено minecraft:mangrove_swamp
         this.addSurfaceBiome(pairConsumer, temperature(0.2F, 1.0F), humidity(-1.0F, 1.0F), continentalness(-0.11F, 1.0F), erosion(0.55F, 1.0F), weirdness(-1F, -0.9333F), 0.0F, Biomes.SNOWY_TAIGA);
-        this.addSurfaceBiome(pairConsumer, temperature(0.2F, 1.0F), humidity(-1.0F, 1.0F), continentalness(-0.11F, 1.0F), erosion(0.55F, 1.0F), weirdness(-0.4F, -0.2666F), 0.0F, SwBiomes.SNOWY_FOREST);
+//        this.addSurfaceBiome(pairConsumer, temperature(0.2F, 1.0F), humidity(-1.0F, 1.0F), continentalness(-0.11F, 1.0F), erosion(0.55F, 1.0F), weirdness(-0.4F, -0.2666F), 0.0F, SwBiomes.SNOWY_FOREST);
         this.addSurfaceBiome(pairConsumer, temperature(0.2F, 1.0F), humidity(-1.0F, 1.0F), continentalness(-0.11F, 1.0F), erosion(0.55F, 1.0F), weirdness(-0.2666F, -0.05F), 0.0F, Biomes.SNOWY_PLAINS);
         this.addSurfaceBiome(pairConsumer, temperature(0.2F, 1.0F), humidity(-1.0F, 1.0F), continentalness(-0.11F, 1.0F), erosion(0.55F, 1.0F), weirdness(-0.05F, 0.05F), 0.0F, Biomes.SNOWY_TAIGA);
         this.addSurfaceBiome(pairConsumer, temperature(0.2F, 1.0F), humidity(-1.0F, 1.0F), continentalness(-0.11F, 1.0F), erosion(0.55F, 1.0F), weirdness(0.05F, 0.2666F), 0.0F, Biomes.SNOWY_PLAINS);
@@ -44,9 +44,9 @@ public class SwOverworldBiomesBuilder {
         // замінено minecraft:dark_forest
         this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(-0.11F, 0.3F), erosion(-0.7799F, -0.375F), weirdness(-1F, -0.9333F), 0.0F, Biomes.SNOWY_PLAINS);
         this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(0.3F, 1F), erosion(-0.7799F, -0.375F), weirdness(-1F, -0.9333F), 0.0F, Biomes.SNOWY_PLAINS);
-        this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(-0.11F, 0.03F), erosion(-0.375F, -0.2225F), weirdness(-1F, -0.9333F), 0.0F, SwBiomes.SNOWY_FOREST);
-        this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(0.03F, 0.3F), erosion(-0.375F, -0.2225F), weirdness(-1F, -0.9333F), 0.0F, SwBiomes.SNOWY_FOREST);
-        this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(0.3F, 1F), erosion(-0.375F, -0.2225F), weirdness(-1F, -0.9333F), 0.0F, SwBiomes.SNOWY_FOREST);
+//        this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(-0.11F, 0.03F), erosion(-0.375F, -0.2225F), weirdness(-1F, -0.9333F), 0.0F, SwBiomes.SNOWY_FOREST);
+//        this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(0.03F, 0.3F), erosion(-0.375F, -0.2225F), weirdness(-1F, -0.9333F), 0.0F, SwBiomes.SNOWY_FOREST);
+//        this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(0.3F, 1F), erosion(-0.375F, -0.2225F), weirdness(-1F, -0.9333F), 0.0F, SwBiomes.SNOWY_FOREST);
         this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(-0.19F, 0.03F), erosion(-0.2225F, 0.05F), weirdness(-1F, -0.9333F), 0.0F, Biomes.SNOWY_TAIGA);
         this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(0.03F, 1F), erosion(-0.2225F, 0.05F), weirdness(-1F, -0.9333F), 0.0F, Biomes.SNOWY_TAIGA);
         this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(-0.11F, 1F), erosion(0.05F, 0.45F), weirdness(-1F, -0.9333F), 0.0F, Biomes.SNOWY_PLAINS);
@@ -57,20 +57,20 @@ public class SwOverworldBiomesBuilder {
         this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(0.03F, 1F), erosion(-0.375F, -0.2225F), weirdness(-0.9333F, -0.7666F), 0.0F, Biomes.FLOWER_FOREST);
         this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(0.03F, 0.3F), erosion(-0.2225F, 0.05F), weirdness(-0.9333F, -0.7666F), 0.0F, Biomes.SNOWY_TAIGA);
         this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(0.3F, 1F), erosion(-0.2225F, 0.05F), weirdness(-0.9333F, -0.7666F), 0.0F, Biomes.SNOWY_PLAINS);
-        this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(-0.19F, 1F), erosion(0.05F, 0.45F), weirdness(-0.9333F, -0.7666F), 0.0F, SwBiomes.SNOWY_FOREST);
+//        this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(-0.19F, 1F), erosion(0.05F, 0.45F), weirdness(-0.9333F, -0.7666F), 0.0F, SwBiomes.SNOWY_FOREST);
         this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(-0.19F, 0.03F), erosion(0.45F, 0.55F), weirdness(-0.9333F, -0.7666F), 0.0F, Biomes.SNOWY_PLAINS);
         this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(-0.19F, 1F), erosion(0.55F, 1F), weirdness(-0.9333F, -0.7666F), 0.0F, Biomes.SNOWY_PLAINS);
         this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(-0.19F, 0.03F), erosion(-0.7799F, -0.375F), weirdness(-0.7666F, -0.5666F), 0.0F, Biomes.SWAMP);
         this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(-0.19F, 0.03F), erosion(-0.375F, 0.05F), weirdness(-0.7666F, -0.5666F), 0.0F, Biomes.SNOWY_PLAINS);
         this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(0.03F, 1F), erosion(-0.375F, -0.2225F), weirdness(-0.7666F, -0.5666F), 0.0F, Biomes.SNOWY_TAIGA);
         this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(0.03F, 0.3F), erosion(-0.2225F, 0.05F), weirdness(-0.7666F, -0.5666F), 0.0F, Biomes.FLOWER_FOREST);
-        this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(0.3F, 1F), erosion(-0.2225F, 0.05F), weirdness(-0.7666F, -0.5666F), 0.0F, SwBiomes.SNOWY_FOREST);
-        this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(-0.19F, 1F), erosion(0.05F, 0.45F), weirdness(-0.7666F, -0.5666F), 0.0F, SwBiomes.SNOWY_FOREST);
+//        this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(0.3F, 1F), erosion(-0.2225F, 0.05F), weirdness(-0.7666F, -0.5666F), 0.0F, SwBiomes.SNOWY_FOREST);
+//        this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(-0.19F, 1F), erosion(0.05F, 0.45F), weirdness(-0.7666F, -0.5666F), 0.0F, SwBiomes.SNOWY_FOREST);
         this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(-0.19F, 1F), erosion(0.55F, 1F), weirdness(-0.7666F, -0.5666F), 0.0F, Biomes.SNOWY_TAIGA);
         this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(-0.19F, -0.11F), erosion(-1F, -0.375F), weirdness(-0.5666F, -0.4F), 0.0F, Biomes.SNOWY_TAIGA);
         this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(-0.11F, 0.03F), erosion(-0.7799F, -0.375F), weirdness(-0.5666F, -0.4F), 0.0F, Biomes.SNOWY_TAIGA);
         this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(-0.19F, 0.03F), erosion(-0.375F, 0.05F), weirdness(-0.5666F, -0.4F), 0.0F, Biomes.SWAMP);
-        this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(0.03F, 1F), erosion(-0.375F, -0.2225F), weirdness(-0.5666F, -0.4F), 0.0F, SwBiomes.SNOWY_FOREST);
+//        this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(0.03F, 1F), erosion(-0.375F, -0.2225F), weirdness(-0.5666F, -0.4F), 0.0F, SwBiomes.SNOWY_FOREST);
         this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(0.03F, 0.3F), erosion(-0.2225F, 0.05F), weirdness(-0.5666F, -0.4F), 0.0F, Biomes.SNOWY_TAIGA);
         this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(0.3F, 1F), erosion(-0.2225F, 0.05F), weirdness(-0.5666F, -0.4F), 0.0F, Biomes.SNOWY_PLAINS);
         this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(-0.19F, 1F), erosion(0.05F, 0.45F), weirdness(-0.5666F, -0.4F), 0.0F, Biomes.SNOWY_TAIGA);
@@ -99,12 +99,12 @@ public class SwOverworldBiomesBuilder {
         this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(0.03F, 1F), erosion(-0.375F, 0.05F), weirdness(0.05F, 0.2666F), 0.0F, Biomes.SNOWY_TAIGA);
         this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(-0.11F, 1F), erosion(0.05F, 0.45F), weirdness(0.05F, 0.2666F), 0.0F, Biomes.SNOWY_PLAINS);
         this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(-0.19F, -0.11F), erosion(0.45F, 0.55F), weirdness(0.05F, 0.2666F), 0.0F, Biomes.SNOWY_TAIGA);
-        this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(-0.11F, 0.03F), erosion(0.45F, 0.55F), weirdness(0.05F, 0.2666F), 0.0F, SwBiomes.SNOWY_FOREST);
+//        this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(-0.11F, 0.03F), erosion(0.45F, 0.55F), weirdness(0.05F, 0.2666F), 0.0F, SwBiomes.SNOWY_FOREST);
         this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(0.03F, 1F), erosion(0.45F, 0.55F), weirdness(0.05F, 0.2666F), 0.0F, Biomes.SNOWY_TAIGA);
         this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(-0.11F, 0.3F), erosion(-0.7799F, -0.375F), weirdness(0.2666F, 0.4F), 0.0F, Biomes.SNOWY_TAIGA);
-        this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(0.3F, 1F), erosion(-0.7799F, -0.375F), weirdness(0.2666F, 0.4F), 0.0F, SwBiomes.SNOWY_FOREST);
+//        this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(0.3F, 1F), erosion(-0.7799F, -0.375F), weirdness(0.2666F, 0.4F), 0.0F, SwBiomes.SNOWY_FOREST);
         this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(-0.11F, 0.03F), erosion(-0.375F, -0.2225F), weirdness(0.2666F, 0.4F), 0.0F, Biomes.FLOWER_FOREST);
-        this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(0.03F, 0.3F), erosion(-0.375F, -0.2225F), weirdness(0.2666F, 0.4F), 0.0F, SwBiomes.SNOWY_FOREST);
+//        this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(0.03F, 0.3F), erosion(-0.375F, -0.2225F), weirdness(0.2666F, 0.4F), 0.0F, SwBiomes.SNOWY_FOREST);
         this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(0.3F, 1F), erosion(-0.375F, -0.2225F), weirdness(0.2666F, 0.4F), 0.0F, Biomes.SNOWY_TAIGA);
         this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(-0.19F, 0.03F), erosion(-0.2225F, 0.05F), weirdness(0.2666F, 0.4F), 0.0F, Biomes.SNOWY_PLAINS);
         this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(0.03F, 1F), erosion(-0.2225F, 0.05F), weirdness(0.2666F, 0.4F), 0.0F, Biomes.SNOWY_TAIGA);
@@ -132,8 +132,8 @@ public class SwOverworldBiomesBuilder {
         this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(-0.11F, 0.03F), erosion(-0.7799F, -0.375F), weirdness(0.7666F, 0.9333F), 0.0F, Biomes.SNOWY_TAIGA);
         this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(-0.19F, 0.03F), erosion(-0.375F, 0.05F), weirdness(0.7666F, 0.9333F), 0.0F, Biomes.SNOWY_TAIGA);
         this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(0.03F, 1F), erosion(-0.375F, -0.2225F), weirdness(0.7666F, 0.9333F), 0.0F, Biomes.SNOWY_TAIGA);
-        this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(0.03F, 0.3F), erosion(-0.2225F, 0.05F), weirdness(0.7666F, 0.9333F), 0.0F, SwBiomes.SNOWY_FOREST);
-        this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(0.3F, 1F), erosion(-0.2225F, 0.05F), weirdness(0.7666F, 0.9333F), 0.0F, SwBiomes.SNOWY_FOREST);
+//        this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(0.03F, 0.3F), erosion(-0.2225F, 0.05F), weirdness(0.7666F, 0.9333F), 0.0F, SwBiomes.SNOWY_FOREST);
+//        this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(0.3F, 1F), erosion(-0.2225F, 0.05F), weirdness(0.7666F, 0.9333F), 0.0F, SwBiomes.SNOWY_FOREST);
         this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(-0.19F, 1F), erosion(0.05F, 0.45F), weirdness(0.7666F, 0.9333F), 0.0F, Biomes.SNOWY_TAIGA);
         this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(-0.19F, 0.03F), erosion(0.45F, 0.55F), weirdness(0.7666F, 0.9333F), 0.0F, Biomes.SWAMP);
         this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(-0.19F, 1F), erosion(0.55F, 1F), weirdness(0.7666F, 0.9333F), 0.0F, Biomes.SNOWY_TAIGA);
@@ -147,7 +147,7 @@ public class SwOverworldBiomesBuilder {
         this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(-0.19F, 1F), erosion(0.05F, 0.45F), weirdness(0.9333F, 1F), 0.0F, Biomes.SNOWY_PLAINS);
         this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(-0.19F, -0.11F), erosion(0.45F, 0.55F), weirdness(0.9333F, 1F), 0.0F, Biomes.SNOWY_TAIGA);
         this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(-0.11F, 0.03F), erosion(0.45F, 0.55F), weirdness(0.9333F, 1F), 0.0F, Biomes.SWAMP);
-        this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(-0.19F, -0.11F), erosion(0.55F, 1F), weirdness(0.9333F, 1F), 0.0F, SwBiomes.SNOWY_FOREST);
+//        this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(-0.19F, -0.11F), erosion(0.55F, 1F), weirdness(0.9333F, 1F), 0.0F, SwBiomes.SNOWY_FOREST);
     }
 
     private void addSurfaceBiome(Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> pairConsumer, Climate.Parameter temperature, Climate.Parameter humidity, Climate.Parameter continentalness, Climate.Parameter erosion, Climate.Parameter weirdness, float offset, ResourceKey<Biome> biomeKey) {

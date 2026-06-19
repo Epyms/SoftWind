@@ -22,8 +22,8 @@ public class DisabledEntity {
             EntityType.TROPICAL_FISH,
             EntityType.PUFFERFISH,
             EntityType.PANDA,
-            EntityType.WITCH,
-            EntityType.SLIME
+            EntityType.WITCH
+//            EntityType.SLIME
     );
 
     public static boolean isDisabled(Entity entity) {

@@ -31,6 +31,7 @@ import java.util.List;
 
 // Ця генерація data використовується для генерації в біомах
 public class SwVegetationPlacements {
+    public static final ResourceKey<PlacedFeature> TREES_OLD_GROWTH_SPRUCE_TAIGA = create("trees_old_growth_spruce_taiga");
     public static final ResourceKey<PlacedFeature> TREES_JACARANDA_FOREST = create("trees_jacaranda_forest");
     public static final ResourceKey<PlacedFeature> TREES_BIRCH_AND_OAK = create("trees_birch_and_oak");
     public static final ResourceKey<PlacedFeature> TREES_JUNGLE = create("trees_jungle");
@@ -67,6 +68,7 @@ public class SwVegetationPlacements {
         Holder<ConfiguredFeature<?, ?>> treesMapleForest = holdergetter.getOrThrow(SwVegetationFeatures.TREES_MAPLE_FOREST);
         Holder<ConfiguredFeature<?, ?>> treesSeasonalForest = holdergetter.getOrThrow(SwVegetationFeatures.TREES_SEASONAL_FOREST);
 
+        Holder<ConfiguredFeature<?, ?>> treesOldGrowthSpruceTaiga = holdergetter.getOrThrow(SwVegetationFeatures.TREES_OLD_GROWTH_SPRUCE_TAIGA);
         Holder<ConfiguredFeature<?, ?>> treesBirchAndOak = holdergetter.getOrThrow(SwVegetationFeatures.TREES_BIRCH_AND_OAK);
         Holder<ConfiguredFeature<?, ?>> treesJungle = holdergetter.getOrThrow(SwVegetationFeatures.TREES_JUNGLE);
         Holder<ConfiguredFeature<?, ?>> treesSwampOak = holdergetter.getOrThrow(TreeFeatures.SWAMP_OAK);
@@ -87,6 +89,7 @@ public class SwVegetationPlacements {
         Holder<ConfiguredFeature<?, ?>> patchJacarandaLeafCarped = holdergetter.getOrThrow(SwVegetationFeatures.PATCH_JACARANDA_LEAF_CARPET);
 
         PlacementUtils.register(context, TREES_PALM, palmTree, treePlacementPalm(PlacementUtils.countExtra(2, 0.1F, 1)));
+        PlacementUtils.register(context, TREES_OLD_GROWTH_SPRUCE_TAIGA, treesOldGrowthSpruceTaiga, treePlacement(weights(10, 9, 11)));
         PlacementUtils.register(context, TREES_MAPLE_FOREST, treesMapleForest, treePlacement(PlacementUtils.countExtra(10, 0.1F, 1), ModBlocks.MAPLE_SAPLING.get()));
         PlacementUtils.register(context, TREES_SEASONAL_FOREST, treesSeasonalForest, treePlacement(weights(15, 8, 8)));
         PlacementUtils.register(context, TREES_JACARANDA_FOREST, treesJacarandaForest, treePlacement(weights(9, 5, 7)));

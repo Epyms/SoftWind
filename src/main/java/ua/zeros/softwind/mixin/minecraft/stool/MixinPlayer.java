@@ -73,7 +73,7 @@ public abstract class MixinPlayer extends LivingEntity implements ISitting {
         if (blockState.getBlock() instanceof StoolBlock && blockEntity instanceof StoolBlockEntity stoolBlockEntity) {
             boolean flag = true;
             if (blockState.getValue(StoolBlock.OCCUPIED)) {
-                flag = blockState.getValue(StoolBlock.OCCUPIED) && stoolBlockEntity.isOwner(this);
+                flag = blockState.getValue(StoolBlock.OCCUPIED) && stoolBlockEntity.isOwner(this) && !this.softwind$isSitting();
             }
 
             return flag && !this.level().getBlockState(blockPos.above()).isSuffocating(this.level(), blockPos.above());

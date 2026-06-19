@@ -30,7 +30,7 @@ public class SwBiomes {
     public static final ResourceKey<Biome> MAPLE_FOREST = register("maple_forest");
     public static final ResourceKey<Biome> JACARANDA_GROVE = register("jacaranda_grove");
     public static final ResourceKey<Biome> SEASONAL_FOREST = register("seasonal_forest");
-    public static final ResourceKey<Biome> SNOWY_FOREST = register("snowy_forest");
+//    public static final ResourceKey<Biome> SNOWY_FOREST = register("snowy_forest");
 
     private static ResourceKey<Biome> register(String id) {
         return ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(SoftWind.MODID, id));
@@ -44,7 +44,7 @@ public class SwBiomes {
         context.register(MAPLE_FOREST, mapleForest(holderPlaced, holderConfigured));
         context.register(JACARANDA_GROVE, jacarandaGrove(holderPlaced, holderConfigured));
         context.register(SEASONAL_FOREST, seasonalForest(holderPlaced, holderConfigured));
-        context.register(SNOWY_FOREST, snowyForest(holderPlaced, holderConfigured));
+//        context.register(SNOWY_FOREST, snowyForest(holderPlaced, holderConfigured));
     }
 
 
@@ -162,33 +162,33 @@ public class SwBiomes {
     }
 
     // порядок додавання features важливий
-    public static Biome snowyForest(HolderGetter<PlacedFeature> placedHolder, HolderGetter<ConfiguredWorldCarver<?>> worldCarvers) {
-        BiomeGenerationSettings.Builder builder = new BiomeGenerationSettings.Builder(placedHolder, worldCarvers);
-        globalOverworldGeneration(builder);
-
-        Music music = Musics.createGameMusic(SoundEvents.MUSIC_BIOME_FOREST);
-        BiomeDefaultFeatures.addForestFlowers(builder);
-
-        SwBiomes.addDefaultOres(builder);
-//        BiomeDefaultFeatures.addDefaultSoftDisks(builder);
-        BiomeDefaultFeatures.addDefaultFlowers(builder);
-        BiomeDefaultFeatures.addForestGrass(builder);
-        BiomeDefaultFeatures.addDefaultMushrooms(builder);
-        BiomeDefaultFeatures.addDefaultExtraVegetation(builder);
-
-        // softwind
-        builder.addFeature(GenerationStep.Decoration.LAKES, SwMiscOverworldPlacements.LAKE_WATER_SURFACE);
-        builder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, SwVegetationPlacements.TREES_SNOWY_FOREST);
-
-        MobSpawnSettings.Builder spawnSettings = new MobSpawnSettings.Builder();
-        BiomeDefaultFeatures.farmAnimals(spawnSettings);
-        BiomeDefaultFeatures.commonSpawns(spawnSettings);
-
-        spawnSettings.addSpawn(MobCategory.CREATURE, new MobSpawnSettings.SpawnerData(EntityType.WOLF, 5, 4, 4));
-
-//        return biome(true, 1.9F, 0.65F, spawnSettings, builder, music);
-        return biome(true, 0.0F, 0.5F, 4159204, 329011, 12177798, 16777215, spawnSettings, builder, music);
-    }
+//    public static Biome snowyForest(HolderGetter<PlacedFeature> placedHolder, HolderGetter<ConfiguredWorldCarver<?>> worldCarvers) {
+//        BiomeGenerationSettings.Builder builder = new BiomeGenerationSettings.Builder(placedHolder, worldCarvers);
+//        globalOverworldGeneration(builder);
+//
+//        Music music = Musics.createGameMusic(SoundEvents.MUSIC_BIOME_FOREST);
+//        BiomeDefaultFeatures.addForestFlowers(builder);
+//
+//        SwBiomes.addDefaultOres(builder);
+////        BiomeDefaultFeatures.addDefaultSoftDisks(builder);
+//        BiomeDefaultFeatures.addDefaultFlowers(builder);
+//        BiomeDefaultFeatures.addForestGrass(builder);
+//        BiomeDefaultFeatures.addDefaultMushrooms(builder);
+//        BiomeDefaultFeatures.addDefaultExtraVegetation(builder);
+//
+//        // softwind
+//        builder.addFeature(GenerationStep.Decoration.LAKES, SwMiscOverworldPlacements.LAKE_WATER_SURFACE);
+//        builder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, SwVegetationPlacements.TREES_SNOWY_FOREST);
+//
+//        MobSpawnSettings.Builder spawnSettings = new MobSpawnSettings.Builder();
+//        BiomeDefaultFeatures.farmAnimals(spawnSettings);
+//        BiomeDefaultFeatures.commonSpawns(spawnSettings);
+//
+//        spawnSettings.addSpawn(MobCategory.CREATURE, new MobSpawnSettings.SpawnerData(EntityType.WOLF, 5, 4, 4));
+//
+////        return biome(true, 1.9F, 0.65F, spawnSettings, builder, music);
+//        return biome(true, 0.0F, 0.5F, 4159204, 329011, 12177798, 16777215, spawnSettings, builder, music);
+//    }
 
     // порядок додавання features важливий
     public static Biome jacarandaGrove(HolderGetter<PlacedFeature> placedHolder, HolderGetter<ConfiguredWorldCarver<?>> worldCarvers) {

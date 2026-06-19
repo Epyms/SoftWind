@@ -33,8 +33,7 @@
       "softwind:lake_water_surface"
     ],
     [
-      "minecraft:amethyst_geode",
-      "minecraft:forest_rock"
+      "minecraft:amethyst_geode"
     ],
     [
       "minecraft:monster_room",
@@ -76,7 +75,7 @@
     [
       "minecraft:glow_lichen",
       "minecraft:patch_grass_taiga",
-      "minecraft:trees_old_growth_spruce_taiga",
+
       "minecraft:brown_mushroom_old_growth",
       "minecraft:red_mushroom_old_growth",
       "minecraft:brown_mushroom_normal",
@@ -86,7 +85,8 @@
       "minecraft:seagrass_normal",
 
       "softwind:patch_reed",
-      "softwind:patch_old_growth"
+      "softwind:patch_old_growth",
+      "softwind:trees_old_growth_spruce_taiga"
     ],
     [
       "minecraft:freeze_top_layer"

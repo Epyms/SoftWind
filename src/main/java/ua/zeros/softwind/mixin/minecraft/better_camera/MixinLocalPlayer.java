@@ -35,7 +35,8 @@ public abstract class MixinLocalPlayer extends Entity {
     // повертає гравця до позиції взаємодії, з блоком, entity і т.д.
     @Inject(method = "swing", at = @At("HEAD"))
     public void swing(InteractionHand interactionHand, CallbackInfo ci) {
-        if (this.minecraft.hitResult != null) {
+        boolean isThirdPersonBack = this.minecraft.options.getCameraType() == CameraType.THIRD_PERSON_BACK;
+        if (isThirdPersonBack && this.minecraft.hitResult != null) {
             this.lookAt(EntityAnchorArgument.Anchor.EYES, this.minecraft.hitResult.getLocation());
         }
     }
