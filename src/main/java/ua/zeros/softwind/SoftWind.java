@@ -25,6 +25,7 @@ import ua.zeros.softwind.item.ModCreativeTab;
 import ua.zeros.softwind.item.ModItems;
 import ua.zeros.softwind.registries.LakeDecoratorType;
 import ua.zeros.softwind.registries.ProfessionVisualsType;
+import ua.zeros.softwind.server.ModMobEffects;
 import ua.zeros.softwind.server.ModGameRules;
 import ua.zeros.softwind.server.ModMenuType;
 import ua.zeros.softwind.server.ServerEvents;
@@ -70,6 +71,7 @@ public class SoftWind {
         ModBlockEntityType.BLOCK_ENTITY_TYPE.register(modEventBus);
         ModParticleType.PARTICLES.register(modEventBus);
         ModRecipeSerializers.RECIPE_SERIALIZERS.register(modEventBus);
+        ModMobEffects.MOB_EFFECTS.register(modEventBus);
 
         ProfessionVisualsType.VISUAL_TYPES.register(modEventBus);
         LakeDecoratorType.DECORATOR_TYPE.register(modEventBus);

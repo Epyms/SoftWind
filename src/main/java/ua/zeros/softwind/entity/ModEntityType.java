@@ -17,11 +17,15 @@ import ua.zeros.softwind.entity.animal.PandaBear;
 import ua.zeros.softwind.entity.decoration.HorseLeashFenceKnotEntity;
 import ua.zeros.softwind.entity.entityType.GlassItemFrame;
 import ua.zeros.softwind.entity.entityType.GlowGlassItemFrame;
+import ua.zeros.softwind.entity.monster.NightmareDuck;
 import ua.zeros.softwind.entity.projectile.ThrownDuckEgg;
+import ua.zeros.softwind.entity.projectile.ThrownDynamite;
+import ua.zeros.softwind.entity.projectile.ThrownRemoteDynamite;
 import ua.zeros.softwind.entity.renderer.GlassItemFrameRenderer;
 import ua.zeros.softwind.entity.renderer.animal.DuckRenderer;
 import ua.zeros.softwind.entity.renderer.animal.GrizzlyBearRenderer;
 import ua.zeros.softwind.entity.renderer.animal.PandaBearRenderer;
+import ua.zeros.softwind.entity.renderer.thrown_item.ThrownDynamiteRenderer;
 
 public class ModEntityType {
     public static final DeferredRegister<EntityType<?>> ENTITY_TYPE = DeferredRegister.create(Registries.ENTITY_TYPE, SoftWind.MODID);
@@ -32,8 +36,11 @@ public class ModEntityType {
     public static final RegistryObject<EntityType<GrizzlyBear>> GRIZZLY_BEAR = register("grizzly_bear", EntityType.Builder.of(GrizzlyBear::new, MobCategory.CREATURE).sized(1.4F, 1.4F).clientTrackingRange(10));
     public static final RegistryObject<EntityType<PandaBear>> PANDA_BEAR = register("panda_bear", EntityType.Builder.of(PandaBear::new, MobCategory.CREATURE).sized(1.4F, 1.4F).clientTrackingRange(10));
     public static final RegistryObject<EntityType<Duck>> DUCK = register("duck", EntityType.Builder.of(Duck::new, MobCategory.CREATURE).sized(0.4F, 0.7F).clientTrackingRange(10));
+    public static final RegistryObject<EntityType<NightmareDuck>> NIGHTMARE_DUCK = register("nightmare_duck", EntityType.Builder.of(NightmareDuck::new, MobCategory.MONSTER).sized(0.4F, 0.7F).clientTrackingRange(10));
 
     public static final RegistryObject<EntityType<ThrownDuckEgg>> DUCK_EGG = register("duck_egg", EntityType.Builder.<ThrownDuckEgg>of(ThrownDuckEgg::new, MobCategory.MISC).sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10));
+    public static final RegistryObject<EntityType<ThrownDynamite>> DYNAMITE = register("dynamite", EntityType.Builder.<ThrownDynamite>of(ThrownDynamite::new, MobCategory.MISC).sized(0.25F, 0.50F).clientTrackingRange(4).updateInterval(10));
+    public static final RegistryObject<EntityType<ThrownRemoteDynamite>> REMOTE_DYNAMITE = register("remote_dynamite", EntityType.Builder.<ThrownRemoteDynamite>of(ThrownRemoteDynamite::new, MobCategory.MISC).sized(0.25F, 0.50F).clientTrackingRange(4).updateInterval(10));
 
     public static final RegistryObject<EntityType<HorseLeashFenceKnotEntity>> HORSE_LEASH_FENCE_KNOT = register("horse_leash_knot", EntityType.Builder.<HorseLeashFenceKnotEntity>of(HorseLeashFenceKnotEntity::new, MobCategory.MISC).sized(0.375F, 0.5F).clientTrackingRange(10).updateInterval(Integer.MAX_VALUE));
 
@@ -45,8 +52,11 @@ public class ModEntityType {
         EntityRenderers.register(GRIZZLY_BEAR.get(), GrizzlyBearRenderer::new);
         EntityRenderers.register(PANDA_BEAR.get(), PandaBearRenderer::new);
         EntityRenderers.register(DUCK.get(), DuckRenderer::new);
+        EntityRenderers.register(NIGHTMARE_DUCK.get(), DuckRenderer::new);
 
         EntityRenderers.register(DUCK_EGG.get(), ThrownItemRenderer::new);
+        EntityRenderers.register(DYNAMITE.get(), ThrownDynamiteRenderer::new);
+        EntityRenderers.register(REMOTE_DYNAMITE.get(), ThrownDynamiteRenderer::new);
 
         EntityRenderers.register(HORSE_LEASH_FENCE_KNOT.get(), LeashKnotRenderer::new);
     }
@@ -56,6 +66,7 @@ public class ModEntityType {
         event.put(ModEntityType.GRIZZLY_BEAR.get(), GrizzlyBear.createAttributes().build());
         event.put(ModEntityType.PANDA_BEAR.get(), PandaBear.createAttributes().build());
         event.put(ModEntityType.DUCK.get(), Duck.createAttributes().build());
+        event.put(ModEntityType.NIGHTMARE_DUCK.get(), Duck.createAttributes().build());
     }
 
     private static <T extends Entity> RegistryObject<EntityType<T>> register(String id, EntityType.Builder<T> builder) {

@@ -23,7 +23,8 @@ public class ModEntityTagsProvider extends EntityTypeTagsProvider {
     @Override
     protected void addTags(HolderLookup.@NotNull Provider provider) {
         tag(EntityTypeTags.FALL_DAMAGE_IMMUNE)
-                .add(ModEntityType.DUCK.get());
+                .add(ModEntityType.DUCK.get())
+                .add(ModEntityType.NIGHTMARE_DUCK.get());
 
         tag(SwTags.ENDERMAN_CAN_TAKE)
                 .add(EntityType.CHICKEN)

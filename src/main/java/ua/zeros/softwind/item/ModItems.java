@@ -26,6 +26,17 @@ public class ModItems {
     public static final RegistryObject<Item> CLOTH = ITEMS.register("cloth", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> DUCK_EGG = ITEMS.register("duck_egg", () -> new DuckEgg(new Item.Properties().stacksTo(16)));
     public static final RegistryObject<Item> SLIME_BUCKET = ITEMS.register("slime_bucket", () -> new SlimeBucketItem(EntityType.SLIME, SoundEvents.SLIME_SQUISH_SMALL, new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> STAR_FUEL = ITEMS.register("star_fuel", () -> new Item(new Item.Properties().stacksTo(1).fireResistant()));
+
+    ///  Вибухівка  ////////////////////////////////////////////////////////////////////////////////////////////////////
+
+    // TODO зробити, щоб предмет вибухав від вогню
+    public static final RegistryObject<Item> DETONATOR = ITEMS.register("detonator", () -> new DetonatorItem(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> DYNAMITE = ITEMS.register("dynamite", () -> new DynamiteItem(new Item.Properties().stacksTo(8)));
+    public static final RegistryObject<Item> REMOTE_DYNAMITE = ITEMS.register("remote_dynamite", () -> new RemoteDynamiteItem(new Item.Properties().stacksTo(8)));
+
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
     public static final RegistryObject<Item> GOLDEN_BARS = registerBlock("golden_bars", ModBlocks.GOLDEN_BARS);
 
@@ -62,7 +73,7 @@ public class ModItems {
     public static final RegistryObject<Item> BOWL_OF_GLASS = ITEMS.register("bowl_of_glass", () -> new BowlFoodItem((new Item.Properties()).food(ModFoodData.BOWL_OF_GLASS).stacksTo(1)));
     public static final RegistryObject<Item> CHOCOLATE_BAR = ITEMS.register("chocolate_bar", () -> new Item((new Item.Properties()).food(ModFoodData.CHOCOLATE_BAR).stacksTo(3)));
     public static final RegistryObject<Item> COOKED_EGG = ITEMS.register("cooked_egg", () -> new Item((new Item.Properties()).food(ModFoodData.COOKED_EGG).stacksTo(1)));
-    public static final RegistryObject<Item> ICECREAM = ITEMS.register("icecream", () -> new Item((new Item.Properties()).food(ModFoodData.ICECREAM).stacksTo(3)));
+    public static final RegistryObject<Item> ICECREAM = ITEMS.register("icecream", () -> new IcecreamItem((new Item.Properties()).food(ModFoodData.ICECREAM).stacksTo(3)));
     public static final RegistryObject<Item> MEAT_SANDWICH = ITEMS.register("meat_sandwich", () -> new Item((new Item.Properties()).food(ModFoodData.MEAT_SANDWICH).stacksTo(3)));
     public static final RegistryObject<Item> FISH_SANDWICH = ITEMS.register("fish_sandwich", () -> new Item((new Item.Properties()).food(ModFoodData.FISH_SANDWICH).stacksTo(3)));
     public static final RegistryObject<Item> EGG_SANDWICH = ITEMS.register("egg_sandwich", () -> new Item((new Item.Properties()).food(ModFoodData.EGG_SANDWICH).stacksTo(3)));

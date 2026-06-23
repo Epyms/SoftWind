@@ -7,6 +7,7 @@ import net.minecraft.world.item.Equipable;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import ua.zeros.softwind.item.capability.HatItemCapability;
 import ua.zeros.softwind.item.capability.HatItemCapabilityProvider;
 import ua.zeros.softwind.registries.ProfessionVisualsType;
@@ -37,9 +38,7 @@ public class HatItem extends Item implements Equipable {
         if (id != null) tag.putString("hatType", id.toString());
 
         hatStack.setTag(tag);
-        hatStack.getCapability(HatItemCapabilityProvider.HAT_DATA).ifPresent(hatData -> {
-           hatData.setVisualsType(visuals);
-        });
+        hatStack.getCapability(HatItemCapabilityProvider.HAT_DATA).ifPresent(hatData -> hatData.setVisualsType(visuals));
 
         return hatStack;
     }
@@ -47,5 +46,15 @@ public class HatItem extends Item implements Equipable {
     public static ResourceLocation getHatTexture(ItemStack hatStack) {
         Optional<HatItemCapability> data = hatStack.getCapability(HatItemCapabilityProvider.HAT_DATA).resolve();
         return data.isEmpty() ? ProfessionVisualsType.EMPTY.get().texture : data.get().getTexture();
+    }
+
+    // для синхронізації Capabilit з клієнтом
+    @Override
+    public void readShareTag(ItemStack hatStack, @Nullable CompoundTag nbt) {
+        super.readShareTag(hatStack, nbt);
+        if  (nbt == null) return;
+
+        Optional<HatItemCapability> data = hatStack.getCapability(HatItemCapabilityProvider.HAT_DATA).resolve();
+        data.ifPresent(hatItemCapability -> HatItemCapabilityProvider.deserializeToData(hatItemCapability, nbt));
     }
 }

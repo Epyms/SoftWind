@@ -2,6 +2,8 @@
    "tab.softwind.main": "SoftWind",
    "item.nbt_tags.nbttooltips": "NBT: ",
 
+   "effect.softwind.freezing": "Замерзання",
+
    "entity.softwind.grizzly_bear": "Ведмідь",
    "entity.softwind.panda_bear": "Панда",
    "entity.softwind.duck": "Качка",
@@ -24,6 +26,11 @@
 
    "item.softwind.bear_hide": "Шкура Ведмедя",
    "item.softwind.true_melon_seeds": "Насіння Дині",
+   "item.softwind.star_fuel": "Незер паливо",
+
+   "item.softwind.detonator": "Детонатор",
+   "item.softwind.dynamite": "Динаміт",
+   "item.softwind.remote_dynamite": "Дистанційний Динаміт",
 
    "item.softwind.bowl_of_glass": "Миска Битого Скла",
    "item.softwind.chocolate_bar": "Плитка Шоколаду",
@@ -203,5 +210,7 @@
    "command.softwind.bloodmoon.err_togle_for_all_msg": "Для жодного виміру не вдалося %s Кривавий Місяць",
    "command.softwind.bloodmoon.togle_for_one": "%s Кривавий Місяць для виміру %s",
    "command.softwind.bloodmoon.err_togle_for_one": "Не вдалося виконати команду через внутрішню помилку",
-   "command.softwind.bloodmoon.equals_togle_state": "Кривавий місяць уже %s у вимірі %s"
+   "command.softwind.bloodmoon.equals_togle_state": "Кривавий місяць уже %s у вимірі %s",
+
+   "softwind.gui.embeddium_video_setting": "Embeddium налаштування"
 }

@@ -1,4 +1,4 @@
-package ua.zeros.softwind.mixin.embedium.enderlens;
+package ua.zeros.softwind.mixin.embeddium.enderlens;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;

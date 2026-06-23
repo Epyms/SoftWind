@@ -75,6 +75,12 @@ public class ModEntitiesLootTablesProvider extends EntityLootSubProvider {
                                 .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 2.0F)))
                                 .apply(LootingEnchantFunction.lootingMultiplier(UniformGenerator.between(0.0F, 1.0F))))));
 
+        this.add(ModEntityType.NIGHTMARE_DUCK.get(), LootTable.lootTable()
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(Items.FEATHER)
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 2.0F)))
+                                .apply(LootingEnchantFunction.lootingMultiplier(UniformGenerator.between(0.0F, 1.0F))))));
 
         /// ////////////////////////////////////////////////////////////////////////////////////////////////////////////
         /// /////////////////////////////////  Ванільні моби  //////////////////////////////////////////////////////////
@@ -223,7 +229,8 @@ public class ModEntitiesLootTablesProvider extends EntityLootSubProvider {
         Stream<EntityType<?>> softwindEntityTypes = Stream.of(
                 ModEntityType.GRIZZLY_BEAR.get(),
                 ModEntityType.PANDA_BEAR.get(),
-                ModEntityType.DUCK.get());
+                ModEntityType.DUCK.get(),
+                ModEntityType.NIGHTMARE_DUCK.get());
 
         Stream<EntityType<?>> vanillaEntityTypes = Stream.of(
                 EntityType.POLAR_BEAR,

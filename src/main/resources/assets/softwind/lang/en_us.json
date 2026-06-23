@@ -2,6 +2,8 @@
    "tab.softwind.main": "SoftWind",
    "item.nbt_tags.nbttooltips": "NBT: ",
 
+   "effect.softwind.freezing": "Freezing",
+
    "entity.softwind.grizzly_bear": "Grizzly Brear",
    "entity.softwind.panda_bear": "Panda",
    "entity.softwind.duck": "Duck",
@@ -22,8 +24,13 @@
    "block.softwind.true_melon_stem": "True Melon Stem",
    "block.softwind.sweet_berry_bush": "Sweet Berry Bush",
 
-   "item.softwind.bear_hide": "Beer Skin",
+   "item.softwind.bear_hide": "Bear Skin",
    "item.softwind.true_melon_seeds": "True Melon Seeds",
+   "item.softwind.star_fuel": "Nether fuel",
+
+   "item.softwind.detonator": "Detonator",
+   "item.softwind.dynamite": "Sticks of Dynamite",
+   "item.softwind.remote_dynamite": "Remote Dynamite",
 
    "item.softwind.bowl_of_glass": "Bowl of Glass",
    "item.softwind.chocolate_bar": "Chocolate Bar",
@@ -203,5 +210,7 @@
    "command.softwind.bloodmoon.err_togle_for_all_msg": "Failed %s Blood Moon for any dimension",
    "command.softwind.bloodmoon.togle_for_one": "%s Blood Moon for %s dimension",
    "command.softwind.bloodmoon.err_togle_for_one": "The command could not be executed due to an internal error",
-   "command.softwind.bloodmoon.equals_togle_state": "The blood moon is already %s in %s dimension"
+   "command.softwind.bloodmoon.equals_togle_state": "The blood moon is already %s in %s dimension",
+
+   "softwind.gui.embeddium_video_setting": "Embeddium Settings"
 }

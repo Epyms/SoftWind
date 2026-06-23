@@ -8,6 +8,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraftforge.common.Tags;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -17,6 +18,7 @@ import ua.zeros.softwind.data.custom.ShapedBackpackRecipeBuilder;
 import ua.zeros.softwind.item.ModItems;
 import ua.zeros.softwind.tags.SwTags;
 
+import java.util.List;
 import java.util.function.Consumer;
 
 @SuppressWarnings({"NullableProblems", "unused", "SameParameterValue"})
@@ -61,6 +63,53 @@ public class ModRecipeProvider extends RecipeProvider {
         this.trapdoorRecipe(consumer, Items.BAMBOO_PLANKS, "has_bamboo_planks", Items.BAMBOO_TRAPDOOR);
         this.trapdoorRecipe(consumer, Items.CRIMSON_PLANKS, "has_crimson_planks", Items.CRIMSON_TRAPDOOR);
         this.trapdoorRecipe(consumer, Items.WARPED_PLANKS, "has_warped_planks", Items.WARPED_TRAPDOOR);
+
+        ///  Вибухівка  ////////////////////////////////////////////////////////////////////////////////////////////////
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, Items.TNT, 1)
+                .pattern("###")
+                .pattern("###")
+                .pattern("###")
+                .define('#', ModItems.DYNAMITE.get())
+                .unlockedBy("has_dynamite", has(ModItems.DYNAMITE.get()))
+                .save(consumer, getRecipeResourceLocation(SoftWind.MODID, Items.TNT));
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.REDSTONE, ModItems.DYNAMITE.get(), 9)
+                .requires(Items.TNT)
+                .unlockedBy("has_tnt", has(Items.TNT))
+                .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.REMOTE_DYNAMITE.get(), 4)
+                .pattern("HEH")
+                .pattern("PTP")
+                .pattern("HFH")
+                .define('H', Items.HONEY_BOTTLE)
+                .define('P', Items.PAPER)
+                .define('T', Items.TNT)
+                .define('E', Items.ENDER_PEARL)
+                .define('F', Items.FIRE_CHARGE)
+                .unlockedBy("has_ender_pearl", has(Items.ENDER_PEARL))
+                .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.DETONATOR.get(), 1)
+                .pattern("R")
+                .pattern("I")
+                .pattern("E")
+                .define('R', Items.REDSTONE)
+                .define('I', Items.IRON_INGOT)
+                .define('E', Items.ENDER_PEARL)
+                .unlockedBy("has_ender_pearl", has(Items.ENDER_PEARL))
+                .save(consumer);
+
+        ////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.MAP, 1)
+                .pattern("###")
+                .pattern("#S#")
+                .pattern("###")
+                .define('#', Items.PAPER)
+                .define('S', Items.INK_SAC)
+                .unlockedBy("has_ink_sac", has(Items.INK_SAC))
+                .save(consumer);
 
         ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, Items.LEATHER_HORSE_ARMOR, 1)
                 .pattern("# #")
@@ -866,6 +915,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('X', Items.GOLD_INGOT)
                 .unlockedBy("has_gold_ingot", has(Items.GOLD_INGOT))
                 .save(consumer);
+
+        oreCooking(consumer, RecipeSerializer.SMELTING_RECIPE, List.of(Items.TNT), RecipeCategory.MISC, Items.DIAMOND, 0.0F, 200, "diamond", "_from_smelting");
 
         ///  Glass item frame  /////////////////////////////////////////////////////////////////////////////////////////
         ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, ModItems.GLASS_ITEM_FRAME.get(), 1).requires(Items.ITEM_FRAME).requires(Tags.Items.GLASS_PANES)

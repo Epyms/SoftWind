@@ -1,4 +1,4 @@
-package ua.zeros.softwind.mixin.embedium.optionscreen;
+package ua.zeros.softwind.mixin.embeddium.optionscreen;
 
 import me.jellysquid.mods.sodium.client.gui.options.OptionPage;
 import net.minecraft.client.gui.screens.Screen;

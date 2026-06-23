@@ -10,11 +10,10 @@ import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
+import ua.zeros.softwind.tags.SwTags;
 
 @SuppressWarnings("NullableProblems")
 public class ThrownBrick extends ThrowableItemProjectile {
@@ -43,8 +42,7 @@ public class ThrownBrick extends ThrowableItemProjectile {
         super.onHit(hitResult);
         if (!this.level().isClientSide) {
             if (hitResult instanceof BlockHitResult blockHitResult) {
-                Block block = this.level().getBlockState(blockHitResult.getBlockPos()).getBlock();
-                if (block.equals(Blocks.GLASS) || block.equals(Blocks.GLASS_PANE)) {
+                if (this.level().getBlockState(blockHitResult.getBlockPos()).is(SwTags.BRICK_BREAKABLE)) {
                     this.level().destroyBlock(blockHitResult.getBlockPos(), true);
                 }
                 this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.STONE_BREAK, SoundSource.PLAYERS, 1.0F, 1.0F);

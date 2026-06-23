@@ -24,7 +24,7 @@ public class BrickItem extends Item {
         if (!level.isClientSide) {
             ThrownBrick thrownBrick = new ThrownBrick(level, player);
             thrownBrick.setItem(itemstack);
-            thrownBrick.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0F, 1.5F, 1.0F);
+            thrownBrick.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0F, 0.75F, 10.0F);
             level.addFreshEntity(thrownBrick);
         }
 

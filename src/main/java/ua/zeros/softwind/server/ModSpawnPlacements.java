@@ -3,7 +3,9 @@ package ua.zeros.softwind.server;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.animal.Animal;
@@ -18,6 +20,7 @@ import net.minecraft.world.level.material.Fluids;
 import net.minecraftforge.event.entity.SpawnPlacementRegisterEvent;
 import ua.zeros.softwind.entity.ModEntityType;
 import ua.zeros.softwind.entity.animal.Duck;
+import ua.zeros.softwind.entity.monster.NightmareDuck;
 
 
 @SuppressWarnings("deprecation")
@@ -27,9 +30,20 @@ public class ModSpawnPlacements {
         event.register(EntityType.SQUID, ModSpawnPlacements::checkSquidSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
         event.register(EntityType.GIANT, ModSpawnPlacements::checkGiantSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
 
+        event.register(ModEntityType.NIGHTMARE_DUCK.get(), SpawnPlacements.Type.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, ModSpawnPlacements::checkNightmareDuckSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
+
         event.register(ModEntityType.DUCK.get(), SpawnPlacements.Type.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, ModSpawnPlacements::checkDuckSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
         event.register(ModEntityType.GRIZZLY_BEAR.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules, SpawnPlacementRegisterEvent.Operation.OR);
         event.register(ModEntityType.PANDA_BEAR.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules, SpawnPlacementRegisterEvent.Operation.OR);
+    }
+
+
+    public static boolean checkNightmareDuckSpawnRules(EntityType<NightmareDuck> entityType, ServerLevelAccessor levelAccessor, MobSpawnType mobSpawnType, BlockPos blockPos, RandomSource randomSource) {
+//        System.out.println("checkDuckSpawnRules: " + levelAccessor.getFluidState(blockPos.below()).is(Fluids.WATER) + " pos: " + blockPos.getX() + " " + blockPos.getY() + " " + blockPos.getZ());
+        return levelAccessor.getDifficulty() != Difficulty.PEACEFUL && Monster.isDarkEnoughToSpawn(levelAccessor, blockPos, randomSource) &&
+                Mob.checkMobSpawnRules(entityType, levelAccessor, mobSpawnType, blockPos, randomSource) &&
+                levelAccessor.canSeeSky(blockPos) &&
+                levelAccessor.getFluidState(blockPos.below()).is(Fluids.WATER);
     }
 
     public static boolean checkDuckSpawnRules(EntityType<Duck> entityType, ServerLevelAccessor levelAccessor, MobSpawnType mobSpawnType, BlockPos blockPos, RandomSource randomSource) {

@@ -38,7 +38,7 @@ public class Config {
     public static final ColorValue NIGHT_SKY_COLOR = new ColorValue("nightSkyColor", new Vector3f(0, 0, 0.0F));
 
     public static final DoubleValue LEAVES_AMBIENT_OCCLUSION = new DoubleValue("leavesAmbientOcclusion", 1, 0, 1);
-    public static final FloatValue THIRD_PERSON_TURN_SPEED = new FloatValue("thirdPersonTurnSpeed", 8, 0, 100);
+    public static final FloatValue THIRD_PERSON_TURN_SPEED = new FloatValue("thirdPersonTurnSpeed", 16F, 0, 100);
 
     public static final BooleanValue ENABLE_CUSTOM_LIGHT_TEXTURE = new BooleanValue("enableCustomLightTexture", true);
 //    public static final BooleanValue BETA_FOG_COLOR = new BooleanValue("betaFogColor", false);

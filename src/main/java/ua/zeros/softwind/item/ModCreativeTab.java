@@ -28,10 +28,15 @@ public class ModCreativeTab {
     private static void addToModCreativeTab(CreativeModeTab.Output output) {
 
         output.accept(ModItems.CLOTH_BLOCK.get());
+        output.accept(ModItems.STAR_FUEL.get());
         output.accept(ModItems.FEATHER_BLOCK.get());
         output.accept(ModItems.GOLDEN_BARS.get());
         output.accept(ModItems.GLASS_ITEM_FRAME.get());
         output.accept(ModItems.GLOW_GLASS_ITEM_FRAME.get());
+
+        output.accept(ModItems.DETONATOR.get());
+        output.accept(ModItems.REMOTE_DYNAMITE.get());
+        output.accept(ModItems.DYNAMITE.get());
 
         output.accept(ModItems.ENDER_LENS.get());
         output.accept(ModItems.CAGE_BOX.get());

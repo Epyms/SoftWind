@@ -22,25 +22,31 @@ public class HatItemCapabilityProvider implements ICapabilitySerializable<Compou
     public static final ResourceLocation HAT_CAPABILITY_ID = ResourceLocation.fromNamespaceAndPath(SoftWind.MODID, "hat_data");
 
     private final HatItemCapability instance = new HatItemCapability();
+    private final LazyOptional<HatItemCapability> optional = LazyOptional.of(() -> this.instance);
 
     @Override
     public @NotNull <T> LazyOptional<T> getCapability(@NotNull Capability<T> capability, @Nullable Direction side) {
-        return HAT_DATA.orEmpty(capability, LazyOptional.of(() -> instance));
+        return HAT_DATA.orEmpty(capability, this.optional);
     }
 
     @Override
     public CompoundTag serializeNBT() {
         CompoundTag tag = new CompoundTag();
-        ResourceLocation id = ProfessionVisualsType.VISUAL_TYPE_REGISTRY.get().getKey(instance.getVisualsType());
+        ResourceLocation id = ProfessionVisualsType.VISUAL_TYPE_REGISTRY.get().getKey(this.instance.getVisualsType());
         if (id != null) tag.putString("hatType", id.toString());
         return tag;
     }
 
     @Override
     public void deserializeNBT(CompoundTag nbt) {
+        deserializeToData(this.instance, nbt);
+    }
+
+    /// Зчитування даних з nbt в інстанс Capabilit
+    public static void deserializeToData(HatItemCapability data, CompoundTag nbt) {
         ProfessionVisualsType visualsType = ProfessionVisualsType.VISUAL_TYPE_REGISTRY.get().getValue(ResourceLocation.parse(nbt.getString("hatType")));
         if (visualsType != null)  {
-            instance.setVisualsType(visualsType);
+            data.setVisualsType(visualsType);
         } else {
             LOGGER.warn("failed to deserialize HatItemCapabilityProvider: hatType=null");
         }

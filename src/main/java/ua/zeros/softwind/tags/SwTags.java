@@ -8,6 +8,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.block.Block;
 import ua.zeros.softwind.SoftWind;
 
 public class SwTags {
@@ -20,6 +21,9 @@ public class SwTags {
     public static final TagKey<Item> EGGS = createItem("eggs");
     public static final TagKey<Item> ELYTRA_REPAIRABLE = createItem("elytra_repairable");
 
+    ///  Block Tags  ///////////////////////////////////////////////////////////////////////////////////////////////////
+    public static final TagKey<Block> BRICK_BREAKABLE = createBlock("brick_breakable");
+
     ///  Biome tags  ///////////////////////////////////////////////////////////////////////////////////////////////////
     public static final TagKey<Biome> IS_DUCK_SPAWNABLE = createBiome("is_duck_spawnable");
     public static final TagKey<Biome> IS_GIANT_SPAWNABLE = createBiome("is_giant_spawnable");
@@ -29,6 +33,7 @@ public class SwTags {
 
 
     private static TagKey<Item> createItem(String name) { return create(Registries.ITEM, name); }
+    private static TagKey<Block> createBlock(String name) { return create(Registries.BLOCK, name); }
     private static TagKey<Biome> createBiome(String name) { return create(Registries.BIOME, name); }
     private static TagKey<EntityType<?>> createEntityType(String name) { return create(Registries.ENTITY_TYPE, name); }
 

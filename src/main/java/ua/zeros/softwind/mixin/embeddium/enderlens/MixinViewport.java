@@ -1,4 +1,4 @@
-package ua.zeros.softwind.mixin.embedium.enderlens;
+package ua.zeros.softwind.mixin.embeddium.enderlens;
 
 import me.jellysquid.mods.sodium.client.render.viewport.Viewport;
 import net.minecraft.world.phys.AABB;
