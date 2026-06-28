@@ -13,6 +13,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.item.ItemStack;
 import ua.zeros.softwind.entity.ModModelLayers;
 import ua.zeros.softwind.item.HatItem;
@@ -32,7 +33,13 @@ public class HatLayer<T extends LivingEntity, M extends HumanoidModel<T>, A exte
         ItemStack hatStack = entity.getItemBySlot(EquipmentSlot.HEAD);
         if (!(hatStack.getItem() instanceof HatItem)) return;
 
+        if (entity instanceof Zombie zombie && zombie.isBaby()) {
+            poseStack.translate(0.0D, 0.75D, 0.0D);
+            poseStack.scale(0.76F, 0.76F, 0.76F); // на 0.01 більше, щоб не було мигання текстур
+        }
+
         this.getParentModel().head.translateAndRotate(poseStack);
+
         ResourceLocation texture = HatItem.getHatTexture(hatStack);
         VertexConsumer vertexConsumer = multiBufferSource.getBuffer(RenderType.entityCutoutNoCull(texture));
 

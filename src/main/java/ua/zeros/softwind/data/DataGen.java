@@ -8,6 +8,8 @@ import ua.zeros.softwind.SoftWind;
 import ua.zeros.softwind.data.provider.*;
 import ua.zeros.softwind.data.worldgen.biome.SwBiomeData;
 import ua.zeros.softwind.data.worldgen.features.SwFeatures;
+import ua.zeros.softwind.data.worldgen.structure.SwProcessorLists;
+import ua.zeros.softwind.data.worldgen.structure.SwStructures;
 
 @Mod.EventBusSubscriber(modid = SoftWind.MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public class DataGen {
@@ -20,6 +22,8 @@ public class DataGen {
         generator.addProvider(true, new ModLootTableSubProvider(generator.getPackOutput()));
 
         // WorldGen
+        generator.addProvider(true, new SwStructures(generator.getPackOutput(), event.getLookupProvider()));
+        generator.addProvider(true, new SwProcessorLists(generator.getPackOutput(), event.getLookupProvider()));
         generator.addProvider(true, new SwFeatures(generator.getPackOutput(), event.getLookupProvider()));
         SwBiomeData swBiomeData = new SwBiomeData(generator.getPackOutput(), event.getLookupProvider());
         generator.addProvider(true, swBiomeData);

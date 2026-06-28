@@ -1,6 +1,11 @@
 package ua.zeros.softwind.server;
 
+import com.google.common.hash.Hashing;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
@@ -17,11 +22,16 @@ import net.minecraftforge.event.AttachCapabilitiesEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.event.entity.EntityAttributeModificationEvent;
+import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.server.ServerStartingEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
+import net.minecraftforge.registries.RegisterEvent;
+import ua.zeros.softwind.data.worldgen.structure.SwBuiltinStructureSets;
+import ua.zeros.softwind.data.worldgen.structure.SwStructurePoolElementType;
+import ua.zeros.softwind.data.worldgen.structure.SwStructureType;
 import ua.zeros.softwind.entity.ModEntityType;
 import ua.zeros.softwind.entity.decoration.HorseLeashFenceKnotEntity;
 import ua.zeros.softwind.item.ModItems;
@@ -39,6 +49,7 @@ public class ServerEvents {
         modEventBus.addListener(ServerEvents::onEntityAttributeCreation);
         modEventBus.addListener(ServerEvents::onEntityAttributeModification);
         modEventBus.addListener(ModSpawnPlacements::onSpawnPlacementRegisterEvent);
+        modEventBus.addListener(ServerEvents::onRegister);
     }
 
     ///  IModEventBus  /////////////////////////////////////////////////////////////////////////////////////////////////
@@ -49,7 +60,33 @@ public class ServerEvents {
         event.add(EntityType.WANDERING_TRADER, Attributes.ATTACK_DAMAGE, 2.0F);
 //        event.add(EntityType.WANDERING_TRADER, Attributes.MOVEMENT_SPEED, 20.0F);
     }
+
+    public static void onRegister(RegisterEvent event) {
+        ResourceKey<? extends Registry<?>> registryKey = event.getRegistryKey();
+
+        if (registryKey.equals(Registries.STRUCTURE_POOL_ELEMENT)) {
+            SwStructurePoolElementType.register();
+            return;
+        }
+
+        if (registryKey.equals(Registries.STRUCTURE_SET)) {
+            SwBuiltinStructureSets.register();
+            return;
+        }
+
+        if (registryKey.equals(Registries.STRUCTURE_TYPE)) {
+            SwStructureType.register();
+        }
+    }
+
     /// ////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    @SubscribeEvent
+    public static void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
+        if (event.getEntity() instanceof ServerPlayer serverPlayer && event.getEntity().level() instanceof ServerLevel serverLevel) {
+            // ВІдправка хешованого сіду світу, для, щоб не можна було на клієнті дізнатися сід, але й при цьому мати унікальне число для генерації зірок
+            ModNetwork.sendWorldSeedPacket(serverPlayer, Hashing.sha256().hashLong(serverLevel.getSeed()).asLong());
+        }
+    }
 
     @SubscribeEvent
     public static void onBlockClick(PlayerInteractEvent.RightClickBlock event) {

@@ -43,6 +43,7 @@ public class ModNetwork {
         INSTANCE.registerMessage(id++, WeatherLockPacket.class, WeatherLockPacket::encode, WeatherLockPacket::decode, WeatherLockPacket::handle);
         INSTANCE.registerMessage(id++, WeatherCycleStatePacket.class, WeatherCycleStatePacket::encode, WeatherCycleStatePacket::decode, WeatherCycleStatePacket::handle);
         INSTANCE.registerMessage(id++, LivingEntityTickFreezePacket.class, LivingEntityTickFreezePacket::encode, LivingEntityTickFreezePacket::decode, LivingEntityTickFreezePacket::handle);
+        INSTANCE.registerMessage(id++, WorldSeedPacked.class, WorldSeedPacked::encode, WorldSeedPacked::decode, WorldSeedPacked::handle);
 
         // Develop
         INSTANCE.registerMessage(id++, SpawnVillagerPacket.class, SpawnVillagerPacket::encode, SpawnVillagerPacket::decode, SpawnVillagerPacket::handle);
@@ -62,6 +63,10 @@ public class ModNetwork {
 
     public static void sendOpenBackpackPacket() {
         INSTANCE.send(PacketDistributor.SERVER.noArg(), new OpenBackpackPacket());
+    }
+
+    public static void sendWorldSeedPacket(ServerPlayer serverPlayer, long seed) {
+        INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer), new WorldSeedPacked(seed));
     }
 
     ///  Пакети для розробки  //////////////////////////////////////////////////////////////////////////////////////////

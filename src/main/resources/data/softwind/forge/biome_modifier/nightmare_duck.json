@@ -1,6 +1,6 @@
 {
    "type": "forge:add_spawns",
-   "biomes": "#softwind:is_duck_spawnable",
+   "biomes": "#minecraft:is_overworld",
    "spawners": {
       "type": "softwind:nightmare_duck",
       "weight": 40,

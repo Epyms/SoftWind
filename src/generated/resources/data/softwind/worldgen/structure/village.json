@@ -1,0 +1,7 @@
+{
+  "type": "softwind:village",
+  "biomes": "#minecraft:is_overworld",
+  "spawn_overrides": {},
+  "start_pool": "softwind:village/town_centers",
+  "step": "surface_structures"
+}

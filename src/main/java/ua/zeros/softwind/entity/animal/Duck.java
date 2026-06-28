@@ -11,6 +11,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
+import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
@@ -27,11 +28,13 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.pathfinder.*;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import ua.zeros.softwind.client.ModSoundEvents;
 import ua.zeros.softwind.entity.ModEntityType;
 import ua.zeros.softwind.entity.ai.DuckGoToWaterGoal;
@@ -141,6 +144,33 @@ public class Duck extends Animal {
 
     public static AttributeSupplier.Builder createAttributes() {
         return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 4.0D).add(Attributes.MOVEMENT_SPEED, 0.25D);
+    }
+
+    ///  Правила й перевірки спавну  ///////////////////////////////////////////////////////////////////////////////////
+//    @Override
+//    public boolean checkSpawnObstruction(LevelReader p_21433_) {
+//        return super.checkSpawnObstruction(p_21433_);
+//    }
+
+//    @Override
+//    public boolean checkSpawnRules(LevelAccessor p_21686_, MobSpawnType p_21687_) {
+////        return this.getWalkTargetValue(this.blockPosition(), p_21686_) >= 0.0F;
+//        return true;
+//    }
+
+    @Override
+    public float getWalkTargetValue(BlockPos pos, net.minecraft.world.level.LevelReader level) {
+        // Якщо в цій точці є вода (або блок рідкий), качка її обожнює
+        if (level.getFluidState(pos).is(FluidTags.WATER)) {
+            return 10.0F;
+        }
+        return 0.0F;
+    }
+
+    @Override
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor p_146746_, DifficultyInstance p_146747_, MobSpawnType p_146748_, @Nullable SpawnGroupData p_146749_, @Nullable CompoundTag p_146750_) {
+        System.out.println("Duck spawn: " + this.getBlockX() + " " + this.getBlockY() + " " + this.getBlockZ());
+        return super.finalizeSpawn(p_146746_, p_146747_, p_146748_, p_146749_, p_146750_);
     }
 
     /// /////////////////////////////////////////////////////////////////////////////////////////////////////////////////

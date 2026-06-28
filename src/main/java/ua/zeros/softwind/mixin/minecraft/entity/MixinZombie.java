@@ -2,7 +2,9 @@ package ua.zeros.softwind.mixin.minecraft.entity;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.Difficulty;
 import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.goal.*;
@@ -28,6 +30,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import ua.zeros.softwind.entity.ai.ZombieNearestAttackableTargetGoal;
+import ua.zeros.softwind.interfaces.SWBloodMoon;
 import ua.zeros.softwind.item.DoorItem;
 
 import javax.annotation.ParametersAreNonnullByDefault;
@@ -67,6 +70,12 @@ public abstract class MixinZombie extends Monster {
     public void finalizeSpawn(ServerLevelAccessor serverLevelAccessor, DifficultyInstance difficultyInstance, MobSpawnType mobSpawnType, SpawnGroupData spawnGroupData, CompoundTag compoundTag, CallbackInfoReturnable<SpawnGroupData> cir) {
         Zombie zombie = ((Zombie)(Object)this);
         zombie.setCanPickUpLoot(zombie.canBreakDoors());
+
+        if (!this.level().isClientSide() && this.level().getDifficulty().equals(Difficulty.HARD) && this.level() instanceof SWBloodMoon iBloodMoon && iBloodMoon.softwind$isBloodMoon()) {
+            if (this.getItemInHand(InteractionHand.MAIN_HAND).isEmpty() && this.random.nextInt(5) == 0) {
+                this.setItemInHand(InteractionHand.MAIN_HAND, Items.IRON_DOOR.getDefaultInstance());
+            }
+        }
     }
 
     @SuppressWarnings("ConstantValue")

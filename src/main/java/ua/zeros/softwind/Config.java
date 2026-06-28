@@ -29,7 +29,7 @@ public class Config {
 
     public static final IntValue LIGHT_MAP_DARK_X_SIZE = new IntValue("light_map_dark_x_size", 0, 0, 15);
     public static final IntValue LIGHT_MAP_DARK_Y_SIZE = new IntValue("light_map_dark_y_size", 7, 0, 15);
-    public static final DoubleValue LIGHT_MAP_DARK_COLOR = new DoubleValue("light_map_dark_color", 0.06F, 0.0F, 1.0F); // 0.117647F
+    public static final DoubleValue LIGHT_MAP_DARK_COLOR = new DoubleValue("light_map_dark_color", 0.117647F, 0.0F, 1.0F); // 0.117647F
 
     public static final ColorValue BLOOD_MOON_COLOR = new ColorValue("blood_moon_color", new Vector3f(0.8F, 0.0F, 0.0F));
 

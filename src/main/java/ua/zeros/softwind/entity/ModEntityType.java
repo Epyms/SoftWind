@@ -66,7 +66,7 @@ public class ModEntityType {
         event.put(ModEntityType.GRIZZLY_BEAR.get(), GrizzlyBear.createAttributes().build());
         event.put(ModEntityType.PANDA_BEAR.get(), PandaBear.createAttributes().build());
         event.put(ModEntityType.DUCK.get(), Duck.createAttributes().build());
-        event.put(ModEntityType.NIGHTMARE_DUCK.get(), Duck.createAttributes().build());
+        event.put(ModEntityType.NIGHTMARE_DUCK.get(), NightmareDuck.createAttributes().build());
     }
 
     private static <T extends Entity> RegistryObject<EntityType<T>> register(String id, EntityType.Builder<T> builder) {
