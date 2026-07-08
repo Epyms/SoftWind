@@ -43,13 +43,13 @@ public class SwProcessorLists extends DatapackBuiltinEntriesProvider {
                 Blocks.OAK_PLANKS.defaultBlockState()
         );
 
-        ProcessorRule desertRule = new ProcessorRule(
-                new BlockMatchTest(Blocks.GRAVEL),
-                new BlockMatchTest(Blocks.SAND),
-                Blocks.RED_WOOL.defaultBlockState()
-        );
+//        ProcessorRule desertRule = new ProcessorRule(
+//                new BlockMatchTest(Blocks.GRAVEL),
+//                new BlockMatchTest(Blocks.SAND),
+//                Blocks.RED_WOOL.defaultBlockState()
+//        );
 
-        register(context, VILLAGE_STREET, ImmutableList.of(new RuleProcessor(ImmutableList.of(planksRule, desertRule))));
+        register(context, VILLAGE_STREET, ImmutableList.of(new RuleProcessor(ImmutableList.of(planksRule))));
     }
 
 }
