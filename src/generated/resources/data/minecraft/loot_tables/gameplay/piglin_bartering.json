@@ -9,6 +9,19 @@
           "functions": [
             {
               "enchantments": [
+                "softwind:soul_fire"
+              ],
+              "function": "minecraft:enchant_randomly"
+            }
+          ],
+          "name": "minecraft:book",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "enchantments": [
                 "minecraft:soul_speed"
               ],
               "function": "minecraft:enchant_randomly"

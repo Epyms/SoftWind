@@ -1,5 +1,6 @@
 package ua.zeros.softwind.entity;
 
+import net.minecraft.client.renderer.entity.ChickenRenderer;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.LeashKnotRenderer;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
@@ -7,6 +8,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.animal.Chicken;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
@@ -17,6 +19,7 @@ import ua.zeros.softwind.entity.animal.PandaBear;
 import ua.zeros.softwind.entity.decoration.HorseLeashFenceKnotEntity;
 import ua.zeros.softwind.entity.entityType.GlassItemFrame;
 import ua.zeros.softwind.entity.entityType.GlowGlassItemFrame;
+import ua.zeros.softwind.entity.monster.NightmareChicken;
 import ua.zeros.softwind.entity.monster.NightmareDuck;
 import ua.zeros.softwind.entity.projectile.ThrownDuckEgg;
 import ua.zeros.softwind.entity.projectile.ThrownDynamite;
@@ -37,6 +40,7 @@ public class ModEntityType {
     public static final RegistryObject<EntityType<PandaBear>> PANDA_BEAR = register("panda_bear", EntityType.Builder.of(PandaBear::new, MobCategory.CREATURE).sized(1.4F, 1.4F).clientTrackingRange(10));
     public static final RegistryObject<EntityType<Duck>> DUCK = register("duck", EntityType.Builder.of(Duck::new, MobCategory.CREATURE).sized(0.4F, 0.7F).clientTrackingRange(10));
     public static final RegistryObject<EntityType<NightmareDuck>> NIGHTMARE_DUCK = register("nightmare_duck", EntityType.Builder.of(NightmareDuck::new, MobCategory.MONSTER).sized(0.4F, 0.7F).clientTrackingRange(10));
+    public static final RegistryObject<EntityType<NightmareChicken>> NIGHTMARE_CHICKEN = register("nightmare_chicken", EntityType.Builder.of(NightmareChicken::new, MobCategory.MONSTER).sized(0.4F, 0.7F).clientTrackingRange(10));
 
     public static final RegistryObject<EntityType<ThrownDuckEgg>> DUCK_EGG = register("duck_egg", EntityType.Builder.<ThrownDuckEgg>of(ThrownDuckEgg::new, MobCategory.MISC).sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10));
     public static final RegistryObject<EntityType<ThrownDynamite>> DYNAMITE = register("dynamite", EntityType.Builder.<ThrownDynamite>of(ThrownDynamite::new, MobCategory.MISC).sized(0.25F, 0.50F).clientTrackingRange(4).updateInterval(10));
@@ -53,6 +57,7 @@ public class ModEntityType {
         EntityRenderers.register(PANDA_BEAR.get(), PandaBearRenderer::new);
         EntityRenderers.register(DUCK.get(), DuckRenderer::new);
         EntityRenderers.register(NIGHTMARE_DUCK.get(), DuckRenderer::new);
+        EntityRenderers.register(NIGHTMARE_CHICKEN.get(), ChickenRenderer::new);
 
         EntityRenderers.register(DUCK_EGG.get(), ThrownItemRenderer::new);
         EntityRenderers.register(DYNAMITE.get(), ThrownDynamiteRenderer::new);
@@ -67,6 +72,7 @@ public class ModEntityType {
         event.put(ModEntityType.PANDA_BEAR.get(), PandaBear.createAttributes().build());
         event.put(ModEntityType.DUCK.get(), Duck.createAttributes().build());
         event.put(ModEntityType.NIGHTMARE_DUCK.get(), NightmareDuck.createAttributes().build());
+        event.put(ModEntityType.NIGHTMARE_CHICKEN.get(), Chicken.createAttributes().build());
     }
 
     private static <T extends Entity> RegistryObject<EntityType<T>> register(String id, EntityType.Builder<T> builder) {

@@ -22,78 +22,8 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.@NotNull Provider provider) {
-        tag(SwTags.BRICK_BREAKABLE)
-                .add(Blocks.GLASS)
-                .add(Blocks.TINTED_GLASS)
-                .add(Blocks.WHITE_STAINED_GLASS)
-                .add(Blocks.LIGHT_GRAY_STAINED_GLASS)
-                .add(Blocks.GRAY_STAINED_GLASS)
-                .add(Blocks.BLACK_STAINED_GLASS)
-                .add(Blocks.BROWN_STAINED_GLASS)
-                .add(Blocks.RED_STAINED_GLASS)
-                .add(Blocks.ORANGE_STAINED_GLASS)
-                .add(Blocks.YELLOW_STAINED_GLASS)
-                .add(Blocks.LIME_STAINED_GLASS)
-                .add(Blocks.GREEN_STAINED_GLASS)
-                .add(Blocks.CYAN_STAINED_GLASS)
-                .add(Blocks.LIGHT_BLUE_STAINED_GLASS)
-                .add(Blocks.BLUE_STAINED_GLASS)
-                .add(Blocks.PURPLE_STAINED_GLASS)
-                .add(Blocks.MAGENTA_STAINED_GLASS)
-                .add(Blocks.PINK_STAINED_GLASS)
-                .add(Blocks.GLASS_PANE)
-                .add(Blocks.WHITE_STAINED_GLASS_PANE)
-                .add(Blocks.LIGHT_GRAY_STAINED_GLASS_PANE)
-                .add(Blocks.GRAY_STAINED_GLASS_PANE)
-                .add(Blocks.BLACK_STAINED_GLASS_PANE)
-                .add(Blocks.BROWN_STAINED_GLASS_PANE)
-                .add(Blocks.RED_STAINED_GLASS_PANE)
-                .add(Blocks.ORANGE_STAINED_GLASS_PANE)
-                .add(Blocks.YELLOW_STAINED_GLASS_PANE)
-                .add(Blocks.LIME_STAINED_GLASS_PANE)
-                .add(Blocks.GREEN_STAINED_GLASS_PANE)
-                .add(Blocks.CYAN_STAINED_GLASS_PANE)
-                .add(Blocks.LIGHT_BLUE_STAINED_GLASS_PANE)
-                .add(Blocks.BLUE_STAINED_GLASS_PANE)
-                .add(Blocks.PURPLE_STAINED_GLASS_PANE)
-                .add(Blocks.MAGENTA_STAINED_GLASS_PANE)
-                .add(Blocks.PINK_STAINED_GLASS_PANE)
-                .add(ModBlocks.WINDOW.get())
-                .add(ModBlocks.WINDOW_PANE.get())
-                .add(ModBlocks.GLASS_DOOR.get())
-                .add(ModBlocks.GLASS_TRAPDOOR.get());
-
-        tag(BlockTags.NEEDS_DIAMOND_TOOL)
-                .add(Blocks.DEEPSLATE)
-                .add(Blocks.DEEPSLATE_COAL_ORE)
-                .add(Blocks.DEEPSLATE_IRON_ORE)
-                .add(Blocks.DEEPSLATE_GOLD_ORE)
-                .add(Blocks.DEEPSLATE_REDSTONE_ORE)
-                .add(Blocks.DEEPSLATE_EMERALD_ORE)
-                .add(Blocks.DEEPSLATE_LAPIS_ORE)
-                .add(Blocks.DEEPSLATE_DIAMOND_ORE).replace();
-
-        tag(BlockTags.SWORD_EFFICIENT)
-                .add(ModBlocks.CHERRY_LEAF_CARPET.get())
-                .add(ModBlocks.JACARANDA_LEAF_CARPET.get());
-
-        tag(BlockTags.NEEDS_IRON_TOOL)
-                .add(Blocks.DIAMOND_BLOCK)
-                .add(Blocks.DIAMOND_ORE)
-                .add(Blocks.EMERALD_BLOCK)
-                .add(Blocks.EMERALD_BLOCK)
-                .add(Blocks.GOLD_BLOCK)
-                .add(Blocks.RAW_GOLD_BLOCK)
-                .add(Blocks.GOLD_ORE)
-                .add(Blocks.REDSTONE_ORE).replace();
-
-        tag(BlockTags.NEEDS_STONE_TOOL)
-                .add(Blocks.IRON_BLOCK)
-                .add(Blocks.RAW_IRON_BLOCK)
-                .add(Blocks.IRON_ORE)
-                .add(Blocks.LAPIS_BLOCK)
-                .add(Blocks.LAPIS_ORE)
-                .add(Blocks.LIGHTNING_ROD).replace();
+        tag(BlockTags.MINEABLE_WITH_SHOVEL)
+                .add(ModBlocks.ALPHA_GRASS_BLOCK.get());
 
         tag(BlockTags.MINEABLE_WITH_HOE)
                 .add(ModBlocks.FLOWERING_OAK_LEAVES.get())
@@ -101,7 +31,8 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.JACARANDA_LEAVES.get())
                 .add(ModBlocks.PALM_LEAVES.get())
                 .add(ModBlocks.WILLOW_LEAVES.get())
-                .add(ModBlocks.MAPLE_LEAVES.get());
+                .add(ModBlocks.MAPLE_LEAVES.get())
+                .add(ModBlocks.ALPHA_LEAVES.get());
 
         tag(BlockTags.MINEABLE_WITH_PICKAXE)
                 .add(ModBlocks.ANDESITE_ORE.get())
@@ -116,6 +47,7 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.STONE_BRICK_LAMP.get());
 
         tag(BlockTags.MINEABLE_WITH_AXE)
+                .add(ModBlocks.FAN_BLOCK.get())
                 .add(ModBlocks.WILLOW_VINE.get())
 
                 .add(ModBlocks.CHERRY_LEAF_CARPET.get())
@@ -126,6 +58,7 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.JACARANDA_SAPLING.get())
                 .add(ModBlocks.MAPLE_SAPLING.get())
                 .add(ModBlocks.WILLOW_SAPLING.get())
+                .add(ModBlocks.ALPHA_SAPLING.get())
 
                 .add(ModBlocks.JACARANDA_LOG.get())
                 .add(ModBlocks.WILLOW_LOG.get())
@@ -219,6 +152,79 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.WHITE_STOOL.get())
                 .add(ModBlocks.YELLOW_STOOL.get());
 
+        tag(SwTags.BRICK_BREAKABLE)
+                .add(Blocks.GLASS)
+                .add(Blocks.TINTED_GLASS)
+                .add(Blocks.WHITE_STAINED_GLASS)
+                .add(Blocks.LIGHT_GRAY_STAINED_GLASS)
+                .add(Blocks.GRAY_STAINED_GLASS)
+                .add(Blocks.BLACK_STAINED_GLASS)
+                .add(Blocks.BROWN_STAINED_GLASS)
+                .add(Blocks.RED_STAINED_GLASS)
+                .add(Blocks.ORANGE_STAINED_GLASS)
+                .add(Blocks.YELLOW_STAINED_GLASS)
+                .add(Blocks.LIME_STAINED_GLASS)
+                .add(Blocks.GREEN_STAINED_GLASS)
+                .add(Blocks.CYAN_STAINED_GLASS)
+                .add(Blocks.LIGHT_BLUE_STAINED_GLASS)
+                .add(Blocks.BLUE_STAINED_GLASS)
+                .add(Blocks.PURPLE_STAINED_GLASS)
+                .add(Blocks.MAGENTA_STAINED_GLASS)
+                .add(Blocks.PINK_STAINED_GLASS)
+                .add(Blocks.GLASS_PANE)
+                .add(Blocks.WHITE_STAINED_GLASS_PANE)
+                .add(Blocks.LIGHT_GRAY_STAINED_GLASS_PANE)
+                .add(Blocks.GRAY_STAINED_GLASS_PANE)
+                .add(Blocks.BLACK_STAINED_GLASS_PANE)
+                .add(Blocks.BROWN_STAINED_GLASS_PANE)
+                .add(Blocks.RED_STAINED_GLASS_PANE)
+                .add(Blocks.ORANGE_STAINED_GLASS_PANE)
+                .add(Blocks.YELLOW_STAINED_GLASS_PANE)
+                .add(Blocks.LIME_STAINED_GLASS_PANE)
+                .add(Blocks.GREEN_STAINED_GLASS_PANE)
+                .add(Blocks.CYAN_STAINED_GLASS_PANE)
+                .add(Blocks.LIGHT_BLUE_STAINED_GLASS_PANE)
+                .add(Blocks.BLUE_STAINED_GLASS_PANE)
+                .add(Blocks.PURPLE_STAINED_GLASS_PANE)
+                .add(Blocks.MAGENTA_STAINED_GLASS_PANE)
+                .add(Blocks.PINK_STAINED_GLASS_PANE)
+                .add(ModBlocks.WINDOW.get())
+                .add(ModBlocks.WINDOW_PANE.get())
+                .add(ModBlocks.GLASS_DOOR.get())
+                .add(ModBlocks.GLASS_TRAPDOOR.get());
+
+        tag(BlockTags.NEEDS_DIAMOND_TOOL)
+                .add(Blocks.DEEPSLATE)
+                .add(Blocks.DEEPSLATE_COAL_ORE)
+                .add(Blocks.DEEPSLATE_IRON_ORE)
+                .add(Blocks.DEEPSLATE_GOLD_ORE)
+                .add(Blocks.DEEPSLATE_REDSTONE_ORE)
+                .add(Blocks.DEEPSLATE_EMERALD_ORE)
+                .add(Blocks.DEEPSLATE_LAPIS_ORE)
+                .add(Blocks.DEEPSLATE_DIAMOND_ORE).replace();
+
+        tag(BlockTags.SWORD_EFFICIENT)
+                .add(ModBlocks.CHERRY_LEAF_CARPET.get())
+                .add(ModBlocks.JACARANDA_LEAF_CARPET.get());
+
+        tag(BlockTags.NEEDS_IRON_TOOL)
+                .add(Blocks.DIAMOND_BLOCK)
+                .add(Blocks.DIAMOND_ORE)
+                .add(Blocks.EMERALD_BLOCK)
+                .add(Blocks.EMERALD_BLOCK)
+                .add(Blocks.GOLD_BLOCK)
+                .add(Blocks.RAW_GOLD_BLOCK)
+                .add(Blocks.GOLD_ORE)
+                .add(Blocks.REDSTONE_ORE).replace();
+
+        tag(BlockTags.NEEDS_STONE_TOOL)
+                .add(Blocks.IRON_BLOCK)
+                .add(Blocks.RAW_IRON_BLOCK)
+                .add(Blocks.IRON_ORE)
+                .add(Blocks.LAPIS_BLOCK)
+                .add(Blocks.LAPIS_ORE)
+                .add(Blocks.LIGHTNING_ROD).replace();
+
         tag(BlockTags.OVERWORLD_NATURAL_LOGS)
                 .add(ModBlocks.JACARANDA_LOG.get())
                 .add(ModBlocks.STRIPPED_JACARANDA_LOG.get())
@@ -294,7 +300,8 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.PALM_SAPLING.get())
                 .add(ModBlocks.JACARANDA_SAPLING.get())
                 .add(ModBlocks.MAPLE_SAPLING.get())
-                .add(ModBlocks.WILLOW_SAPLING.get());
+                .add(ModBlocks.WILLOW_SAPLING.get())
+                .add(ModBlocks.ALPHA_SAPLING.get());
 
         tag(BlockTags.FLOWERS)
                 .add(ModBlocks.FLOWERING_OAK_SAPLING.get())
@@ -306,7 +313,8 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.JACARANDA_LEAVES.get())
                 .add(ModBlocks.WILLOW_LEAVES.get())
                 .add(ModBlocks.MAPLE_LEAVES.get())
-                .add(ModBlocks.PALM_LEAVES.get());
+                .add(ModBlocks.PALM_LEAVES.get())
+                .add(ModBlocks.ALPHA_LEAVES.get());
 
         tag(BlockTags.SWORD_EFFICIENT)
                 .add(ModBlocks.WILLOW_VINE.get())
@@ -314,7 +322,8 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.PALM_SAPLING.get())
                 .add(ModBlocks.JACARANDA_SAPLING.get())
                 .add(ModBlocks.MAPLE_SAPLING.get())
-                .add(ModBlocks.WILLOW_SAPLING.get());
+                .add(ModBlocks.WILLOW_SAPLING.get())
+                .add(ModBlocks.ALPHA_SAPLING.get());
 
         tag(BlockTags.REPLACEABLE_BY_TREES)
                 .add(ModBlocks.FLOWERING_OAK_LEAVES.get())
@@ -323,7 +332,8 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.PALM_LEAVES.get())
                 .add(ModBlocks.WILLOW_LEAVES.get())
                 .add(ModBlocks.MAPLE_LEAVES.get())
-                .add(ModBlocks.WILLOW_VINE.get());
+                .add(ModBlocks.WILLOW_VINE.get())
+                .add(ModBlocks.ALPHA_LEAVES.get());
 
         tag(BlockTags.ENCHANTMENT_POWER_TRANSMITTER)
                 .add(ModBlocks.WILLOW_VINE.get());
@@ -343,7 +353,8 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.JACARANDA_LEAVES.get())
                 .add(ModBlocks.WILLOW_LEAVES.get())
                 .add(ModBlocks.MAPLE_LEAVES.get())
-                .add(ModBlocks.PALM_LEAVES.get());
+                .add(ModBlocks.PALM_LEAVES.get())
+                .add(ModBlocks.ALPHA_LEAVES.get());
 
         tag(BlockTags.COMPLETES_FIND_TREE_TUTORIAL)
                 .add(ModBlocks.FLOWERING_OAK_LEAVES.get())
@@ -351,7 +362,8 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.JACARANDA_LEAVES.get())
                 .add(ModBlocks.WILLOW_LEAVES.get())
                 .add(ModBlocks.MAPLE_LEAVES.get())
-                .add(ModBlocks.PALM_LEAVES.get());
+                .add(ModBlocks.PALM_LEAVES.get())
+                .add(ModBlocks.ALPHA_LEAVES.get());
 
         tag(BlockTags.LAVA_POOL_STONE_CANNOT_REPLACE)
                 .add(ModBlocks.FLOWERING_OAK_LEAVES.get())
@@ -359,7 +371,8 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.JACARANDA_LEAVES.get())
                 .add(ModBlocks.WILLOW_LEAVES.get())
                 .add(ModBlocks.MAPLE_LEAVES.get())
-                .add(ModBlocks.PALM_LEAVES.get());
+                .add(ModBlocks.PALM_LEAVES.get())
+                .add(ModBlocks.ALPHA_LEAVES.get());
 
         /// FENCE
         tag(BlockTags.FENCES)
@@ -529,5 +542,71 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.MAPLE_SIGN.get())
                 .add(ModBlocks.FARLANDS_HANGING_SIGN.get())
                 .add(ModBlocks.FARLANDS_SIGN.get());
+
+        tag(BlockTags.VALID_SPAWN)
+                .add(ModBlocks.ALPHA_GRASS_BLOCK.get());
+
+        tag(BlockTags.SCULK_REPLACEABLE)
+                .add(ModBlocks.ALPHA_GRASS_BLOCK.get());
+
+        tag(BlockTags.GOATS_SPAWNABLE_ON)
+                .add(ModBlocks.ALPHA_GRASS_BLOCK.get());
+
+        tag(BlockTags.SCULK_REPLACEABLE_WORLD_GEN)
+                .add(ModBlocks.ALPHA_GRASS_BLOCK.get());
+
+        tag(BlockTags.BAMBOO_PLANTABLE_ON)
+                .add(ModBlocks.ALPHA_GRASS_BLOCK.get());
+
+        tag(BlockTags.FROGS_SPAWNABLE_ON)
+                .add(ModBlocks.ALPHA_GRASS_BLOCK.get());
+
+        tag(BlockTags.AZALEA_GROWS_ON)
+                .add(ModBlocks.ALPHA_GRASS_BLOCK.get());
+
+        tag(BlockTags.LUSH_GROUND_REPLACEABLE)
+                .add(ModBlocks.ALPHA_GRASS_BLOCK.get());
+
+        tag(BlockTags.NETHER_CARVER_REPLACEABLES)
+                .add(ModBlocks.ALPHA_GRASS_BLOCK.get());
+
+        tag(BlockTags.DIRT)
+                .add(ModBlocks.ALPHA_GRASS_BLOCK.get());
+
+        tag(BlockTags.FOXES_SPAWNABLE_ON)
+                .add(ModBlocks.ALPHA_GRASS_BLOCK.get());
+
+        tag(BlockTags.ENDERMAN_HOLDABLE)
+                .add(ModBlocks.ALPHA_GRASS_BLOCK.get());
+
+        tag(BlockTags.AZALEA_ROOT_REPLACEABLE)
+                .add(ModBlocks.ALPHA_GRASS_BLOCK.get());
+
+        tag(BlockTags.DEAD_BUSH_MAY_PLACE_ON)
+                .add(ModBlocks.ALPHA_GRASS_BLOCK.get());
+
+        tag(BlockTags.ANIMALS_SPAWNABLE_ON)
+                .add(ModBlocks.ALPHA_GRASS_BLOCK.get());
+
+        tag(BlockTags.SNIFFER_DIGGABLE_BLOCK)
+                .add(ModBlocks.ALPHA_GRASS_BLOCK.get());
+
+        tag(BlockTags.RABBITS_SPAWNABLE_ON)
+                .add(ModBlocks.ALPHA_GRASS_BLOCK.get());
+
+        tag(BlockTags.WOLVES_SPAWNABLE_ON)
+                .add(ModBlocks.ALPHA_GRASS_BLOCK.get());
+
+        tag(BlockTags.PARROTS_SPAWNABLE_ON)
+                .add(ModBlocks.ALPHA_GRASS_BLOCK.get());
+
+        tag(BlockTags.OVERWORLD_CARVER_REPLACEABLES)
+                .add(ModBlocks.ALPHA_GRASS_BLOCK.get());
+
+        tag(BlockTags.BIG_DRIPLEAF_PLACEABLE)
+                .add(ModBlocks.ALPHA_GRASS_BLOCK.get());
+
+        tag(BlockTags.MOSS_REPLACEABLE)
+                .add(ModBlocks.ALPHA_GRASS_BLOCK.get());
     }
 }

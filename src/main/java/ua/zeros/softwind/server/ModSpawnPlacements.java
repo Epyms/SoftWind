@@ -19,6 +19,7 @@ import net.minecraft.world.level.material.Fluids;
 import net.minecraftforge.event.entity.SpawnPlacementRegisterEvent;
 import ua.zeros.softwind.entity.ModEntityType;
 import ua.zeros.softwind.entity.animal.Duck;
+import ua.zeros.softwind.entity.monster.NightmareChicken;
 import ua.zeros.softwind.entity.monster.NightmareDuck;
 
 
@@ -33,8 +34,18 @@ public class ModSpawnPlacements {
         event.register(ModEntityType.PANDA_BEAR.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules, SpawnPlacementRegisterEvent.Operation.OR);
 
         event.register(ModEntityType.NIGHTMARE_DUCK.get(), SpawnPlacements.Type.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, ModSpawnPlacements::checkNightmareDuckSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(ModEntityType.NIGHTMARE_CHICKEN.get(), SpawnPlacements.Type.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, ModSpawnPlacements::checkNightmareChickenSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
     }
 
+    public static boolean checkNightmareChickenSpawnRules(EntityType<NightmareChicken> entityType, ServerLevelAccessor levelAccessor, MobSpawnType mobSpawnType, BlockPos blockPos, RandomSource randomSource) {
+        //        System.out.println("CAN CHICKEN SPAWN: " + canSpawn + " pos: " + blockPos.getX() + " " + blockPos.getY() + " " + blockPos.getZ());
+        return levelAccessor.getDifficulty() != Difficulty.PEACEFUL &&
+                Monster.isDarkEnoughToSpawn(levelAccessor, blockPos, randomSource) &&
+                !levelAccessor.canSeeSky(blockPos) && // щоб не бачила небо
+                levelAccessor.getBlockState(blockPos).isAir() &&
+                levelAccessor.getBlockState(blockPos.below()).isSolid() &&
+                blockPos.getY() < 60;  // тільки не рівні печер
+    }
 
     public static boolean checkNightmareDuckSpawnRules(EntityType<NightmareDuck> entityType, ServerLevelAccessor levelAccessor, MobSpawnType mobSpawnType, BlockPos blockPos, RandomSource randomSource) {
         return levelAccessor.getDifficulty() != Difficulty.PEACEFUL &&

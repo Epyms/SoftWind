@@ -36,6 +36,11 @@ public class ModItems {
     public static final RegistryObject<Item> REMOTE_DYNAMITE = ITEMS.register("remote_dynamite", () -> new RemoteDynamiteItem(new Item.Properties().stacksTo(8)));
 
 
+    ///  Альфа блоки ///////////////////////////////////////////////////////////////////////////////////////////////////
+    public static final RegistryObject<Item> ALPHA_GRASS_BLOCK = registerBlock("alpha_grass_block", ModBlocks.ALPHA_GRASS_BLOCK);
+    public static final RegistryObject<Item> ALPHA_SAPLING = registerBlock("alpha_sapling", ModBlocks.ALPHA_SAPLING);
+    public static final RegistryObject<Item> ALPHA_LEAVES = registerBlock("alpha_leaves", ModBlocks.ALPHA_LEAVES);
+
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
     public static final RegistryObject<Item> GOLDEN_BARS = registerBlock("golden_bars", ModBlocks.GOLDEN_BARS);
@@ -216,8 +221,16 @@ public class ModItems {
         CompostablesAccessor.add(0.5F, ModItems.WILLOW_VINE.get());
         CompostablesAccessor.add(0.3F, ModItems.MAPLE_LEAVES.get());
         CompostablesAccessor.add(0.3F, ModItems.PALM_LEAVES.get());
+        CompostablesAccessor.add(0.3F, ModItems.ALPHA_LEAVES.get());
         CompostablesAccessor.add(0.2F, ModItems.CHERRY_LEAF_CARPET.get());
         CompostablesAccessor.add(0.2F, ModItems.JACARANDA_LEAF_CARPET.get());
+
+        CompostablesAccessor.add(0.3F, ModItems.ALPHA_SAPLING.get());
+        CompostablesAccessor.add(0.3F, ModItems.FLOWERING_OAK_SAPLING.get());
+        CompostablesAccessor.add(0.3F, ModItems.JACARANDA_SAPLING.get());
+        CompostablesAccessor.add(0.3F, ModItems.WILLOW_SAPLING.get());
+        CompostablesAccessor.add(0.3F, ModItems.MAPLE_SAPLING.get());
+        CompostablesAccessor.add(0.3F, ModItems.PALM_SAPLING.get());
     }
 
     public static final Rarity RED_RARITY = Rarity.create("red", ChatFormatting.RED);

@@ -45,7 +45,7 @@ public class BloodMoonData extends SavedData {
 
         if (this.level.isNight())  {
             if (this.canSet) {
-                if (randomSource.nextFloat() < 0.5F) {
+                if (randomSource.nextInt(20) == 0) {
                     this.setBloodMoon(true);
                 }
                 this.canSet = false;

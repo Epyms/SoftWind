@@ -56,6 +56,11 @@ public class ModBlocks {
     public static final RegistryObject<Block> CHERRY_LEAF_CARPET = BLOCKS.register("cherry_leaf_carpet", () -> new CarpetBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).noCollission().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY)));
     public static final RegistryObject<Block> JACARANDA_LEAF_CARPET = BLOCKS.register("jacaranda_leaf_carpet", () -> new CarpetBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).noCollission().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY)));
 
+    ///  Альфа блоки  //////////////////////////////////////////////////////////////////////////////////////////////////
+    public static final RegistryObject<Block> ALPHA_GRASS_BLOCK = BLOCKS.register("alpha_grass_block", () ->  new GrassBlock(BlockBehaviour.Properties.of().mapColor(MapColor.GRASS).randomTicks().strength(0.6F).sound(SoundType.GRASS)));
+    public static final RegistryObject<Block> ALPHA_SAPLING = registerSapling("alpha_sapling", new AlphaOakTreeGrower());
+    public static final RegistryObject<Block> ALPHA_LEAVES = BLOCKS.register("alpha_leaves", () -> leaves(SoundType.GRASS));
+
     ///  Дерева  ///////////////////////////////////////////////////////////////////////////////////////////////////////
     public static final RegistryObject<Block> YELLOW_BIRCH_LEAVES = BLOCKS.register("yellow_birch_leaves", () -> leaves(SoundType.GRASS));
 
@@ -206,6 +211,7 @@ public class ModBlocks {
         fire.softwind$setFlammable(JACARANDA_STAIRS.get(), 5, 20);
         fire.softwind$setFlammable(JACARANDA_FENCE.get(), 5, 20);
         fire.softwind$setFlammable(JACARANDA_GATE.get(), 5, 20);
+        fire.softwind$setFlammable(ALPHA_LEAVES.get(), 30, 60);
 
         fire.softwind$setFlammable(WILLOW_LEAVES.get(), 30, 60);
         fire.softwind$setFlammable(WILLOW_LOG.get(), 5, 5);

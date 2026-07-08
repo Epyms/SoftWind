@@ -25,6 +25,14 @@ public class SwTreePlacements {
     public static final ResourceKey<PlacedFeature> MAPLE = create("maple");
     public static final ResourceKey<PlacedFeature> PALM = create("palm");
 
+    public static final ResourceKey<PlacedFeature> FANCY_ALPHA_OAK = create("fancy_alpha_oak");
+    public static final ResourceKey<PlacedFeature> FANCY_ALPHA_OAK_BEES_002 = create("fancy_alpha_oak_bees_002");
+    public static final ResourceKey<PlacedFeature> ALPHA_OAK = create("alpha_oak");
+
+    public static final ResourceKey<PlacedFeature> FANCY_BIRCH = create("fancy_birch");
+    public static final ResourceKey<PlacedFeature> FANCY_BIRCH_BEES_005 = create("fancy_birch_bees_005");
+    public static final ResourceKey<PlacedFeature> FANCY_BIRCH_BEES_0002 = create("fancy_birch_bees_0002");
+
     public static final ResourceKey<PlacedFeature> MEGA_JUNGLE = create("mega_jungle");
     public static final ResourceKey<PlacedFeature> YELLOW_BIRCH = create("yellow_birch");
     public static final ResourceKey<PlacedFeature> FANCY_YELLOW_BIRCH = create("fancy_yellow_birch");
@@ -51,6 +59,14 @@ public class SwTreePlacements {
         Holder<ConfiguredFeature<?, ?>> fancyMaple = holdergetter.getOrThrow(SwTreeFeatures.FANCY_MAPLE);
         Holder<ConfiguredFeature<?, ?>> maple = holdergetter.getOrThrow(SwTreeFeatures.MAPLE);
         Holder<ConfiguredFeature<?, ?>> palm = holdergetter.getOrThrow(SwTreeFeatures.PALM);
+
+        Holder<ConfiguredFeature<?, ?>> fancy_alpha_oak = holdergetter.getOrThrow(SwTreeFeatures.FANCY_ALPHA_OAK);
+        Holder<ConfiguredFeature<?, ?>> fancy_alpha_oak_bees_002 = holdergetter.getOrThrow(SwTreeFeatures.FANCY_ALPHA_OAK_BEES_002);
+        Holder<ConfiguredFeature<?, ?>> alpha_oak = holdergetter.getOrThrow(SwTreeFeatures.ALPHA_OAK);
+
+        Holder<ConfiguredFeature<?, ?>> fancy_birch = holdergetter.getOrThrow(SwTreeFeatures.FANCY_BIRCH);
+        Holder<ConfiguredFeature<?, ?>> fancy_birch_bees_005 = holdergetter.getOrThrow(SwTreeFeatures.FANCY_BIRCH_BEES_005);
+        Holder<ConfiguredFeature<?, ?>> fancy_birch_bees_0002 = holdergetter.getOrThrow(SwTreeFeatures.FANCY_ALPHA_OAK_BEES_002);
 
         Holder<ConfiguredFeature<?, ?>> megaJungle = holdergetter.getOrThrow(SwTreeFeatures.MEGA_JUNGLE);
         Holder<ConfiguredFeature<?, ?>> yellowBirch = holdergetter.getOrThrow(SwTreeFeatures.YELLOW_BIRCH);
@@ -83,5 +99,13 @@ public class SwTreePlacements {
         PlacementUtils.register(context, FANCY_MAPLE, fancyMaple, PlacementUtils.filteredByBlockSurvival(ModBlocks.MAPLE_SAPLING.get()));
         PlacementUtils.register(context, MAPLE, maple, PlacementUtils.filteredByBlockSurvival(ModBlocks.MAPLE_SAPLING.get()));
         PlacementUtils.register(context, PALM, palm, PlacementUtils.filteredByBlockSurvival(ModBlocks.PALM_SAPLING.get()));
+
+        PlacementUtils.register(context, FANCY_BIRCH, fancy_birch, PlacementUtils.filteredByBlockSurvival(Blocks.BIRCH_SAPLING));
+        PlacementUtils.register(context, FANCY_BIRCH_BEES_005, fancy_birch_bees_005, PlacementUtils.filteredByBlockSurvival(Blocks.BIRCH_SAPLING));
+        PlacementUtils.register(context, FANCY_BIRCH_BEES_0002, fancy_birch_bees_0002, PlacementUtils.filteredByBlockSurvival(Blocks.BIRCH_SAPLING));
+
+        PlacementUtils.register(context, FANCY_ALPHA_OAK, fancy_alpha_oak, PlacementUtils.filteredByBlockSurvival(ModBlocks.ALPHA_SAPLING.get()));
+        PlacementUtils.register(context, FANCY_ALPHA_OAK_BEES_002, fancy_alpha_oak_bees_002, PlacementUtils.filteredByBlockSurvival(ModBlocks.ALPHA_SAPLING.get()));
+        PlacementUtils.register(context, ALPHA_OAK, alpha_oak, PlacementUtils.filteredByBlockSurvival(ModBlocks.ALPHA_SAPLING.get()));
     }
 }

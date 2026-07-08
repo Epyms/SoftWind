@@ -3,6 +3,7 @@ package ua.zeros.softwind.data.worldgen.structure.structures;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.*;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.StructureManager;
@@ -19,6 +20,7 @@ import ua.zeros.softwind.server.levelgen.pools.LimitedPoolElement;
 
 import java.util.Optional;
 
+@SuppressWarnings("NullableProblems")
 public class VillageStructure extends Structure {
     public static final Codec<VillageStructure> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             settingsCodec(instance),
@@ -38,10 +40,10 @@ public class VillageStructure extends Structure {
     protected @NotNull Optional<GenerationStub> findGenerationPoint(@NotNull GenerationContext context) {
         Rotation rotation = Rotation.getRandom(context.random());
         BlockPos blockpos = this.getLowestYIn5by5BoxOffset7Blocks(context, rotation);
-//        return blockpos.getY() < 60 ? Optional.empty() : Optional.of(new Structure.GenerationStub(blockpos, (piecesBuilder) -> {
-//            this.generatePieces(piecesBuilder, blockpos, rotation, context);
-//        }));
-        return blockpos.getY() < 60 ? Optional.empty() :
+
+//      генерувати структуру тільки на потрібній відстані від центру світу
+        boolean validDistance = Mth.abs(blockpos.getX()) > 12550820 && Mth.abs(blockpos.getZ()) > 12550820;
+        return blockpos.getY() < 60 || !validDistance ? Optional.empty() :
                 CustomJigsawPlacement.addPieces(
                 context,
                 this.townCentersPool,            // Стартовий пул (наш town_centers)
@@ -53,6 +55,7 @@ public class VillageStructure extends Structure {
                 80                               // Радіус генерації (max_distance_from_center)
         );
     }
+
 
     public void afterPlace(WorldGenLevel worldGenLevel, StructureManager structureManager, ChunkGenerator chunkGenerator, RandomSource randomSource, BoundingBox chunkBox, ChunkPos chunkPos, PiecesContainer piecesContainer) {
         BlockPos.MutableBlockPos mutableBlockPos = new BlockPos.MutableBlockPos();

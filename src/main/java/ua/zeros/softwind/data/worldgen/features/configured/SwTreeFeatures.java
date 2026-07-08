@@ -53,6 +53,14 @@ public class SwTreeFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> FANCY_YELLOW_BIRCH = create("fancy_yellow_birch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> TALL_SPRUCE = create("tall_spruce");
 
+    public static final ResourceKey<ConfiguredFeature<?, ?>> FANCY_BIRCH = create("fancy_birch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> FANCY_BIRCH_BEES_005 = create("fancy_birch_bees_005");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> FANCY_BIRCH_BEES_0002 = create("fancy_birch_bees_0002");
+
+    public static final ResourceKey<ConfiguredFeature<?, ?>> FANCY_ALPHA_OAK = create("fancy_alpha_oak");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> FANCY_ALPHA_OAK_BEES_002 = create("fancy_alpha_oak_bees_002");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ALPHA_OAK = create("alpha_oak");
+
     public static final ResourceKey<ConfiguredFeature<?, ?>> BETA_BIG_OAK = create("beta_big_oak");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BETA_BIG_OAK_BEES_0002 = create("beta_big_oak_bees_0002");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BETA_BIG_OAK_BEES_002 = create("beta_big_oak_bees_002");
@@ -77,6 +85,14 @@ public class SwTreeFeatures {
         FeatureUtils.register(context, BETA_BIG_OAK_BEES_002, SwGenFeatures.BETA_BIG_OAK_TREE.get(), createBigBetaOakTree(Blocks.OAK_LOG, Blocks.OAK_LEAVES, List.of(beehive002)));
         FeatureUtils.register(context, BETA_BIG_OAK_BEES_005, SwGenFeatures.BETA_BIG_OAK_TREE.get(), createBigBetaOakTree(Blocks.OAK_LOG, Blocks.OAK_LEAVES, List.of(beehive005)));
         FeatureUtils.register(context, BETA_BIG_OAK_BEES, SwGenFeatures.BETA_BIG_OAK_TREE.get(), createBigBetaOakTree(Blocks.OAK_LOG, Blocks.OAK_LEAVES, List.of(beehive1)));
+
+        FeatureUtils.register(context, FANCY_ALPHA_OAK, SwGenFeatures.BETA_BIG_OAK_TREE.get(), createBigBetaOakTree(Blocks.OAK_LOG, ModBlocks.ALPHA_LEAVES.get(), List.of()));
+        FeatureUtils.register(context, FANCY_ALPHA_OAK_BEES_002, SwGenFeatures.BETA_BIG_OAK_TREE.get(), createBigBetaOakTree(Blocks.OAK_LOG, ModBlocks.ALPHA_LEAVES.get(), List.of(beehive002)));
+        FeatureUtils.register(context, ALPHA_OAK, Feature.TREE, createSimpleTree(Blocks.OAK_LOG, ModBlocks.ALPHA_LEAVES.get()).build());
+
+        FeatureUtils.register(context, FANCY_BIRCH, SwGenFeatures.BETA_BIG_OAK_TREE.get(), createBigBetaOakTree(Blocks.BIRCH_LOG, Blocks.BIRCH_LEAVES, List.of()));
+        FeatureUtils.register(context, FANCY_BIRCH_BEES_005, SwGenFeatures.BETA_BIG_OAK_TREE.get(), createBigBetaOakTree(Blocks.BIRCH_LOG, Blocks.BIRCH_LEAVES, List.of(beehive005)));
+        FeatureUtils.register(context, FANCY_BIRCH_BEES_0002, SwGenFeatures.BETA_BIG_OAK_TREE.get(), createBigBetaOakTree(Blocks.BIRCH_LOG, Blocks.BIRCH_LEAVES, List.of(beehive0002)));
 
         FeatureUtils.register(context, FANCY_FLOWERING_OAK, SwGenFeatures.BETA_BIG_OAK_TREE.get(), createBigBetaOakRandomLeavesTree(ModBlocks.WILLOW_LOG.get(), Blocks.OAK_LEAVES, ModBlocks.FLOWERING_OAK_LEAVES.get(), List.of()));
         FeatureUtils.register(context, FANCY_JACARANDA, SwGenFeatures.BETA_BIG_OAK_TREE.get(), createBigBetaOakTree(ModBlocks.JACARANDA_LOG.get(), ModBlocks.JACARANDA_LEAVES.get(), List.of()));

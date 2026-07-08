@@ -11,6 +11,7 @@ import ua.zeros.softwind.data.worldgen.features.SwFeatures;
 import ua.zeros.softwind.data.worldgen.structure.SwProcessorLists;
 import ua.zeros.softwind.data.worldgen.structure.SwStructures;
 
+
 @Mod.EventBusSubscriber(modid = SoftWind.MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public class DataGen {
 
@@ -18,8 +19,6 @@ public class DataGen {
     public static void gatherData(GatherDataEvent event) {
         System.out.println("start generating data...");
         DataGenerator generator = event.getGenerator();
-        generator.addProvider(true, new ModRecipeProvider(generator.getPackOutput()));
-        generator.addProvider(true, new ModLootTableSubProvider(generator.getPackOutput()));
 
         // WorldGen
         generator.addProvider(true, new SwStructures(generator.getPackOutput(), event.getLookupProvider()));
@@ -36,6 +35,15 @@ public class DataGen {
         generator.addProvider(true, new ModEntityTagsProvider(generator.getPackOutput(), event.getLookupProvider(), event.getExistingFileHelper()));
         generator.addProvider(true, new VanillaConfiguredFeatureProvider(generator.getPackOutput(), event.getLookupProvider()));
         generator.addProvider(true, new ModBiomeTagsProvider(generator.getPackOutput(), swBiomeData.getRegistryProvider(), event.getExistingFileHelper()));
+
+        /// DAMAGE TYPES GENERATOR
+        SwDamageTypeData dynamicLookup = new SwDamageTypeData(generator.getPackOutput(), event.getLookupProvider());
+        generator.addProvider(true, dynamicLookup);
+        generator.addProvider(true, new SwDamageTypeTagsProvider(generator.getPackOutput(), dynamicLookup.getRegistryProvider(), event.getExistingFileHelper()));
+
+
+        generator.addProvider(true, new ModRecipeProvider(generator.getPackOutput()));
+        generator.addProvider(true, new ModLootTableSubProvider(generator.getPackOutput()));
     }
 
 }

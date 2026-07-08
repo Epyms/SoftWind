@@ -82,6 +82,9 @@
       "minecraft:patch_pumpkin",
       "minecraft:seagrass_normal",
 
+      "softwind:patch_reed",
+      "softwind:patch_poppy",
+      "softwind:patch_dandelion",
       "softwind:trees_birch_forest"
     ],
     [

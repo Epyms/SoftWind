@@ -68,6 +68,7 @@
    "block.softwind.andesite_ore": "Andesite Ore",
    "block.softwind.diorite_ore": "Diorite_Ore",
    "block.softwind.granite_ore": "Granite Ore",
+   "block.softwind.fan_block": "Fan Block",
 
    "block.softwind.window": "Window",
    "block.softwind.window_pane": "Window Pane",
@@ -77,9 +78,17 @@
    "block.softwind.cherry_leaf_carpet": "Cherry Leaf Carpet",
    "block.softwind.jacaranda_leaf_carpet": "Jacaranda Leaf Carpet",
 
+   "block.softwind.flowering_oak_leaves": "Flowering Oak Leaves",
+   "block.softwind.flowering_oak_sapling": "Flowering Oak Sapling",
+   "block.softwind.alpha_grass_block": "Alpha Grass Block",
+   "block.softwind.alpha_sapling": "Alpha Sapling",
+   "block.softwind.alpha_leaves": "Alpha Leaves",
    "block.softwind.yellow_birch_leaves": "Yellow Birch Leaves",
    "block.softwind.palm_leaves": "Palm Leaves",
+   "block.softwind.palm_sapling": "Palm Sapling",
 
+
+   "block.softwind.jacaranda_sapling": "Jacaranda Sapling",
    "block.softwind.jacaranda_leaves": "Jacaranda Leaves",
    "block.softwind.jacaranda_log": "Jacaranda Log",
    "block.softwind.stripped_jacaranda_log": "Stripped Jacaranda Log",
@@ -95,6 +104,7 @@
    "block.softwind.jacaranda_sign": "Jacaranda Sign",
    "block.softwind.jacaranda_hanging_sign": "Jacaranda Hanging Sign",
 
+   "block.softwind.willow_sapling": "Willow Sapling",
    "block.softwind.willow_leaves": "Willow Leaves",
    "block.softwind.willow_vine": "Willow Vine",
    "block.softwind.willow_log": "Willow Log",
@@ -111,6 +121,7 @@
    "block.softwind.willow_sign": "Willow Sign",
    "block.softwind.willow_hanging_sign": "Willow Hanging Sign",
 
+   "block.softwind.maple_sapling": "Maple Sapling",
    "block.softwind.maple_leaves": "Maple Leaves",
    "block.softwind.maple_log": "Maple Log",
    "block.softwind.stripped_maple_log": "Stripped Maple Log",

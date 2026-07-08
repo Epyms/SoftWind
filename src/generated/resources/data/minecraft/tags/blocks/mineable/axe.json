@@ -1,5 +1,6 @@
 {
   "values": [
+    "softwind:fan_block",
     "softwind:willow_vine",
     "softwind:cherry_leaf_carpet",
     "softwind:jacaranda_leaf_carpet",
@@ -8,6 +9,7 @@
     "softwind:jacaranda_sapling",
     "softwind:maple_sapling",
     "softwind:willow_sapling",
+    "softwind:alpha_sapling",
     "softwind:jacaranda_log",
     "softwind:willow_log",
     "softwind:maple_log",

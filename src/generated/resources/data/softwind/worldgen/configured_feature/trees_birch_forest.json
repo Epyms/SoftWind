@@ -6,6 +6,10 @@
       {
         "chance": 0.2,
         "feature": "minecraft:birch_bees_0002"
+      },
+      {
+        "chance": 0.2,
+        "feature": "softwind:fancy_birch_bees_005"
       }
     ]
   }

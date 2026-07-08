@@ -54,9 +54,12 @@ public class ModBLockLootTableProvider extends BlockLootSubProvider {
         this.dropSelf(ModBlocks.CHERRY_LEAF_CARPET.get());
         this.dropSelf(ModBlocks.JACARANDA_LEAF_CARPET.get());
 
+        this.add(ModBlocks.ALPHA_GRASS_BLOCK.get(), (block) -> this.createSingleItemTableWithSilkTouch(block, Blocks.DIRT));
+
         this.add(ModBlocks.FLOWERING_OAK_LEAVES.get(), (block) -> createLeavesDrops(block, ModBlocks.FLOWERING_OAK_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
         this.add(ModBlocks.YELLOW_BIRCH_LEAVES.get(), (block) -> createLeavesDrops(block, Blocks.BIRCH_SAPLING, NORMAL_LEAVES_SAPLING_CHANCES));
         this.add(ModBlocks.PALM_LEAVES.get(), (block) -> createLeavesDrops(block, ModBlocks.PALM_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
+        this.add(ModBlocks.ALPHA_LEAVES.get(), (block) -> createLeavesDrops(block, ModBlocks.ALPHA_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
 
         this.add(ModBlocks.JACARANDA_LEAVES.get(), (block) -> createLeavesDrops(block, ModBlocks.JACARANDA_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
         this.dropSelf(ModBlocks.JACARANDA_LOG.get());
@@ -124,6 +127,7 @@ public class ModBLockLootTableProvider extends BlockLootSubProvider {
         this.dropSelf(ModBlocks.JACARANDA_SAPLING.get());
         this.dropSelf(ModBlocks.MAPLE_SAPLING.get());
         this.dropSelf(ModBlocks.WILLOW_SAPLING.get());
+        this.dropSelf(ModBlocks.ALPHA_SAPLING.get());
 
         this.dropSelf(ModBlocks.LAPIS_BRICKS.get());
         this.dropSelf(ModBlocks.LAPIS_BRICKS_STAIRS.get());

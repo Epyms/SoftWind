@@ -168,8 +168,8 @@ public class Duck extends Animal {
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor p_146746_, DifficultyInstance p_146747_, MobSpawnType p_146748_, @Nullable SpawnGroupData p_146749_, @Nullable CompoundTag p_146750_) {
-        System.out.println("Duck spawn: " + this.getBlockX() + " " + this.getBlockY() + " " + this.getBlockZ());
+    public @NotNull SpawnGroupData finalizeSpawn(ServerLevelAccessor p_146746_, DifficultyInstance p_146747_, MobSpawnType p_146748_, @Nullable SpawnGroupData p_146749_, @Nullable CompoundTag p_146750_) {
+//        System.out.println("Duck spawn: " + this.getBlockX() + " " + this.getBlockY() + " " + this.getBlockZ());
         return super.finalizeSpawn(p_146746_, p_146747_, p_146748_, p_146749_, p_146750_);
     }
 

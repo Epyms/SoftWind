@@ -158,6 +158,10 @@ public class ModCreativeTab {
         output.accept(ModItems.FLOWERING_OAK_LEAVES.get());
         output.accept(ModItems.FLOWERING_OAK_SAPLING.get());
 
+        output.accept(ModItems.ALPHA_GRASS_BLOCK.get());
+        output.accept(ModItems.ALPHA_SAPLING.get());
+        output.accept(ModItems.ALPHA_LEAVES.get());
+
         output.accept(ModItems.LAPIS_BRICKS.get());
         output.accept(ModItems.LAPIS_BRICKS_STAIRS.get());
         output.accept(ModItems.LAPIS_BRICKS_SLAB.get());

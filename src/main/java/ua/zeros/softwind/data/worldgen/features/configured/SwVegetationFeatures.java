@@ -73,6 +73,7 @@ public class SwVegetationFeatures {
         Holder<PlacedFeature> oakBees002 = holderPlaced.getOrThrow(TreePlacements.OAK_BEES_002);
         Holder<PlacedFeature> birchBees002 = holderPlaced.getOrThrow(TreePlacements.BIRCH_BEES_002);
         Holder<PlacedFeature> birchBees0002 = holderPlaced.getOrThrow(TreePlacements.BIRCH_BEES_0002_PLACED);
+        Holder<PlacedFeature> fancyBirchBees0002 = holderPlaced.getOrThrow(SwTreePlacements.FANCY_BIRCH_BEES_005);
         Holder<PlacedFeature> yellowBirch = holderPlaced.getOrThrow(SwTreePlacements.YELLOW_BIRCH);
         Holder<PlacedFeature> fancyYellowBirch = holderPlaced.getOrThrow(SwTreePlacements.FANCY_YELLOW_BIRCH);
         Holder<PlacedFeature> fancyOakChecked = holderPlaced.getOrThrow(TreePlacements.FANCY_OAK_CHECKED);
@@ -95,7 +96,7 @@ public class SwVegetationFeatures {
         FeatureUtils.register(context, TREES_JUNGLE, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(fancyOakChecked, 0.2F), new WeightedPlacedFeature(jungleBush, 0.5F)), megaJungleTree));
 
         FeatureUtils.register(context, TREES_SNOWY_FOREST, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(betaBigOak, 0.3F), new WeightedPlacedFeature(fancyOakChecked, 0.1F), new WeightedPlacedFeature(birch, 0.1F)), oak));
-        FeatureUtils.register(context, TREES_BIRCH_FOREST, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(birchBees0002, 0.2F)), birch));
+        FeatureUtils.register(context, TREES_BIRCH_FOREST, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(birchBees0002, 0.2F), new WeightedPlacedFeature(fancyBirchBees0002, 0.2F)), birch));
         FeatureUtils.register(context, TREES_BIRCH_AND_OAK, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(birchBees0002, 0.2F), new WeightedPlacedFeature(betaBigOakBees0002, 0.1F)), betaBigOakBees0002));
 
         FeatureUtils.register(context, TREES_OLD_GROWTH_SPRUCE_TAIGA, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(tallSpruce, 0.33333334F), new WeightedPlacedFeature(tallSpruce, 0.33333334F)), spruceChecked));

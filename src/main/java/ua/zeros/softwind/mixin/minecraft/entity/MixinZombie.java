@@ -72,7 +72,7 @@ public abstract class MixinZombie extends Monster {
         zombie.setCanPickUpLoot(zombie.canBreakDoors());
 
         if (!this.level().isClientSide() && this.level().getDifficulty().equals(Difficulty.HARD) && this.level() instanceof SWBloodMoon iBloodMoon && iBloodMoon.softwind$isBloodMoon()) {
-            if (this.getItemInHand(InteractionHand.MAIN_HAND).isEmpty() && this.random.nextInt(5) == 0) {
+            if (this.getItemInHand(InteractionHand.MAIN_HAND).isEmpty() && this.random.nextInt(30) == 0) {
                 this.setItemInHand(InteractionHand.MAIN_HAND, Items.IRON_DOOR.getDefaultInstance());
             }
         }

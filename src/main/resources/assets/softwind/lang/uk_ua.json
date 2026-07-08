@@ -68,6 +68,7 @@
    "block.softwind.andesite_ore": "Андезитова Руда",
    "block.softwind.diorite_ore": "Діоритова Руда",
    "block.softwind.granite_ore": "Гранітова Руда",
+   "block.softwind.fan_block": "Вентилятор",
 
    "block.softwind.window": "Вікно",
    "block.softwind.window_pane": "Віконна Панель",
@@ -77,9 +78,16 @@
    "block.softwind.cherry_leaf_carpet": "Килимок з Вишневого Листя",
    "block.softwind.jacaranda_leaf_carpet": "Килимок з Листя Жакаранди",
 
+   "block.softwind.flowering_oak_sapling": "Паросток Квітучого Дуба",
+   "block.softwind.flowering_oak_leaves": "Листя Квітучого Дуба",
+   "block.softwind.alpha_grass_block": "Трава Зародження",
+   "block.softwind.alpha_sapling": "Паросток Зародження",
+   "block.softwind.alpha_leaves": "Листя Зародження",
    "block.softwind.yellow_birch_leaves": "Жовте Березове Листя",
    "block.softwind.palm_leaves": "Пальмове Листя",
+   "block.softwind.palm_sapling": "Паросток Пальми",
 
+   "block.softwind.jacaranda_sapling": "Паросток Жакаранди",
    "block.softwind.jacaranda_leaves": "Листя Жакаранди",
    "block.softwind.jacaranda_log": "Колода Жакаранди",
    "block.softwind.stripped_jacaranda_log": "Обтесана Колода Жакаранди",
@@ -95,6 +103,7 @@
    "block.softwind.jacaranda_sign": "Табличка із Жакаранди",
    "block.softwind.jacaranda_hanging_sign": "Вивіска із Жакаранди",
 
+   "block.softwind.willow_sapling": "Паросток Верби",
    "block.softwind.willow_leaves": "Вербове Листя",
    "block.softwind.willow_vine": "Вербові Лози",
    "block.softwind.willow_log": "Вербова Колода",
@@ -111,6 +120,7 @@
    "block.softwind.willow_sign": "Вербова Табличка",
    "block.softwind.willow_hanging_sign": "Вербова Вивіска",
 
+   "block.softwind.maple_sapling": "Паросток Клена",
    "block.softwind.maple_leaves": "Кленове Листя",
    "block.softwind.maple_log": "Кленова Колода",
    "block.softwind.stripped_maple_log": "Обтесана Кленова Колода",

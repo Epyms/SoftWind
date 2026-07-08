@@ -152,6 +152,8 @@ public class ModVillagerTrades {
                     new ItemsForEmeralds(Items.WHITE_TULIP, 1, 1, 3, 1),
                     new ItemsForEmeralds(Items.PINK_TULIP, 1, 1, 3, 1),
                     new ItemsForEmeralds(ModItems.FARLANDS_LOG.get(), 32, 32, 1, 1),
+                    new ItemsForEmeralds(ModItems.ALPHA_GRASS_BLOCK.get(), 32, 1, 1, 1),
+                    new ItemsForEmeralds(ModItems.ALPHA_SAPLING.get(), 32, 1, 1, 1),
                     new DecoratedPosForEmeralds(20, 1, 1)
             },
             2, new VillagerTrades.ItemListing[]{
