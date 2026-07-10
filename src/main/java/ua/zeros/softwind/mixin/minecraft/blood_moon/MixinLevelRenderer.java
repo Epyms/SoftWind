@@ -22,6 +22,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import ua.zeros.softwind.Config;
+import ua.zeros.softwind.client.screen.EnderLensScreen;
 import ua.zeros.softwind.interfaces.SWClientLevel;
 
 import javax.annotation.Nullable;
@@ -44,6 +45,8 @@ public abstract class MixinLevelRenderer {
     @SuppressWarnings("DataFlowIssue")
     @Inject(method = "renderSky", at = @At("HEAD"), cancellable = true)
     public void renderSky(PoseStack poseStack, Matrix4f matrix, float deltaTime, Camera camera, boolean p_202428_, Runnable runnable, CallbackInfo ci) {
+        if (EnderLensScreen.isEnabled()) ci.cancel();
+
         if (this.level.effects().renderSky(level, this.ticks, deltaTime, poseStack, camera, matrix, p_202428_, runnable))
             return;
         runnable.run();
@@ -153,7 +156,11 @@ public abstract class MixinLevelRenderer {
                     RenderSystem.disableBlend();
                     RenderSystem.defaultBlendFunc();
                     poseStack.popPose();
-                    RenderSystem.setShaderColor(0.0F, 0.0F, 0.0F, 1.0F);
+
+                    // зміна кольору підводою, з чорного на колір води
+                    float[] fogColor = RenderSystem.getShaderFogColor();
+//                    RenderSystem.setShaderColor(0.0F, 0.0F, 0.0F, 1.0F);
+                    RenderSystem.setShaderColor(fogColor[0], fogColor[1], fogColor[2], 1.0F);
                     double d0 = this.minecraft.player.getEyePosition(deltaTime).y - this.level.getLevelData().getHorizonHeight(this.level);
                     if (d0 < 0.0D) {
                         poseStack.pushPose();

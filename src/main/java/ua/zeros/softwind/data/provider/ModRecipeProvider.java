@@ -201,10 +201,10 @@ public class ModRecipeProvider extends RecipeProvider {
                 .save(consumer);
 
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.CAGE_BOX.get(), 1)
-                .pattern("#I#")
+                .pattern("PIP")
                 .pattern("I I")
-                .pattern("#I#")
-                .define('#', Items.STRIPPED_OAK_LOG)
+                .pattern("PIP")
+                .define('P', Items.PAPER)
                 .define('I', Items.IRON_INGOT)
                 .unlockedBy("has_iron_ingot", has(Items.IRON_INGOT))
                 .save(consumer);

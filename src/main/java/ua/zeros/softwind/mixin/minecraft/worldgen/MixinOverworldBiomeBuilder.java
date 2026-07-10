@@ -19,7 +19,20 @@ import java.util.function.Consumer;
 public class MixinOverworldBiomeBuilder {
 
     @Inject(method = "addSurfaceBiome", at = @At("HEAD"), cancellable = true)
-    private void addSurfaceBiome(Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> pairConsumer, Climate.Parameter p_187182_, Climate.Parameter p_187183_, Climate.Parameter p_187184_, Climate.Parameter p_187185_, Climate.Parameter p_187186_, float p_187187_, ResourceKey<Biome> biomeKey, CallbackInfo ci) {
+    private void addSurfaceBiome(Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> pairConsumer, Climate.Parameter temperature, Climate.Parameter humidity, Climate.Parameter continentalness, Climate.Parameter erosion, Climate.Parameter weirdness, float p_187187_, ResourceKey<Biome> biomeKey, CallbackInfo ci) {
+
+//        if (biomeKey.equals(Biomes.ICE_SPIKES)) {
+//            String s = String.format("this.addSurfaceBiome(pairConsumer, temperature(%sF, %sF), humidity(%sF, %sF), continentalness(%sF, %sF), erosion(%sF, %sF), weirdness(%sF, %sF), %sF, SwBiomes.SEASONAL_FOREST);",
+//                    temperature.min() / 10000.0F, temperature.max() / 10000.0F,
+//                    humidity.min() / 10000.0F, humidity.max() / 10000.0F,
+//                    continentalness.min() / 10000.0F, continentalness.max() / 10000.0F,
+//                    erosion.min() / 10000.0F, erosion.max() / 10000.0F,
+//                    weirdness.min() / 10000.0F, weirdness.max() / 10000.0F,
+//                    p_187187_
+//            );
+//            System.out.println(s);
+//        }
+
         if (DisabledBiomes.isDisabled(biomeKey)) ci.cancel();
     }
 

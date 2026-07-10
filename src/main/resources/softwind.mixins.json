@@ -157,6 +157,7 @@
       "minecraft.enderlens.MainCameraAccessor",
       "minecraft.enderlens.MixinFrustum",
       "minecraft.enderlens.MixinGameRenderer",
+      "minecraft.enderlens.MixinLevelRenderer",
       "minecraft.enderlens.MixinVisibilitySet",
       "minecraft.entity.models.MixinEntityRenderers",
       "minecraft.entity.models.MixinLayerDefinitions",

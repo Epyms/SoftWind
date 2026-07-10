@@ -48,9 +48,9 @@ public class Config {
     public static final FloatValue THIRD_CAMERA_OFFSET_Z = new FloatValue("third_camera_offset_z", -1.0F, -50, 50);
 
     /// ////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-    public static final IntValue INT_1 = new IntValue("int1", 0, -100, 100);
-    public static final IntValue INT_2 = new IntValue("int2", 0, -100, 100);
-    public static final IntValue INT_3 = new IntValue("int3", 0, -100, 100);
+    public static final IntValue INT_1 = new IntValue("int1", 0, -1000, 1000);
+    public static final IntValue INT_2 = new IntValue("int2", 0, -1000, 1000);
+    public static final IntValue INT_3 = new IntValue("int3", 0, -1000, 1000);
 
     public static final DoubleValue DOUBLE_1 = new DoubleValue("double1", 0, -100, 100);
     public static final DoubleValue DOUBLE_2 = new DoubleValue("double2", 0, -100, 100);

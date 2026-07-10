@@ -7,8 +7,8 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
-import org.joml.Vector3f;
 import ua.zeros.softwind.block.EnderLensBlock;
 import ua.zeros.softwind.mixin.minecraft.enderlens.MainCameraAccessor;
 
@@ -44,12 +44,13 @@ public class EnderLensScreen extends Screen {
     public boolean mouseDragged(double mouseX, double mouseY, int button, double dragX, double dragY) {
         if (button == 0) {
             double sensitivity = this.minecraft.options.sensitivity().get() * (double)0.6F + (double)0.2F; // TODO додати залежність плавності обертання від дистанції
-            this.setCameraRotation(this.camera.getYRot() + (float) (4.0F * sensitivity * dragX) * 0.15F, this.camera.getXRot() + (float) (4.0F * sensitivity * dragY) * 0.15F);
-        } else if (button == 1) {
-            Vector3f leftVector = camera.getLeftVector().normalize();
-            Vector3f upVector = camera.getUpVector().normalize();
-            this.lensPosOffset = this.lensPosOffset.add(new Vec3(leftVector.mul((float) -dragX * 2).add(upVector.mul((float) -dragY * 2))));
+            this.setCameraRotation(this.camera.getYRot() + (float) (4.0F * sensitivity * dragX) * 0.15F, Mth.clamp(this.camera.getXRot() + (float) (4.0F * sensitivity * dragY) * 0.15F, 0, 90));
         }
+//        else if (button == 1) {
+//            Vector3f leftVector = camera.getLeftVector().normalize();
+//            Vector3f upVector = camera.getUpVector().normalize();
+//            this.lensPosOffset = this.lensPosOffset.add(new Vec3(leftVector.mul((float) -dragX * 2).add(upVector.mul((float) -dragY * 2))));
+//        }
         return true;
     }
 

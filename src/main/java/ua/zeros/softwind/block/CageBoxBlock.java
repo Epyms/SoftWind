@@ -36,7 +36,7 @@ public class CageBoxBlock extends Block implements EntityBlock {
 
     @Override
     public void randomTick(BlockState blockState, ServerLevel serverLevel, BlockPos blockPos, RandomSource randomSource) {
-        if (serverLevel.getBlockEntity(blockPos) instanceof CageBoxEntity cageBoxEntity) cageBoxEntity.playEntityAmbient();
+        if (randomSource.nextInt(10) == 0 && serverLevel.getBlockEntity(blockPos) instanceof CageBoxEntity cageBoxEntity) cageBoxEntity.playEntityAmbient();
     }
 
     public BlockState getStateForPlacement(BlockPlaceContext blockPlaceContext) {
