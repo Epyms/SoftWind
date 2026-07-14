@@ -27,7 +27,7 @@ public abstract class MixinItemStack {
 
     @Inject(method = "<init>(Lnet/minecraft/world/level/ItemLike;ILnet/minecraft/nbt/CompoundTag;)V", at = @At("RETURN"))
     public void ItemStack(ItemLike itemLike, int p_41605_, CompoundTag p_41606_, CallbackInfo ci) {
-        if (DisableItem.isDisabled(this.getItem())) {
+        if (DisableItem.getInstance().isDisabled(this.getItem())) {
             this.item = null;
             this.delegate = null;
         }
@@ -35,7 +35,7 @@ public abstract class MixinItemStack {
 
     @Inject(method = "<init>(Lnet/minecraft/nbt/CompoundTag;)V", at = @At("RETURN"))
     private void ItemStack(CompoundTag p_41608_, CallbackInfo ci) {
-        if (DisableItem.isDisabled(this.getItem())) {
+        if (DisableItem.getInstance().isDisabled(this.getItem())) {
             this.item = null;
             this.delegate = null;
         }

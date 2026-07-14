@@ -10,6 +10,7 @@ import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import ua.zeros.softwind.block.ModBlocks;
+import ua.zeros.softwind.changer.ItemChanger;
 import ua.zeros.softwind.client.Client;
 import ua.zeros.softwind.client.ModParticleType;
 import ua.zeros.softwind.client.ModSoundEvents;
@@ -21,6 +22,7 @@ import ua.zeros.softwind.enchantments.ModEnchantments;
 import ua.zeros.softwind.entity.ModBlockEntityType;
 import ua.zeros.softwind.data.DataGen;
 import ua.zeros.softwind.entity.ModEntityType;
+import ua.zeros.softwind.integrations.AetherCommon;
 import ua.zeros.softwind.item.ModCreativeTab;
 import ua.zeros.softwind.item.ModItems;
 import ua.zeros.softwind.registries.LakeDecoratorType;
@@ -40,6 +42,7 @@ public class SoftWind {
 
     public static final String MODID = "softwind";
     public static final String MOD_VERSION = ModList.get().getModContainerById(MODID).map(modContainer -> modContainer.getModInfo().getVersion().toString()).orElse("unknown");
+
 
     public SoftWind(FMLJavaModLoadingContext context) {
         IEventBus modEventBus = context.getModEventBus();
@@ -90,5 +93,8 @@ public class SoftWind {
 
         ProfessionVisualsType.debug();
         ModEntityDataSerializers.register();
+
+        AetherCommon.setup();
+        ItemChanger.onChange();
     }
 }

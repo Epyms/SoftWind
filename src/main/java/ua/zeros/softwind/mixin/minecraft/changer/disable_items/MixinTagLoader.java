@@ -32,7 +32,7 @@ public class MixinTagLoader {
             if (element != null) {
                 JsonArray array = element.getAsJsonArray();
                 for (int i = array.size() - 1; i > 0; i--) {
-                    if (DisableItem.isDisabled(array.get(i).getAsString())) {
+                    if (DisableItem.getInstance().isDisabled(array.get(i).getAsString())) {
                         array.remove(i);
                     }
                 }

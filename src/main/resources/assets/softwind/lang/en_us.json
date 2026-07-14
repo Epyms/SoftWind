@@ -2,6 +2,9 @@
    "tab.softwind.main": "SoftWind",
    "item.nbt_tags.nbttooltips": "NBT: ",
 
+   "softwind.telemetry.event.world_created.title": "Creation World %s%%",
+   "softwind.telemetry.event.world_loaded.title": "Loading World %s%%",
+
    "effect.softwind.freezing": "Freezing",
 
    "entity.softwind.grizzly_bear": "Grizzly Brear",

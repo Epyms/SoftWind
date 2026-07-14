@@ -13,7 +13,9 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
+import ua.zeros.softwind.integrations.AetherCommon;
 import ua.zeros.softwind.item.BackpackItem;
+import ua.zeros.softwind.mixin.SoftwindPlugin;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 
@@ -28,7 +30,7 @@ public class BackpackLayer extends RenderLayer<AbstractClientPlayer, PlayerModel
     }
 
     public void render(PoseStack poseStack, MultiBufferSource multiBufferSource, int light, AbstractClientPlayer abstractClientPlayer, float p_116619_, float p_116620_, float p_116621_, float p_116622_, float p_116623_, float p_116624_) {
-        ItemStack backpack = abstractClientPlayer.getItemBySlot(EquipmentSlot.CHEST);
+        ItemStack backpack = SoftwindPlugin.IS_AETHER_LOADED ? AetherCommon.getBackpackFromCape(abstractClientPlayer) : abstractClientPlayer.getItemBySlot(EquipmentSlot.CHEST);
         if (!(backpack.getItem() instanceof BackpackItem)) return;
 
         poseStack.pushPose();

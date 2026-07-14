@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": {
+      "tag": "aether:gems/zanite"
+    },
+    "I": {
+      "item": "minecraft:leather_chestplate"
+    }
+  },
+  "pattern": [
+    "# #",
+    "#I#",
+    "###"
+  ],
+  "result": {
+    "item": "aether:zanite_chestplate"
+  },
+  "show_notification": true
+}

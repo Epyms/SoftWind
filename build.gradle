@@ -110,6 +110,10 @@ dependencies {
     // sodium
     implementation fg.deobf('org.embeddedt:embeddium-0.3.31+mc1.20.1:0.3.31')
 
+    // aether
+    implementation fg.deobf('com.aetherteam:aether-1.20.1-1.5.2-neoforge:1.5.2')
+    implementation fg.deobf('top.theillusivec4:curios-forge-5.6.1+1.20.1:5.6.1') // для інвентарю aether
+
     // Mixin AP
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 }

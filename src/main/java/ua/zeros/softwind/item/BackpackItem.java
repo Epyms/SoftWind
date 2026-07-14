@@ -18,7 +18,9 @@ import net.minecraft.world.level.Level;
 import net.minecraftforge.registries.RegistryObject;
 import org.jetbrains.annotations.Nullable;
 import ua.zeros.softwind.client.screen.inventory.BackpackMenu;
+import ua.zeros.softwind.integrations.AetherCommon;
 import ua.zeros.softwind.interfaces.IPlayerBackpackInventory;
+import ua.zeros.softwind.mixin.SoftwindPlugin;
 import ua.zeros.softwind.server.container.BackpackContainer;
 
 import javax.annotation.ParametersAreNonnullByDefault;
@@ -92,6 +94,11 @@ public class BackpackItem extends Item implements Equipable {
 
     /// ////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     public static ItemStack findBackpack(Player player) {
+        if (SoftwindPlugin.IS_AETHER_LOADED) {
+            ItemStack stack = AetherCommon.getBackpackFromCape(player);
+            if (stack.getItem() instanceof BackpackItem) return stack;
+        }
+
         ItemStack itemStack = player.getItemBySlot(EquipmentSlot.CHEST);
         if (itemStack.getItem() instanceof BackpackItem) {
             return itemStack;
@@ -152,6 +159,10 @@ public class BackpackItem extends Item implements Equipable {
 
     @Override
     public EquipmentSlot getEquipmentSlot() {
+        // Вимикання одягання у слот нагрудника якщо встановлено мод Aether зі слотом плаща
+        if (SoftwindPlugin.IS_AETHER_LOADED) {
+            return EquipmentSlot.MAINHAND;
+        }
         return EquipmentSlot.CHEST;
     }
 }

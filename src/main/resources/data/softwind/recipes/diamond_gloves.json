@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": {
+      "tag": "forge:gems/diamond"
+    },
+    "G": {
+      "item": "aether:iron_gloves"
+    }
+  },
+  "pattern": [
+    "#G#"
+  ],
+  "result": {
+    "item": "aether:diamond_gloves"
+  },
+  "show_notification": true
+}

@@ -4,8 +4,8 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.client.event.RenderLevelStageEvent;
-import ua.zeros.softwind.client.Client;
 import ua.zeros.softwind.client.screen.EnderLensScreen;
+import ua.zeros.softwind.mixin.SoftwindPlugin;
 
 @SuppressWarnings("unused")
 public class WorldRenderer {
@@ -26,7 +26,7 @@ public class WorldRenderer {
     public void render(RenderLevelStageEvent event) {
 
         // Переміщення світу в Лінзі Енду якщо встановлений Embeddium
-        if (Client.EMBEDDIUM_LOADED && event.getStage() == RenderLevelStageEvent.Stage.AFTER_SKY) {
+        if (SoftwindPlugin.IS_EMBEDDIUM_LOADED && event.getStage() == RenderLevelStageEvent.Stage.AFTER_SKY) {
             if (Minecraft.getInstance().screen instanceof EnderLensScreen enderLensScreen) {
                 PoseStack poseStack = event.getPoseStack();
                 Vec3 offset = enderLensScreen.getLensPosOffset();

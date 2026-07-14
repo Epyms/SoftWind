@@ -35,6 +35,7 @@ public class ModNetwork {
         // Game packed
         INSTANCE.registerMessage(id++, SWClientboundGameEventPacket.class, SWClientboundGameEventPacket::encode, SWClientboundGameEventPacket::decode, SWClientboundGameEventPacket::handle);
         INSTANCE.registerMessage(id++, OpenBackpackPacket.class, OpenBackpackPacket::encode, OpenBackpackPacket::decode, OpenBackpackPacket::handle);
+        INSTANCE.registerMessage(id++, ServerOpenAdvancedInventoryPacked.class, ServerOpenAdvancedInventoryPacked::encode, ServerOpenAdvancedInventoryPacked::decode, ServerOpenAdvancedInventoryPacked::handle);
 
         // Dev menu packet
         INSTANCE.registerMessage(id++, TimeSetPacket.class, TimeSetPacket::encode, TimeSetPacket::decode, TimeSetPacket::handle);
@@ -67,6 +68,10 @@ public class ModNetwork {
 
     public static void sendWorldSeedPacket(ServerPlayer serverPlayer, long seed) {
         INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer), new WorldSeedPacked(seed));
+    }
+
+    public static void sendOpenAdvancedInventoryPacket(int windowId) {
+        INSTANCE.send(PacketDistributor.SERVER.noArg(), new ServerOpenAdvancedInventoryPacked(windowId));
     }
 
     ///  Пакети для розробки  //////////////////////////////////////////////////////////////////////////////////////////

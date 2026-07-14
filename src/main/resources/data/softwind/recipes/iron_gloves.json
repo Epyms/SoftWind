@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": {
+      "tag": "forge:ingots/iron"
+    },
+    "G": {
+      "item": "aether:leather_gloves"
+    }
+  },
+  "pattern": [
+    "#G#"
+  ],
+  "result": {
+    "item": "aether:iron_gloves"
+  },
+  "show_notification": true
+}

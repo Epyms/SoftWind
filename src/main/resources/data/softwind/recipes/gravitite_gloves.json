@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": {
+      "tag": "aether:processed/gravitite"
+    },
+    "G": {
+      "item": "aether:zanite_gloves"
+    }
+  },
+  "pattern": [
+    "#G#"
+  ],
+  "result": {
+    "item": "aether:gravitite_gloves"
+  },
+  "show_notification": true
+}

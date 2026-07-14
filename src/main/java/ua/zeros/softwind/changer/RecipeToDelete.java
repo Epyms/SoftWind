@@ -4,6 +4,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ItemLike;
 import net.minecraftforge.registries.ForgeRegistries;
+import ua.zeros.softwind.integrations.AetherCommon;
+import ua.zeros.softwind.mixin.SoftwindPlugin;
 
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -29,7 +31,7 @@ public class RecipeToDelete {
     }
 
     private static void addAllDisabledItem() {
-        for (Iterator<ItemLike> it = DisableItem.getIterator(); it.hasNext(); ) {
+        for (Iterator<ItemLike> it = DisableItem.getInstance().getIterator(); it.hasNext(); ) {
             ResourceLocation resourceLocation = ForgeRegistries.ITEMS.getKey((Item) it.next());
             if (resourceLocation != null) {
                 RECIPE_TO_DELETE.add(resourceLocation);
@@ -62,5 +64,9 @@ public class RecipeToDelete {
         addToDelete("minecraft", "diamond_boots");
 
         addAllDisabledItem();
+
+        if (SoftwindPlugin.IS_AETHER_LOADED) {
+            AetherCommon.deleteSelfRecipe(RecipeToDelete::addToDelete);
+        }
     }
 }

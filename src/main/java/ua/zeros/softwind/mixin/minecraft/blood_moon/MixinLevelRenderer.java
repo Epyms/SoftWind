@@ -47,8 +47,11 @@ public abstract class MixinLevelRenderer {
     public void renderSky(PoseStack poseStack, Matrix4f matrix, float deltaTime, Camera camera, boolean p_202428_, Runnable runnable, CallbackInfo ci) {
         if (EnderLensScreen.isEnabled()) ci.cancel();
 
-        if (this.level.effects().renderSky(level, this.ticks, deltaTime, poseStack, camera, matrix, p_202428_, runnable))
+        if (this.level.effects().renderSky(level, this.ticks, deltaTime, poseStack, camera, matrix, p_202428_, runnable)) {
+            ci.cancel();
             return;
+        }
+
         runnable.run();
         if (!p_202428_) {
             FogType fogtype = camera.getFluidInCamera();

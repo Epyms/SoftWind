@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": {
+      "tag": "aether:gems/zanite"
+    },
+    "I": {
+      "item": "minecraft:leather_boots"
+    }
+  },
+  "pattern": [
+    "#I#"
+  ],
+  "result": {
+    "item": "aether:zanite_boots"
+  },
+  "show_notification": true
+}
