@@ -23,7 +23,7 @@
       "replace_current_music": false,
       "sound": "minecraft:music.overworld.cherry_grove"
     },
-    "sky_color": 7907327,
+    "sky_color": 7316991,
     "water_color": 4159204,
     "water_fog_color": 329011
   },
@@ -79,7 +79,6 @@
     ],
     [
       "minecraft:glow_lichen",
-      "minecraft:patch_tall_grass_2",
       "minecraft:patch_grass_plain",
       "softwind:patch_reed",
       "softwind:patch_jacaranda_leaf_carpet",

@@ -19,14 +19,14 @@ import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import ua.zeros.softwind.entity.block.CageBoxEntity;
-import ua.zeros.softwind.server.ModProperties;
+import ua.zeros.softwind.server.ModBlockStateProperties;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 
 @SuppressWarnings("deprecation")
 @ParametersAreNonnullByDefault
 public class CageBoxBlock extends Block implements EntityBlock {
-    public static final BooleanProperty CAGE_BOX_PACK = ModProperties.CAGE_BOX_PACKED;
+    public static final BooleanProperty CAGE_BOX_PACK = ModBlockStateProperties.CAGE_BOX_PACKED;
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
 
     public CageBoxBlock(Properties properties) {

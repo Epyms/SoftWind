@@ -4,9 +4,11 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.Holder;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.CubicSampler;
 import net.minecraft.util.Mth;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.biome.BiomeManager;
 import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.level.storage.WritableLevelData;
 import net.minecraft.world.phys.Vec3;
@@ -32,11 +34,18 @@ public abstract class MixinClientLevel extends Level  {
     @Inject(method = "getSkyColor", at = @At("HEAD"), cancellable = true)
     public void getSkyColor(Vec3 cameraPos, float partialTick, CallbackInfoReturnable<Vec3> cir) {
         float f = this.getTimeOfDay(partialTick);
-//        Vec3 vec3 = cameraPos.subtract(2.0D, 2.0D, 2.0D).scale(0.25D);
-//        BiomeManager biomemanager = this.getBiomeManager();
-//        Vec3 vec31 = CubicSampler.gaussianSampleVec3(vec3, (p_194161_, p_194162_, p_194163_) -> Vec3.fromRGB24(biomemanager.getNoiseBiomeAtQuart(p_194161_, p_194162_, p_194163_).value().getSkyColor()));
 
-        Vec3 vec31 = new Vec3(Config.SKY_COLOR.get());
+        Vec3 vec3 = cameraPos.subtract(2.0D, 2.0D, 2.0D).scale(0.25D);
+        BiomeManager biomemanager = this.getBiomeManager();
+
+        Vec3 skyColor;
+
+        if (Config.ENABLE_CUSTOM_SKY_COLOR.get()) {
+            skyColor = new Vec3(Config.SKY_COLOR.get());
+//            System.out.println(Config.SKY_COLOR.getIntR() << 16 | Config.SKY_COLOR.getIntG() << 8 | Config.SKY_COLOR.getIntB());
+        } else {
+            skyColor = CubicSampler.gaussianSampleVec3(vec3, (x, y, z) -> Vec3.fromRGB24(biomemanager.getNoiseBiomeAtQuart(x, y, z).value().getSkyColor()));
+        }
 
         float f1 = Mth.cos(f * ((float) Math.PI * 2F)) * 2.0F + 0.5F;
         f1 = Mth.clamp(f1, 0.0F, 1.0F);
@@ -45,13 +54,13 @@ public abstract class MixinClientLevel extends Level  {
         float f2, f3, f4;
         if (Config.ENABLE_CUSTOM_NIGHT_SKY_COLOR.get()) {
             Vec3 customColor = new Vec3(Config.NIGHT_SKY_COLOR.get());
-            f2 = (float) vec31.x * f1 + (float) customColor.x * (1 - f1);
-            f3 = (float) vec31.y * f1 + (float) customColor.y * (1 - f1);
-            f4 = (float) vec31.z * f1 + (float) customColor.z * (1 - f1);
+            f2 = (float) skyColor.x * f1 + (float) customColor.x * (1 - f1);
+            f3 = (float) skyColor.y * f1 + (float) customColor.y * (1 - f1);
+            f4 = (float) skyColor.z * f1 + (float) customColor.z * (1 - f1);
         } else {
-            f2 = (float) vec31.x * f1;
-            f3 = (float) vec31.y * f1;
-            f4 = (float) vec31.z * f1;
+            f2 = (float) skyColor.x * f1;
+            f3 = (float) skyColor.y * f1;
+            f4 = (float) skyColor.z * f1;
         }
         /// ////////////////////////////////////////////////////////////////////////////////////////////////////////////
 

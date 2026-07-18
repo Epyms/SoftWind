@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "tag": "minecraft:planks"
+    },
+    "C": {
+      "item": "softwind:cloth"
+    },
+    "W": {
+      "tag": "minecraft:wool"
+    }
+  },
+  "pattern": [
+    "CCW",
+    "###"
+  ],
+  "result": {
+    "item": "minecraft:red_bed"
+  },
+  "show_notification": true
+}

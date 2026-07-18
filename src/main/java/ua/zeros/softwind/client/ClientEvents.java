@@ -22,6 +22,7 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import org.lwjgl.glfw.GLFW;
 import ua.zeros.softwind.SoftWind;
 import ua.zeros.softwind.block.ModBlocks;
+import ua.zeros.softwind.client.particle.DandelionSeedParticle;
 import ua.zeros.softwind.client.particle.FanWindParticle;
 import ua.zeros.softwind.client.particle.NetherPortalParticle;
 import ua.zeros.softwind.client.particle.SlimeJumpParticle;
@@ -78,6 +79,7 @@ public class ClientEvents {
         event.registerSpriteSet(ModParticleType.NETHER_PORTAL.get(), NetherPortalParticle.Provider::new);
         event.registerSpriteSet(ModParticleType.SLIME_JUMP.get(), SlimeJumpParticle.Provider::new);
         event.registerSpriteSet(ModParticleType.FAN_WIND.get(), FanWindParticle.Provider::new);
+        event.registerSpriteSet(ModParticleType.DANDELION_SEED.get(), DandelionSeedParticle.Provider::new);
     }
 
     public static void onRegisterLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
@@ -104,7 +106,7 @@ public class ClientEvents {
         event.register((state, world, pos, tintIndex) ->{
             //noinspection CodeBlock2Expr
             return world != null && pos != null ? BiomeColors.getAverageFoliageColor(world, pos) : FoliageColor.getDefaultColor();
-        }, ModBlocks.PALM_LEAVES.get(), ModBlocks.FLOWERING_OAK_LEAVES.get(), ModBlocks.WILLOW_LEAVES.get(), ModBlocks.WILLOW_VINE.get());
+        }, ModBlocks.PALM_LEAVES.get(), ModBlocks.FLOWERING_OAK_LEAVES.get(), ModBlocks.WILLOW_LEAVES.get(), ModBlocks.WILLOW_VINE.get(), ModBlocks.LEAF_LITTER.get());
     }
 
     // Реєструє предмети які фарбуються

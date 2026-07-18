@@ -3,6 +3,7 @@ package ua.zeros.softwind.integrations;
 import com.aetherteam.aether.Aether;
 import com.aetherteam.aether.AetherConfig;
 import com.aetherteam.aether.item.AetherItems;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -10,6 +11,7 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.fml.loading.FMLEnvironment;
+import net.minecraftforge.registries.ForgeRegistries;
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.SlotResult;
 import top.theillusivec4.curios.api.type.capability.ICuriosItemHandler;
@@ -69,9 +71,14 @@ public class AetherCommon {
                 AetherItems.SKYROOT_CHEST_BOAT.get(),
                 AetherItems.SKYROOT_BOAT.get(),
 
+                // Отримання предмету через реєстр, тому що блок реєструється по якомусь дебільному методу
+                ForgeRegistries.ITEMS.getValue(ResourceLocation.fromNamespaceAndPath(Aether.MODID, "skyroot_bed")),
+
                 AetherItems.SKYROOT_STICK.get()
         ));
     }
+
+
 
     public static void changeStacksSize(BiConsumer<Item, Integer> biConsumer) {
         biConsumer.accept(AetherItems.BLUE_GUMMY_SWET.get(), 1);

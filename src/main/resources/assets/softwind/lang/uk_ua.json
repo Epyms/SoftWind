@@ -17,9 +17,10 @@
    "item.softwind.magic_stick": "Палиця Візера",
    "item.softwind.villager_hat": "Шапочка Селянина",
 
+
    "item.softwind.rough_bed": "Грубе Ліжко",
    "block.softwind.cloth": "Блок Тканини",
-
+   "block.softwind.big_dandelion": "Велика Кульбабка",
    "block.softwind.carved_melon": "Вирізаний Кавун",
    "block.softwind.true_melon": "Диня",
    "block.softwind.carved_true_melon": "Вирізана Диня",
@@ -67,6 +68,7 @@
    "item.softwind.nether_backpack": "Незерський Наплічник",
    "item.softwind.endless_backpack": "Наплічник Енду",
 
+   "block.softwind.leaf_litter": "Опале Листя",
    "block.softwind.reed": "Очерет",
    "block.softwind.andesite_ore": "Андезитова Руда",
    "block.softwind.diorite_ore": "Діоритова Руда",

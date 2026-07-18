@@ -19,7 +19,7 @@ import net.minecraft.world.level.storage.loot.providers.nbt.ContextNbtProvider;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import org.jetbrains.annotations.NotNull;
 import ua.zeros.softwind.data.ModBuiltInLootTables;
-import ua.zeros.softwind.server.ModProperties;
+import ua.zeros.softwind.server.ModBlockStateProperties;
 import ua.zeros.softwind.item.ModItems;
 
 import java.util.Collections;
@@ -43,7 +43,7 @@ public class VanillaBLockLootTableProvider extends BlockLootSubProvider {
                         .add(LootItem.lootTableItem(Items.RED_BED)
                                 .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(Blocks.RED_BED)
                                         .setProperties(StatePropertiesPredicate.Builder.properties()
-                                                .hasProperty(ModProperties.VILLAGER, false)
+                                                .hasProperty(ModBlockStateProperties.VILLAGER, false)
                                                 .hasProperty(BlockStateProperties.BED_PART, BedPart.HEAD))
                                 )))
 
@@ -52,7 +52,7 @@ public class VanillaBLockLootTableProvider extends BlockLootSubProvider {
                         .add(LootItem.lootTableItem(ModItems.ROUGH_BED.get())
                                 .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(Blocks.RED_BED)
                                         .setProperties(StatePropertiesPredicate.Builder.properties()
-                                                .hasProperty(ModProperties.VILLAGER, true)
+                                                .hasProperty(ModBlockStateProperties.VILLAGER, true)
                                                 .hasProperty(BlockStateProperties.BED_PART, BedPart.HEAD))
                                 )))
         );

@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import ua.zeros.softwind.enums.FluidLoggedType;
 import ua.zeros.softwind.interfaces.ISimpleFluidloggedBlock;
-import ua.zeros.softwind.server.ModProperties;
+import ua.zeros.softwind.server.ModBlockStateProperties;
 
 
 @Mixin({
@@ -29,23 +29,23 @@ public class MixinFluidBaseImplement extends Block implements ISimpleFluidlogged
 
     @Inject(method = "<init>*", at = @At("RETURN"))
     public void init(CallbackInfo ci) {
-        this.registerDefaultState(this.defaultBlockState().setValue(ModProperties.FLUIDLOGGED, FluidLoggedType.EMPTY));
+        this.registerDefaultState(this.defaultBlockState().setValue(ModBlockStateProperties.FLUIDLOGGED, FluidLoggedType.EMPTY));
     }
 
     @ModifyArg(method = "<init>*", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/Block;<init>(Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;)V"))
     private static Properties modifyProperties(BlockBehaviour.Properties properties) {
-        return properties.lightLevel((blockState) -> blockState.getValue(ModProperties.FLUIDLOGGED).getLightLevel());
+        return properties.lightLevel((blockState) -> blockState.getValue(ModBlockStateProperties.FLUIDLOGGED).getLightLevel());
     }
 
     @Inject(method = "createBlockStateDefinition", at = @At("RETURN"))
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> stateBuilder, CallbackInfo ci) {
-        stateBuilder.add(ModProperties.FLUIDLOGGED);
+        stateBuilder.add(ModBlockStateProperties.FLUIDLOGGED);
     }
 
     @SuppressWarnings("deprecation")
     @Inject(method = "getFluidState", at = @At("HEAD"), cancellable = true)
     public void getFluidState(BlockState blockState, CallbackInfoReturnable<FluidState> cir) {
-        Fluid fluid = blockState.getValue(ModProperties.FLUIDLOGGED).getFluid();
+        Fluid fluid = blockState.getValue(ModBlockStateProperties.FLUIDLOGGED).getFluid();
         cir.setReturnValue(fluid != Fluids.EMPTY ? ((FlowingFluid)fluid).getSource(false) : super.getFluidState(blockState));
     }
 }

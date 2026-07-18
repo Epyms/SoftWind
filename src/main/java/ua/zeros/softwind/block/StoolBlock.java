@@ -12,6 +12,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.vehicle.DismountHelper;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.CollisionGetter;
 import net.minecraft.world.level.Level;
@@ -31,26 +32,29 @@ import org.apache.commons.lang3.ArrayUtils;
 import org.jetbrains.annotations.Nullable;
 import ua.zeros.softwind.entity.block.StoolBlockEntity;
 import ua.zeros.softwind.interfaces.ISitting;
+import ua.zeros.softwind.server.ModBlockStateProperties;
 
 import java.util.Optional;
 
 @SuppressWarnings({"NullableProblems", "deprecation"})
 public class StoolBlock extends Block implements EntityBlock {
+    public static final BooleanProperty TOP = ModBlockStateProperties.TOP;
     public static final BooleanProperty OCCUPIED = BlockStateProperties.OCCUPIED;
+    private static final VoxelShape SHAPE_TOP = Block.box(0.0D, 7.0D, 0.0D, 16.0D, 16.0D, 16.0D);
     private static final VoxelShape SHAPE = Block.box(0.0D, 0.0D, 0.0D, 16.0D, 9.0D, 16.0D);
 
     public StoolBlock(Properties properties) {
         super(properties);
-        this.registerDefaultState(this.stateDefinition.any().setValue(OCCUPIED, false));
+        this.registerDefaultState(this.stateDefinition.any().setValue(TOP, false).setValue(OCCUPIED, false));
     }
 
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> blockBlockStateBuilder) {
-        blockBlockStateBuilder.add(OCCUPIED);
+        blockBlockStateBuilder.add(TOP, OCCUPIED);
     }
 
     @Override
     public VoxelShape getShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
-        return SHAPE;
+        return blockState.getValue(TOP) ? SHAPE_TOP : SHAPE;
     }
 
     @Override
@@ -76,22 +80,23 @@ public class StoolBlock extends Block implements EntityBlock {
         }
     }
 
-    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-//    public BlockState getStateForPlacement(BlockPlaceContext blockPlaceContext) {
-//        return this.defaultBlockState().setValue(FACING, blockPlaceContext.getNearestLookingDirection());
-//    }
+    public BlockState getStateForPlacement(BlockPlaceContext blockPlaceContext) {
+        BlockState blockState = this.defaultBlockState();
+        BlockPos blockpos = blockPlaceContext.getClickedPos();
+        Direction direction = blockPlaceContext.getClickedFace();
+        return direction != Direction.DOWN && (direction == Direction.UP || !(blockPlaceContext.getClickLocation().y() - (double) blockpos.getY() > 0.5D)) ? blockState : blockState.setValue(TOP, true);
+    }
 
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     public static Optional<Vec3> findStandUpPosition(EntityType<?> entityType, CollisionGetter collisionGetter, BlockPos blockPos, Direction playerLookDirection) {
+        BlockState blockState = collisionGetter.getBlockState(blockPos);
+        if (blockState.hasProperty(TOP) && blockState.getValue(TOP)) {
+            return Optional.of(new Vec3(blockPos.getX() + 0.5F, blockPos.getY() + 0.95F, blockPos.getZ() + 0.5F));
+        }
+
         int[][] aint = stoolStandUpOffsets(playerLookDirection);
         Optional<Vec3> optional = findStandUpPositionAtOffset(entityType, collisionGetter, blockPos, aint, true);
         optional = optional.isPresent() ? optional : findStandUpPositionAtOffset(entityType, collisionGetter, blockPos, aint, false);
-
-//        if (optional.isEmpty()) {
-//            int[][] aintCorners = stoolCornersStandUpOffsets(playerLookDirection);
-//            optional = findStandUpPositionAtOffset(entityType, collisionGetter, blockPos, aintCorners, true);
-//            optional = optional.isPresent() ? optional : findStandUpPositionAtOffset(entityType, collisionGetter, blockPos, aintCorners, false);
-//        }
-
         return optional;
     }
 
@@ -147,11 +152,15 @@ public class StoolBlock extends Block implements EntityBlock {
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     @Override
     public InteractionResult use(BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult) {
+        if (!(player instanceof ISitting iSitting)) return InteractionResult.CONSUME;
+
         if (level.isClientSide) {
-            player.displayClientMessage(Component.translatable("mount.onboard",  Minecraft.getInstance().options.keyShift.getTranslatedKeyMessage()), true);
+            if (!iSitting.softwind$isSitting()) {
+                player.displayClientMessage(Component.translatable("mount.onboard",  Minecraft.getInstance().options.keyShift.getTranslatedKeyMessage()), true);
+            }
             return InteractionResult.CONSUME;
         } else {
-            if (player instanceof ISitting iSitting) iSitting.softwind$startSitting(blockPos);
+            iSitting.softwind$startSitting(blockPos);
             return InteractionResult.SUCCESS;
         }
     }

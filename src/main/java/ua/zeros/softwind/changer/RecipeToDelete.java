@@ -63,6 +63,23 @@ public class RecipeToDelete {
         addToDelete("minecraft", "diamond_leggings");
         addToDelete("minecraft", "diamond_boots");
 
+        addToDelete("minecraft", "white_bed");
+        addToDelete("minecraft", "light_gray_bed");
+        addToDelete("minecraft", "gray_bed");
+        addToDelete("minecraft", "black_bed");
+        addToDelete("minecraft", "brown_bed");
+        addToDelete("minecraft", "red_bed");
+        addToDelete("minecraft", "orange_bed");
+        addToDelete("minecraft", "yellow_bed");
+        addToDelete("minecraft", "lime_bed");
+        addToDelete("minecraft", "green_bed");
+        addToDelete("minecraft", "cyan_bed");
+        addToDelete("minecraft", "light_blue_bed");
+        addToDelete("minecraft", "blue_bed");
+        addToDelete("minecraft", "purple_bed");
+        addToDelete("minecraft", "magenta_bed");
+        addToDelete("minecraft", "pink_bed");
+
         addAllDisabledItem();
 
         if (SoftwindPlugin.IS_AETHER_LOADED) {

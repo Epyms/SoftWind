@@ -53,8 +53,10 @@ public class ModBlocks {
     public static final RegistryObject<Block> GLASS_DOOR = BLOCKS.register("glass_door", () -> new DoorBlock(BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).strength(0.3F).noOcclusion().pushReaction(PushReaction.DESTROY), ModBlockSetType.GLASS));
     public static final RegistryObject<Block> GLASS_TRAPDOOR = BLOCKS.register("glass_trapdoor", () -> new TrapDoorBlock(BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).strength(0.3F).noOcclusion().isValidSpawn(ModBlocks::never), ModBlockSetType.GLASS));
 
-    public static final RegistryObject<Block> CHERRY_LEAF_CARPET = BLOCKS.register("cherry_leaf_carpet", () -> new CarpetBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).noCollission().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY)));
-    public static final RegistryObject<Block> JACARANDA_LEAF_CARPET = BLOCKS.register("jacaranda_leaf_carpet", () -> new CarpetBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).noCollission().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY)));
+    public static final RegistryObject<Block> CHERRY_LEAF_CARPET = BLOCKS.register("cherry_leaf_carpet", () -> new CarpetBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).noCollission().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY).replaceable()));
+    public static final RegistryObject<Block> JACARANDA_LEAF_CARPET = BLOCKS.register("jacaranda_leaf_carpet", () -> new CarpetBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).noCollission().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY).replaceable()));
+    public static final RegistryObject<Block> LEAF_LITTER = BLOCKS.register("leaf_litter", () -> new LeafLitterBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).noCollission().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY).replaceable()));
+    public static final RegistryObject<Block> BIG_DANDELION = BLOCKS.register("big_dandelion", () -> new BigDandelionBlock(BlockBehaviour.Properties.copy(Blocks.SUNFLOWER)));
 
     ///  Альфа блоки  //////////////////////////////////////////////////////////////////////////////////////////////////
     public static final RegistryObject<Block> ALPHA_GRASS_BLOCK = BLOCKS.register("alpha_grass_block", () ->  new GrassBlock(BlockBehaviour.Properties.of().mapColor(MapColor.GRASS).randomTicks().strength(0.6F).sound(SoundType.GRASS)));
@@ -182,7 +184,7 @@ public class ModBlocks {
     }
 
     private static RegistryObject<Block> registerStool(String name) {
-        return BLOCKS.register(name, () -> new StoolBlock(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS).noOcclusion().isViewBlocking(ModBlocks::never)));
+        return BLOCKS.register(name, () -> new StoolBlock(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS).sound(SoundType.WOOL).noOcclusion().isViewBlocking(ModBlocks::never)));
     }
 
     private static RegistryObject<Block> registerSapling(String id, AbstractTreeGrower treeGrower) {

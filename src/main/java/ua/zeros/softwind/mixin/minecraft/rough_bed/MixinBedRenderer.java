@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
-import ua.zeros.softwind.server.ModProperties;
+import ua.zeros.softwind.server.ModBlockStateProperties;
 import ua.zeros.softwind.SoftWind;
 
 @Mixin(BedRenderer.class)
@@ -23,7 +23,7 @@ public class MixinBedRenderer {
         Level world = bedBlockEntity.getLevel();
         if (world != null) {
             BlockState blockState = bedBlockEntity.getBlockState();
-            boolean villager = blockState.getValue(ModProperties.VILLAGER);
+            boolean villager = blockState.getValue(ModBlockStateProperties.VILLAGER);
             if (villager) {
                 return new Material(Sheets.BED_SHEET, ResourceLocation.fromNamespaceAndPath(SoftWind.MODID, "entity/bed/rough_bed"));
             }

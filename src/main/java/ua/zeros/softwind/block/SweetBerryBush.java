@@ -15,13 +15,13 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import ua.zeros.softwind.server.ModProperties;
+import ua.zeros.softwind.server.ModBlockStateProperties;
 
 
 @SuppressWarnings({"NullableProblems", "deprecation"})
 public class SweetBerryBush extends BushBlock implements BonemealableBlock {
 
-    public static final BooleanProperty GROWING = ModProperties.SWEET_BERRY_BUSH_GROWN;
+    public static final BooleanProperty GROWING = ModBlockStateProperties.SWEET_BERRY_BUSH_GROWN;
 
     private static final VoxelShape EMPTY_SHAPE = Block.box(0, 0, 0, 0, 0, 0);
     private static final VoxelShape STEM_SHAPE = Block.box(1.0D, 0.0D, 1.0D, 15.0D, 16.0D, 15.0D);

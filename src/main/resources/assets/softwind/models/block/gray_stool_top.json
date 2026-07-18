@@ -1,0 +1,6 @@
+{
+  "parent": "softwind:block/stool_top",
+  "textures": {
+    "main": "softwind:block/gray_stool"
+  }
+}

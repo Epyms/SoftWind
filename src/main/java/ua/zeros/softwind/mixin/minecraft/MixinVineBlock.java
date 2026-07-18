@@ -22,7 +22,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import ua.zeros.softwind.server.ModProperties;
+import ua.zeros.softwind.server.ModBlockStateProperties;
 
 // Додає механіку зупинки росту для ліан обрізаючи їх ножицями
 @SuppressWarnings({"NullableProblems", "deprecation"})
@@ -31,7 +31,7 @@ public class MixinVineBlock extends Block {
     public MixinVineBlock(Properties properties) {super(properties);}
 
     @Unique
-    private static final BooleanProperty SW$CAN_SPREAD = ModProperties.DO_VINES_SPREAD;
+    private static final BooleanProperty SW$CAN_SPREAD = ModBlockStateProperties.DO_VINES_SPREAD;
 
     @Inject(method = "<init>", at = @At("RETURN"))
     private void init (Properties properties, CallbackInfo ci) {

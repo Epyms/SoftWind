@@ -9,7 +9,9 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.StemBlock;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
@@ -23,7 +25,7 @@ import net.minecraftforge.registries.RegistryObject;
 import org.jetbrains.annotations.NotNull;
 import ua.zeros.softwind.block.ModBlocks;
 import ua.zeros.softwind.item.ModItems;
-import ua.zeros.softwind.server.ModProperties;
+import ua.zeros.softwind.server.ModBlockStateProperties;
 
 import java.util.Collections;
 import java.util.Set;
@@ -53,6 +55,9 @@ public class ModBLockLootTableProvider extends BlockLootSubProvider {
 
         this.dropSelf(ModBlocks.CHERRY_LEAF_CARPET.get());
         this.dropSelf(ModBlocks.JACARANDA_LEAF_CARPET.get());
+
+        this.dropOther(ModBlocks.LEAF_LITTER.get(), Items.AIR);
+        this.add(ModBlocks.BIG_DANDELION.get(), (block) -> this.createSinglePropConditionTable(block, DoublePlantBlock.HALF, DoubleBlockHalf.LOWER));
 
         this.add(ModBlocks.ALPHA_GRASS_BLOCK.get(), (block) -> this.createSingleItemTableWithSilkTouch(block, Blocks.DIRT));
 
@@ -173,12 +178,12 @@ public class ModBLockLootTableProvider extends BlockLootSubProvider {
                         .add(LootItem.lootTableItem(ModItems.SWEET_BERRY_BUSH.get())
                                 .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(ModBlocks.SWEET_BERRY_BUSH.get())
                                         .setProperties(StatePropertiesPredicate.Builder.properties()
-                                                .hasProperty(ModProperties.SWEET_BERRY_BUSH_GROWN, false)
+                                                .hasProperty(ModBlockStateProperties.SWEET_BERRY_BUSH_GROWN, false)
                                 )))
                         .add(LootItem.lootTableItem(Items.SWEET_BERRIES)
                                 .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(ModBlocks.SWEET_BERRY_BUSH.get())
                                         .setProperties(StatePropertiesPredicate.Builder.properties()
-                                                .hasProperty(ModProperties.SWEET_BERRY_BUSH_GROWN, true)
+                                                .hasProperty(ModBlockStateProperties.SWEET_BERRY_BUSH_GROWN, true)
                                         )).apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 2.0F))))
                 ));
 

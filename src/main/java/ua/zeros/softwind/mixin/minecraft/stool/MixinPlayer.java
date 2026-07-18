@@ -21,6 +21,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import ua.zeros.softwind.Config;
 import ua.zeros.softwind.block.StoolBlock;
 import ua.zeros.softwind.entity.block.StoolBlockEntity;
 import ua.zeros.softwind.interfaces.ISitting;
@@ -51,7 +52,11 @@ public abstract class MixinPlayer extends LivingEntity implements ISitting {
         BlockState blockState = this.level().getBlockState(blockPos);
 
         if (!this.softwind$isValidForSit(blockState, blockPos)) return;
-        if (this.softwind$isSitting()) this.softwind$stopSitting();
+        if (Config.ENABLE_INFINITY_STOOL_RESIT.get()) {
+            if (this.softwind$isSitting()) this.softwind$stopSitting();
+        } else {
+            if (this.softwind$isSitting()) return;
+        }
         if (this.isPassenger()) this.stopRiding();
 
         StoolBlock.setOccupied((ServerLevel) this.level(), blockState, blockPos, this, true);
@@ -128,19 +133,20 @@ public abstract class MixinPlayer extends LivingEntity implements ISitting {
 
             if (optionalBlockPos.isPresent()) {
                 BlockPos blockPos = optionalBlockPos.get();
-                if (this.level().getBlockState(blockPos).getBlock() instanceof StoolBlock) {
+                BlockState blockState = this.level().getBlockState(blockPos);
+                if (blockState.getBlock() instanceof StoolBlock) {
 
                     if (this.isShiftKeyDown()) {
                         this.setShiftKeyDown(false);
                         this.softwind$stopSitting();
                     } else {
                         Vec3 sittingPos = blockPos.getCenter();
-                        if (this.getX() != sittingPos.x() || this.getY() != blockPos.getY() || this.getZ() != sittingPos.z()) {
+                        float offsetY = blockState.getValue(StoolBlock.TOP) ? 0.45F : 0.0F;
+                        if (this.getX() != sittingPos.x() || this.getY() != sittingPos.y() + offsetY || this.getZ() != sittingPos.z()) {
                             if (this.level().isClientSide()) {
-                                Vec3 pos = blockPos.getCenter();
-                                this.setPos(pos.x(), blockPos.getY(), pos.z);
+                                this.setPos(sittingPos.x(), blockPos.getY() + offsetY, sittingPos.z());
                             } else {
-                                this.teleportTo(sittingPos.x, blockPos.getY(), sittingPos.z);
+                                this.teleportTo(sittingPos.x(), blockPos.getY() + offsetY, sittingPos.z());
                             }
                         }
                     }

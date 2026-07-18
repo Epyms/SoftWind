@@ -5,6 +5,7 @@ import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -77,5 +78,10 @@ public abstract class MixinStarRender implements IStarRender {
     public void sw$setStarSeed(long seed) {
         this.sw$StarSeed = seed;
         this.createStars();
+    }
+
+    @Inject(method = "buildClouds", at = @At("HEAD"))
+    private void buildClouds(BufferBuilder p_234262_, double x, double y, double z, Vec3 pos, CallbackInfoReturnable<BufferBuilder.RenderedBuffer> cir) {
+        System.out.println("buildClouds: " + x + " " + y + " " + z + " | " + pos);
     }
 }

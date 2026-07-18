@@ -12,10 +12,7 @@ import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.random.SimpleWeightedRandomList;
-import net.minecraft.util.valueproviders.ClampedNormalInt;
-import net.minecraft.util.valueproviders.ConstantInt;
-import net.minecraft.util.valueproviders.IntProvider;
-import net.minecraft.util.valueproviders.WeightedListInt;
+import net.minecraft.util.valueproviders.*;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
@@ -52,6 +49,8 @@ public class SwVegetationPlacements {
     public static final ResourceKey<PlacedFeature> PATCH_BROWN_MUSHROOM_CAVE = create("patch_brown_mushroom_cave");
     public static final ResourceKey<PlacedFeature> PATCH_CHERRY_LEAF_CARPET = create("patch_cherry_leaf_carpet");
     public static final ResourceKey<PlacedFeature> PATCH_JACARANDA_LEAF_CARPET = create("patch_jacaranda_leaf_carpet");
+    public static final ResourceKey<PlacedFeature> PATCH_LEAF = create("patch_leaf");
+    public static final ResourceKey<PlacedFeature> PATCH_BIG_DANDELION = create("patch_big_dandelion");
 
 
     private static final PlacementModifier TREE_THRESHOLD = SurfaceWaterDepthFilter.forMaxDepth(0);
@@ -88,6 +87,9 @@ public class SwVegetationPlacements {
         Holder<ConfiguredFeature<?, ?>> patchCherryLeafCarped = holdergetter.getOrThrow(SwVegetationFeatures.PATCH_CHERRY_LEAF_CARPET);
         Holder<ConfiguredFeature<?, ?>> patchJacarandaLeafCarped = holdergetter.getOrThrow(SwVegetationFeatures.PATCH_JACARANDA_LEAF_CARPET);
 
+        Holder<ConfiguredFeature<?, ?>> patchLeaf = holdergetter.getOrThrow(SwVegetationFeatures.PATH_LEAF);
+        Holder<ConfiguredFeature<?, ?>> patchBigDandelion = holdergetter.getOrThrow(SwVegetationFeatures.PATCH_BIG_DANDELION);
+
         PlacementUtils.register(context, TREES_PALM, palmTree, treePlacementPalm(PlacementUtils.countExtra(2, 0.1F, 1)));
         PlacementUtils.register(context, TREES_OLD_GROWTH_SPRUCE_TAIGA, treesOldGrowthSpruceTaiga, treePlacement(weights(10, 9, 11)));
         PlacementUtils.register(context, TREES_MAPLE_FOREST, treesMapleForest, treePlacement(PlacementUtils.countExtra(10, 0.1F, 1), ModBlocks.MAPLE_SAPLING.get()));
@@ -115,6 +117,8 @@ public class SwVegetationPlacements {
         PlacementUtils.register(context, PATCH_CHERRY_LEAF_CARPET, patchCherryLeafCarped, RarityFilter.onAverageOnceEvery(1), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP, BiomeFilter.biome());
         PlacementUtils.register(context, PATCH_JACARANDA_LEAF_CARPET, patchJacarandaLeafCarped, RarityFilter.onAverageOnceEvery(1), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP, BiomeFilter.biome());
 
+        PlacementUtils.register(context, PATCH_LEAF, patchLeaf, NoiseThresholdCountPlacement.of(-0.8D, 5, 10), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP, BiomeFilter.biome());
+        PlacementUtils.register(context, PATCH_BIG_DANDELION, patchBigDandelion, RarityFilter.onAverageOnceEvery(3), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP, BiomeFilter.biome());
 
 
 

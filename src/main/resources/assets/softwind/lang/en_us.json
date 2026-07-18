@@ -17,9 +17,10 @@
    "item.softwind.magic_stick": "Wither stick",
    "item.softwind.villager_hat": "Villager Hat",
 
+
    "item.softwind.rough_bed": "Rough Bed",
    "block.softwind.cloth": "Block of Cloth",
-
+   "block.softwind.big_dandelion": "Big Dandelion",
    "block.softwind.carved_melon": "Carved Melon",
    "block.softwind.true_melon": "True Melon",
    "block.softwind.carved_true_melon": "Carved True Melon",
@@ -67,6 +68,7 @@
    "item.softwind.nether_backpack": "Nether Backpack",
    "item.softwind.endless_backpack": "Endless Backpack",
 
+   "block.softwind.leaf_litter": "Leaf Litter",
    "block.softwind.reed": "Reed",
    "block.softwind.andesite_ore": "Andesite Ore",
    "block.softwind.diorite_ore": "Diorite_Ore",

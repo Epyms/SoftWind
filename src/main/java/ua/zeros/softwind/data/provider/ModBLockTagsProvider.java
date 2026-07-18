@@ -205,7 +205,10 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
 
         tag(BlockTags.SWORD_EFFICIENT)
                 .add(ModBlocks.CHERRY_LEAF_CARPET.get())
-                .add(ModBlocks.JACARANDA_LEAF_CARPET.get());
+                .add(ModBlocks.JACARANDA_LEAF_CARPET.get())
+                .add(ModBlocks.LEAF_LITTER.get())
+                .add(ModBlocks.BIG_DANDELION.get());
+
 
         tag(BlockTags.NEEDS_IRON_TOOL)
                 .add(Blocks.DIAMOND_BLOCK)
@@ -333,7 +336,9 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.WILLOW_LEAVES.get())
                 .add(ModBlocks.MAPLE_LEAVES.get())
                 .add(ModBlocks.WILLOW_VINE.get())
-                .add(ModBlocks.ALPHA_LEAVES.get());
+                .add(ModBlocks.LEAF_LITTER.get())
+                .add(ModBlocks.ALPHA_LEAVES.get())
+                .add(ModBlocks.BIG_DANDELION.get());
 
         tag(BlockTags.ENCHANTMENT_POWER_TRANSMITTER)
                 .add(ModBlocks.WILLOW_VINE.get());
@@ -345,7 +350,8 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.WILLOW_VINE.get());
 
         tag(BlockTags.REPLACEABLE)
-                .add(ModBlocks.WILLOW_VINE.get());
+                .add(ModBlocks.WILLOW_VINE.get())
+                .add(ModBlocks.LEAF_LITTER.get());
 
         tag(BlockTags.PARROTS_SPAWNABLE_ON)
                 .add(ModBlocks.FLOWERING_OAK_LEAVES.get())

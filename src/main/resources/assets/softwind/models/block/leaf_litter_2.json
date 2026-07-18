@@ -1,0 +1,6 @@
+{
+  "parent": "softwind:block/template_leaf_litter_2",
+  "textures": {
+    "texture": "softwind:block/leaf_litter"
+  }
+}

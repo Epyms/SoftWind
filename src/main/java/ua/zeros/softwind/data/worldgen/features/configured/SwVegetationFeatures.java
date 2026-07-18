@@ -11,6 +11,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.random.SimpleWeightedRandomList;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.PinkPetalsBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
@@ -47,7 +48,8 @@ public class SwVegetationFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_DANDELION = create("patch_dandelion");
     public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_TRUE_MELON = create("patch_true_melon");
     public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_BROWN_MUSHROOM_CAVE = create("patch_brown_mushroom_cave");
-
+    public static final ResourceKey<ConfiguredFeature<?, ?>> PATH_LEAF = create("patch_leaf");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_BIG_DANDELION = create("patch_big_dandelion");
 
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_CHERRY_LEAF_CARPET = create("patch_cherry_leaf_carpet");
@@ -100,6 +102,32 @@ public class SwVegetationFeatures {
         FeatureUtils.register(context, TREES_BIRCH_AND_OAK, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(birchBees0002, 0.2F), new WeightedPlacedFeature(betaBigOakBees0002, 0.1F)), betaBigOakBees0002));
 
         FeatureUtils.register(context, TREES_OLD_GROWTH_SPRUCE_TAIGA, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(tallSpruce, 0.33333334F), new WeightedPlacedFeature(tallSpruce, 0.33333334F)), spruceChecked));
+
+        ///  Листя на землі  ///////////////////////////////////////////////////////////////////////////////////////////
+        SimpleWeightedRandomList.Builder<BlockState> builder = SimpleWeightedRandomList.builder();
+        for(int i = 1; i <= 4; ++i) {
+            for(Direction direction : Direction.Plane.HORIZONTAL) {
+                builder.add(ModBlocks.LEAF_LITTER.get().defaultBlockState().setValue(PinkPetalsBlock.AMOUNT, i).setValue(PinkPetalsBlock.FACING, direction), 1);
+            }
+        }
+        FeatureUtils.register(context, PATH_LEAF, Feature.RANDOM_PATCH, new RandomPatchConfiguration(30, 6, 2, PlacementUtils.onlyWhenEmpty(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(new WeightedStateProvider(builder)))));
+
+
+        ///  Кульбабки  ////////////////////////////////////////////////////////////////////////////////////////////////
+        FeatureUtils.register(context, PATCH_BIG_DANDELION, Feature.RANDOM_PATCH,
+                FeatureUtils.simplePatchConfiguration(
+                        Feature.SIMPLE_BLOCK,
+                        new SimpleBlockConfiguration(
+                                new WeightedStateProvider(
+                                        SimpleWeightedRandomList.<BlockState>builder()
+                                                .add(ModBlocks.BIG_DANDELION.get().defaultBlockState(), 1)
+                                                .add(Blocks.DANDELION.defaultBlockState(), 1)
+                                                .build()
+                                )
+                        )
+                )
+        );
+
 
         ///  Килимки з листя  //////////////////////////////////////////////////////////////////////////////////////////
         FeatureUtils.register(context, PATCH_CHERRY_LEAF_CARPET, Feature.FLOWER, new RandomPatchConfiguration(96, 7, 7, PlacementUtils.filtered(Feature.SIMPLE_BLOCK,

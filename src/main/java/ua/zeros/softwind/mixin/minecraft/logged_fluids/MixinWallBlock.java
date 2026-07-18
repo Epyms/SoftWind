@@ -19,7 +19,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import ua.zeros.softwind.enums.FluidLoggedType;
-import ua.zeros.softwind.server.ModProperties;
+import ua.zeros.softwind.server.ModBlockStateProperties;
 
 import java.util.Map;
 
@@ -56,7 +56,7 @@ public abstract class MixinWallBlock extends Block {
                 for(WallSide wallside1 : WallBlock.NORTH_WALL.getPossibleValues()) {
                     for(WallSide wallside2 : WallBlock.WEST_WALL.getPossibleValues()) {
                         for(WallSide wallside3 : WallBlock.SOUTH_WALL.getPossibleValues()) {
-                            for(FluidLoggedType fluidLoggedType : ModProperties.FLUIDLOGGED.getPossibleValues()) {
+                            for(FluidLoggedType fluidLoggedType : ModBlockStateProperties.FLUIDLOGGED.getPossibleValues()) {
                                 VoxelShape voxelshape9 = Shapes.empty();
                                 voxelshape9 = applyWallShape(voxelshape9, wallside, voxelshape4, voxelshape8);
                                 voxelshape9 = applyWallShape(voxelshape9, wallside2, voxelshape3, voxelshape7);
@@ -72,7 +72,7 @@ public abstract class MixinWallBlock extends Block {
                                         .setValue(WallBlock.WEST_WALL, wallside2)
                                         .setValue(WallBlock.NORTH_WALL, wallside1)
                                         .setValue(WallBlock.SOUTH_WALL, wallside3)
-                                        .setValue(ModProperties.FLUIDLOGGED, fluidLoggedType);
+                                        .setValue(ModBlockStateProperties.FLUIDLOGGED, fluidLoggedType);
 
                                 builder.put(blockstate.setValue(WallBlock.WATERLOGGED, false), voxelshape9);
                                 builder.put(blockstate.setValue(WallBlock.WATERLOGGED, true), voxelshape9);
@@ -111,7 +111,7 @@ public abstract class MixinWallBlock extends Block {
         boolean flag3 = this.connectsTo(blockstate3, blockstate3.isFaceSturdy(levelreader, blockpos4, Direction.EAST), Direction.EAST);
         BlockState blockstate5 = this.defaultBlockState()
                 .setValue(WallBlock.WATERLOGGED, haveFluids)
-                .setValue(ModProperties.FLUIDLOGGED, fluidLoggedType);
+                .setValue(ModBlockStateProperties.FLUIDLOGGED, fluidLoggedType);
 
         cir.setReturnValue(this.updateShape(levelreader, blockstate5, blockpos5, blockstate4, flag, flag1, flag2, flag3));
     }
@@ -119,7 +119,7 @@ public abstract class MixinWallBlock extends Block {
 
     @Inject(method = "updateShape(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/Direction;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/LevelAccessor;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;", at = @At("HEAD"), cancellable = true)
     public void updateShape(BlockState blockState, Direction direction, BlockState blockState1, LevelAccessor levelAccessor, BlockPos blockPos, BlockPos blockPos1, CallbackInfoReturnable<BlockState> cir) {
-        FluidLoggedType fluidLoggedType = blockState.getValue(ModProperties.FLUIDLOGGED);
+        FluidLoggedType fluidLoggedType = blockState.getValue(ModBlockStateProperties.FLUIDLOGGED);
         if (!fluidLoggedType.isEmpty()) {
             levelAccessor.scheduleTick(blockPos, fluidLoggedType.getFluid(), fluidLoggedType.getFluid().getTickDelay(levelAccessor));
         }

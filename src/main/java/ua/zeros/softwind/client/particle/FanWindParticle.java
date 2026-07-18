@@ -6,14 +6,13 @@ import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import org.jetbrains.annotations.NotNull;
-import ua.zeros.softwind.Config;
 
 public class FanWindParticle extends TextureSheetParticle {
     FanWindParticle(ClientLevel clientLevel, double x, double y, double z, double xd, double yd, double zd) {
         super(clientLevel, x, y, z);
 
         this.quadSize = 0.075F * (this.random.nextFloat() * 0.2F + 0.5F);
-        this.lifetime = (int)(Math.random() * 10.0D) + 19 + Config.INT_1.get();
+        this.lifetime = (int)(Math.random() * 10.0D) + 19;
 
         this.gravity = 3.0E-6F;
         this.xd = xd;

@@ -105,12 +105,14 @@ public class DevScreen extends Screen {
         bloodMoonColor.addWidget(sliderColor(Component.literal("B: ").withStyle(Style.EMPTY.withColor(TextColor.fromRgb(0x0000FF))), Config.BLOOD_MOON_COLOR.getB(), 0.01, (slider) -> Config.BLOOD_MOON_COLOR.setB(slider.getValue())));
         list.addWidgetEntry(bloodMoonColor);
 
-        ListWidget.NamedWidgetEntry skyColor = new ListWidget.NamedWidgetEntry(sliderWidth, (sliderWidth - 15) / 3 + 7);
-        skyColor.setTitle(Component.literal("Колір неба"));
-        skyColor.addWidget(sliderColor(Component.literal("R: ").withStyle(Style.EMPTY.withColor(TextColor.fromRgb(0xFF0000))), Config.SKY_COLOR.getR(), 0.01, (slider) -> Config.SKY_COLOR.setR(slider.getValue())));
-        skyColor.addWidget(sliderColor(Component.literal("G: ").withStyle(Style.EMPTY.withColor(TextColor.fromRgb(0x00FF00))), Config.SKY_COLOR.getG(), 0.01, (slider) -> Config.SKY_COLOR.setG(slider.getValue())));
-        skyColor.addWidget(sliderColor(Component.literal("B: ").withStyle(Style.EMPTY.withColor(TextColor.fromRgb(0x0000FF))), Config.SKY_COLOR.getB(), 0.01, (slider) -> Config.SKY_COLOR.setB(slider.getValue())));
-        list.addWidgetEntry(skyColor);
+        list.addWidgetEntry(smartButton(Component.literal("Власний колір неба: "), Config.ENABLE_CUSTOM_SKY_COLOR::get, (button) -> { Config.ENABLE_CUSTOM_SKY_COLOR.set(!Config.ENABLE_CUSTOM_SKY_COLOR.get()); this.rebuildWidgets(); }));
+        if (Config.ENABLE_CUSTOM_SKY_COLOR.get()) {
+            ListWidget.WidgetEntry sky = new ListWidget.WidgetEntry((sliderWidth - 15) / 3 + 7);
+            sky.addWidget(sliderColor(Component.literal("R: ").withStyle(Style.EMPTY.withColor(TextColor.fromRgb(0xFF0000))), Config.SKY_COLOR.getR(), 0.01, (slider) -> Config.SKY_COLOR.setR(slider.getValue())));
+            sky.addWidget(sliderColor(Component.literal("G: ").withStyle(Style.EMPTY.withColor(TextColor.fromRgb(0x00FF00))), Config.SKY_COLOR.getG(), 0.01, (slider) -> Config.SKY_COLOR.setG(slider.getValue())));
+            sky.addWidget(sliderColor(Component.literal("B: ").withStyle(Style.EMPTY.withColor(TextColor.fromRgb(0x0000FF))), Config.SKY_COLOR.getB(), 0.01, (slider) -> Config.SKY_COLOR.setB(slider.getValue())));
+            list.addWidgetEntry(sky);
+        }
 
         list.addWidgetEntry(smartButton(Component.literal("Власний колір нічного неба: "), Config.ENABLE_CUSTOM_NIGHT_SKY_COLOR::get, (button) -> { Config.ENABLE_CUSTOM_NIGHT_SKY_COLOR.set(!Config.ENABLE_CUSTOM_NIGHT_SKY_COLOR.get()); this.rebuildWidgets(); }));
         if (Config.ENABLE_CUSTOM_NIGHT_SKY_COLOR.get()) {
@@ -130,6 +132,8 @@ public class DevScreen extends Screen {
         lightTextureSettings.addWidget(sliderColor(Component.literal("C: "), Config.LIGHT_MAP_DARK_COLOR.get(), 0.01, (slider) -> Config.LIGHT_MAP_DARK_COLOR.set(slider.getValue())));
         list.addWidgetEntry(lightTextureSettings);
 
+
+        list.addWidgetEntry(slider(Component.literal("Cloud Height: "), Config.CLOUD_HEIGHT, 1, (slider) -> Config.CLOUD_HEIGHT.set(slider.getValueInt())));
         list.addWidgetEntry(slider(Component.literal("Leaves AO Shadow: "), Config.LEAVES_AMBIENT_OCCLUSION, 0.01, (slider) -> {
             Config.LEAVES_AMBIENT_OCCLUSION.set(slider.getValue());
             this.rerenderWorld();

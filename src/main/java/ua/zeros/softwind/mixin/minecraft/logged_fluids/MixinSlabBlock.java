@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import ua.zeros.softwind.enums.FluidLoggedType;
-import ua.zeros.softwind.server.ModProperties;
+import ua.zeros.softwind.server.ModBlockStateProperties;
 
 @Mixin(SlabBlock.class)
 public class MixinSlabBlock extends Block {
@@ -24,7 +24,7 @@ public class MixinSlabBlock extends Block {
         BlockPos blockpos = placeContext.getClickedPos();
         BlockState blockstate = placeContext.getLevel().getBlockState(blockpos);
         if (blockstate.is(this)) {
-            cir.setReturnValue(blockstate.setValue(SlabBlock.TYPE, SlabType.DOUBLE).setValue(SlabBlock.WATERLOGGED, false).setValue(ModProperties.FLUIDLOGGED, FluidLoggedType.EMPTY));
+            cir.setReturnValue(blockstate.setValue(SlabBlock.TYPE, SlabType.DOUBLE).setValue(SlabBlock.WATERLOGGED, false).setValue(ModBlockStateProperties.FLUIDLOGGED, FluidLoggedType.EMPTY));
         } else {
             FluidState fluidstate = placeContext.getLevel().getFluidState(blockpos);
 
@@ -34,7 +34,7 @@ public class MixinSlabBlock extends Block {
             BlockState blockstate1 = this.defaultBlockState()
                     .setValue(SlabBlock.TYPE, SlabType.BOTTOM)
                     .setValue(SlabBlock.WATERLOGGED, haveFluids)
-                    .setValue(ModProperties.FLUIDLOGGED, fluidLogged);
+                    .setValue(ModBlockStateProperties.FLUIDLOGGED, fluidLogged);
 
             Direction direction = placeContext.getClickedFace();
             cir.setReturnValue(direction != Direction.DOWN && (direction == Direction.UP || !(placeContext.getClickLocation().y - (double)blockpos.getY() > 0.5D)) ? blockstate1 : blockstate1.setValue(SlabBlock.TYPE, SlabType.TOP));

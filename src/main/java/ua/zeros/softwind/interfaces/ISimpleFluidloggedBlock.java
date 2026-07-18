@@ -13,7 +13,7 @@ import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import org.jetbrains.annotations.NotNull;
 import ua.zeros.softwind.enums.FluidLoggedType;
-import ua.zeros.softwind.server.ModProperties;
+import ua.zeros.softwind.server.ModBlockStateProperties;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 import java.util.Optional;
@@ -22,14 +22,14 @@ import java.util.Optional;
 public interface ISimpleFluidloggedBlock extends SimpleWaterloggedBlock {
 
     default boolean canPlaceLiquid(BlockGetter blockGetter, BlockPos blockPos, BlockState blockState, Fluid fluid) {
-        return blockState.getValue(ModProperties.FLUIDLOGGED).isEmpty() && (fluid == Fluids.WATER || fluid == Fluids.LAVA);
+        return blockState.getValue(ModBlockStateProperties.FLUIDLOGGED).isEmpty() && (fluid == Fluids.WATER || fluid == Fluids.LAVA);
     }
 
     default boolean placeLiquid(LevelAccessor levelAccessor, BlockPos blockPos, BlockState blockState, FluidState fluidState) {
-        FluidLoggedType fluidLoggedType = blockState.getValue(ModProperties.FLUIDLOGGED);
+        FluidLoggedType fluidLoggedType = blockState.getValue(ModBlockStateProperties.FLUIDLOGGED);
         if (fluidLoggedType.isEmpty() && FluidLoggedType.isSupportFluidType(fluidState.getType())) {
             if (!levelAccessor.isClientSide()) {
-                levelAccessor.setBlock(blockPos, blockState.setValue(BlockStateProperties.WATERLOGGED, true).setValue(ModProperties.FLUIDLOGGED, FluidLoggedType.getTypeFromFluid(fluidState.getType())), 3);
+                levelAccessor.setBlock(blockPos, blockState.setValue(BlockStateProperties.WATERLOGGED, true).setValue(ModBlockStateProperties.FLUIDLOGGED, FluidLoggedType.getTypeFromFluid(fluidState.getType())), 3);
                 levelAccessor.scheduleTick(blockPos, fluidState.getType(), fluidState.getType().getTickDelay(levelAccessor));
             }
             return true;
@@ -39,10 +39,10 @@ public interface ISimpleFluidloggedBlock extends SimpleWaterloggedBlock {
     }
 
     default @NotNull ItemStack pickupBlock(LevelAccessor levelAccessor, BlockPos blockPos, BlockState blockState) {
-        FluidLoggedType fluidLoggedType = blockState.getValue(ModProperties.FLUIDLOGGED);
+        FluidLoggedType fluidLoggedType = blockState.getValue(ModBlockStateProperties.FLUIDLOGGED);
 
         if (fluidLoggedType != FluidLoggedType.EMPTY) {
-            levelAccessor.setBlock(blockPos, blockState.setValue(BlockStateProperties.WATERLOGGED, false).setValue(ModProperties.FLUIDLOGGED, FluidLoggedType.EMPTY), 3);
+            levelAccessor.setBlock(blockPos, blockState.setValue(BlockStateProperties.WATERLOGGED, false).setValue(ModBlockStateProperties.FLUIDLOGGED, FluidLoggedType.EMPTY), 3);
             if (!blockState.canSurvive(levelAccessor, blockPos)) {
                 levelAccessor.destroyBlock(blockPos, true);
             }
@@ -54,6 +54,6 @@ public interface ISimpleFluidloggedBlock extends SimpleWaterloggedBlock {
     }
 
     default Optional<SoundEvent> getPickupSound(BlockState blockState) {
-        return blockState.getValue(ModProperties.FLUIDLOGGED).getFluid().getPickupSound();
+        return blockState.getValue(ModBlockStateProperties.FLUIDLOGGED).getFluid().getPickupSound();
     }
 }

@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import ua.zeros.softwind.enums.FluidLoggedType;
-import ua.zeros.softwind.server.ModProperties;
+import ua.zeros.softwind.server.ModBlockStateProperties;
 
 @SuppressWarnings({"DataFlowIssue", "deprecation"})
 @Mixin(StairBlock.class)
@@ -39,14 +39,14 @@ public abstract class MixinStairBlock extends Block {
                 .setValue(StairBlock.FACING, p_56872_.getHorizontalDirection())
                 .setValue(StairBlock.HALF, direction != Direction.DOWN && (direction == Direction.UP || !(p_56872_.getClickLocation().y - (double)blockpos.getY() > 0.5D)) ? Half.BOTTOM : Half.TOP)
                 .setValue(StairBlock.WATERLOGGED, haveFluids)
-                .setValue(ModProperties.FLUIDLOGGED, fluidLoggedType);
+                .setValue(ModBlockStateProperties.FLUIDLOGGED, fluidLoggedType);
 
         cir.setReturnValue(blockstate.setValue(StairBlock.SHAPE, getStairsShape(blockstate, p_56872_.getLevel(), blockpos)));
     }
 
     @Inject(method = "updateShape", at = @At("HEAD"), cancellable = true)
     public void updateShape(BlockState blockState, Direction p_56926_, BlockState p_56927_, LevelAccessor levelAccessor, BlockPos blockPos, BlockPos p_56930_, CallbackInfoReturnable<BlockState> cir) {
-        FluidLoggedType fluidLoggedType = blockState.getValue(ModProperties.FLUIDLOGGED);
+        FluidLoggedType fluidLoggedType = blockState.getValue(ModBlockStateProperties.FLUIDLOGGED);
         if (!fluidLoggedType.isEmpty()) {
             levelAccessor.scheduleTick(blockPos, fluidLoggedType.getFluid(), fluidLoggedType.getFluid().getTickDelay(levelAccessor));
         }

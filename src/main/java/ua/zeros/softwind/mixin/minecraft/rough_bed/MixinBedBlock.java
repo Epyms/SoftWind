@@ -22,7 +22,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import ua.zeros.softwind.server.ModProperties;
+import ua.zeros.softwind.server.ModBlockStateProperties;
 import ua.zeros.softwind.SoftWind;
 import ua.zeros.softwind.item.ModItems;
 
@@ -42,13 +42,13 @@ public class MixinBedBlock extends Block {
     @Inject(method = "<init>", at = @At("TAIL"))
     private void init(DyeColor color, Properties properties, CallbackInfo ci) {
         BlockState state = this.defaultBlockState();
-        this.registerDefaultState(state.setValue(ModProperties.VILLAGER, false));
+        this.registerDefaultState(state.setValue(ModBlockStateProperties.VILLAGER, false));
     }
 
     // Change beds interact result
     @Inject(method = "use", at = @At("HEAD"), cancellable = true)
     public void onUse(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit, CallbackInfoReturnable<InteractionResult> cir) {
-        if (!level.isClientSide() && state.getValue(ModProperties.VILLAGER)) {
+        if (!level.isClientSide() && state.getValue(ModBlockStateProperties.VILLAGER)) {
             player.displayClientMessage(Component.translatable("block." + SoftWind.MODID + ".rough_bed_interact"), true);
             cir.setReturnValue(InteractionResult.CONSUME);
         }
@@ -57,7 +57,7 @@ public class MixinBedBlock extends Block {
     // Add new properties "Properties.VILLAGER" to BedBlock
     @Inject(method = "createBlockStateDefinition", at = @At("HEAD"), cancellable = true)
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder, CallbackInfo ci) {
-        builder.add(BedBlock.FACING, BedBlock.PART, BedBlock.OCCUPIED, ModProperties.VILLAGER);
+        builder.add(BedBlock.FACING, BedBlock.PART, BedBlock.OCCUPIED, ModBlockStateProperties.VILLAGER);
         ci.cancel();
     }
 
@@ -65,7 +65,7 @@ public class MixinBedBlock extends Block {
     @SuppressWarnings("deprecation")
     @Override
     public @NotNull ItemStack getCloneItemStack(@NotNull BlockGetter blockGetter, @NotNull BlockPos pos, BlockState state) {
-        if (state.getValue(ModProperties.VILLAGER)) {
+        if (state.getValue(ModBlockStateProperties.VILLAGER)) {
             return new ItemStack(ModItems.ROUGH_BED.get());
         } else {
             if (this.color == DyeColor.RED) {

@@ -148,6 +148,7 @@ public class SwBiomes {
         // softwind
         builder.addFeature(GenerationStep.Decoration.LAKES, SwMiscOverworldPlacements.LAKE_WATER_SURFACE);
         builder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, SwVegetationPlacements.PATCH_REED);
+        builder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, SwVegetationPlacements.PATCH_LEAF);
         builder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, SwVegetationPlacements.PATCH_TRUE_MELON);
         builder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, SwVegetationPlacements.TREES_SEASONAL_FOREST);
 
@@ -197,7 +198,7 @@ public class SwBiomes {
         spawnSettings.addSpawn(MobCategory.CREATURE, new MobSpawnSettings.SpawnerData(EntityType.PIG, 1, 1, 2)).addSpawn(MobCategory.CREATURE, new MobSpawnSettings.SpawnerData(EntityType.RABBIT, 2, 2, 6)).addSpawn(MobCategory.CREATURE, new MobSpawnSettings.SpawnerData(EntityType.SHEEP, 2, 2, 4));
         BiomeDefaultFeatures.commonSpawns(spawnSettings);
         SwBiomes.globalOverworldGeneration(builder);
-        BiomeDefaultFeatures.addPlainGrass(builder);
+//        BiomeDefaultFeatures.addPlainGrass(builder); // Додає високу траву
         SwBiomes.addDefaultOres(builder);
 //        BiomeDefaultFeatures.addDefaultSoftDisks(builder);
 
@@ -344,7 +345,8 @@ public class SwBiomes {
     }
 
     private static Biome biome(boolean hasPrecipitation, float temperature, float downfall, int waterColor, int waterFogColor, @Nullable Integer grassColorOverride, @Nullable Integer foliageColorOverride, MobSpawnSettings.Builder spawnSettings, BiomeGenerationSettings.Builder generationBuilder, @Nullable Music music) {
-        BiomeSpecialEffects.Builder biomespecialeffects$builder = (new BiomeSpecialEffects.Builder()).waterColor(waterColor).waterFogColor(waterFogColor).fogColor(11194879).skyColor(calculateSkyColor(temperature)).ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS).backgroundMusic(music);
+        BiomeSpecialEffects.Builder biomespecialeffects$builder = (new BiomeSpecialEffects.Builder()).waterColor(waterColor).waterFogColor(waterFogColor).fogColor(11194879).skyColor(7316991).ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS).backgroundMusic(music);
+//        BiomeSpecialEffects.Builder biomespecialeffects$builder = (new BiomeSpecialEffects.Builder()).waterColor(waterColor).waterFogColor(waterFogColor).fogColor(11194879).skyColor(calculateSkyColor(temperature)).ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS).backgroundMusic(music);
         if (grassColorOverride != null) {
             biomespecialeffects$builder.grassColorOverride(grassColorOverride);
         }

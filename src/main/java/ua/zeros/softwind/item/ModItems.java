@@ -28,13 +28,13 @@ public class ModItems {
     public static final RegistryObject<Item> SLIME_BUCKET = ITEMS.register("slime_bucket", () -> new SlimeBucketItem(EntityType.SLIME, SoundEvents.SLIME_SQUISH_SMALL, new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> STAR_FUEL = ITEMS.register("star_fuel", () -> new Item(new Item.Properties().stacksTo(1).fireResistant()));
 
-    ///  Вибухівка  ////////////////////////////////////////////////////////////////////////////////////////////////////
+    public static final RegistryObject<Item> LEAF_LITTER = registerBlock("leaf_litter", ModBlocks.LEAF_LITTER);
+    public static final RegistryObject<Item> BIG_DANDELION = registerBlock("big_dandelion", ModBlocks.BIG_DANDELION);
 
-    // TODO зробити, щоб предмет вибухав від вогню
+    ///  Вибухівка  ////////////////////////////////////////////////////////////////////////////////////////////////////
     public static final RegistryObject<Item> DETONATOR = ITEMS.register("detonator", () -> new DetonatorItem(new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> DYNAMITE = ITEMS.register("dynamite", () -> new DynamiteItem(new Item.Properties().stacksTo(8)));
     public static final RegistryObject<Item> REMOTE_DYNAMITE = ITEMS.register("remote_dynamite", () -> new RemoteDynamiteItem(new Item.Properties().stacksTo(8)));
-
 
     ///  Альфа блоки ///////////////////////////////////////////////////////////////////////////////////////////////////
     public static final RegistryObject<Item> ALPHA_GRASS_BLOCK = registerBlock("alpha_grass_block", ModBlocks.ALPHA_GRASS_BLOCK);

@@ -23,7 +23,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import ua.zeros.softwind.interfaces.ISpawner;
-import ua.zeros.softwind.server.ModProperties;
+import ua.zeros.softwind.server.ModBlockStateProperties;
 
 @SuppressWarnings({"NullableProblems", "deprecation"})
 @Mixin(SpawnerBlock.class)
@@ -34,19 +34,19 @@ public class MixinSpawnerBlock extends Block {
     @Inject(method = "<init>", at = @At("TAIL"))
     public void init(BlockBehaviour.Properties properties, CallbackInfo ci) {
         BlockState state = this.defaultBlockState();
-        this.registerDefaultState(state.setValue(ModProperties.INFINITY_SPAWNER, false));
+        this.registerDefaultState(state.setValue(ModBlockStateProperties.INFINITY_SPAWNER, false));
     }
 
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(ModProperties.INFINITY_SPAWNER);
+        builder.add(ModBlockStateProperties.INFINITY_SPAWNER);
     }
 
     @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         ItemStack main = player.getItemInHand(InteractionHand.MAIN_HAND);
-        if (main.is(Items.NETHER_STAR) && !level.getBlockState(pos).getValue(ModProperties.INFINITY_SPAWNER)) {
+        if (main.is(Items.NETHER_STAR) && !level.getBlockState(pos).getValue(ModBlockStateProperties.INFINITY_SPAWNER)) {
             if (!level.isClientSide()) {
-                level.setBlock(pos, state.setValue(ModProperties.INFINITY_SPAWNER, true), 3);
+                level.setBlock(pos, state.setValue(ModBlockStateProperties.INFINITY_SPAWNER, true), 3);
                 BlockEntity blockEntity = level.getBlockEntity(pos);
                 if (blockEntity instanceof SpawnerBlockEntity spawnerBlockEntity) {
                     if (spawnerBlockEntity.getSpawner() instanceof ISpawner iSpawner) {

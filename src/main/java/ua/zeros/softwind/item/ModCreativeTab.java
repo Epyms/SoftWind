@@ -28,6 +28,8 @@ public class ModCreativeTab {
     private static void addToModCreativeTab(CreativeModeTab.Output output) {
 
         output.accept(ModItems.CLOTH_BLOCK.get());
+        output.accept(ModItems.LEAF_LITTER.get());
+        output.accept(ModItems.BIG_DANDELION.get());
         output.accept(ModItems.STAR_FUEL.get());
         output.accept(ModItems.FEATHER_BLOCK.get());
         output.accept(ModItems.GOLDEN_BARS.get());

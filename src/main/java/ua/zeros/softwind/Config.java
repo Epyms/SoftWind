@@ -29,13 +29,20 @@ public class Config {
 
     public static final IntValue LIGHT_MAP_DARK_X_SIZE = new IntValue("light_map_dark_x_size", 0, 0, 15);
     public static final IntValue LIGHT_MAP_DARK_Y_SIZE = new IntValue("light_map_dark_y_size", 7, 0, 15);
-    public static final DoubleValue LIGHT_MAP_DARK_COLOR = new DoubleValue("light_map_dark_color", 0.117647F, 0.0F, 1.0F); // 0.117647F
+    public static final DoubleValue LIGHT_MAP_DARK_COLOR = new DoubleValue("light_map_dark_color", 0.05F, 0.0F, 1.0F); // 0.117647F
 
     public static final ColorValue BLOOD_MOON_COLOR = new ColorValue("blood_moon_color", new Vector3f(0.8F, 0.0F, 0.0F));
 
+    public static final BooleanValue ENABLE_CUSTOM_SKY_COLOR = new BooleanValue("enableCustomSkyColor", false);
     public static final BooleanValue ENABLE_CUSTOM_NIGHT_SKY_COLOR = new BooleanValue("enableCustomNightSkyColor", false);
     public static final ColorValue SKY_COLOR = new ColorValue("skyColor", new Vector3f(111 / 255F, 192 / 255F, 1.0F)); // Колір неба з бета 1.7.3
     public static final ColorValue NIGHT_SKY_COLOR = new ColorValue("nightSkyColor", new Vector3f(0, 0, 0.0F));
+
+    // Можливість пересідати з пуфіка на пуфік нескінченно
+    public static final BooleanValue ENABLE_INFINITY_STOOL_RESIT = new BooleanValue("enableInfinityStoolResit", true);
+
+    // регулювання висоти хмар працює тільки зі встановленим embeddium
+    public static final IntValue CLOUD_HEIGHT = new IntValue("cloudHeight", -70, -400, 400);
 
     public static final DoubleValue LEAVES_AMBIENT_OCCLUSION = new DoubleValue("leavesAmbientOcclusion", 1, 0, 1);
     public static final FloatValue THIRD_PERSON_TURN_SPEED = new FloatValue("thirdPersonTurnSpeed", 24F, 0, 100);

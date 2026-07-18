@@ -6,6 +6,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -31,6 +32,7 @@ public class ModRecipeProvider extends RecipeProvider {
 
     @Override
     protected void buildRecipes(Consumer<FinishedRecipe> consumer) {
+        List<Item> colors = List.of(Items.BLACK_DYE, Items.BLUE_DYE, Items.BROWN_DYE, Items.CYAN_DYE, Items.GRAY_DYE, Items.GREEN_DYE, Items.LIGHT_BLUE_DYE, Items.LIGHT_GRAY_DYE, Items.LIME_DYE, Items.MAGENTA_DYE, Items.ORANGE_DYE, Items.PINK_DYE, Items.PURPLE_DYE, Items.RED_DYE, Items.YELLOW_DYE, Items.WHITE_DYE);
 
         ///  Двері, зміна кількості дверей які створюються  ////////////////////////////////////////////////////////////
         this.doorRecipe(consumer, Items.OAK_PLANKS, "has_oak_planks", Items.OAK_DOOR);
@@ -63,6 +65,19 @@ public class ModRecipeProvider extends RecipeProvider {
         this.trapdoorRecipe(consumer, Items.BAMBOO_PLANKS, "has_bamboo_planks", Items.BAMBOO_TRAPDOOR);
         this.trapdoorRecipe(consumer, Items.CRIMSON_PLANKS, "has_crimson_planks", Items.CRIMSON_TRAPDOOR);
         this.trapdoorRecipe(consumer, Items.WARPED_PLANKS, "has_warped_planks", Items.WARPED_TRAPDOOR);
+
+        ///  Ліжка  ////////////////////////////////////////////////////////////////////////////////////////////////////
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Items.RED_BED, 1)
+                .pattern("CCW")
+                .pattern("###")
+                .define('C', ModItems.CLOTH.get())
+                .define('W', ItemTags.WOOL)
+                .define('#', ItemTags.PLANKS)
+                .unlockedBy("has_cloth", has(ModItems.CLOTH.get()))
+                .save(consumer, getRecipeResourceLocation(SoftWind.MODID, Items.RED_BED));
+
+        List<Item> beds = List.of(Items.BLACK_BED, Items.BLUE_BED, Items.BROWN_BED, Items.CYAN_BED, Items.GRAY_BED, Items.GREEN_BED, Items.LIGHT_BLUE_BED, Items.LIGHT_GRAY_BED, Items.LIME_BED, Items.MAGENTA_BED, Items.ORANGE_BED, Items.PINK_BED, Items.PURPLE_BED, Items.RED_BED, Items.YELLOW_BED, Items.WHITE_BED);
+        ModRecipeProvider.colorBlockWithDye(consumer, colors, beds, "bed");
 
         ///  Вибухівка  ////////////////////////////////////////////////////////////////////////////////////////////////
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, Items.TNT, 1)
@@ -1078,5 +1093,16 @@ public class ModRecipeProvider extends RecipeProvider {
     @SuppressWarnings("DataFlowIssue")
     private ResourceLocation getRecipeResourceLocation(String namespace, Item item) {
         return ResourceLocation.fromNamespaceAndPath(namespace, ForgeRegistries.ITEMS.getKey(item).getPath());
+    }
+
+    protected static void colorBlockWithDye(Consumer<FinishedRecipe> context, List<Item> colors, List<Item> items, String name) {
+        for(int i = 0; i < colors.size(); ++i) {
+            Item item = colors.get(i);
+            Item item1 = items.get(i);
+            ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, item1).requires(item).requires(Ingredient.of(items.stream().filter((item2) -> {
+                return !item2.equals(item1);
+            }).map(ItemStack::new))).group(name).unlockedBy("has_needed_dye", has(item)).save(context, ResourceLocation.fromNamespaceAndPath(SoftWind.MODID, "dye_" + getItemName(item1)));
+        }
+
     }
 }

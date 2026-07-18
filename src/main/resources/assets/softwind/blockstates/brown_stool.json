@@ -1,5 +1,10 @@
 {
     "variants": {
-        "": { "model": "softwind:block/brown_stool" }
+        "top=true": {
+            "model": "softwind:block/brown_stool_top"
+        },
+        "top=false": {
+            "model": "softwind:block/brown_stool"
+        }
     }
 }
