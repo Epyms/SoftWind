@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "softwind:block/water_grass_bottom"
+    },
+    "half=upper": {
+      "model": "softwind:block/water_grass_top"
+    }
+  }
+}

@@ -82,6 +82,10 @@ public class SwVegetationFeatures {
         Holder<PlacedFeature> jungleBush = holderPlaced.getOrThrow(TreePlacements.JUNGLE_BUSH);
         Holder<PlacedFeature> megaJungleTree = holderPlaced.getOrThrow(SwTreePlacements.MEGA_JUNGLE);
 
+        Holder<PlacedFeature> seasonalOak = holderPlaced.getOrThrow(SwTreePlacements.SEASONAL_OAK);
+        Holder<PlacedFeature> fancySeasonalOakBees002 = holderPlaced.getOrThrow(SwTreePlacements.FANCY_SEASONAL_OAK_BEES_002);
+        Holder<PlacedFeature> fancySeasonalOakBees0002 = holderPlaced.getOrThrow(SwTreePlacements.FANCY_SEASONAL_OAK_BEES_0002);
+
         Holder<PlacedFeature> betaBigOak = holderPlaced.getOrThrow(SwTreePlacements.BETA_BIG_OAK);
         Holder<PlacedFeature> betaBigOakBees002 = holderPlaced.getOrThrow(SwTreePlacements.BETA_BIG_OAK_BEES_002);
         Holder<PlacedFeature> betaBigOakBees0002 = holderPlaced.getOrThrow(SwTreePlacements.BETA_BIG_OAK_BEES_0002);
@@ -91,7 +95,7 @@ public class SwVegetationFeatures {
         Holder<PlacedFeature> tallSpruce = holderPlaced.getOrThrow(SwTreePlacements.TALL_SPRUCE);
 
         FeatureUtils.register(context, TREES_JACARANDA_FOREST, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(fancyFloweringOak, 0.3F)), fancyJacaranda));
-        FeatureUtils.register(context, TREES_SEASONAL_FOREST, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(betaBigOakBees0002, 0.05F), new WeightedPlacedFeature(betaBigOakBees002, 0.2F), new WeightedPlacedFeature(maple, 0.2F), new WeightedPlacedFeature(yellowBirch, 0.3F), new WeightedPlacedFeature(fancyMaple, 0.1F), new WeightedPlacedFeature(fancyYellowBirch, 0.1F)), oak));
+        FeatureUtils.register(context, TREES_SEASONAL_FOREST, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(fancySeasonalOakBees0002, 0.05F), new WeightedPlacedFeature(fancySeasonalOakBees002, 0.2F), new WeightedPlacedFeature(maple, 0.2F), new WeightedPlacedFeature(yellowBirch, 0.3F), new WeightedPlacedFeature(fancyMaple, 0.1F), new WeightedPlacedFeature(fancyYellowBirch, 0.1F)), seasonalOak));
         FeatureUtils.register(context, TREES_MAPLE_FOREST, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(spruceChecked, 0.1F), new WeightedPlacedFeature(fancyMaple, 0.3F)), maple));
         FeatureUtils.register(context, TREES_CHERRY_FOREST, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(fancyFloweringOak, 0.3F)), cherryBees005));
         FeatureUtils.register(context, TREES_FLOWER_FOREST, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(birchBees002, 0.2F), new WeightedPlacedFeature(fancyFloweringOak, 0.2F), new WeightedPlacedFeature(betaBigOakBees002, 0.1F)), oakBees002));

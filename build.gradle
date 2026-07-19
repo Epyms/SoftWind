@@ -114,6 +114,8 @@ dependencies {
     implementation fg.deobf('com.aetherteam:aether-1.20.1-1.5.2-neoforge:1.5.2')
     implementation fg.deobf('top.theillusivec4:curios-forge-5.6.1+1.20.1:5.6.1') // для інвентарю aether
 
+    implementation fg.deobf('map.xaero:xaeroworldmap-forge-1.20.1-1.44.2:1.44.2')
+
     // Mixin AP
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 }

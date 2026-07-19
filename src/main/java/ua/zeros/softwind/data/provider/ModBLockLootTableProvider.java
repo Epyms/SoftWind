@@ -63,6 +63,7 @@ public class ModBLockLootTableProvider extends BlockLootSubProvider {
 
         this.add(ModBlocks.FLOWERING_OAK_LEAVES.get(), (block) -> createLeavesDrops(block, ModBlocks.FLOWERING_OAK_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
         this.add(ModBlocks.YELLOW_BIRCH_LEAVES.get(), (block) -> createLeavesDrops(block, Blocks.BIRCH_SAPLING, NORMAL_LEAVES_SAPLING_CHANCES));
+        this.add(ModBlocks.FALLING_LEAVES.get(), (block) -> createLeavesDrops(block, Blocks.OAK_SAPLING, NORMAL_LEAVES_SAPLING_CHANCES));
         this.add(ModBlocks.PALM_LEAVES.get(), (block) -> createLeavesDrops(block, ModBlocks.PALM_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
         this.add(ModBlocks.ALPHA_LEAVES.get(), (block) -> createLeavesDrops(block, ModBlocks.ALPHA_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
 
@@ -187,6 +188,7 @@ public class ModBLockLootTableProvider extends BlockLootSubProvider {
                                         )).apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 2.0F))))
                 ));
 
+        this.add(ModBlocks.WATER_GRASS.get(), BlockLootSubProvider::createShearsOnlyDrop);
         this.add(ModBlocks.REED.get(), BlockLootSubProvider::createShearsOnlyDrop);
 
         this.add(ModBlocks.ANDESITE_ORE.get(), (block) -> createOreDrop(block, Blocks.ANDESITE.asItem(), 1, 4));

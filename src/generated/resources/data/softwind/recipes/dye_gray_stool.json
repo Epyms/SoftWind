@@ -1,0 +1,60 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "stool",
+  "ingredients": [
+    {
+      "item": "minecraft:gray_dye"
+    },
+    [
+      {
+        "item": "softwind:black_stool"
+      },
+      {
+        "item": "softwind:blue_stool"
+      },
+      {
+        "item": "softwind:brown_stool"
+      },
+      {
+        "item": "softwind:cyan_stool"
+      },
+      {
+        "item": "softwind:green_stool"
+      },
+      {
+        "item": "softwind:light_blue_stool"
+      },
+      {
+        "item": "softwind:light_gray_stool"
+      },
+      {
+        "item": "softwind:lime_stool"
+      },
+      {
+        "item": "softwind:magenta_stool"
+      },
+      {
+        "item": "softwind:orange_stool"
+      },
+      {
+        "item": "softwind:pink_stool"
+      },
+      {
+        "item": "softwind:purple_stool"
+      },
+      {
+        "item": "softwind:red_stool"
+      },
+      {
+        "item": "softwind:yellow_stool"
+      },
+      {
+        "item": "softwind:white_stool"
+      }
+    ]
+  ],
+  "result": {
+    "item": "softwind:gray_stool"
+  }
+}

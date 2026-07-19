@@ -21,7 +21,6 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import ua.zeros.softwind.Config;
 import ua.zeros.softwind.client.screen.EnderLensScreen;
 import ua.zeros.softwind.interfaces.SWClientLevel;
 
@@ -45,7 +44,10 @@ public abstract class MixinLevelRenderer {
     @SuppressWarnings("DataFlowIssue")
     @Inject(method = "renderSky", at = @At("HEAD"), cancellable = true)
     public void renderSky(PoseStack poseStack, Matrix4f matrix, float deltaTime, Camera camera, boolean p_202428_, Runnable runnable, CallbackInfo ci) {
-        if (EnderLensScreen.isEnabled()) ci.cancel();
+        if (EnderLensScreen.isEnabled()) {
+            ci.cancel();
+            return;
+        }
 
         if (this.level.effects().renderSky(level, this.ticks, deltaTime, poseStack, camera, matrix, p_202428_, runnable)) {
             ci.cancel();
@@ -133,7 +135,8 @@ public abstract class MixinLevelRenderer {
                         LOGGER.atWarn().log("this.level is not a SWClientLevel!");
                         return;
                     }
-                    Vector3f moonColor = new Vector3f(1.0F, 1.0F, 1.0F).lerp(new Vector3f(Config.BLOOD_MOON_COLOR.getR(), Config.BLOOD_MOON_COLOR.getG(), Config.BLOOD_MOON_COLOR.getB()), swClientLevel.sw$getBloodMoonLevel());
+//                    Vector3f moonColor = new Vector3f(1.0F, 1.0F, 1.0F).lerp(new Vector3f(Config.BLOOD_MOON_COLOR.getR(), Config.BLOOD_MOON_COLOR.getG(), Config.BLOOD_MOON_COLOR.getB()), swClientLevel.sw$getBloodMoonLevel());
+                    Vector3f moonColor = new Vector3f(1.0F, 1.0F, 1.0F).lerp(new Vector3f(0.8F, 0.0F, 0.0F), swClientLevel.sw$getBloodMoonLevel());
                     float r = moonColor.x();
                     float g = moonColor.y();
                     float b = moonColor.z();

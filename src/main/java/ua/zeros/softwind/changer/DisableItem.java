@@ -37,6 +37,22 @@ public class DisableItem {
 
                 Items.DISC_FRAGMENT_5,
 
+                // Квіти сніфера
+                Items.PITCHER_PLANT,
+                Items.PITCHER_POD,
+                Items.TORCHFLOWER,
+                Items.TORCHFLOWER_SEEDS,
+
+                // Обтесена деревина
+                Items.STRIPPED_OAK_WOOD,
+                Items.STRIPPED_SPRUCE_WOOD,
+                Items.STRIPPED_BIRCH_WOOD,
+                Items.STRIPPED_JUNGLE_WOOD,
+                Items.STRIPPED_ACACIA_WOOD,
+                Items.STRIPPED_CHERRY_WOOD,
+                Items.STRIPPED_CRIMSON_HYPHAE,
+                Items.STRIPPED_WARPED_HYPHAE,
+
                 // Деревина з корою зі всіх сторін
                 Items.OAK_WOOD,
                 Items.SPRUCE_WOOD,

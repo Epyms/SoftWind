@@ -63,6 +63,7 @@ public class ModItems {
 
     public static final RegistryObject<Item> TRUE_MELON_SEEDS = ITEMS.register("true_melon_seeds", () -> new ItemNameBlockItem(ModBlocks.TRUE_MELON_STEM.get(), new Item.Properties()));
 
+    public static final RegistryObject<Item> WATER_GRASS = ITEMS.register("water_grass", () -> new DoubleHighBlockItem(ModBlocks.WATER_GRASS.get(), new Item.Properties()));
     public static final RegistryObject<Item> REED = ITEMS.register("reed", () -> new DoubleHighBlockItem(ModBlocks.REED.get(), new Item.Properties()));
 
     public static final RegistryObject<Item> ENDER_LENS = registerBlock("ender_lens", ModBlocks.ENDER_LENS);
@@ -95,6 +96,7 @@ public class ModItems {
 
     ///  Дерева  ///////////////////////////////////////////////////////////////////////////////////////////////////////
     public static final RegistryObject<Item> YELLOW_BIRCH_LEAVES = ITEMS.register("yellow_birch_leaves", () -> new BlockItem(ModBlocks.YELLOW_BIRCH_LEAVES.get(), new Item.Properties()));
+    public static final RegistryObject<Item> FALLING_LEAVES = ITEMS.register("falling_leaves", () -> new BlockItem(ModBlocks.FALLING_LEAVES.get(), new Item.Properties()));
 
     public static final RegistryObject<Item> PALM_LEAVES = ITEMS.register("palm_leaves", () -> new BlockItem(ModBlocks.PALM_LEAVES.get(), new Item.Properties()));
     public static final RegistryObject<Item> FLOWERING_OAK_LEAVES = ITEMS.register("flowering_oak_leaves", () -> new BlockItem(ModBlocks.FLOWERING_OAK_LEAVES.get(), new Item.Properties()));
@@ -214,7 +216,9 @@ public class ModItems {
         CompostablesAccessor.add(0.65F, ModItems.CARVED_TRUE_MELON.get());
         CompostablesAccessor.add(0.3F, ModItems.TRUE_MELON_SEEDS.get());
         CompostablesAccessor.add(0.5F, ModItems.REED.get());
+        CompostablesAccessor.add(0.5F, ModItems.WATER_GRASS.get());
         CompostablesAccessor.add(0.3F, ModItems.YELLOW_BIRCH_LEAVES.get());
+        CompostablesAccessor.add(0.3F, ModItems.FALLING_LEAVES.get());
         CompostablesAccessor.add(0.3F, ModItems.FLOWERING_OAK_LEAVES.get());
         CompostablesAccessor.add(0.3F, ModItems.JACARANDA_LEAVES.get());
         CompostablesAccessor.add(0.3F, ModItems.WILLOW_LEAVES.get());

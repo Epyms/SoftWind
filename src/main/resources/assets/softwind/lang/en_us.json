@@ -69,6 +69,7 @@
    "item.softwind.endless_backpack": "Endless Backpack",
 
    "block.softwind.leaf_litter": "Leaf Litter",
+   "block.softwind.water_grass": "Water Grass",
    "block.softwind.reed": "Reed",
    "block.softwind.andesite_ore": "Andesite Ore",
    "block.softwind.diorite_ore": "Diorite_Ore",
@@ -89,6 +90,7 @@
    "block.softwind.alpha_sapling": "Alpha Sapling",
    "block.softwind.alpha_leaves": "Alpha Leaves",
    "block.softwind.yellow_birch_leaves": "Yellow Birch Leaves",
+   "block.softwind.falling_leaves": "Falling Leaves",
    "block.softwind.palm_leaves": "Palm Leaves",
    "block.softwind.palm_sapling": "Palm Sapling",
 

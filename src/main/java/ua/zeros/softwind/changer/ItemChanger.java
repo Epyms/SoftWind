@@ -14,6 +14,7 @@ import ua.zeros.softwind.interfaces.IAttackDamageChanger;
 import ua.zeros.softwind.interfaces.ItemStackPropertyChanger;
 import ua.zeros.softwind.item.BrickItem;
 import ua.zeros.softwind.item.DoorItem;
+import ua.zeros.softwind.mixin.SoftwindPlugin;
 
 @Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD)
 public class ItemChanger {
@@ -129,8 +130,10 @@ public class ItemChanger {
         changeToolsDurability(Items.NETHERITE_BOOTS, 6666);
 
         /// Для предметів з інших модів  ///////////////////////////////////////////////////////////////////////////
-        AetherCommon.changeStacksSize(ItemChanger::changeItemStack);
-        AetherCommon.changeToolsDurability(ItemChanger::changeToolsDurability);
+        if (SoftwindPlugin.IS_AETHER_LOADED) {
+            AetherCommon.changeStacksSize(ItemChanger::changeItemStack);
+            AetherCommon.changeToolsDurability(ItemChanger::changeToolsDurability);
+        }
     }
 
     private static void replaceItem(RegisterEvent event, String id, Item item) {

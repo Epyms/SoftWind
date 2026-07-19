@@ -8,6 +8,7 @@ import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
+import ua.zeros.softwind.item.ModItems;
 
 import java.util.function.BiConsumer;
 
@@ -23,6 +24,8 @@ public class VanillaGiftLootTablesProvider implements LootTableSubProvider {
                         .add(LootItem.lootTableItem(Items.FEATHER).setWeight(10))
                         .add(LootItem.lootTableItem(Items.ROTTEN_FLESH).setWeight(10))
                         .add(LootItem.lootTableItem(Items.STRING).setWeight(10))
+                        .add(LootItem.lootTableItem(Items.PUFFERFISH).setWeight(5))
+                        .add(LootItem.lootTableItem(ModItems.SLIME_BUCKET.get()).setWeight(1))
 //                        .add(LootItem.lootTableItem(Items.PHANTOM_MEMBRANE).setWeight(2))
                 ));
     }

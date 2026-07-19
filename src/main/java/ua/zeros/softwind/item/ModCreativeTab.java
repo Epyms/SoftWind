@@ -64,6 +64,7 @@ public class ModCreativeTab {
 
         output.accept(ModItems.ROUGH_BED.get());
 
+        output.accept(ModItems.WATER_GRASS.get());
         output.accept(ModItems.REED.get());
 
         output.accept(ModItems.BOWL_OF_GLASS.get());
@@ -90,6 +91,7 @@ public class ModCreativeTab {
 
         ///  Дерева  ///////////////////////////////////////////////////////////////////////////////////////////////////
         output.accept(ModItems.YELLOW_BIRCH_LEAVES.get());
+        output.accept(ModItems.FALLING_LEAVES.get());
 
         output.accept(ModItems.PALM_LEAVES.get());
         output.accept(ModItems.PALM_SAPLING.get());

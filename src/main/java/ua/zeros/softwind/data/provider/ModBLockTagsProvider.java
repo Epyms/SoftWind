@@ -29,6 +29,7 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.FLOWERING_OAK_LEAVES.get())
                 .add(ModBlocks.YELLOW_BIRCH_LEAVES.get())
                 .add(ModBlocks.JACARANDA_LEAVES.get())
+                .add(ModBlocks.FALLING_LEAVES.get())
                 .add(ModBlocks.PALM_LEAVES.get())
                 .add(ModBlocks.WILLOW_LEAVES.get())
                 .add(ModBlocks.MAPLE_LEAVES.get())
@@ -207,7 +208,9 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.CHERRY_LEAF_CARPET.get())
                 .add(ModBlocks.JACARANDA_LEAF_CARPET.get())
                 .add(ModBlocks.LEAF_LITTER.get())
-                .add(ModBlocks.BIG_DANDELION.get());
+                .add(ModBlocks.BIG_DANDELION.get())
+                .add(ModBlocks.WATER_GRASS.get())
+                .add(ModBlocks.REED.get());
 
 
         tag(BlockTags.NEEDS_IRON_TOOL)
@@ -314,6 +317,7 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.FLOWERING_OAK_LEAVES.get())
                 .add(ModBlocks.YELLOW_BIRCH_LEAVES.get())
                 .add(ModBlocks.JACARANDA_LEAVES.get())
+                .add(ModBlocks.FALLING_LEAVES.get())
                 .add(ModBlocks.WILLOW_LEAVES.get())
                 .add(ModBlocks.MAPLE_LEAVES.get())
                 .add(ModBlocks.PALM_LEAVES.get())
@@ -332,16 +336,20 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.FLOWERING_OAK_LEAVES.get())
                 .add(ModBlocks.YELLOW_BIRCH_LEAVES.get())
                 .add(ModBlocks.JACARANDA_LEAVES.get())
+                .add(ModBlocks.FALLING_LEAVES.get())
                 .add(ModBlocks.PALM_LEAVES.get())
                 .add(ModBlocks.WILLOW_LEAVES.get())
                 .add(ModBlocks.MAPLE_LEAVES.get())
                 .add(ModBlocks.WILLOW_VINE.get())
                 .add(ModBlocks.LEAF_LITTER.get())
                 .add(ModBlocks.ALPHA_LEAVES.get())
-                .add(ModBlocks.BIG_DANDELION.get());
+                .add(ModBlocks.BIG_DANDELION.get())
+                .add(ModBlocks.WATER_GRASS.get());
 
         tag(BlockTags.ENCHANTMENT_POWER_TRANSMITTER)
-                .add(ModBlocks.WILLOW_VINE.get());
+                .add(ModBlocks.WILLOW_VINE.get())
+                .add(ModBlocks.WATER_GRASS.get())
+                .add(ModBlocks.REED.get());
 
         tag(BlockTags.FALL_DAMAGE_RESETTING)
                 .add(ModBlocks.WILLOW_VINE.get());
@@ -351,12 +359,14 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
 
         tag(BlockTags.REPLACEABLE)
                 .add(ModBlocks.WILLOW_VINE.get())
+                .add(ModBlocks.WATER_GRASS.get())
                 .add(ModBlocks.LEAF_LITTER.get());
 
         tag(BlockTags.PARROTS_SPAWNABLE_ON)
                 .add(ModBlocks.FLOWERING_OAK_LEAVES.get())
                 .add(ModBlocks.YELLOW_BIRCH_LEAVES.get())
                 .add(ModBlocks.JACARANDA_LEAVES.get())
+                .add(ModBlocks.FALLING_LEAVES.get())
                 .add(ModBlocks.WILLOW_LEAVES.get())
                 .add(ModBlocks.MAPLE_LEAVES.get())
                 .add(ModBlocks.PALM_LEAVES.get())
@@ -366,6 +376,7 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.FLOWERING_OAK_LEAVES.get())
                 .add(ModBlocks.YELLOW_BIRCH_LEAVES.get())
                 .add(ModBlocks.JACARANDA_LEAVES.get())
+                .add(ModBlocks.FALLING_LEAVES.get())
                 .add(ModBlocks.WILLOW_LEAVES.get())
                 .add(ModBlocks.MAPLE_LEAVES.get())
                 .add(ModBlocks.PALM_LEAVES.get())
@@ -375,6 +386,7 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.FLOWERING_OAK_LEAVES.get())
                 .add(ModBlocks.YELLOW_BIRCH_LEAVES.get())
                 .add(ModBlocks.JACARANDA_LEAVES.get())
+                .add(ModBlocks.FALLING_LEAVES.get())
                 .add(ModBlocks.WILLOW_LEAVES.get())
                 .add(ModBlocks.MAPLE_LEAVES.get())
                 .add(ModBlocks.PALM_LEAVES.get())

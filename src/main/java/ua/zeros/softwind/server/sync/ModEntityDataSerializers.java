@@ -5,6 +5,7 @@ import net.minecraft.network.syncher.EntityDataSerializer;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.NotNull;
+import ua.zeros.softwind.enums.BeePrideVariant;
 import ua.zeros.softwind.enums.VillagerSkinColorVariant;
 import ua.zeros.softwind.enums.WolfVariant;
 import ua.zeros.softwind.registries.ProfessionVisualsType;
@@ -13,6 +14,7 @@ import java.util.Optional;
 
 public class ModEntityDataSerializers {
     public static final EntityDataSerializer<VillagerSkinColorVariant> VILLAGER_SKIN_VARIANT = EntityDataSerializer.simpleEnum(VillagerSkinColorVariant.class);
+    public static final EntityDataSerializer<BeePrideVariant> BEE_PRIDE_VARIANT = EntityDataSerializer.simpleEnum(BeePrideVariant.class);
     public static final EntityDataSerializer<WolfVariant> WOLF_VARIANT = EntityDataSerializer.simpleEnum(WolfVariant.class);
 
 //    public static final EntityDataSerializer<Optional<CarriedEntity>> OPTIONAL_ENTITY_TYPE = ModEntityDataSerializers.simple(CarriedEntity::write, CarriedEntity::read);
@@ -44,5 +46,6 @@ public class ModEntityDataSerializers {
         EntityDataSerializers.registerSerializer(WOLF_VARIANT);
         EntityDataSerializers.registerSerializer(OPTIONAL_ENTITY_TYPE);
         EntityDataSerializers.registerSerializer(VILLAGER_PROFESSION_VISUAL);
+        EntityDataSerializers.registerSerializer(BEE_PRIDE_VARIANT);
     }
 }

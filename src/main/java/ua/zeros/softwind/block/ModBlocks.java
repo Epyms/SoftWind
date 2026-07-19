@@ -64,7 +64,8 @@ public class ModBlocks {
     public static final RegistryObject<Block> ALPHA_LEAVES = BLOCKS.register("alpha_leaves", () -> leaves(SoundType.GRASS));
 
     ///  Дерева  ///////////////////////////////////////////////////////////////////////////////////////////////////////
-    public static final RegistryObject<Block> YELLOW_BIRCH_LEAVES = BLOCKS.register("yellow_birch_leaves", () -> leaves(SoundType.GRASS));
+    public static final RegistryObject<Block> YELLOW_BIRCH_LEAVES = BLOCKS.register("yellow_birch_leaves", () -> new FallingLeaves(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.2F).randomTicks().sound(SoundType.GRASS).noOcclusion().isValidSpawn(ModBlocks::ocelotOrParrot).isSuffocating(ModBlocks::never).isViewBlocking(ModBlocks::never).ignitedByLava().pushReaction(PushReaction.DESTROY).isRedstoneConductor(ModBlocks::never)));
+    public static final RegistryObject<Block> FALLING_LEAVES = BLOCKS.register("falling_leaves", () -> new FallingLeaves(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.2F).randomTicks().sound(SoundType.GRASS).noOcclusion().isValidSpawn(ModBlocks::ocelotOrParrot).isSuffocating(ModBlocks::never).isViewBlocking(ModBlocks::never).ignitedByLava().pushReaction(PushReaction.DESTROY).isRedstoneConductor(ModBlocks::never)));
 
     public static final RegistryObject<Block> PALM_LEAVES = BLOCKS.register("palm_leaves", () -> leaves(SoundType.GRASS));
     public static final RegistryObject<Block> FLOWERING_OAK_LEAVES = BLOCKS.register("flowering_oak_leaves", () -> leaves(SoundType.GRASS));
@@ -171,6 +172,7 @@ public class ModBlocks {
     public static final RegistryObject<Block> ENDER_LENS = BLOCKS.register("ender_lens", () -> new EnderLensBlock(BlockBehaviour.Properties.copy(Blocks.STONE)));
     public static final RegistryObject<Block> CAGE_BOX = BLOCKS.register("cage_box", () -> new CageBoxBlock(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS).randomTicks()));
 
+    public static final RegistryObject<Block> WATER_GRASS = BLOCKS.register("water_grass", () -> new WaterGrassBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().sound(SoundType.GRASS).offsetType(BlockBehaviour.OffsetType.XZ).ignitedByLava().pushReaction(PushReaction.DESTROY)));
     public static final RegistryObject<Block> REED = BLOCKS.register("reed", () -> new ReedBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().sound(SoundType.GRASS).offsetType(BlockBehaviour.OffsetType.XZ).ignitedByLava().pushReaction(PushReaction.DESTROY)));
 
     public static final RegistryObject<Block> SWEET_BERRY_BUSH = BLOCKS.register("sweet_berry_bush", () -> new SweetBerryBush(BlockBehaviour.Properties.copy(Blocks.SWEET_BERRY_BUSH).strength(0.5F)));
@@ -203,6 +205,7 @@ public class ModBlocks {
         fire.softwind$setFlammable(ModBlocks.SWEET_BERRY_BUSH.get(), 60, 100);
 
         fire.softwind$setFlammable(YELLOW_BIRCH_LEAVES.get(), 30, 60);
+        fire.softwind$setFlammable(FALLING_LEAVES.get(), 30, 60);
         fire.softwind$setFlammable(FLOWERING_OAK_LEAVES.get(), 30, 60);
         fire.softwind$setFlammable(PALM_LEAVES.get(), 30, 60);
         fire.softwind$setFlammable(JACARANDA_LEAVES.get(), 30, 60);

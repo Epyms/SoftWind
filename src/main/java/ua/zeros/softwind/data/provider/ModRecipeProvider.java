@@ -1,5 +1,7 @@
 package ua.zeros.softwind.data.provider;
 
+import com.google.common.collect.ImmutableList;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
 import net.minecraft.resources.ResourceLocation;
@@ -116,63 +118,123 @@ public class ModRecipeProvider extends RecipeProvider {
                 .save(consumer);
 
         ////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-        // TODO додати крафт блоків з плит
-//        ImmutableList<Block> immutableList = ImmutableList.of(
-//                Blocks.OAK_SLAB,
-//                Blocks.SPRUCE_SLAB,
-//                Blocks.BIRCH_SLAB,
-//                Blocks.JUNGLE_SLAB,
-//                Blocks.ACACIA_SLAB,
-//                Blocks.CHERRY_SLAB,
-//                Blocks.MANGROVE_SLAB,
+        ImmutableList<Item> listSlabs = ImmutableList.of(
+                Items.OAK_SLAB,
+                Items.SPRUCE_SLAB,
+                Items.BIRCH_SLAB,
+                Items.JUNGLE_SLAB,
+                Items.ACACIA_SLAB,
+                Items.CHERRY_SLAB,
+                Items.MANGROVE_SLAB,
 //                Blocks.BAMBOO_SLAB,
-//                Blocks.BAMBOO_MOSAIC_SLAB,
-//                Blocks.STONE_SLAB,
-//                Blocks.SMOOTH_STONE_SLAB,
-//                Blocks.SANDSTONE_SLAB,
-//                Blocks.CUT_SANDSTONE_SLAB,
+                Items.BAMBOO_MOSAIC_SLAB,
+                Items.STONE_SLAB,
+                Items.SMOOTH_STONE_SLAB,
+                Items.SANDSTONE_SLAB,
+                Items.CUT_STANDSTONE_SLAB,
 //                Blocks.PETRIFIED_OAK_SLAB,
-//                Blocks.COBBLESTONE_SLAB,
-//                Blocks.BRICK_SLAB,
-//                Blocks.STONE_BRICK_SLAB,
-//                Blocks.MUD_BRICK_SLAB,
-//                Blocks.NETHER_BRICK_SLAB,
+                Items.COBBLESTONE_SLAB,
+                Items.BRICK_SLAB,
+                Items.STONE_BRICK_SLAB,
+                Items.MUD_BRICK_SLAB,
+                Items.NETHER_BRICK_SLAB,
 //                Blocks.QUARTZ_SLAB,
-//                Blocks.RED_SANDSTONE_SLAB,
-//                Blocks.CUT_RED_SANDSTONE_SLAB,
+                Items.RED_SANDSTONE_SLAB,
+                Items.CUT_RED_SANDSTONE_SLAB,
 //                Blocks.PURPUR_SLAB,
-//
-//                Blocks.POLISHED_GRANITE_SLAB,
-//                Blocks.SMOOTH_RED_SANDSTONE_SLAB,
-//                Blocks.MOSSY_STONE_BRICK_SLAB,
-//                Blocks.POLISHED_DIORITE_SLAB,
-//                Blocks.MOSSY_COBBLESTONE_SLAB,
-//                Blocks.END_STONE_BRICK_SLAB,
-//                Blocks.SMOOTH_SANDSTONE_SLAB,
-//                Blocks.SMOOTH_QUARTZ_SLAB,
-//                Blocks.GRANITE_SLAB,
-//                Blocks.ANDESITE_SLAB,
-//                Blocks.RED_NETHER_BRICK_SLAB,
-//                Blocks.POLISHED_ANDESITE_SLAB,
-//                Blocks.DIORITE_SLAB,
-//
-//                Blocks.CRIMSON_SLAB,
-//                Blocks.WARPED_SLAB,
-//
-//                Blocks.BLACKSTONE_SLAB,
-//                Blocks.POLISHED_BLACKSTONE_BRICK_SLAB,
-//                Blocks.POLISHED_BLACKSTONE_SLAB,
-//
-//
-//        );
 
+                Items.POLISHED_GRANITE_SLAB,
+                Items.SMOOTH_RED_SANDSTONE_SLAB,
+                Items.MOSSY_STONE_BRICK_SLAB,
+                Items.POLISHED_DIORITE_SLAB,
+                Items.MOSSY_COBBLESTONE_SLAB,
+                Items.END_STONE_BRICK_SLAB,
+                Items.SMOOTH_SANDSTONE_SLAB,
+                Items.SMOOTH_QUARTZ_SLAB,
+                Items.GRANITE_SLAB,
+                Items.ANDESITE_SLAB,
+                Items.RED_NETHER_BRICK_SLAB,
+                Items.POLISHED_ANDESITE_SLAB,
+                Items.DIORITE_SLAB,
 
+                Items.CRIMSON_SLAB,
+                Items.WARPED_SLAB,
 
+                Items.BLACKSTONE_SLAB,
+                Items.POLISHED_BLACKSTONE_BRICK_SLAB,
+                Items.POLISHED_BLACKSTONE_SLAB,
 
+                ModItems.JACARANDA_SLAB.get(),
+                ModItems.WILLOW_SLAB.get(),
+                ModItems.MAPLE_SLAB.get(),
+                ModItems.FARLANDS_SLAB.get(),
+                ModItems.LAPIS_BRICKS_SLAB.get()
+        );
 
+        ImmutableList<Item> listBlocks = ImmutableList.of(
+                Items.OAK_PLANKS,
+                Items.SPRUCE_PLANKS,
+                Items.BIRCH_PLANKS,
+                Items.JUNGLE_PLANKS,
+                Items.ACACIA_PLANKS,
+                Items.CHERRY_PLANKS,
+                Items.MANGROVE_PLANKS,
+//                Blocks.BAMBOO_SLAB,
+                Items.BAMBOO_MOSAIC,
+                Items.STONE,
+                Items.SMOOTH_STONE,
+                Items.SANDSTONE,
+                Items.CUT_SANDSTONE,
+//                Blocks.PETRIFIED_OAK_SLAB,
+                Items.COBBLESTONE,
+                Items.BRICKS,
+                Items.STONE_BRICKS,
+                Items.MUD_BRICKS,
+                Items.NETHER_BRICKS,
+//                Blocks.QUARTZ_SLAB,
+                Items.RED_SANDSTONE,
+                Items.CUT_RED_SANDSTONE,
+//                Blocks.PURPUR_SLAB,
 
+                Items.POLISHED_GRANITE,
+                Items.SMOOTH_RED_SANDSTONE,
+                Items.MOSSY_STONE_BRICKS,
+                Items.POLISHED_DIORITE,
+                Items.MOSSY_COBBLESTONE,
+                Items.END_STONE_BRICKS,
+                Items.SMOOTH_SANDSTONE,
+                Items.SMOOTH_QUARTZ,
+                Items.GRANITE,
+                Items.ANDESITE,
+                Items.RED_NETHER_BRICKS,
+                Items.POLISHED_ANDESITE,
+                Items.DIORITE,
 
+                Items.CRIMSON_PLANKS,
+                Items.WARPED_PLANKS,
+
+                Items.BLACKSTONE,
+                Items.POLISHED_BLACKSTONE_BRICKS,
+                Items.POLISHED_BLACKSTONE,
+
+                ModItems.JACARANDA_PLANKS.get(),
+                ModItems.WILLOW_PLANKS.get(),
+                ModItems.MAPLE_PLANKS.get(),
+                ModItems.FARLANDS_PLANKS.get(),
+                ModItems.LAPIS_BRICKS.get()
+        );
+
+        for (int i = 0; i < listSlabs.size(); ++i) {
+            Item ingredient = listSlabs.get(i);
+            Item result =  listBlocks.get(i);
+
+            ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, result, 1)
+                    .pattern("#")
+                    .pattern("#")
+                    .define('#', ingredient)
+                    .unlockedBy("has_slab_" + BuiltInRegistries.ITEM.getKey(ingredient).getPath(), has(ingredient))
+                    .save(consumer, getRecipeResourceLocation(SoftWind.MODID, result, "_from_slabs"));
+        }
 
         ////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -311,16 +373,54 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_netherite_block", has(Items.NETHERITE_BLOCK))
                 .save(consumer, getRecipeResourceLocation(SoftWind.MODID, Items.NETHERITE_HOE));
 
+        ////  Перенесені рецепти зі збірки  ////////////////////////////////////////////////////////////////////////////
+        oneToOneConversionRecipe(consumer, Items.LIGHT_BLUE_DYE, Blocks.PEONY, "light_blue_dye", 2);
+
+
+        ///  Звичайні колоди з обтесаних колод  ////////////////////////////////////////////////////////////////////////
+        ImmutableList<Item> listStrippedLogs = ImmutableList.of(
+                Items.STRIPPED_OAK_LOG,
+                Items.STRIPPED_SPRUCE_LOG,
+                Items.STRIPPED_BIRCH_LOG,
+                Items.STRIPPED_JUNGLE_LOG,
+                Items.STRIPPED_ACACIA_LOG,
+                Items.STRIPPED_CHERRY_LOG,
+                Items.STRIPPED_BAMBOO_BLOCK,
+                Items.STRIPPED_CRIMSON_STEM,
+                Items.STRIPPED_WARPED_STEM
+        );
+
+        ImmutableList<Item> listLogs = ImmutableList.of(
+                Items.OAK_LOG,
+                Items.SPRUCE_LOG,
+                Items.BIRCH_LOG,
+                Items.JUNGLE_LOG,
+                Items.ACACIA_LOG,
+                Items.CHERRY_LOG,
+                Items.BAMBOO_BLOCK,
+                Items.CRIMSON_STEM,
+                Items.WARPED_STEM
+        );
+
+        for (int i = 0; i <  listStrippedLogs.size(); ++i) {
+            Item ingredient = listStrippedLogs.get(i);
+            Item result = listLogs.get(i);
+
+            ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, result, 1)
+                    .requires(ingredient).requires(Items.BONE_MEAL)
+                    .unlockedBy("has_bone_meal", has(Items.BONE_MEAL))
+                    .save(consumer, getRecipeResourceLocation(SoftWind.MODID, result, "_from_stripped"));
+        }
+
         ///  Блок пір'я  ///////////////////////////////////////////////////////////////////////////////////////////////
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.FEATHER_BLOCK.get(), 1)
-                .pattern("###")
-                .pattern("###")
-                .pattern("###")
+                .pattern("##")
+                .pattern("##")
                 .define('#', Items.FEATHER)
                 .unlockedBy("has_feather", has(Items.FEATHER))
                 .save(consumer);
 
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Items.FEATHER, 9).requires(ModItems.FEATHER_BLOCK.get())
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Items.FEATHER, 4).requires(ModItems.FEATHER_BLOCK.get())
                 .unlockedBy("has_feather_block", has(ModItems.FEATHER_BLOCK.get()))
                 .save(consumer);
 
@@ -941,6 +1041,9 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_feather_block", has(ModItems.FEATHER_BLOCK.get()))
                 .save(consumer);
 
+        List<Item> stools = List.of(ModItems.BLACK_STOOL.get(), ModItems.BLUE_STOOL.get(), ModItems.BROWN_STOOL.get(), ModItems.CYAN_STOOL.get(), ModItems.GRAY_STOOL.get(), ModItems.GREEN_STOOL.get(), ModItems.LIGHT_BLUE_STOOL.get(), ModItems.LIGHT_GRAY_STOOL.get(), ModItems.LIME_STOOL.get(), ModItems.MAGENTA_STOOL.get(), ModItems.ORANGE_STOOL.get(), ModItems.PINK_STOOL.get(), ModItems.PURPLE_STOOL.get(), ModItems.RED_STOOL.get(), ModItems.YELLOW_STOOL.get(), ModItems.WHITE_STOOL.get());
+        ModRecipeProvider.colorBlockWithDye(consumer, colors, stools, "stool");
+
         /// ////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
         ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, Items.BOW, 1)
@@ -1093,6 +1196,11 @@ public class ModRecipeProvider extends RecipeProvider {
     @SuppressWarnings("DataFlowIssue")
     private ResourceLocation getRecipeResourceLocation(String namespace, Item item) {
         return ResourceLocation.fromNamespaceAndPath(namespace, ForgeRegistries.ITEMS.getKey(item).getPath());
+    }
+
+    @SuppressWarnings("DataFlowIssue")
+    private ResourceLocation getRecipeResourceLocation(String namespace, Item item, String prefix) {
+        return ResourceLocation.fromNamespaceAndPath(namespace, ForgeRegistries.ITEMS.getKey(item).getPath() + prefix);
     }
 
     protected static void colorBlockWithDye(Consumer<FinishedRecipe> context, List<Item> colors, List<Item> items, String name) {

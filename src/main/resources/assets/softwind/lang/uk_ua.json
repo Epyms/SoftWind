@@ -69,6 +69,7 @@
    "item.softwind.endless_backpack": "Наплічник Енду",
 
    "block.softwind.leaf_litter": "Опале Листя",
+   "block.softwind.water_grass": "Водяна Трава",
    "block.softwind.reed": "Очерет",
    "block.softwind.andesite_ore": "Андезитова Руда",
    "block.softwind.diorite_ore": "Діоритова Руда",
@@ -89,6 +90,7 @@
    "block.softwind.alpha_sapling": "Паросток Зародження",
    "block.softwind.alpha_leaves": "Листя Зародження",
    "block.softwind.yellow_birch_leaves": "Жовте Березове Листя",
+   "block.softwind.falling_leaves": "Опадаюче Листя",
    "block.softwind.palm_leaves": "Пальмове Листя",
    "block.softwind.palm_sapling": "Паросток Пальми",
 

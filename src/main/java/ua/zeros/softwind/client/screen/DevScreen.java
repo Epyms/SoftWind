@@ -105,6 +105,13 @@ public class DevScreen extends Screen {
         bloodMoonColor.addWidget(sliderColor(Component.literal("B: ").withStyle(Style.EMPTY.withColor(TextColor.fromRgb(0x0000FF))), Config.BLOOD_MOON_COLOR.getB(), 0.01, (slider) -> Config.BLOOD_MOON_COLOR.setB(slider.getValue())));
         list.addWidgetEntry(bloodMoonColor);
 
+        ListWidget.NamedWidgetEntry bloodMoonSkyColor = new ListWidget.NamedWidgetEntry(sliderWidth, (sliderWidth - 15) / 3 + 7);
+        bloodMoonSkyColor.setTitle(Component.literal("Колір неба Кривавого Місяця"));
+        bloodMoonSkyColor.addWidget(sliderColor(Component.literal("R: ").withStyle(Style.EMPTY.withColor(TextColor.fromRgb(0xFF0000))), Config.BLOOD_MOON_SKY_COLOR.getR(), 0.01, (slider) -> Config.BLOOD_MOON_SKY_COLOR.setR(slider.getValue())));
+        bloodMoonSkyColor.addWidget(sliderColor(Component.literal("G: ").withStyle(Style.EMPTY.withColor(TextColor.fromRgb(0x00FF00))), Config.BLOOD_MOON_SKY_COLOR.getG(), 0.01, (slider) -> Config.BLOOD_MOON_SKY_COLOR.setG(slider.getValue())));
+        bloodMoonSkyColor.addWidget(sliderColor(Component.literal("B: ").withStyle(Style.EMPTY.withColor(TextColor.fromRgb(0x0000FF))), Config.BLOOD_MOON_SKY_COLOR.getB(), 0.01, (slider) -> Config.BLOOD_MOON_SKY_COLOR.setB(slider.getValue())));
+        list.addWidgetEntry(bloodMoonSkyColor);
+
         list.addWidgetEntry(smartButton(Component.literal("Власний колір неба: "), Config.ENABLE_CUSTOM_SKY_COLOR::get, (button) -> { Config.ENABLE_CUSTOM_SKY_COLOR.set(!Config.ENABLE_CUSTOM_SKY_COLOR.get()); this.rebuildWidgets(); }));
         if (Config.ENABLE_CUSTOM_SKY_COLOR.get()) {
             ListWidget.WidgetEntry sky = new ListWidget.WidgetEntry((sliderWidth - 15) / 3 + 7);

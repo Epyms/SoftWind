@@ -60,7 +60,8 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(ModItems.JACARANDA_LEAVES.get())
                 .add(ModItems.WILLOW_LEAVES.get())
                 .add(ModItems.MAPLE_LEAVES.get())
-                .add(ModItems.PALM_LEAVES.get());
+                .add(ModItems.PALM_LEAVES.get())
+                .add(ModItems.FALLING_LEAVES.get());
 
         tag(ItemTags.WOODEN_SLABS)
                 .add(ModItems.JACARANDA_SLAB.get())

@@ -28,15 +28,18 @@ import net.minecraft.world.level.NaturalSpawner;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.biome.Climate;
+import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.RandomState;
+import net.minecraft.world.phys.HitResult;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import javax.annotation.Nullable;
@@ -66,6 +69,15 @@ public abstract class MixinDebugScreenOverlay {
     private static String printBiome(Holder<Biome> p_205375_) {
         throw new UnsupportedOperationException("Implemented via mixin");
     }
+
+    @Shadow
+    protected abstract String getPropertyValueString(Map.Entry<Property<?>, Comparable<?>> p_94072_);
+
+    @Shadow
+    protected HitResult liquid;
+
+    @Shadow
+    protected HitResult block;
 
     @Inject(method = "getGameInformation", at = @At("HEAD"), cancellable = true)
     protected void getGameInformation(CallbackInfoReturnable<List<String>> cir) {
@@ -203,5 +215,11 @@ public abstract class MixinDebugScreenOverlay {
             list.add(this.minecraft.getSoundManager().getDebugString() + String.format(Locale.ROOT, " (Mood %d%%)", Math.round(this.minecraft.player.getCurrentMood() * 100.0F)));
             cir.setReturnValue(list);
         }
+    }
+
+    // Видаляє інформацію про блок у прицілі
+    @Redirect(method = "getSystemInformation", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Minecraft;showOnlyReducedInfo()Z"))
+    protected boolean getSystemInformation(Minecraft instance) {
+        return instance.showOnlyReducedInfo() || !(this.minecraft.player.isCreative() || this.minecraft.player.isSpectator());
     }
 }

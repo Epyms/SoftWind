@@ -31,7 +31,8 @@ public class Config {
     public static final IntValue LIGHT_MAP_DARK_Y_SIZE = new IntValue("light_map_dark_y_size", 7, 0, 15);
     public static final DoubleValue LIGHT_MAP_DARK_COLOR = new DoubleValue("light_map_dark_color", 0.05F, 0.0F, 1.0F); // 0.117647F
 
-    public static final ColorValue BLOOD_MOON_COLOR = new ColorValue("blood_moon_color", new Vector3f(0.8F, 0.0F, 0.0F));
+    public static final ColorValue BLOOD_MOON_SKY_COLOR = new ColorValue("blood_moon_sky_color", new Vector3f(0.15F, 0.0F, 0.0F));
+    public static final ColorValue BLOOD_MOON_COLOR = new ColorValue("blood_moon_color", new Vector3f(0.4F, 0.0F, 0.0F));
 
     public static final BooleanValue ENABLE_CUSTOM_SKY_COLOR = new BooleanValue("enableCustomSkyColor", false);
     public static final BooleanValue ENABLE_CUSTOM_NIGHT_SKY_COLOR = new BooleanValue("enableCustomNightSkyColor", false);
@@ -40,6 +41,9 @@ public class Config {
 
     // Можливість пересідати з пуфіка на пуфік нескінченно
     public static final BooleanValue ENABLE_INFINITY_STOOL_RESIT = new BooleanValue("enableInfinityStoolResit", true);
+
+    // Чи показувати сповіщення зі звуком у правому верхньому кутку, коли розблоковується новий рецепт
+    public static final BooleanValue ENABLE_NEW_RECIPE_UNLOCK_NOTIFICATION = new BooleanValue("enableNewRecipeUnlockNotification", false);
 
     // регулювання висоти хмар працює тільки зі встановленим embeddium
     public static final IntValue CLOUD_HEIGHT = new IntValue("cloudHeight", -70, -400, 400);

@@ -72,6 +72,9 @@ public class AetherCommon {
                 AetherItems.SKYROOT_BOAT.get(),
 
                 // Отримання предмету через реєстр, тому що блок реєструється по якомусь дебільному методу
+                ForgeRegistries.ITEMS.getValue(ResourceLocation.fromNamespaceAndPath(Aether.MODID, "skyroot_wood")),
+                ForgeRegistries.ITEMS.getValue(ResourceLocation.fromNamespaceAndPath(Aether.MODID, "stripped_skyroot_wood")),
+                ForgeRegistries.ITEMS.getValue(ResourceLocation.fromNamespaceAndPath(Aether.MODID, "golden_oak_wood")),
                 ForgeRegistries.ITEMS.getValue(ResourceLocation.fromNamespaceAndPath(Aether.MODID, "skyroot_bed")),
 
                 AetherItems.SKYROOT_STICK.get()

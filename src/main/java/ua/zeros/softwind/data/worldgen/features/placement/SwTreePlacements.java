@@ -38,6 +38,11 @@ public class SwTreePlacements {
     public static final ResourceKey<PlacedFeature> FANCY_YELLOW_BIRCH = create("fancy_yellow_birch");
     public static final ResourceKey<PlacedFeature> TALL_SPRUCE = create("tall_spruce");
 
+    public static final ResourceKey<PlacedFeature> SEASONAL_OAK = create("seasonal_oak");
+    public static final ResourceKey<PlacedFeature> FANCY_SEASONAL_OAK = create("fancy_seasonal_oak");
+    public static final ResourceKey<PlacedFeature> FANCY_SEASONAL_OAK_BEES_002 = create("fancy_seasonal_oak_bees_002");
+    public static final ResourceKey<PlacedFeature> FANCY_SEASONAL_OAK_BEES_0002 = create("fancy_seasonal_oak_bees_0002");
+
     public static final ResourceKey<PlacedFeature> BETA_BIG_OAK = create("beta_big_oak");
     public static final ResourceKey<PlacedFeature> BETA_BIG_OAK_BEES_0002 = create("beta_big_oak_bees_0002");
     public static final ResourceKey<PlacedFeature> BETA_BIG_OAK_BEES_002 = create("beta_big_oak_bees_002");
@@ -79,6 +84,11 @@ public class SwTreePlacements {
         Holder<ConfiguredFeature<?, ?>> betaBigOakBees005 = holdergetter.getOrThrow(SwTreeFeatures.BETA_BIG_OAK_BEES_005);
         Holder<ConfiguredFeature<?, ?>> betaBigOakBees = holdergetter.getOrThrow(SwTreeFeatures.BETA_BIG_OAK_BEES);
 
+        Holder<ConfiguredFeature<?, ?>> seasonalOak = holdergetter.getOrThrow(SwTreeFeatures.SEASONAL_OAK);
+        Holder<ConfiguredFeature<?, ?>> fancySeasonalOak = holdergetter.getOrThrow(SwTreeFeatures.FANCY_SEASONAL_OAK);
+        Holder<ConfiguredFeature<?, ?>> fancySeasonalOakBees002 = holdergetter.getOrThrow(SwTreeFeatures.FANCY_SEASONAL_OAK_BEES_002);
+        Holder<ConfiguredFeature<?, ?>> fancySeasonalOakBees0002 = holdergetter.getOrThrow(SwTreeFeatures.FANCY_SEASONAL_OAK_BEES_0002);
+
         PlacementUtils.register(context, MEGA_JUNGLE, megaJungle, PlacementUtils.filteredByBlockSurvival(Blocks.JUNGLE_SAPLING));
 
         PlacementUtils.register(context, BETA_BIG_OAK, betaBigOak, PlacementUtils.filteredByBlockSurvival(Blocks.OAK_SAPLING));
@@ -99,6 +109,11 @@ public class SwTreePlacements {
         PlacementUtils.register(context, FANCY_MAPLE, fancyMaple, PlacementUtils.filteredByBlockSurvival(ModBlocks.MAPLE_SAPLING.get()));
         PlacementUtils.register(context, MAPLE, maple, PlacementUtils.filteredByBlockSurvival(ModBlocks.MAPLE_SAPLING.get()));
         PlacementUtils.register(context, PALM, palm, PlacementUtils.filteredByBlockSurvival(ModBlocks.PALM_SAPLING.get()));
+
+        PlacementUtils.register(context, SEASONAL_OAK, seasonalOak, PlacementUtils.filteredByBlockSurvival(Blocks.OAK_SAPLING));
+        PlacementUtils.register(context, FANCY_SEASONAL_OAK, fancySeasonalOak, PlacementUtils.filteredByBlockSurvival(Blocks.OAK_SAPLING));
+        PlacementUtils.register(context, FANCY_SEASONAL_OAK_BEES_002, fancySeasonalOakBees002, PlacementUtils.filteredByBlockSurvival(Blocks.OAK_SAPLING));
+        PlacementUtils.register(context, FANCY_SEASONAL_OAK_BEES_0002, fancySeasonalOakBees0002, PlacementUtils.filteredByBlockSurvival(Blocks.OAK_SAPLING));
 
         PlacementUtils.register(context, FANCY_BIRCH, fancy_birch, PlacementUtils.filteredByBlockSurvival(Blocks.BIRCH_SAPLING));
         PlacementUtils.register(context, FANCY_BIRCH_BEES_005, fancy_birch_bees_005, PlacementUtils.filteredByBlockSurvival(Blocks.BIRCH_SAPLING));

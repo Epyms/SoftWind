@@ -12,12 +12,14 @@ import net.minecraft.world.level.biome.BiomeManager;
 import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.level.storage.WritableLevelData;
 import net.minecraft.world.phys.Vec3;
+import org.joml.Vector3f;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import ua.zeros.softwind.Config;
+import ua.zeros.softwind.interfaces.SWClientLevel;
 
 import java.util.function.Supplier;
 
@@ -58,9 +60,17 @@ public abstract class MixinClientLevel extends Level  {
             f3 = (float) skyColor.y * f1 + (float) customColor.y * (1 - f1);
             f4 = (float) skyColor.z * f1 + (float) customColor.z * (1 - f1);
         } else {
-            f2 = (float) skyColor.x * f1;
-            f3 = (float) skyColor.y * f1;
-            f4 = (float) skyColor.z * f1;
+            ///  Колір та рендер місяця  ///////////////////////////////////////////////////////////////////////
+            if (this instanceof SWClientLevel swClientLevel) {
+                Vector3f moonColor = new Vector3f((float) skyColor.x * f1, (float) skyColor.y * f1, (float) skyColor.z * f1).lerp(Config.BLOOD_MOON_SKY_COLOR.get(), swClientLevel.sw$getBloodMoonLevel());
+                f2 = moonColor.x;
+                f3 = moonColor.y;
+                f4 = moonColor.z;
+            } else {
+                f2 = (float) skyColor.x * f1;
+                f3 = (float) skyColor.y * f1;
+                f4 = (float) skyColor.z * f1;
+            }
         }
         /// ////////////////////////////////////////////////////////////////////////////////////////////////////////////
 

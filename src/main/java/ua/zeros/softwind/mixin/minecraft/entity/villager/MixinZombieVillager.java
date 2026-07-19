@@ -29,7 +29,7 @@ import ua.zeros.softwind.server.sync.ModEntityDataSerializers;
 
 // Додає варіант текстури з іншим кольором вовни, також передає цей варіант якщо вилікувати цього зомбі селянина
 @Mixin(ZombieVillager.class)
-public abstract class MixinZombieVillager extends Entity implements VillagerVariant {
+public abstract class MixinZombieVillager extends Mob implements VillagerVariant {
 
     @Shadow
     public abstract VillagerData getVillagerData();
@@ -39,7 +39,7 @@ public abstract class MixinZombieVillager extends Entity implements VillagerVari
     @Unique @SuppressWarnings("WrongEntityDataParameterClass")
     private static final EntityDataAccessor<ProfessionVisualsType> PROFESSION_VISUAL = SynchedEntityData.defineId(ZombieVillager.class, ModEntityDataSerializers.VILLAGER_PROFESSION_VISUAL);
 
-    public MixinZombieVillager(EntityType<?> p_19870_, Level p_19871_) { super(p_19870_, p_19871_); }
+    protected MixinZombieVillager(EntityType<? extends Mob> entityType, Level level) { super(entityType, level); }
 
     @Inject(method = "<init>", at = @At("RETURN"))
     public void constructor(EntityType<? extends ZombieVillager> entityType, Level level, CallbackInfo ci) {
@@ -71,9 +71,10 @@ public abstract class MixinZombieVillager extends Entity implements VillagerVari
         }
 
         // одягаємо шапочку, якщо вона є у професії селянина, щоб зомбі не горів на сонці
-        boolean headSlotEmpty = ((ZombieVillager) (Object)this).getItemBySlot(EquipmentSlot.HEAD).isEmpty();
+        boolean headSlotEmpty = this.getItemBySlot(EquipmentSlot.HEAD).isEmpty();
         if (headSlotEmpty && professionVisualType.haveHat) {
             this.setItemSlot(EquipmentSlot.HEAD, HatItem.getHatStack(professionVisualType));
+            this.setDropChance(EquipmentSlot.HEAD, 0.05F);
         }
 
         this.getEntityData().set(SKIN_VARIANT, skinColorVariant);
