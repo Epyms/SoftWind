@@ -7,6 +7,11 @@
 
    "effect.softwind.freezing": "Freezing",
 
+   "biome.softwind.palm_beach": "Palm Beach",
+   "biome.softwind.maple_forest": "Maple Forest",
+   "biome.softwind.jacaranda_grove": "Jacaranda Grove",
+   "biome.softwind.seasonal_forest": "Seasonal Forest",
+
    "entity.softwind.grizzly_bear": "Grizzly Brear",
    "entity.softwind.panda_bear": "Panda",
    "entity.softwind.duck": "Duck",

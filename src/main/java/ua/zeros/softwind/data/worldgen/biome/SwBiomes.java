@@ -143,7 +143,8 @@ public class SwBiomes {
         BiomeDefaultFeatures.addDefaultFlowers(builder);
         BiomeDefaultFeatures.addForestGrass(builder);
         BiomeDefaultFeatures.addDefaultMushrooms(builder);
-        BiomeDefaultFeatures.addDefaultExtraVegetation(builder);
+//        BiomeDefaultFeatures.addDefaultExtraVegetation(builder);
+        builder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, VegetationPlacements.PATCH_SUGAR_CANE);
 
         // softwind
         builder.addFeature(GenerationStep.Decoration.LAKES, SwMiscOverworldPlacements.LAKE_WATER_SURFACE);

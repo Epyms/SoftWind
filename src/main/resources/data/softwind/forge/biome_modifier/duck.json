@@ -5,6 +5,6 @@
       "type": "softwind:duck",
       "weight": 4,
       "minCount": 3,
-      "maxCount": 6
+      "maxCount": 4
    }
 }

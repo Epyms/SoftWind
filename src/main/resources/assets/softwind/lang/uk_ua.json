@@ -7,6 +7,11 @@
 
    "effect.softwind.freezing": "Замерзання",
 
+   "biome.softwind.palm_beach": "Пальмовий Пляж",
+   "biome.softwind.maple_forest": "Кленовий Ліс",
+   "biome.softwind.jacaranda_grove": "Ліс Жакаранди",
+   "biome.softwind.seasonal_forest": "Осінній Ліс",
+
    "entity.softwind.grizzly_bear": "Ведмідь",
    "entity.softwind.panda_bear": "Панда",
    "entity.softwind.duck": "Качка",

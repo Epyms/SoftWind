@@ -33,13 +33,13 @@ public abstract class MixinOakTreeGrower extends AbstractTreeGrower {
 
         if (randomSource.nextInt(10) == 0) {
             if (isSeasonalForest) {
-                return bee ? SwTreeFeatures.FANCY_SEASONAL_OAK_BEES_002 : SwTreeFeatures.FANCY_SEASONAL_OAK;
+                return bee ? SwTreeFeatures.FANCY_SEASONAL_OAK_LEAF_LITTER_BEES_005 : SwTreeFeatures.FANCY_SEASONAL_OAK_LEAF_LITTER;
             } else {
                 return bee ? SwTreeFeatures.BETA_BIG_OAK_BEES_005 : SwTreeFeatures.BETA_BIG_OAK;
             }
         } else {
             if (isSeasonalForest) {
-                return SwTreeFeatures.SEASONAL_OAK;
+                return bee ? SwTreeFeatures.SEASONAL_OAK_LEAF_LITTER_BEES_005 : SwTreeFeatures.SEASONAL_OAK_LEAF_LITTER;
             } else {
                 return bee ? TreeFeatures.OAK_BEES_005 : TreeFeatures.OAK;
             }

@@ -36,6 +36,7 @@ public class ModNetwork {
         INSTANCE.registerMessage(id++, SWClientboundGameEventPacket.class, SWClientboundGameEventPacket::encode, SWClientboundGameEventPacket::decode, SWClientboundGameEventPacket::handle);
         INSTANCE.registerMessage(id++, OpenBackpackPacket.class, OpenBackpackPacket::encode, OpenBackpackPacket::decode, OpenBackpackPacket::handle);
         INSTANCE.registerMessage(id++, ServerOpenAdvancedInventoryPacked.class, ServerOpenAdvancedInventoryPacked::encode, ServerOpenAdvancedInventoryPacked::decode, ServerOpenAdvancedInventoryPacked::handle);
+        INSTANCE.registerMessage(id++, PlayerChangeSpyglassZoomPacket.class, PlayerChangeSpyglassZoomPacket::encode, PlayerChangeSpyglassZoomPacket::decode, PlayerChangeSpyglassZoomPacket::handle);
 
         // Dev menu packet
         INSTANCE.registerMessage(id++, TimeSetPacket.class, TimeSetPacket::encode, TimeSetPacket::decode, TimeSetPacket::handle);
@@ -72,6 +73,10 @@ public class ModNetwork {
 
     public static void sendOpenAdvancedInventoryPacket(int windowId) {
         INSTANCE.send(PacketDistributor.SERVER.noArg(), new ServerOpenAdvancedInventoryPacked(windowId));
+    }
+
+    public static void sendPlayerChangeSpyglassZoomPacket() {
+        INSTANCE.send(PacketDistributor.SERVER.noArg(), new PlayerChangeSpyglassZoomPacket());
     }
 
     ///  Пакети для розробки  //////////////////////////////////////////////////////////////////////////////////////////

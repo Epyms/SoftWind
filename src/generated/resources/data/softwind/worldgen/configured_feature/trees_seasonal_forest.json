@@ -1,15 +1,15 @@
 {
   "type": "minecraft:random_selector",
   "config": {
-    "default": "softwind:seasonal_oak",
+    "default": "softwind:seasonal_oak_leaf_litter",
     "features": [
       {
         "chance": 0.05,
-        "feature": "softwind:fancy_seasonal_oak_bees_0002"
+        "feature": "softwind:fancy_seasonal_oak_leaf_litter_bees_0002"
       },
       {
         "chance": 0.2,
-        "feature": "softwind:fancy_seasonal_oak_bees_002"
+        "feature": "softwind:fancy_seasonal_oak_leaf_litter_bees_002"
       },
       {
         "chance": 0.2,

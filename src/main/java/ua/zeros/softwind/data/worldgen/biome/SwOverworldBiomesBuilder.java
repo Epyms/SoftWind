@@ -201,6 +201,9 @@ public class SwOverworldBiomesBuilder {
         this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(-0.19F, -0.11F), erosion(0.45F, 0.55F), weirdness(0.9333F, 1F), 0.0F, Biomes.SWAMP);
         this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(-0.11F, 0.03F), erosion(0.45F, 0.55F), weirdness(0.9333F, 1F), 0.0F, Biomes.SWAMP);
         this.addSurfaceBiome(pairConsumer, temperature(-0.15F, 0.2F), humidity(0.3F, 1F), continentalness(-0.19F, -0.11F), erosion(0.55F, 1F), weirdness(0.9333F, 1F), 0.0F, SwBiomes.SEASONAL_FOREST);
+
+        ///  Mushrooms Fields  /////////////////////////////////////////////////////////////////////////////////////////
+        this.addSurfaceBiome(pairConsumer, temperature(-1.0F, 1.0F), humidity(-1.0F, 1.0F), continentalness(-1.2F, -1.05F), erosion(-1.0F, 1.0F), weirdness(-1.0F, 1.0F), 0.0F, SwBiomes.SEASONAL_FOREST);
     }
 
     private void addSurfaceBiome(Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> pairConsumer, Climate.Parameter temperature, Climate.Parameter humidity, Climate.Parameter continentalness, Climate.Parameter erosion, Climate.Parameter weirdness, float offset, ResourceKey<Biome> biomeKey) {

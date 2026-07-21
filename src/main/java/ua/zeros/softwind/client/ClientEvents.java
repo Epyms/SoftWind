@@ -31,6 +31,7 @@ import ua.zeros.softwind.client.screen.ModMenuScreens;
 import ua.zeros.softwind.entity.ModBlockEntityType;
 import ua.zeros.softwind.entity.ModEntityType;
 import ua.zeros.softwind.entity.ModLayerDefinitions;
+import ua.zeros.softwind.interfaces.ISpyglassZoomPlayer;
 import ua.zeros.softwind.item.BackpackItem;
 import ua.zeros.softwind.item.ModItems;
 import ua.zeros.softwind.server.network.ModNetwork;
@@ -128,6 +129,22 @@ public class ClientEvents {
     @SubscribeEvent
     public static void onRegisterKeys(RegisterKeyMappingsEvent event) {
         event.register(ModKeyMapping.OPEN_BACKPACK);
+    }
+
+//    @SubscribeEvent
+//    public static void onScreenOpen(ScreenEvent.Opening event) {
+//        System.out.println("SCREEN: " + event.getScreen().getClass().getSimpleName());
+//    }
+
+    @SubscribeEvent
+    public static void onInputKScroll(InputEvent.MouseScrollingEvent event) {
+        Player player = Minecraft.getInstance().player;
+        if (player instanceof ISpyglassZoomPlayer spyglassZoomPlayer) {
+            if (Minecraft.getInstance().options.getCameraType().isFirstPerson() && player.isScoping()) {
+                spyglassZoomPlayer.sw$onMouseScrolled(event.getScrollDelta() / 40);
+                event.setCanceled(true); // щоб не перемикалися слоти в хотбарі
+            }
+        }
     }
 
     @SubscribeEvent

@@ -1,6 +1,7 @@
 package ua.zeros.softwind.data.worldgen.features.configured;
 
 import com.google.common.collect.ImmutableList;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstapContext;
 import net.minecraft.data.worldgen.features.FeatureUtils;
@@ -13,9 +14,11 @@ import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.util.valueproviders.WeightedListInt;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.PinkPetalsBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.feature.configurations.ProbabilityFeatureConfiguration;
 import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
 import net.minecraft.world.level.levelgen.feature.featuresize.TwoLayersFeatureSize;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.BlobFoliagePlacer;
@@ -33,6 +36,7 @@ import ua.zeros.softwind.SoftWind;
 import ua.zeros.softwind.block.ModBlocks;
 import ua.zeros.softwind.data.worldgen.features.foliageplacers.PalmFoliagePlacer;
 import ua.zeros.softwind.data.worldgen.features.treedecorators.CustomLeaveVineDecorator;
+import ua.zeros.softwind.data.worldgen.features.treedecorators.LeafLitterDecorator;
 import ua.zeros.softwind.data.worldgen.features.trunkplacers.PalmTrunkPlacer;
 import ua.zeros.softwind.server.levelgen.feature.BetaBigTreeConfiguration;
 import ua.zeros.softwind.server.levelgen.feature.SwGenFeatures;
@@ -53,7 +57,12 @@ public class SwTreeFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> FANCY_YELLOW_BIRCH = create("fancy_yellow_birch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> TALL_SPRUCE = create("tall_spruce");
 
-
+    // Осінні дерева з опалим листям
+    public static final ResourceKey<ConfiguredFeature<?, ?>> SEASONAL_OAK_LEAF_LITTER = create("seasonal_oak_leaf_litter");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> SEASONAL_OAK_LEAF_LITTER_BEES_005 = create("seasonal_oak_leaf_litter_bees_005");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> FANCY_SEASONAL_OAK_LEAF_LITTER = create("fancy_seasonal_oak_leaf_litter_bees_002");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> FANCY_SEASONAL_OAK_LEAF_LITTER_BEES_005 = create("fancy_seasonal_oak_leaf_litter_bees_0002");
+    // Осінні дерева без опалого листя
     public static final ResourceKey<ConfiguredFeature<?, ?>> SEASONAL_OAK = create("seasonal_oak");
     public static final ResourceKey<ConfiguredFeature<?, ?>> FANCY_SEASONAL_OAK = create("fancy_seasonal_oak");
     public static final ResourceKey<ConfiguredFeature<?, ?>> FANCY_SEASONAL_OAK_BEES_002 = create("fancy_seasonal_oak_bees_002");
@@ -86,25 +95,44 @@ public class SwTreeFeatures {
         BeehiveDecorator beehive005 = new BeehiveDecorator(0.05F);
         BeehiveDecorator beehive1 = new BeehiveDecorator(1.0F);
 
+        ///  Опале листя
+        SimpleWeightedRandomList.Builder<BlockState> leafLitterBuilder = SimpleWeightedRandomList.builder();
+        for(int i = 1; i <= 4; ++i) {
+            for(Direction direction : Direction.Plane.HORIZONTAL) {
+                leafLitterBuilder.add(ModBlocks.LEAF_LITTER.get().defaultBlockState().setValue(PinkPetalsBlock.AMOUNT, i).setValue(PinkPetalsBlock.FACING, direction), 1);
+            }
+        }
+        LeafLitterDecorator leafLitterDecorator = new LeafLitterDecorator(new WeightedStateProvider(leafLitterBuilder.build()), new ProbabilityFeatureConfiguration(0.2F));
+
+        // Пишні бета дуби
         FeatureUtils.register(context, BETA_BIG_OAK, SwGenFeatures.BETA_BIG_OAK_TREE.get(), createBigBetaOakTree(Blocks.OAK_LOG, Blocks.OAK_LEAVES, List.of()));
         FeatureUtils.register(context, BETA_BIG_OAK_BEES_0002, SwGenFeatures.BETA_BIG_OAK_TREE.get(), createBigBetaOakTree(Blocks.OAK_LOG, Blocks.OAK_LEAVES, List.of(beehive0002)));
         FeatureUtils.register(context, BETA_BIG_OAK_BEES_002, SwGenFeatures.BETA_BIG_OAK_TREE.get(), createBigBetaOakTree(Blocks.OAK_LOG, Blocks.OAK_LEAVES, List.of(beehive002)));
         FeatureUtils.register(context, BETA_BIG_OAK_BEES_005, SwGenFeatures.BETA_BIG_OAK_TREE.get(), createBigBetaOakTree(Blocks.OAK_LOG, Blocks.OAK_LEAVES, List.of(beehive005)));
         FeatureUtils.register(context, BETA_BIG_OAK_BEES, SwGenFeatures.BETA_BIG_OAK_TREE.get(), createBigBetaOakTree(Blocks.OAK_LOG, Blocks.OAK_LEAVES, List.of(beehive1)));
 
+        // Альфа дерева
         FeatureUtils.register(context, FANCY_ALPHA_OAK, SwGenFeatures.BETA_BIG_OAK_TREE.get(), createBigBetaOakTree(Blocks.OAK_LOG, ModBlocks.ALPHA_LEAVES.get(), List.of()));
         FeatureUtils.register(context, FANCY_ALPHA_OAK_BEES_002, SwGenFeatures.BETA_BIG_OAK_TREE.get(), createBigBetaOakTree(Blocks.OAK_LOG, ModBlocks.ALPHA_LEAVES.get(), List.of(beehive002)));
         FeatureUtils.register(context, ALPHA_OAK, Feature.TREE, createSimpleTree(Blocks.OAK_LOG, ModBlocks.ALPHA_LEAVES.get()).build());
 
+        // Осінні дерева
         FeatureUtils.register(context, SEASONAL_OAK, Feature.TREE, createSimpleTree(Blocks.OAK_LOG, ModBlocks.FALLING_LEAVES.get()).build());
         FeatureUtils.register(context, FANCY_SEASONAL_OAK, SwGenFeatures.BETA_BIG_OAK_TREE.get(), createBigBetaOakTree(Blocks.OAK_LOG, ModBlocks.FALLING_LEAVES.get(), List.of()));
         FeatureUtils.register(context, FANCY_SEASONAL_OAK_BEES_002, SwGenFeatures.BETA_BIG_OAK_TREE.get(), createBigBetaOakTree(Blocks.OAK_LOG, ModBlocks.FALLING_LEAVES.get(), List.of(beehive002)));
         FeatureUtils.register(context, FANCY_SEASONAL_OAK_BEES_0002, SwGenFeatures.BETA_BIG_OAK_TREE.get(), createBigBetaOakTree(Blocks.OAK_LOG, ModBlocks.FALLING_LEAVES.get(), List.of(beehive0002)));
+        // з бджолами та опалим листям
+        FeatureUtils.register(context, SEASONAL_OAK_LEAF_LITTER, Feature.TREE, createSimpleTree(Blocks.OAK_LOG, ModBlocks.FALLING_LEAVES.get()).decorators(List.of(leafLitterDecorator)).build());
+        FeatureUtils.register(context, SEASONAL_OAK_LEAF_LITTER_BEES_005, Feature.TREE, createSimpleTree(Blocks.OAK_LOG, ModBlocks.FALLING_LEAVES.get()).decorators(List.of(leafLitterDecorator, beehive005)).build());
+        FeatureUtils.register(context, FANCY_SEASONAL_OAK_LEAF_LITTER, SwGenFeatures.BETA_BIG_OAK_TREE.get(), createBigBetaOakTree(Blocks.OAK_LOG, ModBlocks.FALLING_LEAVES.get(), List.of(leafLitterDecorator)));
+        FeatureUtils.register(context, FANCY_SEASONAL_OAK_LEAF_LITTER_BEES_005, SwGenFeatures.BETA_BIG_OAK_TREE.get(), createBigBetaOakTree(Blocks.OAK_LOG, ModBlocks.FALLING_LEAVES.get(), List.of(leafLitterDecorator, beehive005)));
 
+        // Пишні берези
         FeatureUtils.register(context, FANCY_BIRCH, SwGenFeatures.BETA_BIG_OAK_TREE.get(), createBigBetaOakTree(Blocks.BIRCH_LOG, Blocks.BIRCH_LEAVES, List.of()));
         FeatureUtils.register(context, FANCY_BIRCH_BEES_005, SwGenFeatures.BETA_BIG_OAK_TREE.get(), createBigBetaOakTree(Blocks.BIRCH_LOG, Blocks.BIRCH_LEAVES, List.of(beehive005)));
         FeatureUtils.register(context, FANCY_BIRCH_BEES_0002, SwGenFeatures.BETA_BIG_OAK_TREE.get(), createBigBetaOakTree(Blocks.BIRCH_LOG, Blocks.BIRCH_LEAVES, List.of(beehive0002)));
 
+        // Модові пишні дерева
         FeatureUtils.register(context, FANCY_FLOWERING_OAK, SwGenFeatures.BETA_BIG_OAK_TREE.get(), createBigBetaOakRandomLeavesTree(ModBlocks.WILLOW_LOG.get(), Blocks.OAK_LEAVES, ModBlocks.FLOWERING_OAK_LEAVES.get(), List.of()));
         FeatureUtils.register(context, FANCY_JACARANDA, SwGenFeatures.BETA_BIG_OAK_TREE.get(), createBigBetaOakTree(ModBlocks.JACARANDA_LOG.get(), ModBlocks.JACARANDA_LEAVES.get(), List.of()));
         FeatureUtils.register(context, FANCY_MAPLE, SwGenFeatures.BETA_BIG_OAK_TREE.get(), createBigBetaOakTree(ModBlocks.MAPLE_LOG.get(), ModBlocks.MAPLE_LEAVES.get(), List.of()));

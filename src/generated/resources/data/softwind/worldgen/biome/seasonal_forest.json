@@ -82,7 +82,6 @@
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
       "minecraft:patch_sugar_cane",
-      "minecraft:patch_pumpkin",
       "softwind:patch_reed",
       "softwind:patch_leaf",
       "softwind:patch_true_melon",
@@ -95,6 +94,10 @@
   "has_precipitation": true,
   "spawn_costs": {},
   "spawners": {
+    "aether_aerwhale": [],
+    "aether_darkness_monster": [],
+    "aether_sky_monster": [],
+    "aether_surface_monster": [],
     "ambient": [
       {
         "type": "minecraft:bat",

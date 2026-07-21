@@ -27,12 +27,14 @@ import net.minecraft.world.level.material.Fluids;
 import ua.zeros.softwind.SoftWind;
 import ua.zeros.softwind.block.ModBlocks;
 import ua.zeros.softwind.block.ReedBlock;
+import ua.zeros.softwind.block.WaterGrassBlock;
 import ua.zeros.softwind.data.worldgen.features.placement.SwTreePlacements;
 
 import java.util.List;
 
 public class SwVegetationFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_REED = create("patch_reed");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_WATER_GRASS = create("patch_water_grass");
     public static final ResourceKey<ConfiguredFeature<?, ?>> TREES_OLD_GROWTH_SPRUCE_TAIGA = create("trees_old_growth_spruce_taiga");
     public static final ResourceKey<ConfiguredFeature<?, ?>> TREES_JACARANDA_FOREST = create("trees_jacaranda_forest");
     public static final ResourceKey<ConfiguredFeature<?, ?>> TREES_SEASONAL_FOREST = create("trees_seasonal_forest");
@@ -82,9 +84,9 @@ public class SwVegetationFeatures {
         Holder<PlacedFeature> jungleBush = holderPlaced.getOrThrow(TreePlacements.JUNGLE_BUSH);
         Holder<PlacedFeature> megaJungleTree = holderPlaced.getOrThrow(SwTreePlacements.MEGA_JUNGLE);
 
-        Holder<PlacedFeature> seasonalOak = holderPlaced.getOrThrow(SwTreePlacements.SEASONAL_OAK);
-        Holder<PlacedFeature> fancySeasonalOakBees002 = holderPlaced.getOrThrow(SwTreePlacements.FANCY_SEASONAL_OAK_BEES_002);
-        Holder<PlacedFeature> fancySeasonalOakBees0002 = holderPlaced.getOrThrow(SwTreePlacements.FANCY_SEASONAL_OAK_BEES_0002);
+        Holder<PlacedFeature> seasonalOak = holderPlaced.getOrThrow(SwTreePlacements.SEASONAL_OAK_LEAF_LITTER);
+        Holder<PlacedFeature> fancySeasonalOakBees002 = holderPlaced.getOrThrow(SwTreePlacements.FANCY_SEASONAL_OAK_LEAF_LITTER_BEES_002);
+        Holder<PlacedFeature> fancySeasonalOakBees0002 = holderPlaced.getOrThrow(SwTreePlacements.FANCY_SEASONAL_OAK_LEAF_LITTER_BEES_0002);
 
         Holder<PlacedFeature> betaBigOak = holderPlaced.getOrThrow(SwTreePlacements.BETA_BIG_OAK);
         Holder<PlacedFeature> betaBigOakBees002 = holderPlaced.getOrThrow(SwTreePlacements.BETA_BIG_OAK_BEES_002);
@@ -142,6 +144,7 @@ public class SwVegetationFeatures {
                                 BlockPredicate.solid(new BlockPos(0, -1, 0))
                         )
                 ))));
+
         FeatureUtils.register(context, PATCH_JACARANDA_LEAF_CARPET, Feature.FLOWER, new RandomPatchConfiguration(96, 7, 7, PlacementUtils.filtered(Feature.SIMPLE_BLOCK,
                 new SimpleBlockConfiguration(BlockStateProvider.simple(ModBlocks.JACARANDA_LEAF_CARPET.get())), BlockPredicate.allOf(
                         BlockPredicate.ONLY_IN_AIR_PREDICATE,
@@ -150,6 +153,16 @@ public class SwVegetationFeatures {
                                 BlockPredicate.solid(new BlockPos(0, -1, 0))
                         )
                 ))));
+
+
+        ///  WaterGrass  ///////////////////////////////////////////////////////////////////////////////////////////////
+        FeatureUtils.register(context, PATCH_WATER_GRASS, Feature.RANDOM_PATCH, new RandomPatchConfiguration(128, 10, 2, PlacementUtils.filtered(Feature.SIMPLE_BLOCK,
+                new SimpleBlockConfiguration(BlockStateProvider.simple(ModBlocks.WATER_GRASS.get().defaultBlockState().setValue(WaterGrassBlock.WATERLOGGED, true))),
+                BlockPredicate.allOf(
+                        BlockPredicate.matchesFluids(Fluids.WATER)
+                )
+        )));
+
         ////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
         FeatureUtils.register(context, PATCH_BROWN_MUSHROOM_CAVE, Feature.RANDOM_PATCH, FeatureUtils.simplePatchConfiguration(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(Blocks.BROWN_MUSHROOM))));

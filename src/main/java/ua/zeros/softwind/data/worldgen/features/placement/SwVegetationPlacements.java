@@ -41,6 +41,7 @@ public class SwVegetationPlacements {
     public static final ResourceKey<PlacedFeature> TREES_PALM = create("trees_palm");
     public static final ResourceKey<PlacedFeature> TREES_SNOWY_FOREST = create("trees_snowy_forest");
     public static final ResourceKey<PlacedFeature> TREES_BIRCH_FOREST = create("trees_birch_forest");
+    public static final ResourceKey<PlacedFeature> PATCH_WATER_GRASS = create("patch_water_grass");
     public static final ResourceKey<PlacedFeature> PATCH_REED = create("patch_reed");
     public static final ResourceKey<PlacedFeature> PATCH_OLD_GROWTH = create("patch_old_growth");
     public static final ResourceKey<PlacedFeature> PATCH_POPPY = create("patch_poppy");
@@ -63,6 +64,7 @@ public class SwVegetationPlacements {
         HolderGetter<ConfiguredFeature<?, ?>> holdergetter = context.lookup(Registries.CONFIGURED_FEATURE);
         Holder<ConfiguredFeature<?, ?>> palmTree = holdergetter.getOrThrow(SwTreeFeatures.PALM);
         Holder<ConfiguredFeature<?, ?>> reedPath = holdergetter.getOrThrow(SwVegetationFeatures.PATCH_REED);
+        Holder<ConfiguredFeature<?, ?>> waterGrassPath = holdergetter.getOrThrow(SwVegetationFeatures.PATCH_WATER_GRASS);
         Holder<ConfiguredFeature<?, ?>> treesJacarandaForest = holdergetter.getOrThrow(SwVegetationFeatures.TREES_JACARANDA_FOREST);
         Holder<ConfiguredFeature<?, ?>> treesMapleForest = holdergetter.getOrThrow(SwVegetationFeatures.TREES_MAPLE_FOREST);
         Holder<ConfiguredFeature<?, ?>> treesSeasonalForest = holdergetter.getOrThrow(SwVegetationFeatures.TREES_SEASONAL_FOREST);
@@ -104,6 +106,7 @@ public class SwVegetationPlacements {
         PlacementUtils.register(context, TREES_SNOWY_FOREST, treesSnowyForest, treePlacement(PlacementUtils.countExtra(10, 0.1F, 1)));
         PlacementUtils.register(context, TREES_BIRCH_FOREST, treesBirchForest, treePlacement(PlacementUtils.countExtra(10, 0.1F, 1)));
 
+        PlacementUtils.register(context, PATCH_WATER_GRASS, waterGrassPath, CountPlacement.of(8), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_TOP_SOLID, BiomeFilter.biome());
         PlacementUtils.register(context, PATCH_REED, reedPath, RarityFilter.onAverageOnceEvery(6), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_OCEAN_FLOOR, BiomeFilter.biome());
         PlacementUtils.register(context, PATCH_OLD_GROWTH, patchOldGrowth, NoiseThresholdCountPlacement.of(-0.8, 5, 10), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, BiomeFilter.biome());
         PlacementUtils.register(context, PATCH_POPPY, patchPoppy, weights(0, 1, 1), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, BiomeFilter.biome());

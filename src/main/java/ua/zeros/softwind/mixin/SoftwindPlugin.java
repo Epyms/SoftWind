@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Set;
 
 public class SoftwindPlugin implements IMixinConfigPlugin {
+    public static int MODIFIED_SCREENS_TEXT_HEIGHT_OFFSET = 30;
 
     public static boolean IS_EMBEDDIUM_LOADED;
     public static boolean IS_AETHER_LOADED;

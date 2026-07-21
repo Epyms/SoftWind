@@ -1,0 +1,208 @@
+{
+  "type": "softwind:beta_big_oak_tree",
+  "config": {
+    "decorators": [
+      {
+        "type": "softwind:leaf_litter_decorator",
+        "probability": {
+          "probability": 0.2
+        },
+        "provider": {
+          "type": "minecraft:weighted_state_provider",
+          "entries": [
+            {
+              "data": {
+                "Name": "softwind:leaf_litter",
+                "Properties": {
+                  "facing": "north",
+                  "flower_amount": "1"
+                }
+              },
+              "weight": 1
+            },
+            {
+              "data": {
+                "Name": "softwind:leaf_litter",
+                "Properties": {
+                  "facing": "east",
+                  "flower_amount": "1"
+                }
+              },
+              "weight": 1
+            },
+            {
+              "data": {
+                "Name": "softwind:leaf_litter",
+                "Properties": {
+                  "facing": "south",
+                  "flower_amount": "1"
+                }
+              },
+              "weight": 1
+            },
+            {
+              "data": {
+                "Name": "softwind:leaf_litter",
+                "Properties": {
+                  "facing": "west",
+                  "flower_amount": "1"
+                }
+              },
+              "weight": 1
+            },
+            {
+              "data": {
+                "Name": "softwind:leaf_litter",
+                "Properties": {
+                  "facing": "north",
+                  "flower_amount": "2"
+                }
+              },
+              "weight": 1
+            },
+            {
+              "data": {
+                "Name": "softwind:leaf_litter",
+                "Properties": {
+                  "facing": "east",
+                  "flower_amount": "2"
+                }
+              },
+              "weight": 1
+            },
+            {
+              "data": {
+                "Name": "softwind:leaf_litter",
+                "Properties": {
+                  "facing": "south",
+                  "flower_amount": "2"
+                }
+              },
+              "weight": 1
+            },
+            {
+              "data": {
+                "Name": "softwind:leaf_litter",
+                "Properties": {
+                  "facing": "west",
+                  "flower_amount": "2"
+                }
+              },
+              "weight": 1
+            },
+            {
+              "data": {
+                "Name": "softwind:leaf_litter",
+                "Properties": {
+                  "facing": "north",
+                  "flower_amount": "3"
+                }
+              },
+              "weight": 1
+            },
+            {
+              "data": {
+                "Name": "softwind:leaf_litter",
+                "Properties": {
+                  "facing": "east",
+                  "flower_amount": "3"
+                }
+              },
+              "weight": 1
+            },
+            {
+              "data": {
+                "Name": "softwind:leaf_litter",
+                "Properties": {
+                  "facing": "south",
+                  "flower_amount": "3"
+                }
+              },
+              "weight": 1
+            },
+            {
+              "data": {
+                "Name": "softwind:leaf_litter",
+                "Properties": {
+                  "facing": "west",
+                  "flower_amount": "3"
+                }
+              },
+              "weight": 1
+            },
+            {
+              "data": {
+                "Name": "softwind:leaf_litter",
+                "Properties": {
+                  "facing": "north",
+                  "flower_amount": "4"
+                }
+              },
+              "weight": 1
+            },
+            {
+              "data": {
+                "Name": "softwind:leaf_litter",
+                "Properties": {
+                  "facing": "east",
+                  "flower_amount": "4"
+                }
+              },
+              "weight": 1
+            },
+            {
+              "data": {
+                "Name": "softwind:leaf_litter",
+                "Properties": {
+                  "facing": "south",
+                  "flower_amount": "4"
+                }
+              },
+              "weight": 1
+            },
+            {
+              "data": {
+                "Name": "softwind:leaf_litter",
+                "Properties": {
+                  "facing": "west",
+                  "flower_amount": "4"
+                }
+              },
+              "weight": 1
+            }
+          ]
+        }
+      }
+    ],
+    "dirt_provider": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:dirt"
+      }
+    },
+    "foliageDensity": 1.0,
+    "foliage_provider": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "softwind:falling_leaves",
+        "Properties": {
+          "distance": "7",
+          "persistent": "false",
+          "waterlogged": "false"
+        }
+      }
+    },
+    "force_dirt": false,
+    "height": 12,
+    "trunk_provider": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:oak_log",
+        "Properties": {
+          "axis": "y"
+        }
+      }
+    },
+    "width": 1.0
+  }
+}

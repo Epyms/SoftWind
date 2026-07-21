@@ -89,7 +89,8 @@
       "minecraft:seagrass_swamp",
 
       "softwind:patch_reed",
-      "softwind:trees_swamp"
+      "softwind:trees_swamp",
+      "softwind:patch_water_grass"
     ],
     [
       "minecraft:freeze_top_layer"

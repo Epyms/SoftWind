@@ -17,6 +17,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import ua.zeros.softwind.mixin.SoftwindPlugin;
 
 @Mixin(LevelLoadingScreen.class)
 public class MixinLevelLoadingScreen extends Screen {
@@ -75,7 +76,7 @@ public class MixinLevelLoadingScreen extends Screen {
         int x2 = this.width / 2;
         int y2 = this.height / 2;
         renderChunks(guiGraphics, this.progressListener, x2, y2, 2, 0);
-        guiGraphics.drawCenteredString(this.font, operationText, x2, y2 - 30, 16777215);
+        guiGraphics.drawCenteredString(this.font, operationText, x2, y2 - SoftwindPlugin.MODIFIED_SCREENS_TEXT_HEIGHT_OFFSET, 16777215);
         ci.cancel();
     }
 

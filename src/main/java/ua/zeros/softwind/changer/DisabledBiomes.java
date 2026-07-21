@@ -11,8 +11,8 @@ public class DisabledBiomes {
             Biomes.DARK_FOREST,
             Biomes.DEEP_DARK,
             Biomes.MANGROVE_SWAMP,
-            Biomes.ICE_SPIKES,
-            Biomes.MUSHROOM_FIELDS
+            Biomes.ICE_SPIKES
+//            Biomes.MUSHROOM_FIELDS
     );
 
     public static boolean isDisabled(ResourceKey<Biome> biome) { return (DISABLED_BIOMES.contains(biome)); }

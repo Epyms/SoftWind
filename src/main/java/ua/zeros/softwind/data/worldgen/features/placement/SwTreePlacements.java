@@ -38,10 +38,10 @@ public class SwTreePlacements {
     public static final ResourceKey<PlacedFeature> FANCY_YELLOW_BIRCH = create("fancy_yellow_birch");
     public static final ResourceKey<PlacedFeature> TALL_SPRUCE = create("tall_spruce");
 
-    public static final ResourceKey<PlacedFeature> SEASONAL_OAK = create("seasonal_oak");
-    public static final ResourceKey<PlacedFeature> FANCY_SEASONAL_OAK = create("fancy_seasonal_oak");
-    public static final ResourceKey<PlacedFeature> FANCY_SEASONAL_OAK_BEES_002 = create("fancy_seasonal_oak_bees_002");
-    public static final ResourceKey<PlacedFeature> FANCY_SEASONAL_OAK_BEES_0002 = create("fancy_seasonal_oak_bees_0002");
+    public static final ResourceKey<PlacedFeature> SEASONAL_OAK_LEAF_LITTER = create("seasonal_oak_leaf_litter");
+    public static final ResourceKey<PlacedFeature> FANCY_SEASONAL_OAK_LEAF_LITTER = create("fancy_seasonal_oak_leaf_litter");
+    public static final ResourceKey<PlacedFeature> FANCY_SEASONAL_OAK_LEAF_LITTER_BEES_002 = create("fancy_seasonal_oak_leaf_litter_bees_002");
+    public static final ResourceKey<PlacedFeature> FANCY_SEASONAL_OAK_LEAF_LITTER_BEES_0002 = create("fancy_seasonal_oak_leaf_litter_bees_0002");
 
     public static final ResourceKey<PlacedFeature> BETA_BIG_OAK = create("beta_big_oak");
     public static final ResourceKey<PlacedFeature> BETA_BIG_OAK_BEES_0002 = create("beta_big_oak_bees_0002");
@@ -110,10 +110,10 @@ public class SwTreePlacements {
         PlacementUtils.register(context, MAPLE, maple, PlacementUtils.filteredByBlockSurvival(ModBlocks.MAPLE_SAPLING.get()));
         PlacementUtils.register(context, PALM, palm, PlacementUtils.filteredByBlockSurvival(ModBlocks.PALM_SAPLING.get()));
 
-        PlacementUtils.register(context, SEASONAL_OAK, seasonalOak, PlacementUtils.filteredByBlockSurvival(Blocks.OAK_SAPLING));
-        PlacementUtils.register(context, FANCY_SEASONAL_OAK, fancySeasonalOak, PlacementUtils.filteredByBlockSurvival(Blocks.OAK_SAPLING));
-        PlacementUtils.register(context, FANCY_SEASONAL_OAK_BEES_002, fancySeasonalOakBees002, PlacementUtils.filteredByBlockSurvival(Blocks.OAK_SAPLING));
-        PlacementUtils.register(context, FANCY_SEASONAL_OAK_BEES_0002, fancySeasonalOakBees0002, PlacementUtils.filteredByBlockSurvival(Blocks.OAK_SAPLING));
+        PlacementUtils.register(context, SEASONAL_OAK_LEAF_LITTER, seasonalOak, PlacementUtils.filteredByBlockSurvival(Blocks.OAK_SAPLING));
+        PlacementUtils.register(context, FANCY_SEASONAL_OAK_LEAF_LITTER, fancySeasonalOak, PlacementUtils.filteredByBlockSurvival(Blocks.OAK_SAPLING));
+        PlacementUtils.register(context, FANCY_SEASONAL_OAK_LEAF_LITTER_BEES_002, fancySeasonalOakBees002, PlacementUtils.filteredByBlockSurvival(Blocks.OAK_SAPLING));
+        PlacementUtils.register(context, FANCY_SEASONAL_OAK_LEAF_LITTER_BEES_0002, fancySeasonalOakBees0002, PlacementUtils.filteredByBlockSurvival(Blocks.OAK_SAPLING));
 
         PlacementUtils.register(context, FANCY_BIRCH, fancy_birch, PlacementUtils.filteredByBlockSurvival(Blocks.BIRCH_SAPLING));
         PlacementUtils.register(context, FANCY_BIRCH_BEES_005, fancy_birch_bees_005, PlacementUtils.filteredByBlockSurvival(Blocks.BIRCH_SAPLING));

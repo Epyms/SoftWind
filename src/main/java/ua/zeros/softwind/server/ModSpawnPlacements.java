@@ -44,7 +44,8 @@ public class ModSpawnPlacements {
                 !levelAccessor.canSeeSky(blockPos) && // щоб не бачила небо
                 levelAccessor.getBlockState(blockPos).isAir() &&
                 levelAccessor.getBlockState(blockPos.below()).isSolid() &&
-                blockPos.getY() < 60;  // тільки не рівні печер
+                blockPos.getY() < 60 &&  // тільки не рівні печер
+                randomSource.nextInt(50) == 0; // Зменшений шанс на спавн
     }
 
     public static boolean checkNightmareDuckSpawnRules(EntityType<NightmareDuck> entityType, ServerLevelAccessor levelAccessor, MobSpawnType mobSpawnType, BlockPos blockPos, RandomSource randomSource) {

@@ -26,7 +26,7 @@ public class NightmareChicken extends Chicken {
     public @NotNull SpawnGroupData finalizeSpawn(ServerLevelAccessor serverLevel, DifficultyInstance p_146747_, MobSpawnType p_146748_, @Nullable SpawnGroupData p_146749_, @Nullable CompoundTag p_146750_) {
         SpawnGroupData result = super.finalizeSpawn(serverLevel, p_146747_, p_146748_, p_146749_, p_146750_);
         this.setNoAi(true);
-        System.out.println("SPAWNED ON: " + this.getX() + " " + this.getY() + " " + this.getZ());
+//        System.out.println("SPAWNED ON: " + this.getX() + " " + this.getY() + " " + this.getZ());
         return result;
     }
 
