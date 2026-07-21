@@ -31,6 +31,8 @@ public class ModItems {
     public static final RegistryObject<Item> LEAF_LITTER = registerBlock("leaf_litter", ModBlocks.LEAF_LITTER);
     public static final RegistryObject<Item> BIG_DANDELION = registerBlock("big_dandelion", ModBlocks.BIG_DANDELION);
 
+    public static final RegistryObject<Item> POTENT_SULFUR = registerBlock("potent_sulfur", ModBlocks.POTENT_SULFUR);
+
     ///  Вибухівка  ////////////////////////////////////////////////////////////////////////////////////////////////////
     public static final RegistryObject<Item> DETONATOR = ITEMS.register("detonator", () -> new DetonatorItem(new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> DYNAMITE = ITEMS.register("dynamite", () -> new DynamiteItem(new Item.Properties().stacksTo(8)));

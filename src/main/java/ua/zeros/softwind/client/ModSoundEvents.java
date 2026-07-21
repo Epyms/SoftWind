@@ -22,6 +22,11 @@ public class ModSoundEvents {
     public static final RegistryObject<SoundEvent> CAGE_BOX_PACK = register("block.cage_box.pack");
     public static final RegistryObject<SoundEvent> CAGE_BOX_UNPACK = register("block.cage_box.unpack");
 
+    public static final RegistryObject<SoundEvent> GEYSER_ERUPTION_START = register("block.potent_sulfur.geyser_eruption");
+    public static final RegistryObject<SoundEvent> GEYSER_ERUPTION_ACTIVE = register("block.potent_sulfur.geyser_eruption_active");
+    public static final RegistryObject<SoundEvent> GEYSER_CONTINUOUS_START = register("block.potent_sulfur.geyser_continuous_eruption");
+    public static final RegistryObject<SoundEvent> GEYSER_CONTINUOUS_ACTIVE = register("block.potent_sulfur.geyser_continuous_eruption_active");
+    public static final RegistryObject<SoundEvent> NOXIOUS_GAS = register("block.potent_sulfur.noxious_gas");
 
     private static RegistryObject<SoundEvent> register(String id) {
         return SOUND_EVENTS.register(id, () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(SoftWind.MODID, id)));

@@ -76,5 +76,118 @@
          }
       ],
       "subtitle": "subtitles.block.cage_box.unpack"
+   },
+
+
+   "block.potent_sulfur.geyser_eruption": {
+      "sounds": [
+         "softwind:block/potent_sulfur/geyser_continuous/eruption1",
+         "softwind:block/potent_sulfur/geyser_continuous/eruption2",
+         "softwind:block/potent_sulfur/geyser_continuous/eruption3",
+         "softwind:block/potent_sulfur/geyser_continuous/eruption4",
+         "softwind:block/potent_sulfur/geyser_continuous/eruption5",
+         "softwind:block/potent_sulfur/geyser_continuous/eruption6"
+      ],
+      "subtitle": "subtitles.block.potent_sulfur.geyser_eruption"
+   },
+   "block.potent_sulfur.geyser_eruption_active": {
+      "sounds": [
+         {
+            "name": "softwind:block/potent_sulfur/sulfur_spring/eruption_active1",
+            "volume": 2.0
+         },
+         {
+            "name": "softwind:block/potent_sulfur/sulfur_spring/eruption_active2",
+            "volume": 2.0
+         },
+         {
+            "name": "softwind:block/potent_sulfur/sulfur_spring/eruption_active3",
+            "volume": 2.0
+         },
+         {
+            "name": "softwind:block/potent_sulfur/sulfur_spring/eruption_active4",
+            "volume": 2.0
+         },
+         {
+            "name": "softwind:block/potent_sulfur/sulfur_spring/eruption_active5",
+            "volume": 2.0
+         },
+         {
+            "name": "softwind:block/potent_sulfur/sulfur_spring/eruption_active6",
+            "volume": 2.0
+         },
+         {
+            "name": "softwind:block/potent_sulfur/sulfur_spring/eruption_active7",
+            "volume": 2.0
+         },
+         {
+            "name": "softwind:block/potent_sulfur/sulfur_spring/eruption_active8",
+            "volume": 2.0
+         }
+      ],
+      "subtitle": "subtitles.block.potent_sulfur.geyser_eruption_active"
+   },
+   "block.potent_sulfur.geyser_continuous_eruption": {
+      "sounds": [
+         "softwind:block/potent_sulfur/geyser_continuous/eruption1",
+         "softwind:block/potent_sulfur/geyser_continuous/eruption2",
+         "softwind:block/potent_sulfur/geyser_continuous/eruption3",
+         "softwind:block/potent_sulfur/geyser_continuous/eruption4",
+         "softwind:block/potent_sulfur/geyser_continuous/eruption5",
+         "softwind:block/potent_sulfur/geyser_continuous/eruption6"
+      ],
+      "subtitle": "subtitles.block.potent_sulfur.geyser_continuous_eruption"
+   },
+   "block.potent_sulfur.geyser_continuous_eruption_active": {
+      "sounds": [
+         {
+            "name": "softwind:block/potent_sulfur/geyser_continuous/eruption_active1",
+            "volume": 2.0
+         },
+         {
+            "name": "softwind:block/potent_sulfur/geyser_continuous/eruption_active2",
+            "volume": 2.0
+         },
+         {
+            "name": "softwind:block/potent_sulfur/geyser_continuous/eruption_active3",
+            "volume": 2.0
+         },
+         {
+            "name": "softwind:block/potent_sulfur/geyser_continuous/eruption_active4",
+            "volume": 2.0
+         },
+         {
+            "name": "softwind:block/potent_sulfur/geyser_continuous/eruption_active5",
+            "volume": 2.0
+         },
+         {
+            "name": "softwind:block/potent_sulfur/geyser_continuous/eruption_active6",
+            "volume": 2.0
+         },
+         {
+            "name": "softwind:block/potent_sulfur/geyser_continuous/eruption_active7",
+            "volume": 2.0
+         }
+      ],
+      "subtitle": "subtitles.block.potent_sulfur.geyser_continuous_eruption_active"
+   },
+   "block.potent_sulfur.noxious_gas": {
+      "sounds": [
+         "softwind:block/potent_sulfur/noxious_gas/ambient1",
+         "softwind:block/potent_sulfur/noxious_gas/ambient2",
+         "softwind:block/potent_sulfur/noxious_gas/ambient3",
+         "softwind:block/potent_sulfur/noxious_gas/ambient4",
+         "softwind:block/potent_sulfur/noxious_gas/ambient5",
+         "softwind:block/potent_sulfur/noxious_gas/ambient6",
+         "softwind:block/potent_sulfur/noxious_gas/ambient7",
+         "softwind:block/potent_sulfur/noxious_gas/ambient8",
+         "softwind:block/potent_sulfur/noxious_gas/ambient9",
+         "softwind:block/potent_sulfur/noxious_gas/ambient10",
+         "softwind:block/potent_sulfur/noxious_gas/ambient11",
+         "softwind:block/potent_sulfur/noxious_gas/ambient12",
+         "softwind:block/potent_sulfur/noxious_gas/ambient13",
+         "softwind:block/potent_sulfur/noxious_gas/ambient14"
+      ],
+      "subtitle": "subtitles.block.potent_sulfur.noxious_gas"
    }
 }

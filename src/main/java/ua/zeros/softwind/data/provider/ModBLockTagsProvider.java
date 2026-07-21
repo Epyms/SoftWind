@@ -45,7 +45,8 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.LAPIS_BRICKS_STAIRS.get())
                 .add(ModBlocks.LAPIS_BRICKS_SLAB.get())
                 .add(ModBlocks.LAPIS_BRICKS_WALL.get())
-                .add(ModBlocks.STONE_BRICK_LAMP.get());
+                .add(ModBlocks.STONE_BRICK_LAMP.get())
+                .add(ModBlocks.POTENT_SULFUR.get());
 
         tag(BlockTags.MINEABLE_WITH_AXE)
                 .add(ModBlocks.FAN_BLOCK.get())
@@ -230,6 +231,15 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
                 .add(Blocks.LAPIS_BLOCK)
                 .add(Blocks.LAPIS_ORE)
                 .add(Blocks.LIGHTNING_ROD).replace();
+
+
+        ///  Гейзери  //////////////////////////////////////////////////////////////////////////////////////////////////
+        tag(SwTags.CAUSES_PERIODIC_GEYSER_ERUPTIONS)
+                .add(Blocks.MAGMA_BLOCK);
+
+        tag(SwTags.CAUSES_CONTINUOUS_GEYSER_ERUPTIONS)
+                .add(Blocks.LAVA);
+        ////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
         tag(BlockTags.OVERWORLD_NATURAL_LOGS)
                 .add(ModBlocks.JACARANDA_LOG.get())

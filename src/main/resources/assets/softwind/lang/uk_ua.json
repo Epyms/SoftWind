@@ -191,6 +191,7 @@
    "block.softwind.cage_box_empty": "Пусто",
    "block.softwind.feather_block": "Блок Пір'я",
    "block.softwind.stone_brick_lamp": "Лампа з Кам'яної Цегли",
+   "block.softwind.potent_sulfur": "Сульфур",
 
    "item.softwind.fishing_rod.no_bite": "Риба не клює без наживки... Гнила плоть ідеально підійде.",
    "block.softwind.rough_bed_interact": "Це ліжко занадто грубе, щоб заснути...",
@@ -219,6 +220,9 @@
    "subtitles.entity.duck.death": "Качка гине",
    "subtitles.entity.duck.egg": "Качка зносить яйце",
    "subtitles.entity.duck.hurt": "Качку поранено",
+
+   "subtitles.block.potent_sulfur.geyser_eruption": "Вибухи сірчаних джерел",
+   "subtitles.block.potent_sulfur.noxious_gas": "З’являється шкідливий газ",
 
    "command.softwind.summon.is_disabled": "Сутність %s вимкнено",
 

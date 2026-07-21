@@ -23,6 +23,8 @@ public class SwTags {
 
     ///  Block Tags  ///////////////////////////////////////////////////////////////////////////////////////////////////
     public static final TagKey<Block> BRICK_BREAKABLE = createBlock("brick_breakable");
+    public static final TagKey<Block> CAUSES_PERIODIC_GEYSER_ERUPTIONS = createBlock("causes_periodic_geyser_eruptions");
+    public static final TagKey<Block> CAUSES_CONTINUOUS_GEYSER_ERUPTIONS = createBlock("causes_continuous_geyser_eruptions");
 
     ///  Biome tags  ///////////////////////////////////////////////////////////////////////////////////////////////////
     public static final TagKey<Biome> IS_DUCK_SPAWNABLE = createBiome("is_duck_spawnable");
@@ -30,6 +32,7 @@ public class SwTags {
 
     ///  EntityType tags  //////////////////////////////////////////////////////////////////////////////////////////////
     public static final TagKey<EntityType<?>> ENDERMAN_CAN_TAKE = createEntityType("enderman_can_take");
+    public static final TagKey<EntityType<?>> NOT_AFFECTED_BY_GEYSERS = createEntityType("not_affected_by_geysers");
 
 
     private static TagKey<Item> createItem(String name) { return create(Registries.ITEM, name); }

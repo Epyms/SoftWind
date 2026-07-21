@@ -23,6 +23,7 @@ import org.lwjgl.glfw.GLFW;
 import ua.zeros.softwind.SoftWind;
 import ua.zeros.softwind.block.ModBlocks;
 import ua.zeros.softwind.client.particle.*;
+import ua.zeros.softwind.client.particle.geyser.*;
 import ua.zeros.softwind.client.render.DebugOverlayRenderer;
 import ua.zeros.softwind.client.render.ModOverlayRenderer;
 import ua.zeros.softwind.client.render.WorldRenderer;
@@ -79,6 +80,14 @@ public class ClientEvents {
         event.registerSpriteSet(ModParticleType.FAN_WIND.get(), FanWindParticle.Provider::new);
         event.registerSpriteSet(ModParticleType.DANDELION_SEED.get(), DandelionSeedParticle.Provider::new);
         event.registerSpriteSet(ModParticleType.PALE_LEAVES.get(), LeavesParticle.Provider::new);
+
+        event.registerSpriteSet(ModParticleType.SULFUR_BUBBLES.get(), SulfurBubbleParticle.Provider::new);
+        event.registerSpriteSet(ModParticleType.NOXIOUS_GAS.get(), NoxiousGasParticle.Provider::new);
+        event.registerSpecial(ModParticleType.NOXIOUS_GAS_CLOUD.get(), new NoxiousGasCloudParticle.Provider());
+        event.registerSpecial(ModParticleType.GEYSER.get(), new GeyserEruptionParticle.Provider());
+        event.registerSpriteSet(ModParticleType.GEYSER_BASE.get(), GeyserBaseParticle.Provider::new);
+        event.registerSpriteSet(ModParticleType.GEYSER_POOF.get(), GeyserBaseParticle.Provider::new);
+        event.registerSpriteSet(ModParticleType.GEYSER_PLUME.get(), GeyserPlumeParticle.Provider::new);
     }
 
     public static void onRegisterLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {

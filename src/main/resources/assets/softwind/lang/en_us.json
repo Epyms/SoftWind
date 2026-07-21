@@ -192,6 +192,7 @@
    "block.softwind.cage_box_empty": "Empty",
    "block.softwind.feather_block": "Feather Block",
    "block.softwind.stone_brick_lamp": "Stone Brick Lamp",
+   "block.softwind.potent_sulfur": "Potent Sulphur",
 
    "item.softwind.fishing_rod.no_bite": "Fish don't bite without bait... Rotten flesh is the perfect choice.",
    "block.softwind.rough_bed_interact": "This bed is too rough to fall asleep...",
@@ -220,6 +221,9 @@
    "subtitles.entity.duck.death": "Duck dies",
    "subtitles.entity.duck.egg": "Duck plops",
    "subtitles.entity.duck.hurt": "Duck hurts",
+
+   "subtitles.block.potent_sulfur.geyser_eruption": "Sulfur spring bursts",
+   "subtitles.block.potent_sulfur.noxious_gas": "Noxious gas appears",
 
    "command.softwind.summon.is_disabled": "entity %s is disabled",
 

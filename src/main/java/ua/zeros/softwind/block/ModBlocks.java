@@ -58,6 +58,9 @@ public class ModBlocks {
     public static final RegistryObject<Block> LEAF_LITTER = BLOCKS.register("leaf_litter", () -> new LeafLitterBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).noCollission().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY).replaceable()));
     public static final RegistryObject<Block> BIG_DANDELION = BLOCKS.register("big_dandelion", () -> new BigDandelionBlock(BlockBehaviour.Properties.copy(Blocks.SUNFLOWER)));
 
+    ///  Гейзер  ///////////////////////////////////////////////////////////////////////////////////////////////////////
+    public static final RegistryObject<Block> POTENT_SULFUR = BLOCKS.register("potent_sulfur", () -> new PotentSulfurBlock(BlockBehaviour.Properties.of().sound(SoundType.STONE).mapColor(MapColor.COLOR_YELLOW).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.5F, 6.0F)));
+
     ///  Альфа блоки  //////////////////////////////////////////////////////////////////////////////////////////////////
     public static final RegistryObject<Block> ALPHA_GRASS_BLOCK = BLOCKS.register("alpha_grass_block", () ->  new GrassBlock(BlockBehaviour.Properties.of().mapColor(MapColor.GRASS).randomTicks().strength(0.6F).sound(SoundType.GRASS)));
     public static final RegistryObject<Block> ALPHA_SAPLING = registerSapling("alpha_sapling", new AlphaOakTreeGrower());

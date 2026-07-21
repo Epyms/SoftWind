@@ -3,6 +3,7 @@ package ua.zeros.softwind.server;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import ua.zeros.softwind.enums.FluidLoggedType;
+import ua.zeros.softwind.enums.PotentSulfurState;
 
 public class ModBlockStateProperties {
     public static final BooleanProperty VILLAGER = BooleanProperty.create("villager");
@@ -16,4 +17,5 @@ public class ModBlockStateProperties {
     public static final BooleanProperty TOP = BooleanProperty.create("top");
 
     public static final EnumProperty<FluidLoggedType> FLUIDLOGGED = EnumProperty.create("fluidlogged", FluidLoggedType.class);
+    public static final EnumProperty<PotentSulfurState> POTENT_SULFUR_STATE = EnumProperty.create("potent_sulfur_state", PotentSulfurState.class);
 }
