@@ -59,6 +59,7 @@ public class ModBlocks {
     public static final RegistryObject<Block> BIG_DANDELION = BLOCKS.register("big_dandelion", () -> new BigDandelionBlock(BlockBehaviour.Properties.copy(Blocks.SUNFLOWER)));
 
     ///  Гейзер  ///////////////////////////////////////////////////////////////////////////////////////////////////////
+    public static final RegistryObject<Block> SULFUR = BLOCKS.register("sulfur", () -> new Block(BlockBehaviour.Properties.of().sound(SoundType.STONE).mapColor(MapColor.COLOR_YELLOW).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.5F, 6.0F)));
     public static final RegistryObject<Block> POTENT_SULFUR = BLOCKS.register("potent_sulfur", () -> new PotentSulfurBlock(BlockBehaviour.Properties.of().sound(SoundType.STONE).mapColor(MapColor.COLOR_YELLOW).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.5F, 6.0F)));
 
     ///  Альфа блоки  //////////////////////////////////////////////////////////////////////////////////////////////////

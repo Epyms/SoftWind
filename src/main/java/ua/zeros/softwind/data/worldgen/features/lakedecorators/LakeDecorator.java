@@ -28,13 +28,15 @@ public abstract class LakeDecorator {
         private final RandomSource random;
         private final ObjectArrayList<BlockPos> ground;
         private final ObjectArrayList<BlockPos> water;
+        private final ObjectArrayList<BlockPos> waterSurface;
 
-        public Context(WorldGenLevel levelReader, BiConsumer<BlockPos, BlockState> decorationSetter, RandomSource randomSource, Set<BlockPos> water, Set<BlockPos> ground) {
+        public Context(WorldGenLevel levelReader, BiConsumer<BlockPos, BlockState> decorationSetter, RandomSource randomSource, Set<BlockPos> water, Set<BlockPos> waterSurface, Set<BlockPos> ground) {
             this.level = levelReader;
             this.decorationSetter = decorationSetter;
             this.random = randomSource;
             this.ground = new ObjectArrayList<>(ground);
             this.water = new ObjectArrayList<>(water);
+            this.waterSurface = new ObjectArrayList<>(waterSurface);
             this.ground.sort(Comparator.comparingInt(Vec3i::getY));
             this.water.sort(Comparator.comparingInt(Vec3i::getY));
         }
@@ -53,11 +55,8 @@ public abstract class LakeDecorator {
         public RandomSource random() {
             return this.random;
         }
-        public ObjectArrayList<BlockPos> ground() {
-            return this.ground;
-        }
-        public ObjectArrayList<BlockPos> water() {
-            return this.water;
-        }
+        public ObjectArrayList<BlockPos> ground() { return this.ground; }
+        public ObjectArrayList<BlockPos> water() { return this.water; }
+        public ObjectArrayList<BlockPos> waterSurface() { return this.waterSurface; }
     }
 }

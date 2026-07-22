@@ -13,6 +13,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import ua.zeros.softwind.data.worldgen.features.lakedecorators.LakeDecorator;
+import ua.zeros.softwind.tags.SwTags;
 
 import java.util.Set;
 import java.util.function.BiConsumer;
@@ -77,7 +78,7 @@ public class BetterLakeFeature extends Feature<BetterLakeConfiguration> {
                     for (int y = 1; y < 7; ++y) {
                         // розрахунок нормалізованої відстані від поточного (x, y, z) до центру
                         double dx = ((double) x - (centerX + 2)) / (radiusX / 2.0D);
-                        double dy = ((double) y - centerY) / (radiusY / 2.0D);
+                        double dy = ((double) y -  centerY)      / (radiusY / 2.0D);
                         double dz = ((double) z - (centerZ + 2)) / (radiusZ / 2.0D);
 
                         // Рівняння еліпсоїда: сума квадратів відносних відстаней
@@ -104,6 +105,7 @@ public class BetterLakeFeature extends Feature<BetterLakeConfiguration> {
 
         ///  Перевіряє чи створювати озеро  ////////////////////////////////////////////////////////////////////////////
         Set<BlockPos> water = Sets.newHashSet();
+        Set<BlockPos> waterSurface = Sets.newHashSet();
         BlockState fluidState = lakeConfig.fluid().getState(randomsource, originPos);
         for (int x = 0; x < 16; ++x) {
             for (int z = 0; z < 16; ++z) {
@@ -119,6 +121,11 @@ public class BetterLakeFeature extends Feature<BetterLakeConfiguration> {
                         if (y < 4 && !blockState.isSolid() && worldgenlevel.getBlockState(offsetPos) != fluidState) {
                             return false;
                         }
+
+                        // Скасовує генерацію посеред заморожених водойм
+                        if (blockState.is(Blocks.ICE)) {
+                            return false;
+                        }
                     }
                 }
             }
@@ -131,11 +138,19 @@ public class BetterLakeFeature extends Feature<BetterLakeConfiguration> {
                     if (lakeMask[(x * 16 + z) * 8 + y]) {
                         BlockPos offsetPos = originPos.offset(x, y, z);
                         if (this.canReplaceBlock(worldgenlevel.getBlockState(offsetPos))) {
-                            boolean flag1 = y >= 4;
-                            worldgenlevel.setBlock(offsetPos, flag1 ? AIR : fluidState, 2);
-                            if (flag1) {
-                                worldgenlevel.scheduleTick(offsetPos, AIR.getBlock(), 0);
-//                                this.markAboveForPostProcessing(worldgenlevel, offsetPos);
+                            boolean isAir = y >= 4;
+                            worldgenlevel.setBlock(offsetPos, isAir ? AIR : fluidState, 2);
+
+                            BlockPos abovePos = offsetPos.above();
+                            if (isAir && worldgenlevel.getBlockState(abovePos).is(Blocks.SNOW)) {
+                                worldgenlevel.setBlock(abovePos, AIR, 2);
+                            } else {
+                                water.add(offsetPos);
+                                // перевірка чи це поверхня озера
+                                // АБО блок води, над яким у масці стоїть повітря (y >= 4)
+                                if (y == 3 || !lakeMask[(x * 16 + z) * 8 + (y + 1)]) {
+                                    waterSurface.add(offsetPos);
+                                }
                             }
                         }
                     }
@@ -156,18 +171,32 @@ public class BetterLakeFeature extends Feature<BetterLakeConfiguration> {
             for (int x = 0; x < 16; ++x) {
                 for (int z = 0; z < 16; ++z) {
                     for (int y = 0; y < 8; ++y) {
-                        boolean flag2 = !lakeMask[(x * 16 + z) * 8 + y] && (x < 15 && lakeMask[((x + 1) * 16 + z) * 8 + y] || x > 0 && lakeMask[((x - 1) * 16 + z) * 8 + y] || z < 15 && lakeMask[(x * 16 + z + 1) * 8 + y] || z > 0 && lakeMask[(x * 16 + (z - 1)) * 8 + y] || y < 7 && lakeMask[(x * 16 + z) * 8 + y + 1] || y > 0 && lakeMask[(x * 16 + z) * 8 + (y - 1)]);
-                        if (flag2 && (y < 4 || randomsource.nextInt(2) != 0)) {
+                        boolean isEdge = !lakeMask[(x * 16 + z) * 8 + y] && (
+                                x < 15 && lakeMask[((x + 1) * 16 + z) * 8 + y] ||
+                                x > 0  && lakeMask[((x - 1) * 16 + z) * 8 + y] ||
+                                z < 15 && lakeMask[(x * 16 + z + 1) * 8 + y]   ||
+                                z > 0  && lakeMask[(x * 16 + (z - 1)) * 8 + y] ||
+                                y < 7  && lakeMask[(x * 16 + z) * 8 + y + 1]   ||
+                                y > 0  && lakeMask[(x * 16 + z) * 8 + (y - 1)]
+                        );
+
+                        // 2. Блок є дном (знаходиться під водою): у цій точці НЕМАЄ води, але прямо НАД нею (y + 1) у масці Є вода
+                        boolean isBottom = !lakeMask[(x * 16 + z) * 8 + y] && (y < 3 && lakeMask[(x * 16 + z) * 8 + (y + 1)]);
+
+                        if ((isEdge || isBottom) && (y < 4 || randomsource.nextInt(2) != 0)) {
                             BlockPos offsetPos = originPos.offset(x, y, z);
 
                             BlockState blockState = worldgenlevel.getBlockState(offsetPos);
-                            if (blockState.isSolid() && !blockState.is(BlockTags.LAVA_POOL_STONE_CANNOT_REPLACE)) {
+                            if (blockState.isSolid() && !blockState.is(BlockTags.LAVA_POOL_STONE_CANNOT_REPLACE) && !blockState.is(Blocks.ICE)) {
                                 // визначення чи знаходиться зверху повітря, якщо ні, то використовувати блок поверхні дна озера
 
                                 BlockPos abovePos = offsetPos.above();
                                 BlockState aboveState = worldgenlevel.getBlockState(abovePos);
                                 boolean hasBlockAbove = aboveState.liquid() || aboveState.isSolid();
                                 worldgenlevel.setBlock(offsetPos, hasBlockAbove ? surfaceState : barrierState, 2);
+                                if (aboveState.is(Blocks.SNOW) && barrierState.is(SwTags.STOP_FREEZING)) {
+                                    worldgenlevel.setBlock(abovePos, Blocks.AIR.defaultBlockState(), 2);
+                                }
 //                                this.markAboveForPostProcessing(worldgenlevel, offsetPos);
                             }
                         }
@@ -195,7 +224,7 @@ public class BetterLakeFeature extends Feature<BetterLakeConfiguration> {
                             BlockPos offsetPos = originPos.offset(x - 2, y, z - 2);
 
                             BlockState blockState = worldgenlevel.getBlockState(offsetPos);
-                            if (worldgenlevel.hasChunkAt(offsetPos) && blockState.isSolid() && !blockState.is(BlockTags.LAVA_POOL_STONE_CANNOT_REPLACE)) {
+                            if (worldgenlevel.hasChunkAt(offsetPos) && blockState.isSolid() && !blockState.is(BlockTags.LAVA_POOL_STONE_CANNOT_REPLACE) && !blockState.is(Blocks.ICE)) {
                                 // визначення чи знаходиться зверху повітря, якщо ні, то використовувати блок поверхні дна озера
 
                                 BlockPos abovePos = offsetPos.above();
@@ -204,6 +233,10 @@ public class BetterLakeFeature extends Feature<BetterLakeConfiguration> {
                                 if (!hasBlockAbove) ground.add(abovePos);
 
                                 worldgenlevel.setBlock(offsetPos, hasBlockAbove ? surfaceState : barrierState, 2);
+                                if (aboveState.is(Blocks.SNOW) && barrierState.is(SwTags.STOP_FREEZING)) {
+                                    worldgenlevel.setBlock(abovePos, Blocks.AIR.defaultBlockState(), 2);
+                                }
+
 //                                this.markAboveForPostProcessing(worldgenlevel, offsetPos);
                             }
                         }
@@ -212,13 +245,22 @@ public class BetterLakeFeature extends Feature<BetterLakeConfiguration> {
             }
         }
 
+        waterSurface.forEach(blockPos -> {
+            for (int y = 0; y < 8; ++y) {
+                if (worldgenlevel.getBlockState(blockPos).is(Blocks.WATER) && worldgenlevel.getBlockState(blockPos.below(y)).isSolid()) {
+                    worldgenlevel.setBlock(blockPos.below(y), surfaceState, 2);
+                    break;
+                }
+            }
+        });
+
         ///  Декоратори  ///////////////////////////////////////////////////////////////////////////////////////////////
-        BiConsumer<BlockPos, BlockState> decoratorSetter = (blockPos, blockState) -> worldgenlevel.setBlock(blockPos, blockState, 19);
-        LakeDecorator.Context decoratorContext = new LakeDecorator.Context(worldgenlevel, decoratorSetter, randomsource, water, ground);
+        BiConsumer<BlockPos, BlockState> decoratorSetter = (blockPos, blockState) -> worldgenlevel.setBlock(blockPos, blockState, 2);
+        LakeDecorator.Context decoratorContext = new LakeDecorator.Context(worldgenlevel, decoratorSetter, randomsource, water, waterSurface, ground);
         lakeConfig.decorators().forEach(lakeDecorator -> lakeDecorator.place(decoratorContext));
 
         ///  Заморожує воду на поверхні у холодних біомах  /////////////////////////////////////////////////////////////
-        if (fluidState.getFluidState().is(FluidTags.WATER)) {
+        if (lakeConfig.freezeSurface() && fluidState.getFluidState().is(FluidTags.WATER)) {
             for (int x = 0; x < 16; ++x) {
                 for (int z = 0; z < 16; ++z) {
                     BlockPos offsetPos = originPos.offset(x, 4, z);
@@ -235,35 +277,3 @@ public class BetterLakeFeature extends Feature<BetterLakeConfiguration> {
         return !blockState.is(BlockTags.FEATURES_CANNOT_REPLACE);
     }
 }
-//        // встановлення блоків бар'єру озера
-//        BlockState barrierState = lakeConfig.barrier().getState(randomsource, originPos);
-//        BlockState surfaceState = lakeConfig.surface().getState(randomsource, originPos);
-//        System.out.printf("fill barrier [%s %s %s]", originPos.getX(), originPos.getY(), originPos.getZ());
-//        if (!barrierState.isAir() && !surfaceState.isAir()) {
-//            for(int x = 0; x < 16; ++x) {
-//                for(int z = 0; z < 16; ++z) {
-//                    for(int y = 0; y < 8; ++y) {
-//                        boolean flag2 = !lakeMask[(x * 16 + z) * 8 + y] && (x < 15 && lakeMask[((x + 1) * 16 + z) * 8 + y] || x > 0 && lakeMask[((x - 1) * 16 + z) * 8 + y] || z < 15 && lakeMask[(x * 16 + z + 1) * 8 + y] || z > 0 && lakeMask[(x * 16 + (z - 1)) * 8 + y] || y < 7 && lakeMask[(x * 16 + z) * 8 + y + 1] || y > 0 && lakeMask[(x * 16 + z) * 8 + (y - 1)]);
-//                        if (flag2 && (y < 4 || randomsource.nextInt(2) != 0)) {
-//                            BlockPos offsetPos = originPos.offset(x, y, z);
-//
-//                            BlockState blockState = worldgenlevel.getBlockState(offsetPos);
-//                            if (blockState.isSolid() && !blockState.is(BlockTags.LAVA_POOL_STONE_CANNOT_REPLACE)) {
-//
-//                                // визначення чи знаходиться зверху повітря, якщо ні, то використовувати блок поверхні дна озера
-//                                boolean aboveAir = (worldgenlevel.getBlockState(offsetPos.above()).isAir());
-//
-//                                if (aboveAir) {
-//                                    System.out.printf("offsetPos [/tp %s %s %s] \n", offsetPos.getX(), offsetPos.getY()+1, offsetPos.getZ());
-//                                }
-//
-//                                worldgenlevel.setBlock(offsetPos, aboveAir ? barrierState : surfaceState, 2);
-//                                this.markAboveForPostProcessing(worldgenlevel, offsetPos);
-//
-//                            }
-//                        }
-//                    }
-//                }
-//            }
-//        }
-//        System.out.println("finish fill barrier");

@@ -191,7 +191,8 @@
    "block.softwind.cage_box_empty": "Пусто",
    "block.softwind.feather_block": "Блок Пір'я",
    "block.softwind.stone_brick_lamp": "Лампа з Кам'яної Цегли",
-   "block.softwind.potent_sulfur": "Сульфур",
+   "block.softwind.sulfur": "Сульфур",
+   "block.softwind.potent_sulfur": "Активний Сульфур",
 
    "item.softwind.fishing_rod.no_bite": "Риба не клює без наживки... Гнила плоть ідеально підійде.",
    "block.softwind.rough_bed_interact": "Це ліжко занадто грубе, щоб заснути...",

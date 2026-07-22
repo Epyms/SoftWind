@@ -11,6 +11,7 @@
       "embeddium.enderlens.MixinViewport",
       "minecraft.CauldronLavaDisable",
       "minecraft.MixinBeaconBlockEntity",
+      "minecraft.MixinBiome",
       "minecraft.MixinBoat",
       "minecraft.MixinDisableRocketWithElytra",
       "minecraft.MixinDoorBlock",

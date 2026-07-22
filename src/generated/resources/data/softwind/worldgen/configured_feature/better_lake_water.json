@@ -21,6 +21,7 @@
         }
       }
     },
+    "freeze_surface": true,
     "min_depth": 4,
     "surface": {
       "type": "minecraft:simple_state_provider",

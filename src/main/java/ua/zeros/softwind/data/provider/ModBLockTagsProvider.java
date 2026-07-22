@@ -46,6 +46,7 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.LAPIS_BRICKS_SLAB.get())
                 .add(ModBlocks.LAPIS_BRICKS_WALL.get())
                 .add(ModBlocks.STONE_BRICK_LAMP.get())
+                .add(ModBlocks.SULFUR.get())
                 .add(ModBlocks.POTENT_SULFUR.get());
 
         tag(BlockTags.MINEABLE_WITH_AXE)
@@ -194,6 +195,10 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.WINDOW_PANE.get())
                 .add(ModBlocks.GLASS_DOOR.get())
                 .add(ModBlocks.GLASS_TRAPDOOR.get());
+
+        tag(SwTags.STOP_FREEZING)
+                .add(ModBlocks.SULFUR.get())
+                .add(ModBlocks.POTENT_SULFUR.get());
 
         tag(BlockTags.NEEDS_DIAMOND_TOOL)
                 .add(Blocks.DEEPSLATE)

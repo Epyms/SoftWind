@@ -20,6 +20,8 @@ import net.minecraft.world.level.levelgen.feature.configurations.SimpleBlockConf
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import ua.zeros.softwind.SoftWind;
+import ua.zeros.softwind.block.ModBlocks;
+import ua.zeros.softwind.data.worldgen.features.lakedecorators.SulfurGaserDecorator;
 import ua.zeros.softwind.data.worldgen.features.lakedecorators.TreeLakeDecorator;
 import ua.zeros.softwind.data.worldgen.features.placement.SwTreePlacements;
 import ua.zeros.softwind.server.levelgen.feature.BetterLakeConfiguration;
@@ -33,6 +35,7 @@ public class SwMiscOverworldFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_DECORATED_POT = create("patch_decorated_pot");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BETTER_LAKE_WATER = create("better_lake_water");
     public static final ResourceKey<ConfiguredFeature<?, ?>> OASIS = create("oasis");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> SULFUR_GASER_LAKE = create("sulfur_gaser_lake");
 
     private static ResourceKey<ConfiguredFeature<?, ?>> create(String id) {
         return ResourceKey.create(Registries.CONFIGURED_FEATURE, ResourceLocation.fromNamespaceAndPath(SoftWind.MODID, id));
@@ -50,7 +53,7 @@ public class SwMiscOverworldFeatures {
                         BlockStateProvider.simple(Blocks.WATER.defaultBlockState()),
                         BlockStateProvider.simple(Blocks.GRASS_BLOCK.defaultBlockState()),
                         BlockStateProvider.simple(Blocks.DIRT.defaultBlockState()),
-                        3.0D, 4));
+                        3.0D, 4, true));
 
         FeatureUtils.register(context, OASIS, SwGenFeatures.BETTER_LAKE.get(),
                 new BetterLakeConfiguration(
@@ -58,7 +61,15 @@ public class SwMiscOverworldFeatures {
                         BlockStateProvider.simple(Blocks.WATER.defaultBlockState()),
                         BlockStateProvider.simple(Blocks.GRASS_BLOCK.defaultBlockState()),
                         BlockStateProvider.simple(Blocks.DIRT.defaultBlockState()),
-                        3.0D, 4));
+                        3.0D, 4, true));
+
+        FeatureUtils.register(context, SULFUR_GASER_LAKE, SwGenFeatures.BETTER_LAKE.get(),
+                new BetterLakeConfiguration(
+                        List.of(new SulfurGaserDecorator(8, 30)),
+                        BlockStateProvider.simple(Blocks.WATER.defaultBlockState()),
+                        BlockStateProvider.simple(ModBlocks.SULFUR.get().defaultBlockState()),
+                        BlockStateProvider.simple(ModBlocks.SULFUR.get().defaultBlockState()),
+                        3.0D, 4, false));
 
         FeatureUtils.register(context, PATCH_DECORATED_POT, Feature.RANDOM_PATCH, new RandomPatchConfiguration(16, 6, 6, PlacementUtils.filtered(Feature.SIMPLE_BLOCK,
                 new SimpleBlockConfiguration(BlockStateProvider.simple(Blocks.DECORATED_POT.defaultBlockState().setValue(BlockStateProperties.CRACKED, true))),

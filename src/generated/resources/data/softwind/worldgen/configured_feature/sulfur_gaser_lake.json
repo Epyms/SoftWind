@@ -1,0 +1,36 @@
+{
+  "type": "softwind:better_lake",
+  "config": {
+    "barrier": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "softwind:sulfur"
+      }
+    },
+    "barrier_radius": 3.0,
+    "decorators": [
+      {
+        "type": "softwind:sulfur_gaser_lake",
+        "gaser_count": 8,
+        "tries": 30
+      }
+    ],
+    "fluid": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:water",
+        "Properties": {
+          "level": "0"
+        }
+      }
+    },
+    "freeze_surface": false,
+    "min_depth": 4,
+    "surface": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "softwind:sulfur"
+      }
+    }
+  }
+}

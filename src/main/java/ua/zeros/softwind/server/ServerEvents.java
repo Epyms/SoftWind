@@ -15,6 +15,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.horse.Horse;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.Node;
 import net.minecraft.world.level.pathfinder.Path;
@@ -29,6 +30,7 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 import net.minecraftforge.registries.RegisterEvent;
+import ua.zeros.softwind.block.ModBlocks;
 import ua.zeros.softwind.data.worldgen.structure.SwBuiltinStructureSets;
 import ua.zeros.softwind.data.worldgen.structure.SwStructurePoolElementType;
 import ua.zeros.softwind.data.worldgen.structure.SwStructureType;
@@ -80,10 +82,26 @@ public class ServerEvents {
     }
 
     /// ////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    private static boolean isSulfurBlockNearby(LevelAccessor level, BlockPos pos) {
+        for (int i = 0; i < 4; i++) {
+            BlockState state = level.getBlockState(pos.below(i));
+            if (state.is(ModBlocks.POTENT_SULFUR.get())) {
+                return true;
+//                PotentSulfurState sulfurState = state.getValue(PotentSulfurBlock.STATE);
+//                if (sulfurState ==  PotentSulfurState.DORMANT || sulfurState ==  PotentSulfurState.WET) {
+//                    return true;
+//                }
+            }
+        }
+        return false;
+    }
+
+
+
     @SubscribeEvent
     public static void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer serverPlayer && event.getEntity().level() instanceof ServerLevel serverLevel) {
-            // ВІдправка хешованого сіду світу, для, щоб не можна було на клієнті дізнатися сід, але й при цьому мати унікальне число для генерації зірок
+            // Відправка хешованого сіду світу, для, щоб не можна було на клієнті дізнатися сід, але й при цьому мати унікальне число для генерації зірок
             ModNetwork.sendWorldSeedPacket(serverPlayer, Hashing.sha256().hashLong(serverLevel.getSeed()).asLong());
         }
     }

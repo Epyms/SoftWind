@@ -8,7 +8,7 @@ import ua.zeros.softwind.data.worldgen.features.lakedecorators.LakeDecorator;
 
 import java.util.List;
 
-public record BetterLakeConfiguration(List<LakeDecorator> decorators, BlockStateProvider fluid, BlockStateProvider barrier, BlockStateProvider surface, double barrierRadius, int depth) implements FeatureConfiguration {
+public record BetterLakeConfiguration(List<LakeDecorator> decorators, BlockStateProvider fluid, BlockStateProvider barrier, BlockStateProvider surface, double barrierRadius, int depth, boolean freezeSurface) implements FeatureConfiguration {
     public static final Codec<BetterLakeConfiguration> CODEC = RecordCodecBuilder.create((configurationInstance) ->
             configurationInstance.group(
                     LakeDecorator.CODEC.get().listOf().fieldOf("decorators").forGetter(BetterLakeConfiguration::decorators),
@@ -16,6 +16,7 @@ public record BetterLakeConfiguration(List<LakeDecorator> decorators, BlockState
                     BlockStateProvider.CODEC.fieldOf("barrier").forGetter(BetterLakeConfiguration::barrier),
                     BlockStateProvider.CODEC.fieldOf("surface").forGetter(BetterLakeConfiguration::surface),
                     Codec.doubleRange(0, 10).fieldOf("barrier_radius").forGetter(BetterLakeConfiguration::barrierRadius),
-                    Codec.intRange(0, 8).fieldOf("min_depth").forGetter(BetterLakeConfiguration::depth))
-            .apply(configurationInstance, BetterLakeConfiguration::new));
+                    Codec.intRange(0, 8).fieldOf("min_depth").forGetter(BetterLakeConfiguration::depth),
+                    Codec.BOOL.fieldOf("freeze_surface").forGetter(BetterLakeConfiguration::freezeSurface)
+                    ).apply(configurationInstance, BetterLakeConfiguration::new));
 }

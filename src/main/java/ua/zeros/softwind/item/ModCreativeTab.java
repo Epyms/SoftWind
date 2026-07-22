@@ -27,6 +27,7 @@ public class ModCreativeTab {
 
     private static void addToModCreativeTab(CreativeModeTab.Output output) {
 
+        output.accept(ModItems.SULFUR.get());
         output.accept(ModItems.POTENT_SULFUR.get());
         output.accept(ModItems.CLOTH_BLOCK.get());
         output.accept(ModItems.LEAF_LITTER.get());

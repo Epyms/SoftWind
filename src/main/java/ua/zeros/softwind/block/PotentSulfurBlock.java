@@ -35,6 +35,7 @@ import javax.annotation.ParametersAreNonnullByDefault;
 @SuppressWarnings("deprecation") @ParametersAreNonnullByDefault
 public class PotentSulfurBlock extends BaseEntityBlock {
     public static final EnumProperty<PotentSulfurState> STATE = ModBlockStateProperties.POTENT_SULFUR_STATE;
+//    private static final VoxelShape SHAPE = Block.box(0.0D, 0.0D, 0.0D, 16.0D, 15.99D, 16.0D);
 
     public PotentSulfurBlock(Properties properties) {
         super(properties);
@@ -45,6 +46,11 @@ public class PotentSulfurBlock extends BaseEntityBlock {
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(STATE);
     }
+
+//    @Override
+//    public @NotNull VoxelShape getShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
+//        return SHAPE;
+//    }
 
     @Override
     public @Nullable BlockEntity newBlockEntity(BlockPos worldPosition, BlockState blockState) {

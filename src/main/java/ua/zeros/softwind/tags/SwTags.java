@@ -25,6 +25,7 @@ public class SwTags {
     public static final TagKey<Block> BRICK_BREAKABLE = createBlock("brick_breakable");
     public static final TagKey<Block> CAUSES_PERIODIC_GEYSER_ERUPTIONS = createBlock("causes_periodic_geyser_eruptions");
     public static final TagKey<Block> CAUSES_CONTINUOUS_GEYSER_ERUPTIONS = createBlock("causes_continuous_geyser_eruptions");
+    public static final TagKey<Block> STOP_FREEZING = createBlock("stop_freezing");
 
     ///  Biome tags  ///////////////////////////////////////////////////////////////////////////////////////////////////
     public static final TagKey<Biome> IS_DUCK_SPAWNABLE = createBiome("is_duck_spawnable");

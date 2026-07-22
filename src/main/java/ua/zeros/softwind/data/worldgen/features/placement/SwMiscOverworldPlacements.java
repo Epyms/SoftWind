@@ -18,6 +18,7 @@ public class SwMiscOverworldPlacements {
 
 //    public static final ResourceKey<PlacedFeature> BETTER_LAKE_WATER_SURFACE = create("better_lake_water_surface");
     public static final ResourceKey<PlacedFeature> OASIS = create("oasis");
+    public static final ResourceKey<PlacedFeature> SULFUR_GASER_LAKE = create("sulfur_gaser_lake");
 
     public static final ResourceKey<PlacedFeature> LAKE_WATER_EXTRA = create("lake_water_surface_extra");
     public static final ResourceKey<PlacedFeature> LAKE_WATER_EXTRA_TWO = create("lake_water_surface_extra_two");
@@ -34,8 +35,11 @@ public class SwMiscOverworldPlacements {
 
         Holder<ConfiguredFeature<?, ?>> betterLakeWater = holdergetter.getOrThrow(SwMiscOverworldFeatures.BETTER_LAKE_WATER);
         Holder<ConfiguredFeature<?, ?>> oasis = holdergetter.getOrThrow(SwMiscOverworldFeatures.OASIS);
+        Holder<ConfiguredFeature<?, ?>> sulfurGaserLake = holdergetter.getOrThrow(SwMiscOverworldFeatures.SULFUR_GASER_LAKE);
 
+        // RarityFilter.onAverageOnceEvery(50) це ймовірність, одне озеро на ~50 чанків
         PlacementUtils.register(context, OASIS, oasis, RarityFilter.onAverageOnceEvery(50), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, BiomeFilter.biome());
+        PlacementUtils.register(context, SULFUR_GASER_LAKE, sulfurGaserLake, RarityFilter.onAverageOnceEvery(100), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, BiomeFilter.biome());
         PlacementUtils.register(context, LAKE_WATER_SURFACE, betterLakeWater, RarityFilter.onAverageOnceEvery(7), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, BiomeFilter.biome());
 
 //        PlacementUtils.register(context, LAKE_WATER_SURFACE, lakeWater, RarityFilter.onAverageOnceEvery(7), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, BiomeFilter.biome());
