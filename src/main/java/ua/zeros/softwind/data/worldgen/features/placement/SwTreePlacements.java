@@ -36,6 +36,7 @@ public class SwTreePlacements {
     public static final ResourceKey<PlacedFeature> MEGA_JUNGLE = create("mega_jungle");
     public static final ResourceKey<PlacedFeature> YELLOW_BIRCH = create("yellow_birch");
     public static final ResourceKey<PlacedFeature> FANCY_YELLOW_BIRCH = create("fancy_yellow_birch");
+    public static final ResourceKey<PlacedFeature> TALL_SPRUCE_PODZOL = create("tall_spruce_podzol"); // TODO видалити, так яки не використовується
     public static final ResourceKey<PlacedFeature> TALL_SPRUCE = create("tall_spruce");
 
     public static final ResourceKey<PlacedFeature> SEASONAL_OAK_LEAF_LITTER = create("seasonal_oak_leaf_litter");
@@ -76,6 +77,7 @@ public class SwTreePlacements {
         Holder<ConfiguredFeature<?, ?>> megaJungle = holdergetter.getOrThrow(SwTreeFeatures.MEGA_JUNGLE);
         Holder<ConfiguredFeature<?, ?>> yellowBirch = holdergetter.getOrThrow(SwTreeFeatures.YELLOW_BIRCH);
         Holder<ConfiguredFeature<?, ?>> fancyYellowBirch = holdergetter.getOrThrow(SwTreeFeatures.FANCY_YELLOW_BIRCH);
+        Holder<ConfiguredFeature<?, ?>> tallSprucePodzol = holdergetter.getOrThrow(SwTreeFeatures.TALL_SPRUCE_PODZOL);
         Holder<ConfiguredFeature<?, ?>> tallSpruce = holdergetter.getOrThrow(SwTreeFeatures.TALL_SPRUCE);
 
         Holder<ConfiguredFeature<?, ?>> betaBigOak = holdergetter.getOrThrow(SwTreeFeatures.BETA_BIG_OAK);
@@ -97,6 +99,7 @@ public class SwTreePlacements {
         PlacementUtils.register(context, BETA_BIG_OAK_BEES_005, betaBigOakBees005, PlacementUtils.filteredByBlockSurvival(Blocks.OAK_SAPLING));
         PlacementUtils.register(context, BETA_BIG_OAK_BEES, betaBigOakBees, PlacementUtils.filteredByBlockSurvival(Blocks.OAK_SAPLING));
 
+        PlacementUtils.register(context, TALL_SPRUCE_PODZOL, tallSprucePodzol, PlacementUtils.filteredByBlockSurvival(Blocks.SPRUCE_SAPLING));
         PlacementUtils.register(context, TALL_SPRUCE, tallSpruce, PlacementUtils.filteredByBlockSurvival(Blocks.SPRUCE_SAPLING));
         PlacementUtils.register(context, MEGA_JUNGLE, megaJungle, PlacementUtils.filteredByBlockSurvival(Blocks.JUNGLE_SAPLING));
         PlacementUtils.register(context, FANCY_FLOWERING_OAK, fancyFloweringOak, PlacementUtils.filteredByBlockSurvival(ModBlocks.FLOWERING_OAK_SAPLING.get()));

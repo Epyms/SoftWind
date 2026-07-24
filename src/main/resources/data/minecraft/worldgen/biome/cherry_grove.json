@@ -82,11 +82,11 @@
       "minecraft:patch_grass_plain",
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
-      "minecraft:trees_cherry",
       "minecraft:seagrass_normal",
 
       "softwind:patch_reed",
-      "softwind:patch_cherry_leaf_carpet"
+      "softwind:patch_cherry_leaf_carpet",
+      "softwind:trees_cherry_forest"
     ],
     [
       "minecraft:freeze_top_layer"

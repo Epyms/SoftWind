@@ -28,6 +28,7 @@ import java.util.List;
 
 // Ця генерація data використовується для генерації в біомах
 public class SwVegetationPlacements {
+    public static final ResourceKey<PlacedFeature> TREES_OLD_GROWTH_PINE_TAIGA = create("trees_old_growth_pine_taiga");
     public static final ResourceKey<PlacedFeature> TREES_OLD_GROWTH_SPRUCE_TAIGA = create("trees_old_growth_spruce_taiga");
     public static final ResourceKey<PlacedFeature> TREES_JACARANDA_FOREST = create("trees_jacaranda_forest");
     public static final ResourceKey<PlacedFeature> TREES_BIRCH_AND_OAK = create("trees_birch_and_oak");
@@ -38,6 +39,7 @@ public class SwVegetationPlacements {
     public static final ResourceKey<PlacedFeature> TREES_SWAMP = create("trees_swamp");
     public static final ResourceKey<PlacedFeature> TREES_SEASONAL_FOREST = create("trees_seasonal_forest");
     public static final ResourceKey<PlacedFeature> TREES_MAPLE_FOREST = create("trees_maple_forest");
+    public static final ResourceKey<PlacedFeature> TREES_CHERRY_FOREST = create("trees_cherry_forest");
     public static final ResourceKey<PlacedFeature> TREES_PALM = create("trees_palm");
     public static final ResourceKey<PlacedFeature> TREES_SNOWY_FOREST = create("trees_snowy_forest");
     public static final ResourceKey<PlacedFeature> TREES_BIRCH_FOREST = create("trees_birch_forest");
@@ -67,8 +69,10 @@ public class SwVegetationPlacements {
         Holder<ConfiguredFeature<?, ?>> waterGrassPath = holdergetter.getOrThrow(SwVegetationFeatures.PATCH_WATER_GRASS);
         Holder<ConfiguredFeature<?, ?>> treesJacarandaForest = holdergetter.getOrThrow(SwVegetationFeatures.TREES_JACARANDA_FOREST);
         Holder<ConfiguredFeature<?, ?>> treesMapleForest = holdergetter.getOrThrow(SwVegetationFeatures.TREES_MAPLE_FOREST);
+        Holder<ConfiguredFeature<?, ?>> treesCherryForest = holdergetter.getOrThrow(SwVegetationFeatures.TREES_CHERRY_FOREST);
         Holder<ConfiguredFeature<?, ?>> treesSeasonalForest = holdergetter.getOrThrow(SwVegetationFeatures.TREES_SEASONAL_FOREST);
 
+        Holder<ConfiguredFeature<?, ?>> treesOldGrownPineTaiga = holdergetter.getOrThrow(SwVegetationFeatures.TREES_OLD_GROWTH_PINE_TAIGA);
         Holder<ConfiguredFeature<?, ?>> treesOldGrowthSpruceTaiga = holdergetter.getOrThrow(SwVegetationFeatures.TREES_OLD_GROWTH_SPRUCE_TAIGA);
         Holder<ConfiguredFeature<?, ?>> treesBirchAndOak = holdergetter.getOrThrow(SwVegetationFeatures.TREES_BIRCH_AND_OAK);
         Holder<ConfiguredFeature<?, ?>> treesJungle = holdergetter.getOrThrow(SwVegetationFeatures.TREES_JUNGLE);
@@ -93,7 +97,9 @@ public class SwVegetationPlacements {
         Holder<ConfiguredFeature<?, ?>> patchBigDandelion = holdergetter.getOrThrow(SwVegetationFeatures.PATCH_BIG_DANDELION);
 
         PlacementUtils.register(context, TREES_PALM, palmTree, treePlacementPalm(PlacementUtils.countExtra(2, 0.1F, 1)));
-        PlacementUtils.register(context, TREES_OLD_GROWTH_SPRUCE_TAIGA, treesOldGrowthSpruceTaiga, treePlacement(weights(10, 9, 11)));
+        PlacementUtils.register(context, TREES_OLD_GROWTH_PINE_TAIGA, treesOldGrownPineTaiga, treePlacement(weights(3, 1, 2)));
+        PlacementUtils.register(context, TREES_OLD_GROWTH_SPRUCE_TAIGA, treesOldGrowthSpruceTaiga, treePlacement(weights(10, 1, 9)));
+        PlacementUtils.register(context, TREES_CHERRY_FOREST, treesCherryForest, treePlacement(weights(9, 5, 7), Blocks.CHERRY_SAPLING));
         PlacementUtils.register(context, TREES_MAPLE_FOREST, treesMapleForest, treePlacement(PlacementUtils.countExtra(10, 0.1F, 1), ModBlocks.MAPLE_SAPLING.get()));
         PlacementUtils.register(context, TREES_SEASONAL_FOREST, treesSeasonalForest, treePlacement(weights(15, 8, 8)));
         PlacementUtils.register(context, TREES_JACARANDA_FOREST, treesJacarandaForest, treePlacement(weights(9, 5, 7)));

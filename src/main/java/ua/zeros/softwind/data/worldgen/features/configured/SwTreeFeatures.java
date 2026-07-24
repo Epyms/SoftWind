@@ -26,10 +26,7 @@ import net.minecraft.world.level.levelgen.feature.foliageplacers.FancyFoliagePla
 import net.minecraft.world.level.levelgen.feature.foliageplacers.SpruceFoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 import net.minecraft.world.level.levelgen.feature.stateproviders.WeightedStateProvider;
-import net.minecraft.world.level.levelgen.feature.treedecorators.BeehiveDecorator;
-import net.minecraft.world.level.levelgen.feature.treedecorators.LeaveVineDecorator;
-import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecorator;
-import net.minecraft.world.level.levelgen.feature.treedecorators.TrunkVineDecorator;
+import net.minecraft.world.level.levelgen.feature.treedecorators.*;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.DarkOakTrunkPlacer;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.StraightTrunkPlacer;
 import ua.zeros.softwind.SoftWind;
@@ -55,6 +52,7 @@ public class SwTreeFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> MEGA_JUNGLE = create("mega_jungle");
     public static final ResourceKey<ConfiguredFeature<?, ?>> YELLOW_BIRCH = create("yellow_birch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> FANCY_YELLOW_BIRCH = create("fancy_yellow_birch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> TALL_SPRUCE_PODZOL = create("tall_spruce_podzol");
     public static final ResourceKey<ConfiguredFeature<?, ?>> TALL_SPRUCE = create("tall_spruce");
 
     // Осінні дерева з опалим листям
@@ -155,6 +153,14 @@ public class SwTreeFeatures {
 //                new CherryFoliagePlacer(ConstantInt.of(4), ConstantInt.of(0), ConstantInt.of(5), 0.25F, 0.5F, 0.16666667F, 0.33333334F),
 //                new TwoLayersFeatureSize(1, 0, 2)
 //        )).ignoreVines().build());
+
+        FeatureUtils.register(context, TALL_SPRUCE_PODZOL, Feature.TREE, (new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(Blocks.SPRUCE_LOG),
+                new StraightTrunkPlacer(14, 4, 2),
+                BlockStateProvider.simple(Blocks.SPRUCE_LEAVES),
+                new SpruceFoliagePlacer(UniformInt.of(2, 2), UniformInt.of(1, 1), UniformInt.of(2, 3)),
+                new TwoLayersFeatureSize(2, 0, 4)
+        )).ignoreVines().decorators(ImmutableList.of(new AlterGroundDecorator(BlockStateProvider.simple(Blocks.PODZOL)))).build());
 
         FeatureUtils.register(context, TALL_SPRUCE, Feature.TREE, (new TreeConfiguration.TreeConfigurationBuilder(
                 BlockStateProvider.simple(Blocks.SPRUCE_LOG),

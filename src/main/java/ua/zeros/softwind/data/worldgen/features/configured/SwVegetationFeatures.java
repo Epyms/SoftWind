@@ -35,6 +35,7 @@ import java.util.List;
 public class SwVegetationFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_REED = create("patch_reed");
     public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_WATER_GRASS = create("patch_water_grass");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> TREES_OLD_GROWTH_PINE_TAIGA = create("trees_old_growth_pine_taiga");
     public static final ResourceKey<ConfiguredFeature<?, ?>> TREES_OLD_GROWTH_SPRUCE_TAIGA = create("trees_old_growth_spruce_taiga");
     public static final ResourceKey<ConfiguredFeature<?, ?>> TREES_JACARANDA_FOREST = create("trees_jacaranda_forest");
     public static final ResourceKey<ConfiguredFeature<?, ?>> TREES_SEASONAL_FOREST = create("trees_seasonal_forest");
@@ -107,6 +108,7 @@ public class SwVegetationFeatures {
         FeatureUtils.register(context, TREES_BIRCH_FOREST, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(birchBees0002, 0.2F), new WeightedPlacedFeature(fancyBirchBees0002, 0.2F)), birch));
         FeatureUtils.register(context, TREES_BIRCH_AND_OAK, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(birchBees0002, 0.2F), new WeightedPlacedFeature(betaBigOakBees0002, 0.1F)), betaBigOakBees0002));
 
+        FeatureUtils.register(context, TREES_OLD_GROWTH_PINE_TAIGA, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(), tallSpruce));
         FeatureUtils.register(context, TREES_OLD_GROWTH_SPRUCE_TAIGA, Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(tallSpruce, 0.33333334F), new WeightedPlacedFeature(tallSpruce, 0.33333334F)), spruceChecked));
 
         ///  Листя на землі  ///////////////////////////////////////////////////////////////////////////////////////////

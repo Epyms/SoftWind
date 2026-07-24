@@ -56,7 +56,7 @@ public class AetherCommon {
         items.addAll(Set.of(
                 AetherItems.INVISIBILITY_CLOAK.get(),
                 AetherItems.REGENERATION_STONE.get(),
-                AetherItems.IRON_BUBBLE.get(),
+//                AetherItems.IRON_BUBBLE.get(),
                 AetherItems.LIFE_SHARD.get(),
 
                 AetherItems.IRON_RING.get(),
