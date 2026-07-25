@@ -68,6 +68,12 @@ public class ModRecipeProvider extends RecipeProvider {
         this.trapdoorRecipe(consumer, Items.CRIMSON_PLANKS, "has_crimson_planks", Items.CRIMSON_TRAPDOOR);
         this.trapdoorRecipe(consumer, Items.WARPED_PLANKS, "has_warped_planks", Items.WARPED_TRAPDOOR);
 
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.OBSIDIAN_PRESSURE_PLATE.get(), 1)
+                .pattern("##")
+                .define('#', Items.OBSIDIAN)
+                .unlockedBy("has_obsidian", has(Items.OBSIDIAN))
+                .save(consumer);
+
         ///  Ліжка  ////////////////////////////////////////////////////////////////////////////////////////////////////
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Items.RED_BED, 1)
                 .pattern("CCW")

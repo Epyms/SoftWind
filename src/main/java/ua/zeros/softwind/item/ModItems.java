@@ -34,6 +34,8 @@ public class ModItems {
     public static final RegistryObject<Item> SULFUR = registerBlock("sulfur", ModBlocks.SULFUR);
     public static final RegistryObject<Item> POTENT_SULFUR = registerBlock("potent_sulfur", ModBlocks.POTENT_SULFUR);
 
+    public static final RegistryObject<Item> OBSIDIAN_PRESSURE_PLATE = registerBlock("obsidian_pressure_plate", ModBlocks.OBSIDIAN_PRESSURE_PLATE);
+
     ///  Вибухівка  ////////////////////////////////////////////////////////////////////////////////////////////////////
     public static final RegistryObject<Item> DETONATOR = ITEMS.register("detonator", () -> new DetonatorItem(new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> DYNAMITE = ITEMS.register("dynamite", () -> new DynamiteItem(new Item.Properties().stacksTo(8)));

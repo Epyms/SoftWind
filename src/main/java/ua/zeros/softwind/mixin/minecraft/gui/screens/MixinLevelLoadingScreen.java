@@ -6,7 +6,6 @@ import net.minecraft.client.gui.screens.LevelLoadingScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.progress.StoringChunkProgressListener;
-import net.minecraft.util.FastColor;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.storage.PrimaryLevelData;
 import net.minecraft.world.level.storage.WorldData;
@@ -32,13 +31,7 @@ public class MixinLevelLoadingScreen extends Screen {
 
     protected MixinLevelLoadingScreen(Component component) { super(component); }
 
-    @Unique
-    private boolean sw$isNewWorld = false;
-//
-//    @Inject(method = "<init>", at = @At("RETURN"))
-//    private void init(StoringChunkProgressListener progressListener, CallbackInfo ci) {
-//
-//    }
+    @Unique private boolean sw$isNewWorld = false;
 
     @Override
     protected void init() {
@@ -49,14 +42,6 @@ public class MixinLevelLoadingScreen extends Screen {
             }
         }
     }
-
-    @Inject(method = "renderChunks", at = @At("HEAD"), cancellable = true)
-    private static void changeRenderChunks(GuiGraphics guiGraphics, StoringChunkProgressListener progressListener, int width, int height, int p_96154_, int p_96155_, CallbackInfo ci) {
-        int progressWidth = width / 2;
-        sw$drawProgressBar(guiGraphics, progressListener, width - progressWidth, height - 5, width + progressWidth, height + 5, 1);
-        ci.cancel();
-    }
-
 
     @Inject(method = "render", at = @At("HEAD"), cancellable = true)
     public void render(GuiGraphics guiGraphics, int x, int y, float p_96148_, CallbackInfo ci) {
@@ -73,23 +58,20 @@ public class MixinLevelLoadingScreen extends Screen {
                 progress
         );
 
-        int x2 = this.width / 2;
-        int y2 = this.height / 2;
-        renderChunks(guiGraphics, this.progressListener, x2, y2, 2, 0);
-        guiGraphics.drawCenteredString(this.font, operationText, x2, y2 - SoftwindPlugin.MODIFIED_SCREENS_TEXT_HEIGHT_OFFSET, 16777215);
+        int left = this.width / 2;
+        int top = this.height / 2;
+//        renderChunks(guiGraphics, this.progressListener, left, top, 2, 0);
+
+        int progressWidth = left;
+        this.sw$drawProgressBar(guiGraphics, left - progressWidth / 2, top - 5, progressWidth, 3, progressListener.getProgress() / 100F);
+
+        guiGraphics.drawCenteredString(this.font, operationText, left, top - SoftwindPlugin.MODIFIED_SCREENS_TEXT_HEIGHT_OFFSET, 16777215);
         ci.cancel();
     }
 
-
     @Unique
-    private static void sw$drawProgressBar(GuiGraphics guiGraphics, StoringChunkProgressListener progressListener, int minX, int minY, int maxX, int maxY, float alpha) {
-        int i = Mth.ceil((float)(maxX - minX - 2) * (progressListener.getProgress() / 100F) );
-        int j = Math.round(alpha * 255.0F);
-        int k = FastColor.ARGB32.color(j, 255, 255, 255);
-        guiGraphics.fill(minX + 2, minY + 2, minX + i, maxY - 2, k);
-        guiGraphics.fill(minX + 1, minY, maxX - 1, minY + 1, k);
-        guiGraphics.fill(minX + 1, maxY, maxX - 1, maxY - 1, k);
-        guiGraphics.fill(minX, minY, minX + 1, maxY, k);
-        guiGraphics.fill(maxX, minY, maxX - 1, maxY, k);
+    private void sw$drawProgressBar(GuiGraphics graphics, int left, int top, int width, int height, float progress) {
+        graphics.fill(left, top, left + width, top + height, -16777216);
+        graphics.fill(left, top, left + Math.round(progress * (float)width), top + height, -16711936);
     }
 }

@@ -64,9 +64,6 @@ public class ClientEvents {
             CompoundTag nbt = stack.getTag();
             return nbt != null && !nbt.getCompound("BlockEntityTag").getCompound("entityData").isEmpty() ? 1 : 0;
         });
-
-        // завжди скидати в 0 при ініціалізації
-        Minecraft.getInstance().options.mipmapLevels().set(0);
     }
 
     @SubscribeEvent
@@ -159,7 +156,7 @@ public class ClientEvents {
     @SubscribeEvent
     public static void onInputKey(InputEvent.Key event) {
         boolean notHaveOpenedScreen = Minecraft.getInstance().screen == null;
-        if (event.getAction() == GLFW.GLFW_PRESS && event.getKey() == GLFW.GLFW_KEY_J && notHaveOpenedScreen) {
+        if (SoftWind.DEV_BUILD && event.getAction() == GLFW.GLFW_PRESS && event.getKey() == GLFW.GLFW_KEY_J && notHaveOpenedScreen) {
             Minecraft.getInstance().setScreen(new DevScreen());
         }
 

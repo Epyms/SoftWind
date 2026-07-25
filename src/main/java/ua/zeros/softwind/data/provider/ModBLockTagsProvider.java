@@ -47,7 +47,8 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.LAPIS_BRICKS_WALL.get())
                 .add(ModBlocks.STONE_BRICK_LAMP.get())
                 .add(ModBlocks.SULFUR.get())
-                .add(ModBlocks.POTENT_SULFUR.get());
+                .add(ModBlocks.POTENT_SULFUR.get())
+                .add(ModBlocks.OBSIDIAN_PRESSURE_PLATE.get());
 
         tag(BlockTags.MINEABLE_WITH_AXE)
                 .add(ModBlocks.FAN_BLOCK.get())

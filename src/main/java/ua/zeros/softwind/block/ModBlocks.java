@@ -57,6 +57,7 @@ public class ModBlocks {
     public static final RegistryObject<Block> JACARANDA_LEAF_CARPET = BLOCKS.register("jacaranda_leaf_carpet", () -> new CarpetBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).noCollission().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY).replaceable()));
     public static final RegistryObject<Block> LEAF_LITTER = BLOCKS.register("leaf_litter", () -> new LeafLitterBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).noCollission().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY).replaceable()));
     public static final RegistryObject<Block> BIG_DANDELION = BLOCKS.register("big_dandelion", () -> new BigDandelionBlock(BlockBehaviour.Properties.copy(Blocks.SUNFLOWER)));
+    public static final  RegistryObject<Block> OBSIDIAN_PRESSURE_PLATE = BLOCKS.register("obsidian_pressure_plate", () -> new PlayerPressurePlateBlock(BlockBehaviour.Properties.copy(Blocks.OBSIDIAN).pushReaction(PushReaction.DESTROY), BlockSetType.STONE));
 
     ///  Гейзер  ///////////////////////////////////////////////////////////////////////////////////////////////////////
     public static final RegistryObject<Block> SULFUR = BLOCKS.register("sulfur", () -> new Block(BlockBehaviour.Properties.of().sound(SoundType.STONE).mapColor(MapColor.COLOR_YELLOW).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.5F, 6.0F)));

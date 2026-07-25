@@ -140,6 +140,7 @@ public class ModVillagerTrades {
                     new ItemsForEmeralds(Items.ACACIA_SAPLING, 5, 1, 3, 1),
                     new ItemsForEmeralds(Items.CHERRY_SAPLING, 5, 1, 3, 1),
                     new ItemsForEmeralds(ModItems.PALM_SAPLING.get(), 5, 1, 3, 1),
+                    new ItemsForEmeralds(ModItems.WILLOW_SAPLING.get(), 5, 1, 3, 1),
                     new ItemsForEmeralds(Items.BROWN_MUSHROOM, 1, 1, 3, 1),
                     new ItemsForEmeralds(Items.RED_MUSHROOM, 1, 1, 3, 1),
                     new ItemsForEmeralds(Items.FERN, 1, 1, 3, 1),

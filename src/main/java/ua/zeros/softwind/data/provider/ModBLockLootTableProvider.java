@@ -59,6 +59,8 @@ public class ModBLockLootTableProvider extends BlockLootSubProvider {
         this.dropSelf(ModBlocks.SULFUR.get());
         this.dropSelf(ModBlocks.POTENT_SULFUR.get());
 
+        this.dropSelf(ModBlocks.OBSIDIAN_PRESSURE_PLATE.get());
+
         this.dropOther(ModBlocks.LEAF_LITTER.get(), Items.AIR);
         this.add(ModBlocks.BIG_DANDELION.get(), (block) -> this.createSinglePropConditionTable(block, DoublePlantBlock.HALF, DoubleBlockHalf.LOWER));
 

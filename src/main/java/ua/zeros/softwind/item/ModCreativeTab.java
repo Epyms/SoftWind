@@ -45,6 +45,7 @@ public class ModCreativeTab {
         output.accept(ModItems.ENDER_LENS.get());
         output.accept(ModItems.CAGE_BOX.get());
         output.accept(ModItems.FAN_BLOCK.get());
+        output.accept(ModItems.OBSIDIAN_PRESSURE_PLATE.get());
 
         output.accept(ModItems.ANDESITE_ORE.get());
         output.accept(ModItems.DIORITE_ORE.get());

@@ -196,6 +196,7 @@
       "minecraft.gui.MixinForgeGui",
       "minecraft.gui.MixinGui",
       "minecraft.gui.MixinMinecraft",
+      "minecraft.gui.MixinOptions",
       "minecraft.gui.MixinRecipeToast",
       "minecraft.gui.MixinToastVisibility",
       "minecraft.gui.MixinVideoSettingsScreen",
