@@ -165,6 +165,13 @@
    "block.softwind.farlands_sign": "Farlands Sign",
    "block.softwind.farlands_hanging_sign": "Farlands Hanging Sign",
 
+   "block.softwind.potted_palm_sapling": "Potted Palm Sapling",
+   "block.softwind.potted_jacaranda_sapling": "Potted Jacaranda Sapling",
+   "block.softwind.potted_willow_sapling": "Potted Willow Sapling",
+   "block.softwind.potted_maple_sapling": "Potted Maple Sapling",
+   "block.softwind.potted_flowering_oak_sapling": "Potted Flowering Oak Sapling",
+   "block.softwind.potted_alpha_sapling": "Potted Alpha Sapling",
+
    "block.softwind.lapis_bricks": "Lapis Bricks",
    "block.softwind.lapis_bricks_stairs": "Lapis Bricks Stairs",
    "block.softwind.lapis_bricks_slab": "Lapis Bricks Slab",

@@ -74,6 +74,15 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_obsidian", has(Items.OBSIDIAN))
                 .save(consumer);
 
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Items.LODESTONE, 1)
+                .pattern("###")
+                .pattern("#I#")
+                .pattern("###")
+                .define('#', Items.CHISELED_STONE_BRICKS)
+                .define('I', Items.NETHERITE_SCRAP)
+                .unlockedBy("has_netherite_scrap", has(Items.NETHERITE_SCRAP))
+                .save(consumer, getRecipeResourceLocation(SoftWind.MODID, Items.LODESTONE));
+
         ///  Ліжка  ////////////////////////////////////////////////////////////////////////////////////////////////////
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Items.RED_BED, 1)
                 .pattern("CCW")

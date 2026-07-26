@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "particle": "aether:block/dungeon/treasure_chest_top_bottom",
+    "down": "aether:block/dungeon/treasure_chest_top_bottom",
+    "up": "aether:block/dungeon/treasure_chest_top_bottom",
+    "north": "aether:block/dungeon/treasure_chest_front",
+    "south": "aether:block/dungeon/treasure_chest_side",
+    "east": "aether:block/dungeon/treasure_chest_side",
+    "west": "aether:block/dungeon/treasure_chest_side"
+  }
+}

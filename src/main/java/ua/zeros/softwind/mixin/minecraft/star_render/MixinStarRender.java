@@ -5,7 +5,6 @@ import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -17,10 +16,7 @@ import ua.zeros.softwind.interfaces.IStarRender;
 // Змінює розмір зірок на основі сіду світу, щоб вони були унікальні для цього світу
 @Mixin(LevelRenderer.class)
 public abstract class MixinStarRender implements IStarRender {
-
-    @Unique
-    private long sw$StarSeed = 10842L;
-
+    @Unique private long sw$StarSeed = 10842L;
     @Shadow protected abstract void createStars();
 
 
@@ -78,10 +74,5 @@ public abstract class MixinStarRender implements IStarRender {
     public void sw$setStarSeed(long seed) {
         this.sw$StarSeed = seed;
         this.createStars();
-    }
-
-    @Inject(method = "buildClouds", at = @At("HEAD"))
-    private void buildClouds(BufferBuilder p_234262_, double x, double y, double z, Vec3 pos, CallbackInfoReturnable<BufferBuilder.RenderedBuffer> cir) {
-        System.out.println("buildClouds: " + x + " " + y + " " + z + " | " + pos);
     }
 }

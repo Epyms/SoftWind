@@ -33,6 +33,7 @@ public class HatLayer<T extends LivingEntity, M extends HumanoidModel<T>, A exte
         ItemStack hatStack = entity.getItemBySlot(EquipmentSlot.HEAD);
         if (!(hatStack.getItem() instanceof HatItem)) return;
 
+        poseStack.pushPose();
         if (entity instanceof Zombie zombie && zombie.isBaby()) {
             poseStack.translate(0.0D, 0.75D, 0.0D);
             poseStack.scale(0.76F, 0.76F, 0.76F); // на 0.01 більше, щоб не було мигання текстур
@@ -44,5 +45,6 @@ public class HatLayer<T extends LivingEntity, M extends HumanoidModel<T>, A exte
         VertexConsumer vertexConsumer = multiBufferSource.getBuffer(RenderType.entityCutoutNoCull(texture));
 
         this.model.render(poseStack, vertexConsumer, packedLight,  OverlayTexture.NO_OVERLAY);
+        poseStack.popPose();
     }
 }

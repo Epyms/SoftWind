@@ -164,6 +164,13 @@
    "block.softwind.farlands_sign": "Далеко-Земельна Табличка",
    "block.softwind.farlands_hanging_sign": "Далеко-Земельна Вивіска",
 
+   "block.softwind.potted_palm_sapling": "Паросток Пальми в Горщику",
+   "block.softwind.potted_jacaranda_sapling": "Паросток Жакаранди в Горщику",
+   "block.softwind.potted_willow_sapling": "Паросток Верби в Горщику",
+   "block.softwind.potted_maple_sapling": "Паросток Клена в Горщику",
+   "block.softwind.potted_flowering_oak_sapling": "Паросток Квітучого Дубу в Горщику",
+   "block.softwind.potted_alpha_sapling": "Паросток Зародження в Горщику",
+
    "block.softwind.lapis_bricks": "Лазуритова Цегла",
    "block.softwind.lapis_bricks_stairs": "Сходи з Лазуритової Цегли",
    "block.softwind.lapis_bricks_slab": "Плита з Лазуритової Цегли",

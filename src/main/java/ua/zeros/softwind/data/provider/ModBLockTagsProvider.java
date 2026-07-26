@@ -156,6 +156,9 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.WHITE_STOOL.get())
                 .add(ModBlocks.YELLOW_STOOL.get());
 
+        tag(SwTags.SHEARS_MINEABLE)
+                .add(ModBlocks.FEATHER_BLOCK.get());
+
         tag(SwTags.BRICK_BREAKABLE)
                 .add(Blocks.GLASS)
                 .add(Blocks.TINTED_GLASS)
@@ -238,6 +241,13 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
                 .add(Blocks.LAPIS_ORE)
                 .add(Blocks.LIGHTNING_ROD).replace();
 
+        tag(BlockTags.FLOWER_POTS)
+                .add(ModBlocks.POTTED_PALM_SAPLING.get())
+                .add(ModBlocks.POTTED_JACARANDA_SAPLING.get())
+                .add(ModBlocks.POTTED_WILLOW_SAPLING.get())
+                .add(ModBlocks.POTTED_MAPLE_SAPLING.get())
+                .add(ModBlocks.POTTED_FLOWERING_OAK_SAPLING.get())
+                .add(ModBlocks.POTTED_ALPHA_SAPLING.get());
 
         ///  Гейзери  //////////////////////////////////////////////////////////////////////////////////////////////////
         tag(SwTags.CAUSES_PERIODIC_GEYSER_ERUPTIONS)

@@ -2,6 +2,7 @@ package ua.zeros.softwind.block;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.flag.FeatureFlag;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.grower.AbstractTreeGrower;
@@ -174,7 +175,14 @@ public class ModBlocks {
     public static final RegistryObject<Block> WHITE_STOOL = registerStool("white_stool");
     public static final RegistryObject<Block> YELLOW_STOOL = registerStool("yellow_stool");
 
-    public static final RegistryObject<Block> ENDER_LENS = BLOCKS.register("ender_lens", () -> new EnderLensBlock(BlockBehaviour.Properties.copy(Blocks.STONE)));
+    public static final RegistryObject<Block> POTTED_PALM_SAPLING = BLOCKS.register("potted_palm_sapling", () -> flowerPot(PALM_SAPLING.get()));
+    public static final RegistryObject<Block> POTTED_JACARANDA_SAPLING = BLOCKS.register("potted_jacaranda_sapling", () -> flowerPot(JACARANDA_SAPLING.get()));
+    public static final RegistryObject<Block> POTTED_WILLOW_SAPLING = BLOCKS.register("potted_willow_sapling", () -> flowerPot(WILLOW_SAPLING.get()));
+    public static final RegistryObject<Block> POTTED_MAPLE_SAPLING = BLOCKS.register("potted_maple_sapling", () -> flowerPot(MAPLE_SAPLING.get()));
+    public static final RegistryObject<Block> POTTED_FLOWERING_OAK_SAPLING = BLOCKS.register("potted_flowering_oak_sapling", () -> flowerPot(FLOWERING_OAK_SAPLING.get()));
+    public static final RegistryObject<Block> POTTED_ALPHA_SAPLING = BLOCKS.register("potted_alpha_sapling", () -> flowerPot(ALPHA_SAPLING.get()));
+
+    public static final RegistryObject<Block> ENDER_LENS = BLOCKS.register("ender_lens", () -> new EnderLensBlock(BlockBehaviour.Properties.copy(Blocks.STONE).isValidSpawn(ModBlocks::never).isSuffocating(ModBlocks::never).isViewBlocking(ModBlocks::never).noOcclusion()));
     public static final RegistryObject<Block> CAGE_BOX = BLOCKS.register("cage_box", () -> new CageBoxBlock(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS).randomTicks()));
 
     public static final RegistryObject<Block> WATER_GRASS = BLOCKS.register("water_grass", () -> new WaterGrassBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().sound(SoundType.GRASS).offsetType(BlockBehaviour.OffsetType.XZ).ignitedByLava().pushReaction(PushReaction.DESTROY)));
@@ -200,6 +208,15 @@ public class ModBlocks {
 
     private static RegistryObject<Block> registerSapling(String id, BiFunction<AbstractTreeGrower, BlockBehaviour.Properties, Block> consumer, AbstractTreeGrower treeGrower) {
         return BLOCKS.register(id, () -> consumer.apply(treeGrower, BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().randomTicks().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY)));
+    }
+
+    private static FlowerPotBlock flowerPot(Block block, FeatureFlag... featureFlags) {
+        BlockBehaviour.Properties properties = BlockBehaviour.Properties.of().instabreak().noOcclusion().pushReaction(PushReaction.DESTROY);
+        if (featureFlags.length > 0) {
+            properties = properties.requiredFeatures(featureFlags);
+        }
+
+        return new FlowerPotBlock(block, properties);
     }
 
     ///  Для встановлення блоку горючості  /////////////////////////////////////////////////////////////////////////////

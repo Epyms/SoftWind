@@ -21,7 +21,7 @@ mixin {
 // Копіювання jar до клієнта з multiMC  ////////////////////////////////////////////////////////////////////////////////
 tasks.register('copyJar', Copy) {
     from("build/libs")          // Вказуємо директорію, де знаходиться результат збірки
-    include mod_id + '-' + mod_version + '.jar'           // Включаємо всі JAR файли
+    include mod_id + '-2.0-Experimental-' + mod_version + '.jar'           // Включаємо всі JAR файли
     into "C:/Games/MultiMC/instances/SoftWind 2.0/.minecraft/mods" // Вказуємо директорію, куди треба скопіювати
 }
 
@@ -141,6 +141,8 @@ tasks.named('processResources', ProcessResources).configure {
 
 // Example for how to get properties into the manifest for reading at runtime.
 tasks.named('jar', Jar).configure {
+    archiveFileName = mod_id + '-2.0-Experimental-' + mod_version + '.jar'
+
     manifest {
         attributes([
                 'Specification-Title'     : mod_id,

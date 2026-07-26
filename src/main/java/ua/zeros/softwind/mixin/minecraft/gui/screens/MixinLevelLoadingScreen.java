@@ -24,11 +24,6 @@ public class MixinLevelLoadingScreen extends Screen {
     @Shadow @Final private StoringChunkProgressListener progressListener;
     @Shadow private long lastNarration;
 
-    @Shadow
-    public static void renderChunks(GuiGraphics p_283467_, StoringChunkProgressListener p_96151_, int p_96152_, int p_96153_, int p_96154_, int p_96155_) {
-        throw new UnsupportedOperationException("Implemented via mixin");
-    }
-
     protected MixinLevelLoadingScreen(Component component) { super(component); }
 
     @Unique private boolean sw$isNewWorld = false;
@@ -60,10 +55,9 @@ public class MixinLevelLoadingScreen extends Screen {
 
         int left = this.width / 2;
         int top = this.height / 2;
-//        renderChunks(guiGraphics, this.progressListener, left, top, 2, 0);
 
         int progressWidth = left;
-        this.sw$drawProgressBar(guiGraphics, left - progressWidth / 2, top - 5, progressWidth, 3, progressListener.getProgress() / 100F);
+        this.sw$drawProgressBar(guiGraphics, left - progressWidth / 2, top - 16, progressWidth, 3, progressListener.getProgress() / 100F);
 
         guiGraphics.drawCenteredString(this.font, operationText, left, top - SoftwindPlugin.MODIFIED_SCREENS_TEXT_HEIGHT_OFFSET, 16777215);
         ci.cancel();

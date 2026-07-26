@@ -132,13 +132,22 @@ public class ModBLockLootTableProvider extends BlockLootSubProvider {
         this.dropSelf(ModBlocks.FARLANDS_SIGN.get());
         this.dropSelf(ModBlocks.FARLANDS_HANGING_SIGN.get());
 
-        ///  Саджанці  /////////////////////////////////////////////////////////////////////////////////////////////////////
+        ///  Саджанці  /////////////////////////////////////////////////////////////////////////////////////////////////
         this.dropSelf(ModBlocks.FLOWERING_OAK_SAPLING.get());
         this.dropSelf(ModBlocks.PALM_SAPLING.get());
         this.dropSelf(ModBlocks.JACARANDA_SAPLING.get());
         this.dropSelf(ModBlocks.MAPLE_SAPLING.get());
         this.dropSelf(ModBlocks.WILLOW_SAPLING.get());
         this.dropSelf(ModBlocks.ALPHA_SAPLING.get());
+
+        ///  Саджанці в горщику  ///////////////////////////////////////////////////////////////////////////////////////
+        this.dropPottedContents(ModBlocks.POTTED_PALM_SAPLING.get());
+        this.dropPottedContents(ModBlocks.POTTED_JACARANDA_SAPLING.get());
+        this.dropPottedContents(ModBlocks.POTTED_WILLOW_SAPLING.get());
+        this.dropPottedContents(ModBlocks.POTTED_MAPLE_SAPLING.get());
+        this.dropPottedContents(ModBlocks.POTTED_FLOWERING_OAK_SAPLING.get());
+        this.dropPottedContents(ModBlocks.POTTED_ALPHA_SAPLING.get());
+
 
         this.dropSelf(ModBlocks.LAPIS_BRICKS.get());
         this.dropSelf(ModBlocks.LAPIS_BRICKS_STAIRS.get());

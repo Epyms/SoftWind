@@ -47,8 +47,9 @@ public class RecipeToDelete {
         addToDelete("minecraft", "spyglass");
         addToDelete("minecraft", "iron_door");
         addToDelete("minecraft", "lightning_rod");
+        addToDelete("minecraft", "lodestone");
 
-        addToDelete("minecraft", "pink_dye_from_peony"); // тому що замінений колір квітки і відповідно барвник з неї
+        addToDelete("minecraft", "pink_dye_from_peony"); // тому що замінений колір квітки й відповідно барвник з неї
 
         addToDelete("minecraft", "leather_helmet");
         addToDelete("minecraft", "leather_chestplate");
