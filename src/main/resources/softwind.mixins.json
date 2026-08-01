@@ -168,6 +168,7 @@
       "minecraft.blood_moon.MixinLevelRenderer",
       "minecraft.combat.MixinItemInHandRenderer",
       "minecraft.compas.MixinDebugScreenOverlay",
+      "minecraft.crit.MixinServerPlayer",
       "minecraft.decorated_pod.MixinDecoratedPotRenderer",
       "minecraft.enderlens.MainCameraAccessor",
       "minecraft.enderlens.MixinFrustum",

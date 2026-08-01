@@ -479,7 +479,7 @@
                                              "type": "minecraft:condition",
                                              "if_true": {
                                                 "type": "minecraft:noise_threshold",
-                                                "noise": "hybrid_beta:sand_beach",
+                                                "noise": "softwind:sand_beach",
                                                 "min_threshold": 0.012,
                                                 "max_threshold": 1.7976931348623157E308
                                              },
