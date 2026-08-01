@@ -32,7 +32,7 @@ public class MixinTooltipChanger {
         boolean isKeybindPressed = InputConstants.isKeyDown(Minecraft.getInstance().getWindow().getWindow(), InputConstants.KEY_LSHIFT);
 
         // If the advanced tooltips are on and the shift key is pressed the method is run.
-        if (context.isAdvanced() && isKeybindPressed) {
+        if (context.isAdvanced() && isKeybindPressed && player.getAbilities().instabuild) {
             // initialise the needed data
             ItemStack itemStack = ( ItemStack ) ( Object ) this;
             ArrayList<Component> list = info.getReturnValue();

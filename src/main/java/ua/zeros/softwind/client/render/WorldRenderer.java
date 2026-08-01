@@ -2,6 +2,7 @@ package ua.zeros.softwind.client.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.client.event.RenderLevelStageEvent;
 import ua.zeros.softwind.client.screen.EnderLensScreen;
@@ -36,7 +37,10 @@ public class WorldRenderer {
 
         // Render шляхів мобів
         if (event.getStage() ==  RenderLevelStageEvent.Stage.AFTER_BLOCK_ENTITIES) {
-            EntityPathRenderer.render(event.getPoseStack());
+            Player player = Minecraft.getInstance().player;
+            if (player != null && player.getAbilities().instabuild) {
+                EntityPathRenderer.render(event.getPoseStack());
+            }
         }
 
         // отримання дельти часу між кадрами

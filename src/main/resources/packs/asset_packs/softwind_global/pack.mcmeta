@@ -1,6 +1,8 @@
 {
    "pack": {
       "pack_format": 15,
-      "description": "Глобальний пакет ресурсів SoftWind"
+      "description": {
+         "translate": "softwind.pack.global_pack.description"
+      }
    }
 }

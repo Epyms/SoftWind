@@ -35,7 +35,7 @@ public abstract class MixinCat extends TamableAnimal {
 
             if (!softwind$isPlaySound()) {
                 float f = 0.6F + 0.4F * (this.random.nextFloat() - this.random.nextFloat());
-                this.playSound(SoundEvents.CAT_PURR, f, 1.0F);
+                this.playSound(SoundEvents.CAT_PURR, f, this.getVoicePitch());
                 this.softwind$soundTime = SoundEvents.CAT_PURR.getRange(f);
             }
 

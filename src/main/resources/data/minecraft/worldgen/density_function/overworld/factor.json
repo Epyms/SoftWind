@@ -80,7 +80,7 @@
                             {
                               "location": 0.05,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -113,7 +113,7 @@
                             {
                               "location": 0.2,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -146,7 +146,7 @@
                             {
                               "location": 0.2,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -174,7 +174,7 @@
                             {
                               "location": -0.05,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -270,7 +270,7 @@
                             {
                               "location": 0.1,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -289,7 +289,7 @@
                             {
                               "location": 1.23,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -352,7 +352,7 @@
                             {
                               "location": 0.1,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -371,7 +371,7 @@
                             {
                               "location": 1.23,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -432,7 +432,7 @@
                             {
                               "location": 0.2,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -465,7 +465,7 @@
                             {
                               "location": 0.05,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -498,7 +498,7 @@
                             {
                               "location": 0.2,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -531,7 +531,7 @@
                             {
                               "location": 0.2,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -559,7 +559,7 @@
                             {
                               "location": -0.05,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -607,7 +607,7 @@
                             {
                               "location": 0.2,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -659,7 +659,7 @@
                             {
                               "location": -0.1,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -678,7 +678,7 @@
                             {
                               "location": -0.033,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -702,7 +702,7 @@
                             {
                               "location": 0.033,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -721,7 +721,7 @@
                             {
                               "location": 0.1,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -740,7 +740,7 @@
                             {
                               "location": 1.23,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -783,7 +783,7 @@
                             {
                               "location": -0.1,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -802,7 +802,7 @@
                             {
                               "location": -0.033,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -826,7 +826,7 @@
                             {
                               "location": 0.033,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -845,7 +845,7 @@
                             {
                               "location": 0.1,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -864,7 +864,7 @@
                             {
                               "location": 1.23,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -944,7 +944,7 @@
                             {
                               "location": 0.05,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -977,7 +977,7 @@
                             {
                               "location": 0.2,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -1010,7 +1010,7 @@
                             {
                               "location": 0.2,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -1038,7 +1038,7 @@
                             {
                               "location": -0.05,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -1086,7 +1086,7 @@
                             {
                               "location": 0.2,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -1133,7 +1133,7 @@
                             {
                               "location": -1.23,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -1152,7 +1152,7 @@
                             {
                               "location": -0.1,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -1176,7 +1176,7 @@
                             {
                               "location": 0.1,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -1195,7 +1195,7 @@
                             {
                               "location": 1.23,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -1233,7 +1233,7 @@
                             {
                               "location": -1.23,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -1252,7 +1252,7 @@
                             {
                               "location": -0.2,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -1276,7 +1276,7 @@
                             {
                               "location": 0.2,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -1295,7 +1295,7 @@
                             {
                               "location": 1.23,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -1366,7 +1366,7 @@
                             {
                               "location": 0.06,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -1385,7 +1385,7 @@
                             {
                               "location": 0.2,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -1428,7 +1428,7 @@
                             {
                               "location": 0.06,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -1447,7 +1447,7 @@
                             {
                               "location": 0.2,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -1490,7 +1490,7 @@
                             {
                               "location": 0.06,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -1509,7 +1509,7 @@
                             {
                               "location": 0.2,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -1552,7 +1552,7 @@
                             {
                               "location": 0.06,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -1571,7 +1571,7 @@
                             {
                               "location": 0.2,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -1614,7 +1614,7 @@
                             {
                               "location": 0.06,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -1633,7 +1633,7 @@
                             {
                               "location": 0.2,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -1676,7 +1676,7 @@
                             {
                               "location": 0.06,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -1695,7 +1695,7 @@
                             {
                               "location": 0.2,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -1738,7 +1738,7 @@
                             {
                               "location": 0.06,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -1757,7 +1757,7 @@
                             {
                               "location": 0.2,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -1800,7 +1800,7 @@
                             {
                               "location": 0.06,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -1819,7 +1819,7 @@
                             {
                               "location": 0.2,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -1862,7 +1862,7 @@
                             {
                               "location": 0.06,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -1881,7 +1881,7 @@
                             {
                               "location": 0.2,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -1924,7 +1924,7 @@
                             {
                               "location": 0.06,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,
@@ -1943,7 +1943,7 @@
                             {
                               "location": 0.2,
                               "value": {
-                                "coordinate": "hybrid_beta:overworld/vegetation",
+                                "coordinate": "softwind:overworld/vegetation",
                                 "points": [
                                   {
                                     "location": -1.0,

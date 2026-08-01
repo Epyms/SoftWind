@@ -5,6 +5,7 @@ import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.DyeableLeatherItem;
@@ -176,45 +177,45 @@ public class ClientEvents {
 //        }
 
         // спавн селянина фермера
-//        if (event.getAction() == GLFW.GLFW_PRESS && event.getKey() == GLFW.GLFW_KEY_1 && notHaveOpenedScreen) {
-//            ModNetwork.sendSpawnVillagerPacket(VillagerProfession.FARMER);
-//        }
-//        if (event.getAction() == GLFW.GLFW_PRESS && event.getKey() == GLFW.GLFW_KEY_2 && notHaveOpenedScreen) {
-//            ModNetwork.sendSpawnVillagerPacket(VillagerProfession.FISHERMAN);
-//        }
-//        if (event.getAction() == GLFW.GLFW_PRESS && event.getKey() == GLFW.GLFW_KEY_3 && notHaveOpenedScreen) {
-//            ModNetwork.sendSpawnVillagerPacket(VillagerProfession.SHEPHERD);
-//        }
-//        if (event.getAction() == GLFW.GLFW_PRESS && event.getKey() == GLFW.GLFW_KEY_4 && notHaveOpenedScreen) {
-//            ModNetwork.sendSpawnVillagerPacket(VillagerProfession.FLETCHER);
-//        }
-//        if (event.getAction() == GLFW.GLFW_PRESS && event.getKey() == GLFW.GLFW_KEY_5 && notHaveOpenedScreen) {
-//            ModNetwork.sendSpawnVillagerPacket(VillagerProfession.LIBRARIAN);
-//        }
-//        if (event.getAction() == GLFW.GLFW_PRESS && event.getKey() == GLFW.GLFW_KEY_6 && notHaveOpenedScreen) {
-//            ModNetwork.sendSpawnVillagerPacket(VillagerProfession.CARTOGRAPHER);
-//        }
-//        if (event.getAction() == GLFW.GLFW_PRESS && event.getKey() == GLFW.GLFW_KEY_7 && notHaveOpenedScreen) {
-//            ModNetwork.sendSpawnVillagerPacket(VillagerProfession.CLERIC);
-//        }
-//        if (event.getAction() == GLFW.GLFW_PRESS && event.getKey() == GLFW.GLFW_KEY_8 && notHaveOpenedScreen) {
-//            ModNetwork.sendSpawnVillagerPacket(VillagerProfession.ARMORER);
-//        }
-//        if (event.getAction() == GLFW.GLFW_PRESS && event.getKey() == GLFW.GLFW_KEY_9 && notHaveOpenedScreen) {
-//            ModNetwork.sendSpawnVillagerPacket(VillagerProfession.WEAPONSMITH);
-//        }
-//        if (event.getAction() == GLFW.GLFW_PRESS && event.getKey() == GLFW.GLFW_KEY_0 && notHaveOpenedScreen) {
-//            ModNetwork.sendSpawnVillagerPacket(VillagerProfession.TOOLSMITH);
-//        }
-//        if (event.getAction() == GLFW.GLFW_PRESS && event.getKey() == GLFW.GLFW_KEY_MINUS && notHaveOpenedScreen) {
-//            ModNetwork.sendSpawnVillagerPacket(VillagerProfession.BUTCHER);
-//        }
-//        if (event.getAction() == GLFW.GLFW_PRESS && event.getKey() == GLFW.GLFW_KEY_EQUAL && notHaveOpenedScreen) {
-//            ModNetwork.sendSpawnVillagerPacket(VillagerProfession.LEATHERWORKER);
-//        }
-//        if (event.getAction() == GLFW.GLFW_PRESS && event.getKey() == GLFW.GLFW_KEY_BACKSPACE && notHaveOpenedScreen) {
-//            ModNetwork.sendSpawnVillagerPacket(VillagerProfession.MASON);
-//        }
+        if (event.getAction() == GLFW.GLFW_PRESS && event.getKey() == GLFW.GLFW_KEY_1 && notHaveOpenedScreen) {
+            ModNetwork.sendSpawnVillagerPacket(VillagerProfession.FARMER);
+        }
+        if (event.getAction() == GLFW.GLFW_PRESS && event.getKey() == GLFW.GLFW_KEY_2 && notHaveOpenedScreen) {
+            ModNetwork.sendSpawnVillagerPacket(VillagerProfession.FISHERMAN);
+        }
+        if (event.getAction() == GLFW.GLFW_PRESS && event.getKey() == GLFW.GLFW_KEY_3 && notHaveOpenedScreen) {
+            ModNetwork.sendSpawnVillagerPacket(VillagerProfession.SHEPHERD);
+        }
+        if (event.getAction() == GLFW.GLFW_PRESS && event.getKey() == GLFW.GLFW_KEY_4 && notHaveOpenedScreen) {
+            ModNetwork.sendSpawnVillagerPacket(VillagerProfession.FLETCHER);
+        }
+        if (event.getAction() == GLFW.GLFW_PRESS && event.getKey() == GLFW.GLFW_KEY_5 && notHaveOpenedScreen) {
+            ModNetwork.sendSpawnVillagerPacket(VillagerProfession.LIBRARIAN);
+        }
+        if (event.getAction() == GLFW.GLFW_PRESS && event.getKey() == GLFW.GLFW_KEY_6 && notHaveOpenedScreen) {
+            ModNetwork.sendSpawnVillagerPacket(VillagerProfession.CARTOGRAPHER);
+        }
+        if (event.getAction() == GLFW.GLFW_PRESS && event.getKey() == GLFW.GLFW_KEY_7 && notHaveOpenedScreen) {
+            ModNetwork.sendSpawnVillagerPacket(VillagerProfession.CLERIC);
+        }
+        if (event.getAction() == GLFW.GLFW_PRESS && event.getKey() == GLFW.GLFW_KEY_8 && notHaveOpenedScreen) {
+            ModNetwork.sendSpawnVillagerPacket(VillagerProfession.ARMORER);
+        }
+        if (event.getAction() == GLFW.GLFW_PRESS && event.getKey() == GLFW.GLFW_KEY_9 && notHaveOpenedScreen) {
+            ModNetwork.sendSpawnVillagerPacket(VillagerProfession.WEAPONSMITH);
+        }
+        if (event.getAction() == GLFW.GLFW_PRESS && event.getKey() == GLFW.GLFW_KEY_0 && notHaveOpenedScreen) {
+            ModNetwork.sendSpawnVillagerPacket(VillagerProfession.TOOLSMITH);
+        }
+        if (event.getAction() == GLFW.GLFW_PRESS && event.getKey() == GLFW.GLFW_KEY_MINUS && notHaveOpenedScreen) {
+            ModNetwork.sendSpawnVillagerPacket(VillagerProfession.BUTCHER);
+        }
+        if (event.getAction() == GLFW.GLFW_PRESS && event.getKey() == GLFW.GLFW_KEY_EQUAL && notHaveOpenedScreen) {
+            ModNetwork.sendSpawnVillagerPacket(VillagerProfession.LEATHERWORKER);
+        }
+        if (event.getAction() == GLFW.GLFW_PRESS && event.getKey() == GLFW.GLFW_KEY_BACKSPACE && notHaveOpenedScreen) {
+            ModNetwork.sendSpawnVillagerPacket(VillagerProfession.MASON);
+        }
     }
 
     @SubscribeEvent

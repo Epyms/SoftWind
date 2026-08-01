@@ -30,7 +30,6 @@ import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.saveddata.maps.MapDecoration;
 import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
@@ -51,130 +50,133 @@ public class ModVillagerTrades {
 
     public static final Map<VillagerProfession, Int2ObjectMap<VillagerTrades.ItemListing[]>> TRADES = Util.make(Maps.newHashMap(), (mapHashMap) -> {
         mapHashMap.put(VillagerProfession.FARMER, toIntMap(ImmutableMap.of(
-                1, new VillagerTrades.ItemListing[]{new ItemsForEmeralds(Items.BEETROOT_SEEDS, 1, 5, 3, 1), new ItemsForEmeralds(Items.POTATO, 1, 3, 3, 1), new EmeraldForItems(Items.WHEAT, 20, 3, 1), new ItemsForItems(Items.WHEAT, 4, Items.POTATO, 4, 3, 1), new ItemsForItems(Items.BREAD, 1, Items.BEETROOT, 4, 3, 1) },
-                2, new VillagerTrades.ItemListing[]{new EmeraldForItems(Blocks.PUMPKIN, 10, 3, 2), new ItemsForEmeralds(Items.PUMPKIN_PIE, 1, 3, 2) },
-                3, new VillagerTrades.ItemListing[]{new EmeraldForItems(Items.MELON, 4, 3, 3), new ItemsForEmeralds(Items.APPLE, 1, 3, 3) },
+                1, new VillagerTrades.ItemListing[]{new ItemsForEmeralds(Items.BEETROOT_SEEDS, 1, 5, 3, 1), new ItemsForEmeralds(Items.POTATO, 1, 3, 3, 1), new ItemsForItems(Items.WHEAT, 4, Items.POTATO, 4, 3, 1), new ItemsForItems(Items.BREAD, 1, Items.BEETROOT, 4, 3, 1) },
+                2, new VillagerTrades.ItemListing[]{new ItemsForEmeralds(Items.PUMPKIN_PIE, 1, 3, 2)},
+                3, new VillagerTrades.ItemListing[]{new ItemsForEmeralds(Items.APPLE, 1, 3, 3) },
                 4, new VillagerTrades.ItemListing[]{new ItemsForEmeralds(Items.COOKIE, 1, 4, 3, 3), new ItemsForEmeralds(Items.CAKE, 4, 1, 3, 3)  }
         )));
 
         mapHashMap.put(VillagerProfession.FISHERMAN, toIntMap(ImmutableMap.of(
-                1, new VillagerTrades.ItemListing[]{new EmeraldForItems(Items.STRING, 15, 3, 1), new ItemsAndItemsToItems(Items.COD, 1, Items.COD, 1, Items.COOKED_COD, 1, 3, 1), new ItemsForItems(Items.STRING, 10, Items.OAK_BOAT, 1, 3, 1) },
-                2, new VillagerTrades.ItemListing[]{new ItemsForEmeralds(Items.COD_BUCKET, 7, 1, 3, 2), new ItemsForEmeralds(Items.SALMON_BUCKET, 7, 1, 3, 2) },
+                1, new VillagerTrades.ItemListing[]{new ItemsAndItemsToItems(Items.COD, 1, Items.COD, 1, Items.COOKED_COD, 1, 3, 1), new ItemsForItems(Items.STRING, 10, Items.OAK_BOAT, 1, 3, 1) },
+                2, new VillagerTrades.ItemListing[]{new ItemsForEmeralds(ModItems.REED.get(), 1, 3, 2), new ItemsForEmeralds(ModItems.FISH_SANDWICH.get(), 1, 3, 3, 2), new ItemsForEmeralds(Items.COD_BUCKET, 1, 1, 3, 2) },
                 3, new VillagerTrades.ItemListing[]{new ItemsForEmeralds(Items.FISHING_ROD, 2, 1, 3, 3), new ItemsForEmeralds(Items.BAMBOO_CHEST_RAFT, 1, 1, 3, 3) }
         )));
 
         mapHashMap.put(VillagerProfession.SHEPHERD, toIntMap(ImmutableMap.of(
-                1, new VillagerTrades.ItemListing[]{new EmeraldForItems(Blocks.WHITE_WOOL, 20, 3, 1), new ItemsForEmeralds(Items.SHEARS, 2, 1, 3, 1) },
-                2, new VillagerTrades.ItemListing[]{new ItemsForEmeralds(Items.WHITE_WOOL, 1, 1, 3, 2), new ItemsForEmeralds(Items.ORANGE_WOOL, 1, 1, 3, 2), new ItemsForEmeralds(Items.MAGENTA_WOOL, 1, 1, 3, 2), new ItemsForEmeralds(Items.CYAN_WOOL, 1, 1, 3, 2), new ItemsForEmeralds(Items.BROWN_WOOL, 1, 1, 3, 2), new ItemsForEmeralds(Items.GREEN_WOOL, 1, 1, 3, 2), new ItemsForEmeralds(Items.YELLOW_WOOL, 1, 1, 3, 2), new ItemsForEmeralds(Items.LIME_WOOL, 1, 1, 3, 2), new ItemsForEmeralds(Items.RED_WOOL, 1, 1, 3, 2), new ItemsForEmeralds(Items.BLACK_WOOL, 1, 1, 3, 2), new ItemsForEmeralds(Items.PINK_WOOL, 1, 1, 3, 2), new ItemsForEmeralds(Items.GRAY_WOOL, 1, 1, 3, 2), new ItemsForEmeralds(Items.PURPLE_WOOL, 1, 1, 3, 2), new ItemsForEmeralds(Items.BLUE_WOOL, 1, 1, 3, 2), new ItemsForEmeralds(Items.LIGHT_BLUE_WOOL, 1, 1, 3, 2), new ItemsForEmeralds(Items.LIGHT_GRAY_WOOL, 1, 1, 3, 2) }
+                1, new VillagerTrades.ItemListing[]{new ItemsForEmeralds(Items.SHEARS, 2, 1, 3, 1) },
+                2, new VillagerTrades.ItemListing[]{new ItemsForEmeralds(Items.WHITE_WOOL, 1, 16, 3, 2), new ItemsForEmeralds(Items.ORANGE_WOOL, 1, 16, 3, 2), new ItemsForEmeralds(Items.MAGENTA_WOOL, 1, 16, 3, 2), new ItemsForEmeralds(Items.CYAN_WOOL, 1, 16, 3, 2), new ItemsForEmeralds(Items.BROWN_WOOL, 1, 16, 3, 2), new ItemsForEmeralds(Items.GREEN_WOOL, 1, 16, 3, 2), new ItemsForEmeralds(Items.YELLOW_WOOL, 1, 16, 3, 2), new ItemsForEmeralds(Items.LIME_WOOL, 1, 16, 3, 2), new ItemsForEmeralds(Items.RED_WOOL, 1, 16, 3, 2), new ItemsForEmeralds(Items.BLACK_WOOL, 1, 16, 3, 2), new ItemsForEmeralds(Items.PINK_WOOL, 1, 16, 3, 2), new ItemsForEmeralds(Items.GRAY_WOOL, 1, 16, 3, 2), new ItemsForEmeralds(Items.PURPLE_WOOL, 1, 16, 3, 2), new ItemsForEmeralds(Items.BLUE_WOOL, 1, 16, 3, 2), new ItemsForEmeralds(Items.LIGHT_BLUE_WOOL, 1, 16, 3, 2), new ItemsForEmeralds(Items.LIGHT_GRAY_WOOL, 1, 16, 3, 2) }
         )));
 
         mapHashMap.put(VillagerProfession.FLETCHER, toIntMap(ImmutableMap.of(
-                1, new VillagerTrades.ItemListing[]{new EmeraldForItems(Items.STRING, 15, 3, 1), new ItemsForEmeralds(Items.FEATHER, 1, 8, 3, 1) },
-                2, new VillagerTrades.ItemListing[]{new ItemsAndEmeraldsToItems(Items.GRAVEL, 10, Items.FLINT, 6, 3, 2), new ItemsForEmeralds(Items.BOW, 10, 1, 3, 2), new EmeraldForItems(Items.FLINT, 30, 3, 2) },
+                1, new VillagerTrades.ItemListing[]{new ItemsForEmeralds(Items.FEATHER, 1, 8, 3, 1) },
+                2, new VillagerTrades.ItemListing[]{new ItemsAndEmeraldsToItems(Items.GRAVEL, 10, Items.FLINT, 6, 3, 2), new ItemsForEmeralds(Items.BOW, 10, 1, 3, 2) },
                 3, new VillagerTrades.ItemListing[]{new ItemsForEmeralds(Items.CROSSBOW, 12, 1, 3, 2), new ItemsForEmeralds(Items.ARROW, 4, 10, 3, 2)}
         )));
 
         mapHashMap.put(VillagerProfession.LIBRARIAN, toIntMap(ImmutableMap.of(
-                1, new VillagerTrades.ItemListing[]{new EmeraldForItems(Items.PAPER, 30, 3, 1), new EmeraldForItems(Items.BOOK, 10, 3, 1), new ItemsForEmeralds(Items.BOOKSHELF, 7, 1, 3, 1)},
-                2, new VillagerTrades.ItemListing[]{new ItemsForEmeralds(Items.CLOCK, 10, 1, 3, 2), new ItemsForEmeralds(Items.COMPASS, 10, 1, 3, 2)},
-                3, new VillagerTrades.ItemListing[]{new ItemsForEmeralds(Items.GLASS, 1, 5, 3, 3), new ItemsForEmeralds(Items.NAME_TAG, 5, 1, 3, 3)}
+                1, new VillagerTrades.ItemListing[]{new ItemsForEmeralds(Items.GLASS, 1, 5, 3, 1), new ItemsForEmeralds(Items.BOOKSHELF, 8, 1, 3, 1)},
+                2, new VillagerTrades.ItemListing[]{new ItemsForEmeralds(Items.CLOCK, 4, 1, 3, 2), new ItemsForEmeralds(Items.COMPASS, 4, 1, 3, 2)},
+                3, new VillagerTrades.ItemListing[]{new ItemsForEmeralds(Items.BOOK, 2, 1, 3, 3), new ItemsForEmeralds(Items.NAME_TAG, 5, 1, 3, 3)}
         )));
 
         mapHashMap.put(VillagerProfession.CARTOGRAPHER, toIntMap(ImmutableMap.of(
-                1, new VillagerTrades.ItemListing[]{new EmeraldForItems(Items.PAPER, 24, 3, 1), new ItemsForEmeralds(Items.MAP, 7, 1, 3, 1)},
-                2, new VillagerTrades.ItemListing[]{new EmeraldForItems(Items.COMPASS, 1, 3, 2), new EmeraldForItems(Items.GLASS, 15, 3, 2), new ItemsForEmeralds(Items.WHITE_BANNER, 3, 1, 3, 2)},
-                3, new VillagerTrades.ItemListing[]{new ItemsForEmeralds(Items.ITEM_FRAME, 7, 1, 3, 3), new EmeraldForItems(Items.INK_SAC, 10, 3, 3)},
+                1, new VillagerTrades.ItemListing[]{new ItemsForEmeralds(Items.MAP, 2, 1, 3, 1)},
+                2, new VillagerTrades.ItemListing[]{new ItemsForEmeralds(Items.COMPASS, 4, 1, 3, 2), new ItemsForEmeralds(Items.GLASS, 2, 16, 3, 2), new ItemsForEmeralds(Items.WHITE_BANNER, 3, 1, 3, 2)},
+                3, new VillagerTrades.ItemListing[]{new ItemsForEmeralds(Items.ITEM_FRAME, 3, 1, 3, 3), new ItemsForEmeralds(Items.INK_SAC, 1, 8, 3, 3)},
                 4, new VillagerTrades.ItemListing[]{new ItemsForEmeralds(Items.PAINTING, 3, 1, 3, 3), new ItemsForEmeralds(Items.NAME_TAG, 5, 1, 3, 3)}
         )));
 
         mapHashMap.put(VillagerProfession.CLERIC, toIntMap(ImmutableMap.of(
-                1, new VillagerTrades.ItemListing[]{new EmeraldForItems(Items.ROTTEN_FLESH, 36, 3, 1), new EmeraldForItems(Items.GOLD_INGOT, 8, 3, 1)},
+                1, new VillagerTrades.ItemListing[]{new ItemsForEmeralds(Items.ROTTEN_FLESH, 1, 16, 1), new ItemsForEmeralds(Items.GLASS_BOTTLE, 1, 9, 1), new ItemsForEmeralds(Items.GOLD_INGOT, 2, 5, 1)},
                 2, new VillagerTrades.ItemListing[]{new ItemsForEmeralds(Items.REDSTONE, 1, 2, 3, 2), new ItemsForEmeralds(Items.LAPIS_LAZULI, 1, 1, 3, 2)},
-                3, new VillagerTrades.ItemListing[]{ new ItemsForEmeralds(Items.GLOWSTONE, 4, 1, 3, 3)}
+                3, new VillagerTrades.ItemListing[]{new ItemsForEmeralds(Items.GLOWSTONE, 4, 1, 3, 3)}
         )));
 
         mapHashMap.put(VillagerProfession.ARMORER, toIntMap(ImmutableMap.of(
-                1, new VillagerTrades.ItemListing[]{new EmeraldForItems(Items.COAL, 25, 3, 1), new ItemsForEmeralds(Items.IRON_HELMET, 6, 1, 3, 1) },
-                2, new VillagerTrades.ItemListing[]{new EmeraldForItems(Items.IRON_INGOT, 8, 3, 2), new ItemsForEmeralds(Items.IRON_CHESTPLATE, 12, 1, 2)},
-                3, new VillagerTrades.ItemListing[]{new EmeraldForItems(Items.DIAMOND, 3, 3, 3), new ItemsForEmeralds(Items.CHAINMAIL_HELMET, 10, 1, 3, 3), new ItemsForEmeralds(Items.CHAINMAIL_CHESTPLATE, 15, 1, 3, 3), new ItemsForEmeralds(Items.CHAINMAIL_LEGGINGS, 11, 1, 3, 3), new ItemsForEmeralds(Items.CHAINMAIL_BOOTS, 8, 1, 3, 3)},
-                4, new VillagerTrades.ItemListing[]{new ItemsForEmeralds(Items.DIAMOND_CHESTPLATE, 30, 1, 3, 3)}
+                1, new VillagerTrades.ItemListing[]{new ItemsForEmeralds(Items.IRON_HELMET, 2, 1, 3, 1), new ItemsForEmeralds(Items.IRON_BOOTS, 1, 1, 3, 1) },
+                2, new VillagerTrades.ItemListing[]{new ItemsForEmeralds(Items.IRON_CHESTPLATE, 3, 1, 2)},
+                3, new VillagerTrades.ItemListing[]{new ItemsForEmeralds(Items.CHAINMAIL_HELMET, 10, 1, 3, 3), new ItemsForEmeralds(Items.CHAINMAIL_CHESTPLATE, 15, 1, 3, 3), new ItemsForEmeralds(Items.CHAINMAIL_LEGGINGS, 11, 1, 3, 3), new ItemsForEmeralds(Items.CHAINMAIL_BOOTS, 8, 1, 3, 3)},
+                4, new VillagerTrades.ItemListing[]{new ItemsForEmeralds(Items.IRON_INGOT, 2, 5, 3), new ItemsForEmeralds(Items.DIAMOND_CHESTPLATE, 8, 1, 3, 3)}
         )));
 
         mapHashMap.put(VillagerProfession.WEAPONSMITH, toIntMap(ImmutableMap.of(
-                1, new VillagerTrades.ItemListing[]{new EmeraldForItems(Items.COAL, 25, 3, 1), new ItemsForEmeralds(Items.IRON_AXE, 5, 1, 3, 1)},
-                2, new VillagerTrades.ItemListing[]{new ItemsForEmeralds(Items.IRON_SWORD, 5, 1, 3, 2), new EmeraldForItems(Items.IRON_INGOT, 8, 3, 2)},
-                3, new VillagerTrades.ItemListing[]{new EmeraldForItems(Items.DIAMOND, 1, 3, 3),  new ItemsForEmeralds(Items.DIAMOND_SWORD, 15, 1, 3, 3),  new ItemsForEmeralds(Items.DIAMOND_AXE, 20, 1, 3, 3)}
+                1, new VillagerTrades.ItemListing[]{new ItemsForEmeralds(Items.IRON_AXE, 5, 1, 3, 1)},
+                2, new VillagerTrades.ItemListing[]{new ItemsForEmeralds(Items.IRON_SWORD, 1, 1, 3, 2)},
+                3, new VillagerTrades.ItemListing[]{new ItemsForEmeralds(Items.IRON_INGOT, 2, 6, 3, 3), new ItemsForEmeralds(Items.DIAMOND_SWORD, 4, 1, 3, 3), new ItemsForEmeralds(Items.DIAMOND_AXE, 5, 1, 3, 3)}
         )));
 
         mapHashMap.put(VillagerProfession.TOOLSMITH, toIntMap(ImmutableMap.of(
-                1, new VillagerTrades.ItemListing[]{new EmeraldForItems(Items.COAL, 25, 3, 1), new ItemsForEmeralds(Items.IRON_SHOVEL, 3, 1, 3, 1)},
-                2, new VillagerTrades.ItemListing[]{new EmeraldForItems(Items.IRON_INGOT, 8, 3, 2), new ItemsForEmeralds(Items.IRON_PICKAXE, 8, 1, 3, 2)},
-                3, new VillagerTrades.ItemListing[]{new EmeraldForItems(Items.DIAMOND, 3, 3, 3), new ItemsForEmeralds(Items.DIAMOND_PICKAXE, 20, 1, 3, 3)}
+                1, new VillagerTrades.ItemListing[]{new ItemsForEmeralds(Items.IRON_SHOVEL, 1, 1, 3, 1)},
+                2, new VillagerTrades.ItemListing[]{new ItemsForEmeralds(Items.IRON_PICKAXE, 2, 1, 3, 2), new ItemsForEmeralds(Items.IRON_HOE, 1, 1, 3, 2), new ItemsForEmeralds(Items.IRON_AXE, 4, 1, 3, 2)},
+                3, new VillagerTrades.ItemListing[]{new ItemsForEmeralds(Items.IRON_INGOT, 2, 4, 3, 3), new ItemsForEmeralds(Items.DIAMOND_PICKAXE, 6, 1, 3, 3), new ItemsForEmeralds(Items.DIAMOND_SHOVEL, 3, 1, 3, 3), new ItemsForEmeralds(Items.DIAMOND_HOE, 3, 1, 3, 3)}
         )));
 
         mapHashMap.put(VillagerProfession.BUTCHER, toIntMap(ImmutableMap.of(
-                1, new VillagerTrades.ItemListing[]{new ItemsForEmeralds(Items.BONE_MEAL, 1, 15, 3, 1), new ItemsForEmeralds(Items.RABBIT_STEW, 1, 1, 3, 1), new ItemsForEmeralds(Items.BEETROOT_SOUP, 1, 1, 3, 1)},
-                2, new VillagerTrades.ItemListing[]{new EmeraldForItems(Items.LEATHER, 5, 3, 2), new EmeraldForItems(Items.COAL, 25, 3, 2)},
-                3, new VillagerTrades.ItemListing[]{new EmeraldForItems(Items.EGG, 16, 3, 3), new EmeraldForItems(Items.IRON_AXE, 1, 3, 3)}
+                1, new VillagerTrades.ItemListing[]{new ItemsForEmeralds(Items.BONE_MEAL, 1, 16, 3, 1), new ItemsForEmeralds(Items.RABBIT_STEW, 1, 1, 3, 1), new ItemsForEmeralds(Items.BEETROOT_SOUP, 1, 1, 3, 1)},
+                2, new VillagerTrades.ItemListing[]{new ItemsForEmeralds(ModItems.EGG_SANDWICH.get(), 1, 3, 3, 2), new ItemsForEmeralds(ModItems.FEATHER_BLOCK.get(), 1, 8, 3, 2), new ItemsForEmeralds(ModItems.CAGE_BOX.get(), 2, 1, 3, 2)},
+                3, new VillagerTrades.ItemListing[]{new ItemsForEmeralds(Items.LEATHER, 1, 5, 3, 3), new ItemsForEmeralds(ModItems.MEAT_SANDWICH.get(), 1, 3, 3, 3), new ItemsForEmeralds(ModItems.DUCK_EGG.get(), 1, 6, 3, 3), new ItemsForEmeralds(ModItems.BEAR_HIDE.get(), 1, 2, 3, 3)}
         )));
 
         mapHashMap.put(VillagerProfession.LEATHERWORKER, toIntMap(ImmutableMap.of(
-                1, new VillagerTrades.ItemListing[]{new EmeraldForItems(Items.LEATHER, 12, 3, 1), new ItemsForEmeralds(Items.LEATHER_LEGGINGS, 5, 1, 3, 1) },
-                2, new VillagerTrades.ItemListing[]{new ItemsForEmeralds(Items.LEATHER_CHESTPLATE, 12, 1, 3, 2), new EmeraldForItems(Items.FLINT, 30, 3, 2)},
-                3, new VillagerTrades.ItemListing[]{new ItemsForEmeralds(Items.ITEM_FRAME, 2, 1, 3, 3), new ItemsForEmeralds(Items.LEATHER_HORSE_ARMOR, 6, 1, 3, 3), new EmeraldForItems(Items.RABBIT_HIDE, 10, 3, 3)}
+                1, new VillagerTrades.ItemListing[]{new ItemsForEmeralds(Items.LEATHER_HELMET, 1, 1, 3, 1), new ItemsForEmeralds(Items.LEATHER_BOOTS, 1, 1, 3, 1), new ItemsForEmeralds(ModItems.WOOLF_ARMOR_LEATHER.get(), 2, 1, 3, 1) },
+                2, new VillagerTrades.ItemListing[]{new ItemsForEmeralds(Items.RABBIT_HIDE, 1, 4, 3, 2), new ItemsForEmeralds(Items.LEATHER_CHESTPLATE, 2, 1, 3, 2), new ItemsForEmeralds(Items.LEATHER_LEGGINGS, 2, 1, 3, 2)},
+                3, new VillagerTrades.ItemListing[]{new ItemsForEmeralds(Items.LEATHER, 1, 6, 3, 3), new ItemsForEmeralds(Items.ITEM_FRAME, 2, 6, 3, 3), new ItemsForEmeralds(Items.LEATHER_HORSE_ARMOR, 6, 1, 3, 3)}
         )));
 
         mapHashMap.put(VillagerProfession.MASON, toIntMap(ImmutableMap.of(
-                1, new VillagerTrades.ItemListing[]{new EmeraldForItems(Items.CLAY_BALL, 40, 3, 1), new ItemsForEmeralds(Items.BRICK, 1, 10, 3, 1), new ItemsAndEmeraldsToItems(Items.COBBLESTONE, 64, Items.STONE, 16, 3, 1)},
-                2, new VillagerTrades.ItemListing[]{new EmeraldForItems(Blocks.STONE, 30, 3, 2), new ItemsForEmeralds(Items.CHISELED_STONE_BRICKS, 1, 5, 3, 2), new ItemsAndEmeraldsToItems(Items.STONE, 20, Items.DIORITE, 20, 5, 2), new ItemsAndEmeraldsToItems(Items.STONE, 20, Items.GRANITE, 20, 5, 2)},
-                3, new VillagerTrades.ItemListing[]{new EmeraldForItems(Items.QUARTZ, 15, 3, 3),  new ItemsAndEmeraldsToItems(Items.STONE, 20, Items.ANDESITE, 20, 5, 3)}
+                1, new VillagerTrades.ItemListing[]{new ItemsForEmeralds(Items.CLAY_BALL, 1, 8, 3, 1), new ItemsForEmeralds(Items.BRICK, 1, 16, 3, 1), new ItemsAndEmeraldsToItems(Items.COBBLESTONE, 64, Items.STONE, 32, 3, 1)},
+                2, new VillagerTrades.ItemListing[]{new ItemsForEmeralds(Items.STONE, 1, 32, 3, 2), new ItemsForEmeralds(Items.CHISELED_STONE_BRICKS, 1, 5, 3, 2), new ItemsAndEmeraldsToItems(Items.STONE, 20, Items.DIORITE, 20, 5, 2), new ItemsAndEmeraldsToItems(Items.STONE, 20, Items.GRANITE, 20, 5, 2)},
+                3, new VillagerTrades.ItemListing[]{new ItemsAndEmeraldsToItems(Items.STONE, 20, Items.ANDESITE, 20, 5, 3)}
         )));
     });
 
     public static final Int2ObjectMap<VillagerTrades.ItemListing[]> WANDERING_TRADER_TRADES = toIntMap(ImmutableMap.of(
             1, new VillagerTrades.ItemListing[]{
-                    new ItemsForEmeralds(Items.OAK_SAPLING, 5, 1, 3, 1),
-                    new ItemsForEmeralds(Items.SPRUCE_SAPLING, 5, 1, 3, 1),
-                    new ItemsForEmeralds(Items.BIRCH_SAPLING, 5, 1, 3, 1),
-                    new ItemsForEmeralds(Items.JUNGLE_SAPLING, 5, 1, 3, 1),
-                    new ItemsForEmeralds(Items.ACACIA_SAPLING, 5, 1, 3, 1),
-                    new ItemsForEmeralds(Items.CHERRY_SAPLING, 5, 1, 3, 1),
-                    new ItemsForEmeralds(ModItems.PALM_SAPLING.get(), 5, 1, 3, 1),
-                    new ItemsForEmeralds(ModItems.WILLOW_SAPLING.get(), 5, 1, 3, 1),
-                    new ItemsForEmeralds(Items.BROWN_MUSHROOM, 1, 1, 3, 1),
-                    new ItemsForEmeralds(Items.RED_MUSHROOM, 1, 1, 3, 1),
-                    new ItemsForEmeralds(Items.FERN, 1, 1, 3, 1),
-                    new ItemsForEmeralds(Items.DEAD_BUSH, 1, 1, 3, 1),
-                    new ItemsForEmeralds(Items.DANDELION, 1, 1, 3, 1),
-                    new ItemsForEmeralds(Items.POPPY, 1, 1, 3, 1),
-                    new ItemsForEmeralds(Items.BLUE_ORCHID, 1, 1, 3, 1),
-                    new ItemsForEmeralds(Items.ALLIUM, 1, 1, 3, 1),
-                    new ItemsForEmeralds(Items.RED_TULIP, 1, 1, 3, 1),
-                    new ItemsForEmeralds(Items.ORANGE_TULIP, 1, 1, 3, 1),
-                    new ItemsForEmeralds(Items.WHITE_TULIP, 1, 1, 3, 1),
-                    new ItemsForEmeralds(Items.PINK_TULIP, 1, 1, 3, 1),
-                    new ItemsForEmeralds(ModItems.FARLANDS_LOG.get(), 32, 32, 1, 1),
-                    new ItemsForEmeralds(ModItems.ALPHA_GRASS_BLOCK.get(), 32, 1, 1, 1),
-                    new ItemsForEmeralds(ModItems.ALPHA_SAPLING.get(), 32, 1, 1, 1),
-                    new DecoratedPosForEmeralds(20, 1, 1)
+                    new ItemsForEmeralds(Items.OAK_SAPLING, 2, 1, 3, 1),
+                    new ItemsForEmeralds(Items.SPRUCE_SAPLING, 2, 1, 3, 1),
+                    new ItemsForEmeralds(Items.BIRCH_SAPLING, 2, 1, 3, 1),
+                    new ItemsForEmeralds(Items.JUNGLE_SAPLING, 2, 1, 3, 1),
+                    new ItemsForEmeralds(Items.ACACIA_SAPLING, 2, 1, 3, 1),
+                    new ItemsForEmeralds(Items.CHERRY_SAPLING, 3, 1, 3, 1),
+                    new ItemsForEmeralds(ModItems.PALM_SAPLING.get(), 3, 1, 3, 1),
+                    new ItemsForEmeralds(ModItems.WILLOW_SAPLING.get(), 3, 1, 3, 1),
+                    new ItemsForEmeralds(Items.BROWN_MUSHROOM, 1, 4, 3, 1),
+                    new ItemsForEmeralds(Items.RED_MUSHROOM, 1, 4, 3, 1),
+                    new ItemsForEmeralds(Items.FERN, 1, 4, 3, 1),
+                    new ItemsForEmeralds(Items.DEAD_BUSH, 1, 4, 3, 1),
+                    new ItemsForEmeralds(Items.DANDELION, 1, 4, 3, 1),
+                    new ItemsForEmeralds(Items.POPPY, 1, 4, 3, 1),
+                    new ItemsForEmeralds(Items.BLUE_ORCHID, 1, 4, 3, 1),
+                    new ItemsForEmeralds(Items.ALLIUM, 1, 4, 3, 1),
+                    new ItemsForEmeralds(Items.RED_TULIP, 1, 4, 3, 1),
+                    new ItemsForEmeralds(Items.ORANGE_TULIP, 1, 4, 3, 1),
+                    new ItemsForEmeralds(Items.WHITE_TULIP, 1, 4, 3, 1),
+                    new ItemsForEmeralds(Items.PINK_TULIP, 1, 4, 3, 1),
+                    new ItemsForEmeralds(Items.VERDANT_FROGLIGHT,     4, 2, 3, 1),
+                    new ItemsForEmeralds(Items.PEARLESCENT_FROGLIGHT, 4, 2, 3, 1),
+                    new ItemsForEmeralds(Items.OCHRE_FROGLIGHT,       4, 2, 3, 1),
+                    new ItemsForEmeralds(ModItems.FARLANDS_LOG.get(),      32, 32, 1, 1),
+                    new ItemsForEmeralds(ModItems.ALPHA_GRASS_BLOCK.get(), 32, 1,  1, 1),
+                    new ItemsForEmeralds(ModItems.ALPHA_SAPLING.get(),     32, 1,  1, 1),
+                    new DecoratedPotForEmeralds(10, 1, 1)
             },
             2, new VillagerTrades.ItemListing[]{
                     new ItemsForItems(Items.NETHER_STAR, 1, Items.MUSIC_DISC_5, 1, 1, 3),
-                    new ItemsForEmeralds(ModItems.BLACK_STOOL.get(), 16, 1, 4, 3),
-                    new ItemsForEmeralds(ModItems.BLUE_STOOL.get(), 16, 1, 4, 3),
-                    new ItemsForEmeralds(ModItems.BROWN_STOOL.get(), 16, 1, 4, 3),
-                    new ItemsForEmeralds(ModItems.CYAN_STOOL.get(), 16, 1, 4, 3),
-                    new ItemsForEmeralds(ModItems.GRAY_STOOL.get(), 16, 1, 4, 3),
-                    new ItemsForEmeralds(ModItems.GREEN_STOOL.get(), 16, 1, 4, 3),
-                    new ItemsForEmeralds(ModItems.LIGHT_BLUE_STOOL.get(), 16, 1, 4, 3),
-                    new ItemsForEmeralds(ModItems.LIGHT_GRAY_STOOL.get(), 16, 1, 4, 3),
-                    new ItemsForEmeralds(ModItems.LIME_STOOL.get(), 16, 1, 4, 3),
-                    new ItemsForEmeralds(ModItems.MAGENTA_STOOL.get(), 16, 1, 4, 3),
-                    new ItemsForEmeralds(ModItems.ORANGE_STOOL.get(), 16, 1, 4, 3),
-                    new ItemsForEmeralds(ModItems.PINK_STOOL.get(), 16, 1, 4, 3),
-                    new ItemsForEmeralds(ModItems.PURPLE_STOOL.get(), 16, 1, 4, 3),
-                    new ItemsForEmeralds(ModItems.RED_STOOL.get(), 16, 1, 4, 3),
-                    new ItemsForEmeralds(ModItems.YELLOW_STOOL.get(), 16, 1, 4, 3),
+                    new ItemsForEmeralds(ModItems.BLACK_STOOL.get(), 4, 1, 4, 3),
+                    new ItemsForEmeralds(ModItems.BLUE_STOOL.get(), 4, 1, 4, 3),
+                    new ItemsForEmeralds(ModItems.BROWN_STOOL.get(), 4, 1, 4, 3),
+                    new ItemsForEmeralds(ModItems.CYAN_STOOL.get(), 4, 1, 4, 3),
+                    new ItemsForEmeralds(ModItems.GRAY_STOOL.get(), 4, 1, 4, 3),
+                    new ItemsForEmeralds(ModItems.GREEN_STOOL.get(), 4, 1, 4, 3),
+                    new ItemsForEmeralds(ModItems.LIGHT_BLUE_STOOL.get(), 4, 1, 4, 3),
+                    new ItemsForEmeralds(ModItems.LIGHT_GRAY_STOOL.get(), 4, 1, 4, 3),
+                    new ItemsForEmeralds(ModItems.LIME_STOOL.get(), 4, 1, 4, 3),
+                    new ItemsForEmeralds(ModItems.MAGENTA_STOOL.get(), 4, 1, 4, 3),
+                    new ItemsForEmeralds(ModItems.ORANGE_STOOL.get(), 4, 1, 4, 3),
+                    new ItemsForEmeralds(ModItems.PINK_STOOL.get(), 4, 1, 4, 3),
+                    new ItemsForEmeralds(ModItems.PURPLE_STOOL.get(), 4, 1, 4, 3),
+                    new ItemsForEmeralds(ModItems.RED_STOOL.get(), 4, 1, 4, 3),
+                    new ItemsForEmeralds(ModItems.YELLOW_STOOL.get(), 4, 1, 4, 3),
             }
     ));
 
@@ -183,7 +185,7 @@ public class ModVillagerTrades {
     }
 
     ///  Оздоблені горщики  ////////////////////////////////////////////////////////////////////////////////////////////
-        record DecoratedPosForEmeralds(int price, int maxUses, int villagerXp) implements VillagerTrades.ItemListing {
+        record DecoratedPotForEmeralds(int price, int maxUses, int villagerXp) implements VillagerTrades.ItemListing {
             // Hardcoded id декоративних черепків, потрібно, тому що предмети черепків видалені з гри й тому з тегу ItemTags.DECORATED_POT_SHERDS
             private final static List<String> sherds = List.of(
                     "minecraft:angler_pottery_sherd",

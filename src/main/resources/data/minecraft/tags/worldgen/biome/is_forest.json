@@ -1,7 +1,7 @@
 {
-    "replace": false,
-    "values": [
+   "replace": false,
+   "values": [
       "softwind:maple_forest",
       "softwind:seasonal_forest"
-    ]
-  }
+   ]
+}

@@ -85,8 +85,9 @@ public class ItemChanger {
         changeItemStack(Items.SWEET_BERRIES, 8);
         changeItemStack(Items.GLOW_BERRIES, 8);
         changeItemStack(Items.HONEY_BOTTLE, 16);
+        changeItemStack(Items.POTION, 3);
 
-        ///  Зміна шкоди від інструментів  /////////////////////////////////////////////////////////////////////////
+        ///  Зміна шкоди від інструментів  /////////////////////////////////////////////////////////////////////////////
         changeToolsAttackDamage(Items.WOODEN_AXE, 3);
         changeToolsAttackDamage(Items.WOODEN_HOE, 0);
         changeToolsAttackDamage(Items.WOODEN_PICKAXE, 2);
@@ -123,13 +124,13 @@ public class ItemChanger {
         changeTools(Items.NETHERITE_SHOVEL, 1, 12666);
         changeTools(Items.NETHERITE_SWORD, 4, 12666);
 
-        ///  Зміна захисту у броні  ////////////////////////////////////////////////////////////////////////////////
+        ///  Зміна захисту у броні  ////////////////////////////////////////////////////////////////////////////////////
         changeToolsDurability(Items.NETHERITE_HELMET, 6666);
         changeToolsDurability(Items.NETHERITE_CHESTPLATE, 6666);
         changeToolsDurability(Items.NETHERITE_LEGGINGS, 6666);
         changeToolsDurability(Items.NETHERITE_BOOTS, 6666);
 
-        /// Для предметів з інших модів  ///////////////////////////////////////////////////////////////////////////
+        /// Для предметів з інших модів  ///////////////////////////////////////////////////////////////////////////////
         if (SoftwindPlugin.IS_AETHER_LOADED) {
             AetherCommon.changeStacksSize(ItemChanger::changeItemStack);
             AetherCommon.changeToolsDurability(ItemChanger::changeToolsDurability);

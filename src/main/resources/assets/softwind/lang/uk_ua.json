@@ -247,5 +247,8 @@
    "command.softwind.bloodmoon.err_togle_for_one": "Не вдалося виконати команду через внутрішню помилку",
    "command.softwind.bloodmoon.equals_togle_state": "Кривавий місяць уже %s у вимірі %s",
 
-   "softwind.gui.embeddium_video_setting": "Embeddium налаштування"
+   "softwind.gui.embeddium_video_setting": "Embeddium налаштування",
+
+   "softwind.pack.global_pack": "Глобальний пакет SoftWind",
+   "softwind.pack.global_pack.description": "Змінює деякі ресурси які важкодоступні з моду"
 }

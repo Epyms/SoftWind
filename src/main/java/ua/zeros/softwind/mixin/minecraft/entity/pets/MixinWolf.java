@@ -2,6 +2,7 @@ package ua.zeros.softwind.mixin.minecraft.entity.pets;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -40,6 +41,8 @@ public abstract class MixinWolf extends TamableAnimal implements IWolf {
 
     @Unique @SuppressWarnings("WrongEntityDataParameterClass")
     private static final EntityDataAccessor<WolfVariant> WOLF_VARIANT = SynchedEntityData.defineId(Wolf.class, ModEntityDataSerializers.WOLF_VARIANT);
+    @Unique @SuppressWarnings("WrongEntityDataParameterClass")
+    private static final EntityDataAccessor<Integer> WOLF_BARK_TONE = SynchedEntityData.defineId(Wolf.class, EntityDataSerializers.INT);
 
     @Unique private float softwind$soundTime = 0;
 
@@ -50,28 +53,41 @@ public abstract class MixinWolf extends TamableAnimal implements IWolf {
     private void constructor(EntityType<? extends TamableAnimal> entityType, Level level, CallbackInfo ci) {
         if (!level.isClientSide()) {
             this.getEntityData().set(WOLF_VARIANT, WolfVariant.getRandomVariant());
+            this.getEntityData().set(WOLF_BARK_TONE, this.random.nextInt(100));
         }
     }
 
     @Inject(method = "defineSynchedData", at = @At("TAIL"))
     protected void defineSynchedData(CallbackInfo ci) {
         this.entityData.define(WOLF_VARIANT, WolfVariant.GRAY);
+        this.entityData.define(WOLF_BARK_TONE, 100);
     }
 
     @Inject(method = "addAdditionalSaveData", at = @At("HEAD"))
     public void addAdditionalSaveData(CompoundTag compoundTag, CallbackInfo ci) {
         compoundTag.putString("skin_color_variant", this.getEntityData().get(WOLF_VARIANT).toString());
+        compoundTag.putInt("bark_tone_variant", this.getEntityData().get(WOLF_BARK_TONE));
     }
 
     @Inject(method = "readAdditionalSaveData", at = @At("HEAD"))
     public void readAdditionalSaveData(CompoundTag compoundTag, CallbackInfo ci) {
-        if (compoundTag.contains("skin_color_variant"))
-            this.getEntityData().set(WOLF_VARIANT, WolfVariant.byName(compoundTag.getString("skin_color_variant")));
+        if (compoundTag.contains("skin_color_variant")) this.getEntityData().set(WOLF_VARIANT, WolfVariant.byName(compoundTag.getString("skin_color_variant")));
+        if (compoundTag.contains("bark_tone_variant")) this.getEntityData().set(WOLF_BARK_TONE, compoundTag.getInt("bark_tone_variant"));
     }
 
     @Override
     public WolfVariant softwind$getSkinVariant() {
         return this.getEntityData().get(WOLF_VARIANT);
+    }
+
+    @Unique
+    public float sw$getBarkToneVariant() {
+        return this.getEntityData().get(WOLF_BARK_TONE);
+    }
+
+    @Override
+    public float getVoicePitch() {
+        return this.isBaby() ? super.getVoicePitch() : super.getVoicePitch() - (this.sw$getBarkToneVariant() / 100.0F / 2);
     }
 
     /// ////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -115,7 +131,7 @@ public abstract class MixinWolf extends TamableAnimal implements IWolf {
                 if (!softwind$isPlaySound()) {
                     SoundEvent soundEvents = this.random.nextFloat() > 0.05F ? SoundEvents.WOLF_WHINE : SoundEvents.WOLF_PANT;
                     float f = 0.6F + 0.4F * (this.random.nextFloat() - this.random.nextFloat());
-                    this.playSound(soundEvents, f, 1.0F);
+                    this.playSound(soundEvents, f, this.getVoicePitch());
                     this.softwind$soundTime = soundEvents.getRange(f);
                 }
                 player.level().broadcastEntityEvent(this, (byte)18);

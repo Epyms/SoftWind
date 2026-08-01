@@ -248,5 +248,8 @@
    "command.softwind.bloodmoon.err_togle_for_one": "The command could not be executed due to an internal error",
    "command.softwind.bloodmoon.equals_togle_state": "The blood moon is already %s in %s dimension",
 
-   "softwind.gui.embeddium_video_setting": "Embeddium Settings"
+   "softwind.gui.embeddium_video_setting": "Embeddium Settings",
+
+   "softwind.pack.global_pack": "SoftWind Global",
+   "softwind.pack.global_pack.description": "Replaces certain resources that are difficult to access via a mod"
 }

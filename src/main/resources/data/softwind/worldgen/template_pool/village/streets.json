@@ -1,47 +1,47 @@
 {
-  "elements": [
-    {
-      "element": {
-        "element_type": "minecraft:legacy_single_pool_element",
-        "location": "softwind:village/streets/road_14",
-        "processors": "softwind:village_street",
-        "projection": "terrain_matching"
+   "elements": [
+      {
+         "element": {
+            "element_type": "minecraft:legacy_single_pool_element",
+            "location": "softwind:village/streets/road_14",
+            "processors": "softwind:village_street",
+            "projection": "terrain_matching"
+         },
+         "weight": 1
       },
-      "weight": 1
-    },
-    {
-      "element": {
-        "element_type": "minecraft:legacy_single_pool_element",
-        "location": "softwind:village/streets/road_21",
-        "processors": "softwind:village_street",
-        "projection": "terrain_matching"
+      {
+         "element": {
+            "element_type": "minecraft:legacy_single_pool_element",
+            "location": "softwind:village/streets/road_21",
+            "processors": "softwind:village_street",
+            "projection": "terrain_matching"
+         },
+         "weight": 2
       },
-      "weight": 2
-    },
-    {
-      "element": {
-        "element_type": "minecraft:legacy_single_pool_element",
-        "location": "softwind:village/streets/road_28",
-        "processors": "softwind:village_street",
-        "projection": "terrain_matching"
+      {
+         "element": {
+            "element_type": "minecraft:legacy_single_pool_element",
+            "location": "softwind:village/streets/road_28",
+            "processors": "softwind:village_street",
+            "projection": "terrain_matching"
+         },
+         "weight": 2
       },
-      "weight": 2
-    },
-    {
-      "element": {
-        "element_type": "minecraft:legacy_single_pool_element",
-        "location": "softwind:village/streets/road_35",
-        "processors": "softwind:village_street",
-        "projection": "terrain_matching"
+      {
+         "element": {
+            "element_type": "minecraft:legacy_single_pool_element",
+            "location": "softwind:village/streets/road_35",
+            "processors": "softwind:village_street",
+            "projection": "terrain_matching"
+         },
+         "weight": 2
       },
-      "weight": 2
-    },
-    {
-      "element": {
-        "element_type": "minecraft:empty_pool_element"
-      },
-      "weight": 4
-    }
-  ],
-  "fallback": "softwind:village/terminators"
+      {
+         "element": {
+            "element_type": "minecraft:empty_pool_element"
+         },
+         "weight": 4
+      }
+   ],
+   "fallback": "softwind:village/terminators"
 }

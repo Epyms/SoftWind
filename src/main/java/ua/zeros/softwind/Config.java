@@ -23,6 +23,13 @@ public class Config {
     public static final ForgeConfigSpec.Builder BUILDER = new ForgeConfigSpec.Builder();
 
     ///  Поля конфігу  /////////////////////////////////////////////////////////////////////////////////////////////////
+
+    ///  Налаштування примусових параметрів, такий як застосування класичного пакету ресурсів моду Aether  /////////////
+    // первинне налаштування пакетів ресурсів, з їхнім порядком у пріоритетах
+    public static final BooleanValue FORCE_APPLY_RESOURCE_PACKS = new BooleanValue("force_apply_resource_pack", true);
+
+
+    ///  Інші параметри  ///////////////////////////////////////////////////////////////////////////////////////////////
     public static final BooleanValue DEBUG_MODE = new BooleanValue("debug", false);
     public static final DoubleValue FOG_START = new DoubleValue("fog_start", 0, -1000, 1000);
     public static final DoubleValue FOG_END = new DoubleValue("fog_end", 0, -1000, 1000);

@@ -225,6 +225,7 @@ public class ModBlocks {
         fire.softwind$setFlammable(ModBlocks.CLOTH.get(), 30, 60);
         fire.softwind$setFlammable(ModBlocks.REED.get(), 60, 100);
         fire.softwind$setFlammable(ModBlocks.SWEET_BERRY_BUSH.get(), 60, 100);
+        fire.softwind$setFlammable(ModBlocks.FEATHER_BLOCK.get(), 60, 120);
 
         fire.softwind$setFlammable(YELLOW_BIRCH_LEAVES.get(), 30, 60);
         fire.softwind$setFlammable(FALLING_LEAVES.get(), 30, 60);
