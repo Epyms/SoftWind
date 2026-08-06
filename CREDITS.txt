@@ -1,5 +1,5 @@
 -------------------------------------------------------------------
-[ Original Game & Base Assets ]
+    Original Game & Base Assets
 -------------------------------------------------------------------
 * Mojang Studios
   - Resource: Minecraft & Original Programmer Art textures
@@ -7,7 +7,7 @@
   - Usage: Base game assets used under Minecraft EULA.
 
 -------------------------------------------------------------------
-[ Third-Party Resource Packs & Assets ]
+    Third-Party Resource Packs & Assets
 -------------------------------------------------------------------
 1. Programmer Art Ultimate
    - Author: ic22487 (https://modrinth.com/user/ic22487)
@@ -21,7 +21,7 @@
     - Notice: Extracted/adapted texture and concept from an unmaintained legacy mod. All credits for the original fan design belong to peronix.
 
 -------------------------------------------------------------------
-[ Third-Party Code & Libraries ]
+    Third-Party Code & Libraries
 -------------------------------------------------------------------
 1. NBTtooltips
    - Copyright Notice: Copyright (c) 2022 MisionThi

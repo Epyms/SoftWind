@@ -121,10 +121,8 @@ public class DataPacks {
             // Зберігаємо налаштування
             mc.options.resourcePacks = selectedPacks;
             mc.options.save();
-
-            System.out.println("[SoftWind] Пріоритети виставлено: Aether знизу, Softwind Global зверху!");
         } else {
-            System.err.println("[SoftWind] Не вдалося знайти існуючий ID паку Aether серед доступних: " + repository.getAvailableIds());
+            System.err.println("[SoftWind] Не вдалося знайти існуючий ID паку серед доступних: " + repository.getAvailableIds());
         }
     }
 }

@@ -1,19 +1,20 @@
 Copyright (c) 2026 ZEROS (https://github.com/Epyms). All Rights Reserved.
 
 -------------------------------------------------------------------
-1. Source Code Usage (For Developers):
+    Source Code Usage (For Developers):
 -------------------------------------------------------------------
 - The source code of this mod is public and available for educational
   and reference purposes.
 - Developers ARE ALLOWED to inspect the code, learn from it, and copy
   individual source code files or classes into their own projects,
-  provided that proper attribution and credit to SoftWind Mod
+  provided that proper attribution and credit to SoftWind
   (including a link to the official repository/page) are given.
-- Developers ARE NOT ALLOWED to take the entire source code, rebrand it,
-  and publish it as a standalone mod.
+- Developers ARE NOT ALLOWED to rebrand and publish the codebase
+  (in whole or in part) as a standalone mod, nor use any portion of it
+  for commercial purposes.
 
 -------------------------------------------------------------------
-2. Binary Distribution & Re-uploading Rules (.jar files):
+    Binary Distribution & Re-uploading Rules (.jar files):
 -------------------------------------------------------------------
 - Players ARE ALLOWED to use this mod in public and private modpacks.
 - You ARE NOT ALLOWED to re-upload, mirror, or redistribute the
@@ -23,7 +24,7 @@ Copyright (c) 2026 ZEROS (https://github.com/Epyms). All Rights Reserved.
 
 
 -------------------------------------------------------------------
-Included Third-Party Code & Assets:
+    Included Third-Party Code & Assets:
 -------------------------------------------------------------------
 This project includes code from NBTtooltips (MIT License)
 and third-party assets licensed under Creative Commons terms.
