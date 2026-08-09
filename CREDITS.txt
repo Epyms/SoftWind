@@ -14,6 +14,8 @@
     - Source: https://www.minecraftforum.net/forums/mapping-and-modding-java-edition/minecraft-mods/1272508-peronixs-mods-discontinued
     - Notice: Extracted/adapted texture and concept from an unmaintained legacy mod. All credits for the original fan design belong to peronix.
 
+// TODO указати автора оригінальної збірки
+
 -------------------------------------------------------------------
     Third-Party Code & Libraries
 -------------------------------------------------------------------
@@ -36,5 +38,6 @@ proper attribution, or if there is an unintentional oversight in this credit lis
 please contact us immediately! We will be glad to update the credits or resolve
 any issues promptly in the next update.
 
-// TODO заповнити контактну інформацію
-Contact: [Вкажіть свій Discord / GitHub Issues / Email]
+Contact:
+ - Discord: _.zeros_
+ - Email: epyms@proton.me

@@ -68,7 +68,7 @@ public class Config {
     /// ////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     public static final IntValue INT_1 = new IntValue("int1", 0, -1000, 1000);
     public static final IntValue INT_2 = new IntValue("int2", 0, -1000, 1000);
-    public static final IntValue INT_3 = new IntValue("int3", 0, -1000, 1000);
+    public static final IntValue INT_3 = new IntValue("int3", 0, 14777111, 17777111);
 
     public static final DoubleValue DOUBLE_1 = new DoubleValue("double1", 0, -100, 100);
     public static final DoubleValue DOUBLE_2 = new DoubleValue("double2", 0, -100, 100);
@@ -226,6 +226,10 @@ public class Config {
         public int getIntR() { return Mth.clamp((int)(255 * this.get().x), 0, 255); }
         public int getIntG() { return Mth.clamp((int)(255 * this.get().y), 0, 255); }
         public int getIntB() { return Mth.clamp((int)(255 * this.get().z), 0, 255); }
+
+        public int getPacked() {
+            return getIntR() << 16 | getIntG() << 8 | getIntB();
+        }
 
         public Vector3f get() { return this.currentValue == null ? this.defaultColor : this.currentValue; }
     }

@@ -7,7 +7,7 @@ Copyright (c) 2026 ZEROS (https://github.com/Epyms). All Rights Reserved.
   and reference purposes.
 - Developers ARE ALLOWED to inspect the code, learn from it, and copy
   individual source code files or classes into their own projects,
-  provided that proper attribution and credit to SoftWind
+  provided that proper attribution and credit to the "SoftWind" project
   (including a link to the official repository/page) are given.
 - Developers ARE NOT ALLOWED to rebrand and publish the codebase
   (in whole or in part) as a standalone mod, nor use any portion of it

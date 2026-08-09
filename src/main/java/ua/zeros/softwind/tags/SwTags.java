@@ -20,6 +20,7 @@ public class SwTags {
     public static final TagKey<Item> FARLANDS_LOGS = createItem("farlands_logs");
     public static final TagKey<Item> EGGS = createItem("eggs");
     public static final TagKey<Item> ELYTRA_REPAIRABLE = createItem("elytra_repairable");
+    public static final TagKey<Item> TORCH_AMMO = createItem("torch_ammo");
 
     ///  Block Tags  ///////////////////////////////////////////////////////////////////////////////////////////////////
     public static final TagKey<Block> BRICK_BREAKABLE = createBlock("brick_breakable");

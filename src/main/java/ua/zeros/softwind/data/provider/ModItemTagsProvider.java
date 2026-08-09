@@ -30,6 +30,11 @@ public class ModItemTagsProvider extends ItemTagsProvider {
 
         tag(SwTags.FISHING_BITE).add(Items.ROTTEN_FLESH);
 
+        tag((SwTags.TORCH_AMMO))
+                .add(Items.REDSTONE_TORCH)
+                .add(Items.SOUL_TORCH)
+                .add(Items.TORCH);
+
         tag(SwTags.EGGS)
                 .add(Items.EGG)
                 .add(ModItems.DUCK_EGG.get());

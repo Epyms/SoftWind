@@ -21,6 +21,7 @@ import ua.zeros.softwind.entity.entityType.GlassItemFrame;
 import ua.zeros.softwind.entity.entityType.GlowGlassItemFrame;
 import ua.zeros.softwind.entity.monster.NightmareChicken;
 import ua.zeros.softwind.entity.monster.NightmareDuck;
+import ua.zeros.softwind.entity.projectile.ThrownBlockProjectile;
 import ua.zeros.softwind.entity.projectile.ThrownDuckEgg;
 import ua.zeros.softwind.entity.projectile.ThrownDynamite;
 import ua.zeros.softwind.entity.projectile.ThrownRemoteDynamite;
@@ -28,6 +29,7 @@ import ua.zeros.softwind.entity.renderer.GlassItemFrameRenderer;
 import ua.zeros.softwind.entity.renderer.animal.DuckRenderer;
 import ua.zeros.softwind.entity.renderer.animal.GrizzlyBearRenderer;
 import ua.zeros.softwind.entity.renderer.animal.PandaBearRenderer;
+import ua.zeros.softwind.entity.renderer.thrown_item.ThrownBlockRenderer;
 import ua.zeros.softwind.entity.renderer.thrown_item.ThrownDynamiteRenderer;
 
 public class ModEntityType {
@@ -46,6 +48,8 @@ public class ModEntityType {
     public static final RegistryObject<EntityType<ThrownDynamite>> DYNAMITE = register("dynamite", EntityType.Builder.<ThrownDynamite>of(ThrownDynamite::new, MobCategory.MISC).sized(0.25F, 0.50F).clientTrackingRange(4).updateInterval(10));
     public static final RegistryObject<EntityType<ThrownRemoteDynamite>> REMOTE_DYNAMITE = register("remote_dynamite", EntityType.Builder.<ThrownRemoteDynamite>of(ThrownRemoteDynamite::new, MobCategory.MISC).sized(0.25F, 0.50F).clientTrackingRange(4).updateInterval(10));
 
+    public static final RegistryObject<EntityType<ThrownBlockProjectile>> THROWN_BLOCK = register("thrown_block", EntityType.Builder.<ThrownBlockProjectile>of(ThrownBlockProjectile::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(4).updateInterval(20));
+
     public static final RegistryObject<EntityType<HorseLeashFenceKnotEntity>> HORSE_LEASH_FENCE_KNOT = register("horse_leash_knot", EntityType.Builder.<HorseLeashFenceKnotEntity>of(HorseLeashFenceKnotEntity::new, MobCategory.MISC).sized(0.375F, 0.5F).clientTrackingRange(10).updateInterval(Integer.MAX_VALUE));
 
     // Реєстрація render для blockEntity
@@ -62,6 +66,8 @@ public class ModEntityType {
         EntityRenderers.register(DUCK_EGG.get(), ThrownItemRenderer::new);
         EntityRenderers.register(DYNAMITE.get(), ThrownDynamiteRenderer::new);
         EntityRenderers.register(REMOTE_DYNAMITE.get(), ThrownDynamiteRenderer::new);
+
+        EntityRenderers.register(THROWN_BLOCK.get(), ThrownBlockRenderer::new);
 
         EntityRenderers.register(HORSE_LEASH_FENCE_KNOT.get(), LeashKnotRenderer::new);
     }
