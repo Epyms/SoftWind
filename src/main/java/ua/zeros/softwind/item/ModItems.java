@@ -58,11 +58,13 @@ public class ModItems {
 
     public static final RegistryObject<Item> CLOTH_BLOCK = registerBlock("cloth_block", ModBlocks.CLOTH);
     public static final RegistryObject<Item> FEATHER_BLOCK = registerBlock("feather_block", ModBlocks.FEATHER_BLOCK);
-    public static final RegistryObject<Item> CARVED_MELON = registerBlock("carved_melon", ModBlocks.CARVED_MELON);
     public static final RegistryObject<Item> SWEET_BERRY_BUSH = registerBlock("sweet_berry_bush_stem", ModBlocks.SWEET_BERRY_BUSH);
 
+    public static final RegistryObject<Item> CARVED_MELON = registerBlock("carved_melon", ModBlocks.CARVED_MELON);
+    public static final RegistryObject<Item> JACK_MELON_LANTERN = registerBlock("jack_melon_lantern", ModBlocks.JACK_MELON_LANTERN);
     public static final RegistryObject<Item> TRUE_MELON = registerBlock("true_melon", ModBlocks.TRUE_MELON);
     public static final RegistryObject<Item> CARVED_TRUE_MELON = registerBlock("carved_true_melon", ModBlocks. CARVED_TRUE_MELON);
+    public static final RegistryObject<Item> JACK_TRUE_MELON_LANTERN = registerBlock("jack_true_melon_lantern", ModBlocks.JACK_TRUE_MELON_LANTERN);
 
     public static final RegistryObject<Item> ROUGH_BED = ITEMS.register("rough_bed", () -> new VillagerBedItem(Blocks.RED_BED, new Item.Properties().stacksTo(1)));
 

@@ -12,6 +12,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+import ua.zeros.softwind.interfaces.LockablePack;
 import ua.zeros.softwind.mixin.SoftwindPlugin;
 
 import java.nio.file.Path;
@@ -27,7 +28,8 @@ public class DataPacks {
     public static void onClientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
             if (Config.FORCE_APPLY_RESOURCE_PACKS.get()) {
-                if (SoftwindPlugin.IS_AETHER_LOADED) enableExistingAetherPack();
+                if (SoftwindPlugin.IS_AETHER_LOADED) enablePack("aether_b173_art");
+                enablePack("softwind_global", true);
             }
         });
     }
@@ -39,14 +41,17 @@ public class DataPacks {
                 event.addRepositorySource((packConsumer) -> packConsumer.accept(pack));
             });
         } else if (event.getPackType() == PackType.CLIENT_RESOURCES) {
-            if (!Config.FORCE_APPLY_RESOURCE_PACKS.get()) return;
             addPack("asset_packs", "softwind_global", PackType.CLIENT_RESOURCES, Component.translatable("softwind.pack.global_pack"), Pack.Position.TOP, (pack) -> {
                 event.addRepositorySource((packConsumer) -> packConsumer.accept(pack));
-            });
+            }, false);
         }
     }
 
     private static void addPack(String root, String packId, PackType packType, Component packName, Pack.Position packPos, Consumer<Pack> consumer) {
+        addPack(root, packId, packType, packName, packPos, consumer, true);
+    }
+
+    private static void addPack(String root, String packId, PackType packType, Component packName, Pack.Position packPos, Consumer<Pack> consumer, boolean apply) {
         // Отримуємо шлях до нашого моду (працює і в IDE, і в зібраному .jar)
         Path modFilePath = ModList.get().getModContainerById(SoftWind.MODID)
                 .orElseThrow()
@@ -59,7 +64,7 @@ public class DataPacks {
 
             // Створюємо постачальника ресурсів з папки
             PathPackResources packResources = new PathPackResources(
-                    packId, // ID нашого паку (буде останнім по алфавіту!)
+                    packId,
                     modFilePath,
                     false
             );
@@ -68,7 +73,7 @@ public class DataPacks {
             Pack pack = Pack.readMetaAndCreate(
                     packId,
                     packName,
-                    true,
+                    apply, // можливість вимикати пакет ресурсів, та він не застосовується автоматично, а знаходить у лівій колонці якщо значення false
                     (id) -> packResources,
                     packType,
                     packPos, // Ставимо в кінець списку (BOTTOM у термінах ванілі — це найвищий пріоритет накладання)
@@ -81,48 +86,45 @@ public class DataPacks {
         }
     }
 
-    private static void enableExistingAetherPack() {
+    private static void enablePack(String packId) {
+        enablePack(packId, false);
+    }
+
+    private static void enablePack(String packId, boolean locked) {
         Minecraft mc = Minecraft.getInstance();
         PackRepository repository = mc.getResourcePackRepository();
-
-        // Оновлюємо список паків, щоб переконатися, що Aether вже зареєстрував свій
         repository.reload();
 
-        // ID, під яким Aether зазвичай реєструє свій класичний пак у системі:
-        // Це може бути "aether:classic_b173", "builtin/aether_classic_b173" або "classic_b173"
         String targetPackId = repository.getAvailableIds().stream()
-                .filter(id -> id.contains("aether_b173_art"))
+                .filter(id -> id.contains(packId))
                 .findFirst()
                 .orElse(null);
 
         if (targetPackId != null) {
-            List<String> selectedPacks = new ArrayList<>(repository.getSelectedIds());
+            List<String> activePacks = new ArrayList<>(repository.getSelectedIds());
 
             // 1. Додаємо пак Aether, якщо його ще немає
-            if (!selectedPacks.contains(targetPackId)) {
-                selectedPacks.add(targetPackId);
-            }
-
-            // 2. Шукаємо ID твого глобального паку (Softwind Global)
-            String myGlobalPackId = selectedPacks.stream()
-                    .filter(id -> id.contains("softwind_global"))
-                    .findFirst()
-                    .orElse(null);
-
-            // 3. Якщо твій пак активний — переміщуємо його в КІНЕЦЬ списку (найвищий пріоритет)
-            if (myGlobalPackId != null) {
-                selectedPacks.remove(myGlobalPackId); // Видаляємо з поточної позиції
-                selectedPacks.add(myGlobalPackId);    // Додаємо в самий кінець!
+            if (!activePacks.contains(targetPackId)) {
+                activePacks.add(targetPackId);
+                if (locked) lockPack(repository, targetPackId, locked);
             }
 
             // Застосовуємо новий порядок
-            repository.setSelected(selectedPacks);
+            repository.setSelected(activePacks);
 
             // Зберігаємо налаштування
-            mc.options.resourcePacks = selectedPacks;
+            mc.options.resourcePacks = activePacks;
             mc.options.save();
         } else {
             System.err.println("[SoftWind] Не вдалося знайти існуючий ID паку серед доступних: " + repository.getAvailableIds());
+        }
+    }
+
+    // Блокує пакет ресурсів від вимкнення користувачем
+    public static void lockPack(PackRepository repository, String packId, boolean lock) {
+        Pack pack = repository.getPack(packId);
+        if (pack instanceof LockablePack lockablePack) {
+            lockablePack.sw$lock(lock);
         }
     }
 }

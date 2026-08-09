@@ -58,8 +58,10 @@ public class ModCreativeTab {
         output.accept(ModItems.DUCK_EGG.get());
         output.accept(ModItems.SLIME_BUCKET.get());
         output.accept(ModItems.CARVED_MELON.get());
+        output.accept(ModItems.JACK_MELON_LANTERN.get());
         output.accept(ModItems.TRUE_MELON.get());
         output.accept(ModItems.CARVED_TRUE_MELON.get());
+        output.accept(ModItems.JACK_TRUE_MELON_LANTERN.get());
 
         output.accept(ModItems.SWEET_BERRY_BUSH.get());
 

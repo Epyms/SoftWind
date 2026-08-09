@@ -1,0 +1,35 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_carved_true_melon_egg": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "softwind:carved_true_melon"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "softwind:jack_true_melon_lantern"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_carved_true_melon_egg",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "softwind:jack_true_melon_lantern"
+    ]
+  },
+  "sends_telemetry_event": false
+}

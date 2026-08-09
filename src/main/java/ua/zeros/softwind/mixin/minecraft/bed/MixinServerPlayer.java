@@ -17,6 +17,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import ua.zeros.softwind.Config;
 import ua.zeros.softwind.interfaces.SWBloodMoon;
 
 @Mixin(ServerPlayer.class)
@@ -39,7 +40,11 @@ public abstract class MixinServerPlayer extends Player {
     // Відміняє встановлення точки респавну
     @Redirect(method = "startSleepInBed", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerPlayer;setRespawnPosition(Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/core/BlockPos;FZZ)V"))
     public void cancelSetRespawnPoint(ServerPlayer instance, ResourceKey<Level> levelResourceKey, BlockPos blockPos, float p_9160_, boolean p_9161_, boolean p_9162_) {
-        this.softwind$futureBedPos = blockPos;
+        if (Config.CAN_SET_RESPAWN_POINT_WITHOUT_SLEEPING.get()) {
+            this.setRespawnPosition(this.level().dimension(), blockPos, this.getYRot(), false, true);
+        } else {
+            this.softwind$futureBedPos = blockPos;
+        }
     }
 
 //    @Inject(method = "tick", at = @At("HEAD"))
@@ -52,10 +57,12 @@ public abstract class MixinServerPlayer extends Player {
     // встановлення точки респавну, якщо гравець успішно проспав ніч
     @Inject(method = "stopSleepInBed", at = @At("HEAD"))
     public void stopSleepInBed(boolean wakeImmediately, boolean updateLevel, CallbackInfo ci) {
-        if (!wakeImmediately && !updateLevel && this.softwind$futureBedPos != null) {
-            this.setRespawnPosition(this.level().dimension(), this.softwind$futureBedPos, this.getYRot(), false, true);
+        if (!Config.CAN_SET_RESPAWN_POINT_WITHOUT_SLEEPING.get()) {
+            if (!wakeImmediately && !updateLevel && this.softwind$futureBedPos != null) {
+                this.setRespawnPosition(this.level().dimension(), this.softwind$futureBedPos, this.getYRot(), false, true);
+            }
+            this.softwind$futureBedPos = null;
         }
-        this.softwind$futureBedPos = null;
     }
 
     @Unique

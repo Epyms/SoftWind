@@ -48,10 +48,13 @@ public class ModBLockLootTableProvider extends BlockLootSubProvider {
     protected void generate() {
         this.dropSelf(ModBlocks.CLOTH.get());
         this.dropSelf(ModBlocks.FEATHER_BLOCK.get());
-        this.dropSelf(ModBlocks.TRUE_MELON.get());
-        this.dropSelf(ModBlocks.CARVED_MELON.get());
-        this.dropSelf(ModBlocks.CARVED_TRUE_MELON.get());
         this.dropSelf(ModBlocks.FAN_BLOCK.get());
+
+        this.dropSelf(ModBlocks.CARVED_MELON.get());
+        this.dropSelf(ModBlocks.JACK_MELON_LANTERN.get());
+        this.dropSelf(ModBlocks.TRUE_MELON.get());
+        this.dropSelf(ModBlocks.CARVED_TRUE_MELON.get());
+        this.dropSelf(ModBlocks.JACK_TRUE_MELON_LANTERN.get());
 
         this.dropSelf(ModBlocks.CHERRY_LEAF_CARPET.get());
         this.dropSelf(ModBlocks.JACARANDA_LEAF_CARPET.get());

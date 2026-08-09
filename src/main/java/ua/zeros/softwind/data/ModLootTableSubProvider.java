@@ -17,6 +17,7 @@ public class ModLootTableSubProvider extends LootTableProvider {
 
                 new LootTableProvider.SubProviderEntry(VanillaGiftLootTablesProvider::new, LootContextParamSets.GIFT),
                 new LootTableProvider.SubProviderEntry(VanillaBarterLootTablesProvider::new, LootContextParamSets.PIGLIN_BARTER),
+                new LootTableProvider.SubProviderEntry(VanillaFishingLootTablesProvider::new, LootContextParamSets.FISHING),
 
                 new LootTableProvider.SubProviderEntry(ModEntitiesLootTablesProvider::new, LootContextParamSets.ENTITY))
         );

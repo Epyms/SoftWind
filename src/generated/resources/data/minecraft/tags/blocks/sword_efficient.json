@@ -12,6 +12,12 @@
     "softwind:jacaranda_sapling",
     "softwind:maple_sapling",
     "softwind:willow_sapling",
-    "softwind:alpha_sapling"
+    "softwind:alpha_sapling",
+    "softwind:true_melon_stem",
+    "softwind:carved_melon",
+    "softwind:jack_melon_lantern",
+    "softwind:true_melon",
+    "softwind:carved_true_melon",
+    "softwind:jack_true_melon_lantern"
   ]
 }

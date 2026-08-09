@@ -57,6 +57,13 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.CHERRY_LEAF_CARPET.get())
                 .add(ModBlocks.JACARANDA_LEAF_CARPET.get())
 
+                .add(ModBlocks.TRUE_MELON_STEM.get())
+                .add(ModBlocks.CARVED_MELON.get())
+                .add(ModBlocks.JACK_MELON_LANTERN.get())
+                .add(ModBlocks.TRUE_MELON.get())
+                .add(ModBlocks.CARVED_TRUE_MELON.get())
+                .add(ModBlocks.JACK_TRUE_MELON_LANTERN.get())
+
                 .add(ModBlocks.FLOWERING_OAK_SAPLING.get())
                 .add(ModBlocks.PALM_SAPLING.get())
                 .add(ModBlocks.JACARANDA_SAPLING.get())
@@ -220,7 +227,22 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.LEAF_LITTER.get())
                 .add(ModBlocks.BIG_DANDELION.get())
                 .add(ModBlocks.WATER_GRASS.get())
-                .add(ModBlocks.REED.get());
+                .add(ModBlocks.REED.get())
+
+                .add(ModBlocks.WILLOW_VINE.get())
+                .add(ModBlocks.FLOWERING_OAK_SAPLING.get())
+                .add(ModBlocks.PALM_SAPLING.get())
+                .add(ModBlocks.JACARANDA_SAPLING.get())
+                .add(ModBlocks.MAPLE_SAPLING.get())
+                .add(ModBlocks.WILLOW_SAPLING.get())
+                .add(ModBlocks.ALPHA_SAPLING.get())
+
+                .add(ModBlocks.TRUE_MELON_STEM.get())
+                .add(ModBlocks.CARVED_MELON.get())
+                .add(ModBlocks.JACK_MELON_LANTERN.get())
+                .add(ModBlocks.TRUE_MELON.get())
+                .add(ModBlocks.CARVED_TRUE_MELON.get())
+                .add(ModBlocks.JACK_TRUE_MELON_LANTERN.get());
 
 
         tag(BlockTags.NEEDS_IRON_TOOL)
@@ -256,6 +278,15 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
         tag(SwTags.CAUSES_CONTINUOUS_GEYSER_ERUPTIONS)
                 .add(Blocks.LAVA);
         ////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+        tag(BlockTags.CROPS)
+                .add(ModBlocks.TRUE_MELON_STEM.get());
+
+        tag(BlockTags.BEE_GROWABLES)
+                .add(ModBlocks.TRUE_MELON_STEM.get());
+
+        tag(BlockTags.MAINTAINS_FARMLAND)
+                .add(ModBlocks.TRUE_MELON_STEM.get());
 
         tag(BlockTags.OVERWORLD_NATURAL_LOGS)
                 .add(ModBlocks.JACARANDA_LOG.get())
@@ -348,15 +379,6 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.MAPLE_LEAVES.get())
                 .add(ModBlocks.PALM_LEAVES.get())
                 .add(ModBlocks.ALPHA_LEAVES.get());
-
-        tag(BlockTags.SWORD_EFFICIENT)
-                .add(ModBlocks.WILLOW_VINE.get())
-                .add(ModBlocks.FLOWERING_OAK_SAPLING.get())
-                .add(ModBlocks.PALM_SAPLING.get())
-                .add(ModBlocks.JACARANDA_SAPLING.get())
-                .add(ModBlocks.MAPLE_SAPLING.get())
-                .add(ModBlocks.WILLOW_SAPLING.get())
-                .add(ModBlocks.ALPHA_SAPLING.get());
 
         tag(BlockTags.REPLACEABLE_BY_TREES)
                 .add(ModBlocks.FLOWERING_OAK_LEAVES.get())
@@ -621,7 +643,8 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.ALPHA_GRASS_BLOCK.get());
 
         tag(BlockTags.ENDERMAN_HOLDABLE)
-                .add(ModBlocks.ALPHA_GRASS_BLOCK.get());
+                .add(ModBlocks.ALPHA_GRASS_BLOCK.get())
+                .add(ModBlocks.TRUE_MELON.get());
 
         tag(BlockTags.AZALEA_ROOT_REPLACEABLE)
                 .add(ModBlocks.ALPHA_GRASS_BLOCK.get());

@@ -25,10 +25,15 @@ public class Config {
     ///  Поля конфігу  /////////////////////////////////////////////////////////////////////////////////////////////////
 
     ///  Налаштування примусових параметрів, такий як застосування класичного пакету ресурсів моду Aether  /////////////
-    // первинне налаштування пакетів ресурсів, з їхнім порядком у пріоритетах
-    public static final BooleanValue FORCE_APPLY_RESOURCE_PACKS = new BooleanValue("force_apply_resource_pack", true);
+    // первинне налаштування пакетів ресурсів, з їхнім порядком у пріоритета
+    static { BUILDER.push("GAME"); }
+    public static final BooleanValue FORCE_APPLY_RESOURCE_PACKS = new BooleanValue("force_apply_resource_pack", true,
+            " Each time the client is launched, it automatically applies the mod's resource packages in the correct order");
+    public static final BooleanValue CAN_SET_RESPAWN_POINT_WITHOUT_SLEEPING = new BooleanValue("can_set_respawn_point_without_sleeping", false,
+            " Can set a respawn point on a bed without sleeping");
 
 
+    static { BUILDER.pop(); BUILDER.push("DEV"); }
     ///  Інші параметри  ///////////////////////////////////////////////////////////////////////////////////////////////
     public static final BooleanValue DEBUG_MODE = new BooleanValue("debug", false);
     public static final DoubleValue FOG_START = new DoubleValue("fog_start", 0, -1000, 1000);
@@ -92,6 +97,9 @@ public class Config {
 
     @SubscribeEvent
     static void onLoad(ModConfigEvent.Loading event) {
+        FORCE_APPLY_RESOURCE_PACKS.load();
+        CAN_SET_RESPAWN_POINT_WITHOUT_SLEEPING.load();
+
         DEBUG_MODE.load();
 //        DOUBLE_1.load();
 //        DOUBLE_2.load();
@@ -127,24 +135,40 @@ public class Config {
     /// ////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
     public static class IntValue extends ValueRange<Integer> {
+        public IntValue(String path, int defaultValue, int min, int max, String comment) {
+            super(path, defaultValue, min, max, Integer.class, comment);
+        }
+
         public IntValue(String path, int defaultValue, int min, int max) {
             super(path, defaultValue, min, max, Integer.class);
         }
     }
 
     public static class DoubleValue extends ValueRange<Double> {
+        public DoubleValue(String path, double defaultValue, double min, double max, String comment) {
+            super(path, defaultValue, min, max, Double.class, comment);
+        }
+
         public DoubleValue(String path, double defaultValue, double min, double max) {
             super(path, defaultValue, min, max, Double.class);
         }
     }
 
     public static class FloatValue extends ValueRange<Float> {
+        public FloatValue(String path, float defaultValue, float min, float max, String comment) {
+            super(path, defaultValue, min, max, Float.class, comment);
+        }
+
         public FloatValue(String path, float defaultValue, float min, float max) {
             super(path, defaultValue, min, max, Float.class);
         }
     }
 
     public static class BooleanValue extends Value<Boolean> {
+        public BooleanValue(String path, boolean defaultValue, String comment) {
+            super(path, defaultValue, comment);
+        }
+
         public BooleanValue(String path, boolean defaultValue) {
             super(path, defaultValue);
         }
@@ -163,6 +187,12 @@ public class Config {
         protected boolean changed = false;
 
         public ColorValue(String path, Vector3f defaultColor) {
+            this(path, defaultColor, null);
+        }
+
+        public ColorValue(String path, Vector3f defaultColor, String comment) {
+            if (comment != null) BUILDER.comment(comment);
+
             this.r = new DoubleValue(path + "_R", defaultColor.x, 0, 1);
             this.g = new DoubleValue(path + "_G", defaultColor.y, 0, 1);
             this.b = new DoubleValue(path + "_B", defaultColor.z, 0, 1);
@@ -245,9 +275,14 @@ public class Config {
 
         protected boolean changed = false;
 
-        public Value(String path, T defaultValue) {
+        public Value(String path, T defaultValue, String comment) {
+            if (comment != null) BUILDER.comment(comment);
             this.value = BUILDER.define(path, defaultValue);
             this.defaultValue = defaultValue;
+        }
+
+        public Value(String path, T defaultValue) {
+            this(path, defaultValue, null);
         }
 
         public void load() {
@@ -284,7 +319,12 @@ public class Config {
         private final T minValue;
 
         public ValueRange(String path, T defaultValue, T min, T max, Class<T> clazz) {
+            this(path, defaultValue, min, max, clazz, null);
+        }
+
+        public ValueRange(String path, T defaultValue, T min, T max, Class<T> clazz, String comment) {
             super(path, defaultValue);
+            if (comment != null) BUILDER.comment(comment);
 
             if (clazz == Integer.class) {
                 this.value = (ForgeConfigSpec.ConfigValue<T>)BUILDER.defineInRange(path, (Integer) defaultValue, (Integer) min, (Integer) max, Integer.class);

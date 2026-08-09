@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "M": {
+      "item": "softwind:carved_melon"
+    },
+    "T": {
+      "item": "minecraft:torch"
+    }
+  },
+  "pattern": [
+    "M",
+    "T"
+  ],
+  "result": {
+    "item": "softwind:jack_melon_lantern"
+  },
+  "show_notification": true
+}

@@ -25,6 +25,7 @@
       "minecraft.MixinMineshaftStructureType",
       "minecraft.MixinMushroomBlock",
       "minecraft.MixinNetherPortalBlock",
+      "minecraft.MixinPack",
       "minecraft.MixinPrimedTnt",
       "minecraft.MixinShearsItem",
       "minecraft.MixinVineBlock",

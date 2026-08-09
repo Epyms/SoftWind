@@ -1,5 +1,6 @@
 package ua.zeros.softwind.client.render;
 
+import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -22,6 +23,7 @@ public class ModOverlayRenderer {
 
     public final BiomeClimateParametersRenderer climateRenderer;
     private final Minecraft minecraft;
+    private final List<Component> textList = new ArrayList<>(2);
 
     public ModOverlayRenderer(Minecraft minecraft) {
         this.climateRenderer = new BiomeClimateParametersRenderer(minecraft);
@@ -49,12 +51,15 @@ public class ModOverlayRenderer {
         ItemStack offHand = player.getItemInHand(InteractionHand.OFF_HAND);
         if (!(mainHand.is(ItemTags.COMPASSES) || offHand.is(ItemTags.COMPASSES))) return;
 
+        PoseStack poseStack = event.getGuiGraphics().pose();
+        poseStack.pushPose();
+        poseStack.translate(0.0F, 0.0F, -400.0F); // щоб овертей не був поверх усього, тому що renderComponentTooltip малює зі зміщенням z 400
         GuiGraphics guiGraphics = event.getGuiGraphics();
-        List<Component> list = new ArrayList<>();
-        list.add(Component.translatable("screen.softwind.compas_coord_x", player.getBlockX()).withStyle(ChatFormatting.RED));
-        list.add(Component.translatable("screen.softwind.compas_coord_z", player.getBlockZ()).withStyle(ChatFormatting.BLUE));
-
-        guiGraphics.renderComponentTooltip(this.minecraft.font, list, 5, guiGraphics.guiHeight() - 25);
+        this.textList.clear();
+        this.textList.add(Component.translatable("screen.softwind.compas_coord_x", player.getBlockX()).withStyle(ChatFormatting.RED));
+        this.textList.add(Component.translatable("screen.softwind.compas_coord_z", player.getBlockZ()).withStyle(ChatFormatting.BLUE));
+        guiGraphics.renderComponentTooltip(this.minecraft.font, this.textList, 5, guiGraphics.guiHeight() - 25);
+        poseStack.popPose();
     }
 
     public static ModOverlayRenderer getInstance() { return instance; }

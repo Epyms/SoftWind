@@ -465,6 +465,23 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, Items.PUMPKIN_PIE, 1).requires(Items.PUMPKIN).requires(Items.SUGAR).requires(SwTags.EGGS)
                 .unlockedBy("has_carved_pumpkin", has(Items.CARVED_PUMPKIN)).unlockedBy("has_pumpkin", has(Items.PUMPKIN))
                 .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.JACK_MELON_LANTERN.get(), 1)
+                .pattern("M")
+                .pattern("T")
+                .define('T', Items.TORCH)
+                .define('M', ModItems.CARVED_MELON.get())
+                .unlockedBy("has_carved_melon_egg", has(ModItems.CARVED_MELON.get()))
+                .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.JACK_TRUE_MELON_LANTERN.get(), 1)
+                .pattern("M")
+                .pattern("T")
+                .define('T', Items.TORCH)
+                .define('M', ModItems.CARVED_TRUE_MELON.get())
+                .unlockedBy("has_carved_true_melon_egg", has(ModItems.CARVED_TRUE_MELON.get()))
+                .save(consumer);
+
 //
 //        SimpleCookingRecipeBuilder.smelting(
 //                        Ingredient.of(ModItems.DUCK_EGG.get()),
