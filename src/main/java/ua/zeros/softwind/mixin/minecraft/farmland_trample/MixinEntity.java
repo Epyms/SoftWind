@@ -64,8 +64,8 @@ public abstract class MixinEntity {
     private void softwind$tryTurnToDirt(BlockState blockstate, BlockPos blockpos, float speed) {
         RandomSource randomSource= RandomSource.create();
         float f = randomSource.nextFloat();
-        // зменшує ймовірність у 4.5 рази коли затиснений shift
-        if (f < speed / (this.isShiftKeyDown() ? 5 : 2.5) ) {
+        // зменшує ймовірність коли затиснений shift
+        if (f < speed / (this.isShiftKeyDown() ? 15 : 2.5) ) {
             this.level().setBlock(blockpos, Blocks.DIRT.defaultBlockState(), 2);
             this.level().gameEvent(GameEvent.BLOCK_CHANGE, blockpos, GameEvent.Context.of(((Entity)(Object)this), blockstate));
         }
