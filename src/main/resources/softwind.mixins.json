@@ -25,6 +25,7 @@
       "minecraft.MixinMineshaftStructureType",
       "minecraft.MixinMushroomBlock",
       "minecraft.MixinNetherPortalBlock",
+      "minecraft.MixinNoiseBasedChunkGenerator",
       "minecraft.MixinPack",
       "minecraft.MixinPrimedTnt",
       "minecraft.MixinShearsItem",

@@ -18,6 +18,10 @@
 
    "enchantment.softwind.soul_fire": "Soul Fire",
 
+   "generator.softwind.skylands": "Skylands",
+   "generator.softwind.waterhell": "Waterhell",
+   "generator.softwind.test": "Test Preset",
+
    "item.softwind.cloth": "Cloth",
    "item.softwind.magic_stick": "Wither stick",
    "item.softwind.villager_hat": "Villager Hat",

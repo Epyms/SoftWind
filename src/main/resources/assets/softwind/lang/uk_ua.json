@@ -18,6 +18,10 @@
 
    "enchantment.softwind.soul_fire": "Вогонь Душ",
 
+   "generator.softwind.skylands": "Небесні острови",
+   "generator.softwind.waterhell": "Waterhell",
+   "generator.softwind.test": "Test Preset",
+
    "item.softwind.cloth": "Тканина",
    "item.softwind.magic_stick": "Палиця Візера",
    "item.softwind.villager_hat": "Шапочка Селянина",

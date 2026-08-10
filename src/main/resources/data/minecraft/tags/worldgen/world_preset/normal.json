@@ -1,0 +1,10 @@
+{
+  "replace": true,
+  "values": [
+    "minecraft:normal",
+    "minecraft:flat",
+    "softwind:skylands",
+    "softwind:waterhell",
+    "softwind:test"
+  ]
+}
