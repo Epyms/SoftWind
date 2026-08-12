@@ -28,7 +28,7 @@ public class DataGen {
         generator.addProvider(true, swBiomeData);
 
         // Tags
-        ModBLockTagsProvider modBLockTagsProvider = new ModBLockTagsProvider(generator.getPackOutput(), event.getLookupProvider(), event.getExistingFileHelper());
+        ModBlockTagsProvider modBLockTagsProvider = new ModBlockTagsProvider(generator.getPackOutput(), event.getLookupProvider(), event.getExistingFileHelper());
         generator.addProvider(true, modBLockTagsProvider);
         generator.addProvider(true, new ModItemTagsProvider(generator.getPackOutput(), event.getLookupProvider(), modBLockTagsProvider.contentsGetter(), event.getExistingFileHelper()));
 

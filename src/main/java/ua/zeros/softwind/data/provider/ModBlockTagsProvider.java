@@ -14,9 +14,9 @@ import ua.zeros.softwind.tags.SwTags;
 
 import java.util.concurrent.CompletableFuture;
 
-public class ModBLockTagsProvider extends BlockTagsProvider {
+public class ModBlockTagsProvider extends BlockTagsProvider {
 
-    public ModBLockTagsProvider(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> providerCompletableFuture, @Nullable ExistingFileHelper existingFileHelper) {
+    public ModBlockTagsProvider(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> providerCompletableFuture, @Nullable ExistingFileHelper existingFileHelper) {
         super(packOutput, providerCompletableFuture, SoftWind.MODID, existingFileHelper);
     }
 
@@ -48,7 +48,8 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.STONE_BRICK_LAMP.get())
                 .add(ModBlocks.SULFUR.get())
                 .add(ModBlocks.POTENT_SULFUR.get())
-                .add(ModBlocks.OBSIDIAN_PRESSURE_PLATE.get());
+                .add(ModBlocks.OBSIDIAN_PRESSURE_PLATE.get())
+                .add(ModBlocks.PIPE.get());
 
         tag(BlockTags.MINEABLE_WITH_AXE)
                 .add(ModBlocks.FAN_BLOCK.get())
@@ -221,6 +222,27 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
                 .add(Blocks.DEEPSLATE_LAPIS_ORE)
                 .add(Blocks.DEEPSLATE_DIAMOND_ORE).replace();
 
+        tag(BlockTags.NEEDS_IRON_TOOL)
+                .add(Blocks.DIAMOND_BLOCK)
+                .add(Blocks.DIAMOND_ORE)
+                .add(Blocks.EMERALD_BLOCK)
+                .add(Blocks.EMERALD_BLOCK)
+                .add(Blocks.GOLD_BLOCK)
+                .add(Blocks.RAW_GOLD_BLOCK)
+                .add(Blocks.GOLD_ORE)
+                .add(Blocks.REDSTONE_ORE)
+                .replace();
+
+        tag(BlockTags.NEEDS_STONE_TOOL)
+                .add(Blocks.IRON_BLOCK)
+                .add(Blocks.RAW_IRON_BLOCK)
+                .add(Blocks.IRON_ORE)
+                .add(Blocks.LAPIS_BLOCK)
+                .add(Blocks.LAPIS_ORE)
+                .add(Blocks.LIGHTNING_ROD)
+                .add(ModBlocks.PIPE.get())
+                .replace();
+
         tag(BlockTags.SWORD_EFFICIENT)
                 .add(ModBlocks.CHERRY_LEAF_CARPET.get())
                 .add(ModBlocks.JACARANDA_LEAF_CARPET.get())
@@ -243,25 +265,6 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.TRUE_MELON.get())
                 .add(ModBlocks.CARVED_TRUE_MELON.get())
                 .add(ModBlocks.JACK_TRUE_MELON_LANTERN.get());
-
-
-        tag(BlockTags.NEEDS_IRON_TOOL)
-                .add(Blocks.DIAMOND_BLOCK)
-                .add(Blocks.DIAMOND_ORE)
-                .add(Blocks.EMERALD_BLOCK)
-                .add(Blocks.EMERALD_BLOCK)
-                .add(Blocks.GOLD_BLOCK)
-                .add(Blocks.RAW_GOLD_BLOCK)
-                .add(Blocks.GOLD_ORE)
-                .add(Blocks.REDSTONE_ORE).replace();
-
-        tag(BlockTags.NEEDS_STONE_TOOL)
-                .add(Blocks.IRON_BLOCK)
-                .add(Blocks.RAW_IRON_BLOCK)
-                .add(Blocks.IRON_ORE)
-                .add(Blocks.LAPIS_BLOCK)
-                .add(Blocks.LAPIS_ORE)
-                .add(Blocks.LIGHTNING_ROD).replace();
 
         tag(BlockTags.FLOWER_POTS)
                 .add(ModBlocks.POTTED_PALM_SAPLING.get())
@@ -297,6 +300,9 @@ public class ModBLockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.STRIPPED_MAPLE_LOG.get())
                 .add(ModBlocks.FARLANDS_LOG.get())
                 .add(ModBlocks.STRIPPED_FARLANDS_LOG.get());
+
+        tag(BlockTags.GUARDED_BY_PIGLINS)
+                .add(ModBlocks.PIPE.get());
 
         tag(BlockTags.LOGS_THAT_BURN)
                 .add(ModBlocks.JACARANDA_LOG.get())

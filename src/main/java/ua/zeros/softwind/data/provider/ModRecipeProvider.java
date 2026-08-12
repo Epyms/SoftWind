@@ -83,6 +83,15 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_netherite_scrap", has(Items.NETHERITE_SCRAP))
                 .save(consumer, getRecipeResourceLocation(SoftWind.MODID, Items.LODESTONE));
 
+//        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.PIPE.get(), 1)
+//                .pattern("#P#")
+//                .pattern("#P#")
+//                .pattern("#P#")
+//                .define('#', Items.GOLD_INGOT)
+//                .define('P', Items.GLASS_PANE)
+//                .unlockedBy("has_gold_ingot", has(Items.GOLD_INGOT))
+//                .save(consumer);
+
         ///  Ліжка  ////////////////////////////////////////////////////////////////////////////////////////////////////
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Items.RED_BED, 1)
                 .pattern("CCW")

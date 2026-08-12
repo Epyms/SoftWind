@@ -1,0 +1,20 @@
+{
+	"format_version": "1.21.6",
+	"credit": "Made with Blockbench",
+	"render_type": "cutout",
+	"textures": {
+		"particle": "softwind:block/pipe_face",
+		"texture": "softwind:block/pipe_face"
+	},
+	"elements": [
+		{
+			"from": [3.99, 3.99, 3.99],
+			"to": [12.01, 12.01, 3.99],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0, 0, -1]},
+			"faces": {
+				"north": {"uv": [13, 5, 5, 13], "texture": "#texture"},
+				"south": {"uv": [5, 5, 13, 13], "texture": "#texture"}
+			}
+		}
+	]
+}

@@ -12,7 +12,7 @@ public class ModLootTableSubProvider extends LootTableProvider {
     public ModLootTableSubProvider(PackOutput packOutput) {
         super(packOutput, Set.of(), List.of(
                 new LootTableProvider.SubProviderEntry(ModGiftLootTablesProvider::new, LootContextParamSets.GIFT),
-                new LootTableProvider.SubProviderEntry(ModBLockLootTableProvider::new, LootContextParamSets.BLOCK),
+                new LootTableProvider.SubProviderEntry(ModBlockLootTableProvider::new, LootContextParamSets.BLOCK),
                 new LootTableProvider.SubProviderEntry(VanillaBLockLootTableProvider::new, LootContextParamSets.BLOCK),
 
                 new LootTableProvider.SubProviderEntry(VanillaGiftLootTablesProvider::new, LootContextParamSets.GIFT),

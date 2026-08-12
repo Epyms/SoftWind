@@ -22,6 +22,7 @@ public class ModBlockEntityType {
     public static final RegistryObject<BlockEntityType<CageBoxEntity>> CAGE_BOX = BLOCK_ENTITY_TYPE.register("cage_box", () -> BlockEntityType.Builder.of(CageBoxEntity::new, ModBlocks.CAGE_BOX.get()).build(null));
 
     public static final RegistryObject<BlockEntityType<FanBlockEntity>> FAN_BLOCK = BLOCK_ENTITY_TYPE.register("fan_block", () -> BlockEntityType.Builder.of(FanBlockEntity::new, ModBlocks.FAN_BLOCK.get()).build(null));
+    public static final RegistryObject<BlockEntityType<PipeBlockEntity>> PIPE = BLOCK_ENTITY_TYPE.register("pipe", () -> BlockEntityType.Builder.of(PipeBlockEntity::new, ModBlocks.PIPE.get()).build(null));
 
     public static final RegistryObject<BlockEntityType<PotentSulfurBlockEntity>> POTENT_SULFUR = BLOCK_ENTITY_TYPE.register("potent_sulfur", () -> BlockEntityType.Builder.of(PotentSulfurBlockEntity::new, ModBlocks.POTENT_SULFUR.get()).build(null));
 

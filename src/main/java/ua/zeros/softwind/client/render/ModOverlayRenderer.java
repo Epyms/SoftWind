@@ -56,8 +56,8 @@ public class ModOverlayRenderer {
         poseStack.translate(0.0F, 0.0F, -400.0F); // щоб овертей не був поверх усього, тому що renderComponentTooltip малює зі зміщенням z 400
         GuiGraphics guiGraphics = event.getGuiGraphics();
         this.textList.clear();
-        this.textList.add(Component.translatable("screen.softwind.compas_coord_x", player.getBlockX()).withStyle(ChatFormatting.RED));
-        this.textList.add(Component.translatable("screen.softwind.compas_coord_z", player.getBlockZ()).withStyle(ChatFormatting.BLUE));
+        this.textList.add(Component.translatable("screen.softwind.compas_coord_x", player.getBlockX()).withStyle(ChatFormatting.GRAY));
+        this.textList.add(Component.translatable("screen.softwind.compas_coord_z", player.getBlockZ()).withStyle(ChatFormatting.GRAY));
         guiGraphics.renderComponentTooltip(this.minecraft.font, this.textList, 5, guiGraphics.guiHeight() - 25);
         poseStack.popPose();
     }
