@@ -9,7 +9,7 @@ import net.minecraft.commands.arguments.DimensionArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraftforge.event.RegisterCommandsEvent;
-import ua.zeros.softwind.interfaces.SWBloodMoon;
+import ua.zeros.softwind.interfaces.SWLevelData;
 
 @SuppressWarnings("unused")
 public class BloodMoonCommand {
@@ -30,13 +30,13 @@ public class BloodMoonCommand {
                                             int applyCount = 0;
 
                                             for(ServerLevel serverLevel : context.getSource().getServer().getAllLevels()) {
-                                                if (serverLevel instanceof SWBloodMoon swBloodMoon) {
-                                                    if (enable == swBloodMoon.softwind$isBloodMoon()) {
+                                                if (serverLevel instanceof SWLevelData swBloodMoon) {
+                                                    if (enable == swBloodMoon.sw$isBloodMoon()) {
                                                         Component state = enable ? Component.translatable("command.softwind.bloodmoon.err_enable_equals_state") : Component.translatable("command.softwind.bloodmoon.err_disable_equals_state");
                                                         context.getSource().sendFailure(Component.translatable("command.softwind.bloodmoon.equals_togle_state", state, serverLevel.dimension().location()));
                                                         continue;
                                                     }
-                                                    swBloodMoon.softwind$setBloodMoon(enable);
+                                                    swBloodMoon.sw$setBloodMoon(enable);
                                                     applyCount++;
                                                 }
                                             }
@@ -59,15 +59,15 @@ public class BloodMoonCommand {
                                             ServerLevel serverLevel = DimensionArgument.getDimension(context, "dimension");
                                             boolean enable = BoolArgumentType.getBool(context,"enable");
 
-                                            if (serverLevel instanceof SWBloodMoon swBloodMoon) {
+                                            if (serverLevel instanceof SWLevelData swBloodMoon) {
 
-                                                if (enable == swBloodMoon.softwind$isBloodMoon()) {
+                                                if (enable == swBloodMoon.sw$isBloodMoon()) {
                                                     Component state = enable ? Component.translatable("command.softwind.bloodmoon.err_enable_equals_state") : Component.translatable("command.softwind.bloodmoon.err_disable_equals_state");
                                                     context.getSource().sendFailure(Component.translatable("command.softwind.bloodmoon.equals_togle_state", state, serverLevel.dimension().location()));
                                                     return 0;
                                                 }
 
-                                                swBloodMoon.softwind$setBloodMoon(enable);
+                                                swBloodMoon.sw$setBloodMoon(enable);
                                                 Component state = enable ? Component.translatable("command.softwind.bloodmoon.enable_for_all") : Component.translatable("command.softwind.bloodmoon.disable_for_all");
                                                 context.getSource().sendSuccess(() -> Component.translatable("command.softwind.bloodmoon.togle_for_one", state, serverLevel.dimension().location()), true);
                                             } else {

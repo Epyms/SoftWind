@@ -20,7 +20,7 @@ import ua.zeros.softwind.entity.ai.CreeperNearestAttackableTargetGoal;
 import ua.zeros.softwind.entity.ai.CreeperRemoveBedGoal;
 import ua.zeros.softwind.entity.ai.CreeperSwellAndJumpGoal;
 import ua.zeros.softwind.interfaces.ICreeperBedTarget;
-import ua.zeros.softwind.interfaces.SWBloodMoon;
+import ua.zeros.softwind.interfaces.SWLevelData;
 
 // Кріпери тепер відчувають гравців крізь стіни, змінено радіус пошуку гравця
 @SuppressWarnings({"DataFlowIssue"})
@@ -80,8 +80,8 @@ public class MixinCreeper extends Monster implements ICreeperBedTarget {
 //        ModGoalUtil.printRunningGoals(this.goalSelector);
 
 
-        if (this.level() instanceof SWBloodMoon iBloodMoon) {
-            if (iBloodMoon.softwind$isBloodMoon()) {
+        if (this.level() instanceof SWLevelData iBloodMoon) {
+            if (iBloodMoon.sw$isBloodMoon()) {
                 if (softwind$cashedFollowRange != 64.0F) {
                     softwind$changeFollowDistance(64.0F);
                     softwind$cashedFollowRange = 64.0F;

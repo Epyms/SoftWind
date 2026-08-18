@@ -30,7 +30,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import ua.zeros.softwind.entity.ai.ZombieNearestAttackableTargetGoal;
-import ua.zeros.softwind.interfaces.SWBloodMoon;
+import ua.zeros.softwind.interfaces.SWLevelData;
 import ua.zeros.softwind.item.DoorItem;
 
 import javax.annotation.ParametersAreNonnullByDefault;
@@ -71,7 +71,7 @@ public abstract class MixinZombie extends Monster {
         Zombie zombie = ((Zombie)(Object)this);
         zombie.setCanPickUpLoot(zombie.canBreakDoors());
 
-        if (!this.level().isClientSide() && this.level().getDifficulty().equals(Difficulty.HARD) && this.level() instanceof SWBloodMoon iBloodMoon && iBloodMoon.softwind$isBloodMoon()) {
+        if (!this.level().isClientSide() && this.level().getDifficulty().equals(Difficulty.HARD) && this.level() instanceof SWLevelData iBloodMoon && iBloodMoon.sw$isBloodMoon()) {
             if (this.getItemInHand(InteractionHand.MAIN_HAND).isEmpty() && this.random.nextInt(30) == 0) {
                 this.setItemInHand(InteractionHand.MAIN_HAND, Items.IRON_DOOR.getDefaultInstance());
             }

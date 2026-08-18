@@ -40,6 +40,7 @@ public class WorldRenderer {
             Player player = Minecraft.getInstance().player;
             if (player != null && player.getAbilities().instabuild) {
                 EntityPathRenderer.render(event.getPoseStack());
+                PipeDebugRenderer.render(event.getPoseStack());
             }
         }
 

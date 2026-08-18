@@ -1,6 +1,5 @@
 package ua.zeros.softwind.block;
 
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -8,7 +7,6 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
-import net.minecraft.world.level.block.PipeBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -19,20 +17,20 @@ import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import ua.zeros.softwind.entity.block.PipeBlockEntity;
 import ua.zeros.softwind.enums.FluidLoggedType;
 import ua.zeros.softwind.interfaces.ISimpleFluidloggedBlock;
 import ua.zeros.softwind.server.ModBlockStateProperties;
+import ua.zeros.softwind.server.data.PipeManagerData;
 
 @SuppressWarnings({"deprecation", "NullableProblems"})
-public class ItemPipeBlock extends PipeBlock implements EntityBlock, ISimpleFluidloggedBlock {
+public class PipeBlock extends net.minecraft.world.level.block.PipeBlock implements EntityBlock, ISimpleFluidloggedBlock {
     public static final EnumProperty<FluidLoggedType> FLUIDLOGGED = ModBlockStateProperties.FLUIDLOGGED;
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 
-    public ItemPipeBlock(Properties properties) {
+    public PipeBlock(Properties properties) {
         super(0.25F, properties.lightLevel((blockState) -> blockState.getValue(ModBlockStateProperties.FLUIDLOGGED).getLightLevel()));
         this.registerDefaultState(this.stateDefinition.any()
                 .setValue(NORTH, false)
@@ -67,12 +65,12 @@ public class ItemPipeBlock extends PipeBlock implements EntityBlock, ISimpleFlui
         BlockState westState = blockGetter.getBlockState(west);
 
         BlockState finalState = this.defaultBlockState()
-                .setValue(DOWN,  belowState.is(this) || this.isContainer(blockGetter, below, Direction.UP))
-                .setValue(UP,    aboveState.is(this) || this.isContainer(blockGetter, above, Direction.DOWN))
-                .setValue(NORTH, northState.is(this) || this.isContainer(blockGetter, north, Direction.SOUTH))
-                .setValue(EAST,   eastState.is(this) || this.isContainer(blockGetter, east,  Direction.WEST))
-                .setValue(SOUTH, southState.is(this) || this.isContainer(blockGetter, south, Direction.NORTH))
-                .setValue(WEST,   westState.is(this) || this.isContainer(blockGetter, west,  Direction.EAST));
+                .setValue(DOWN,  belowState.is(this) || PipeManagerData.isContainer(blockGetter, below, Direction.UP))
+                .setValue(UP,    aboveState.is(this) || PipeManagerData.isContainer(blockGetter, above, Direction.DOWN))
+                .setValue(NORTH, northState.is(this) || PipeManagerData.isContainer(blockGetter, north, Direction.SOUTH))
+                .setValue(EAST,   eastState.is(this) || PipeManagerData.isContainer(blockGetter, east,  Direction.WEST))
+                .setValue(SOUTH, southState.is(this) || PipeManagerData.isContainer(blockGetter, south, Direction.NORTH))
+                .setValue(WEST,   westState.is(this) || PipeManagerData.isContainer(blockGetter, west,  Direction.EAST));
 
         FluidState fluidstate = blockGetter.getFluidState(blockPos);
         FluidLoggedType fluidloggedtype = FluidLoggedType.getTypeFromFluid(fluidstate.getType());
@@ -85,14 +83,8 @@ public class ItemPipeBlock extends PipeBlock implements EntityBlock, ISimpleFlui
         if (!selfState.canSurvive(levelAccessor, selfPos)) {
             return super.updateShape(selfState, direction, neighborSide, levelAccessor, selfPos, neighborPos);
         } else {
-            return selfState.setValue(PROPERTY_BY_DIRECTION.get(direction), neighborSide.is(this) || this.isContainer(levelAccessor, neighborPos, direction.getOpposite()));
+            return selfState.setValue(PROPERTY_BY_DIRECTION.get(direction), neighborSide.is(this) || PipeManagerData.isContainer(levelAccessor, neighborPos, direction.getOpposite()));
         }
-    }
-
-    private boolean isContainer(BlockGetter blockGetter, BlockPos blockPos, Direction direction) {
-        BlockEntity blockEntity = blockGetter.getBlockEntity(blockPos);
-        // Перевірка, чи сусідній блок має Capability предмета з нашого боку
-        return blockEntity != null && blockEntity.getCapability(ForgeCapabilities.ITEM_HANDLER, direction).isPresent();
     }
 
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> blockStateBuilder) {

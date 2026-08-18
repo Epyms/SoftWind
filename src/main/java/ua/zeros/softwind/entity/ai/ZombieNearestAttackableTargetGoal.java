@@ -8,7 +8,7 @@ import net.minecraft.world.entity.ai.goal.target.TargetGoal;
 import net.minecraft.world.entity.ai.targeting.TargetingConditions;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
-import ua.zeros.softwind.interfaces.SWBloodMoon;
+import ua.zeros.softwind.interfaces.SWLevelData;
 
 import javax.annotation.Nullable;
 import java.util.EnumSet;
@@ -63,7 +63,7 @@ public class ZombieNearestAttackableTargetGoal<T extends LivingEntity> extends T
     }
 
     protected boolean isBloodMoon() {
-        return this.mob.level() instanceof SWBloodMoon iBloodMoon && iBloodMoon.softwind$isBloodMoon();
+        return this.mob.level() instanceof SWLevelData iBloodMoon && iBloodMoon.sw$isBloodMoon();
     }
 
 

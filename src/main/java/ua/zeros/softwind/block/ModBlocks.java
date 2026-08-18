@@ -42,7 +42,7 @@ public class ModBlocks {
     public static final RegistryObject<Block> DIORITE_ORE = BLOCKS.register("diorite_ore", () -> new Block(BlockBehaviour.Properties.copy(Blocks.DIORITE)));
     public static final RegistryObject<Block> GRANITE_ORE = BLOCKS.register("granite_ore", () -> new Block(BlockBehaviour.Properties.copy(Blocks.GRANITE)));
 
-    public static final RegistryObject<Block> PIPE = BLOCKS.register("pipe", () -> new ItemPipeBlock(BlockBehaviour.Properties.copy(Blocks.GOLD_BLOCK).noOcclusion()));
+    public static final RegistryObject<Block> PIPE = BLOCKS.register("pipe", () -> new PipeBlock(BlockBehaviour.Properties.copy(Blocks.GOLD_BLOCK).noOcclusion()));
 
     public static final RegistryObject<Block> CARVED_MELON = BLOCKS.register("carved_melon", () -> new EquipableCarvedMelonBlock(BlockBehaviour.Properties.copy(Blocks.CARVED_PUMPKIN)));
     public static final RegistryObject<Block> JACK_MELON_LANTERN = BLOCKS.register("jack_melon_lantern", () -> new CarvedMelonBlock(BlockBehaviour.Properties.copy(Blocks.JACK_O_LANTERN)));
