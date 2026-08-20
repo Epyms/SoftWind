@@ -5,7 +5,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import ua.zeros.softwind.entity.ModBlockEntityType;
+import ua.zeros.softwind.entity.SwBlockEntityType;
 import ua.zeros.softwind.server.data.PipeManagerData;
 
 import java.util.ArrayList;
@@ -18,7 +18,7 @@ public class PipeBlockEntity extends BlockEntity {
     private UUID networkId;
 
     public PipeBlockEntity(BlockPos blockPos, BlockState blockState) {
-        super(ModBlockEntityType.PIPE.get(), blockPos, blockState);
+        super(SwBlockEntityType.PIPE.get(), blockPos, blockState);
     }
 
     public void setNetworkId(UUID networkId) {

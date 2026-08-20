@@ -25,7 +25,7 @@ import net.minecraft.world.level.levelgen.feature.stateproviders.WeightedStatePr
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.material.Fluids;
 import ua.zeros.softwind.SoftWind;
-import ua.zeros.softwind.block.ModBlocks;
+import ua.zeros.softwind.block.SwBlocks;
 import ua.zeros.softwind.block.ReedBlock;
 import ua.zeros.softwind.block.WaterGrassBlock;
 import ua.zeros.softwind.data.worldgen.features.placement.SwTreePlacements;
@@ -115,7 +115,7 @@ public class SwVegetationFeatures {
         SimpleWeightedRandomList.Builder<BlockState> builder = SimpleWeightedRandomList.builder();
         for(int i = 1; i <= 4; ++i) {
             for(Direction direction : Direction.Plane.HORIZONTAL) {
-                builder.add(ModBlocks.LEAF_LITTER.get().defaultBlockState().setValue(PinkPetalsBlock.AMOUNT, i).setValue(PinkPetalsBlock.FACING, direction), 1);
+                builder.add(SwBlocks.LEAF_LITTER.get().defaultBlockState().setValue(PinkPetalsBlock.AMOUNT, i).setValue(PinkPetalsBlock.FACING, direction), 1);
             }
         }
         FeatureUtils.register(context, PATH_LEAF, Feature.RANDOM_PATCH, new RandomPatchConfiguration(30, 6, 2, PlacementUtils.onlyWhenEmpty(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(new WeightedStateProvider(builder)))));
@@ -128,7 +128,7 @@ public class SwVegetationFeatures {
                         new SimpleBlockConfiguration(
                                 new WeightedStateProvider(
                                         SimpleWeightedRandomList.<BlockState>builder()
-                                                .add(ModBlocks.BIG_DANDELION.get().defaultBlockState(), 1)
+                                                .add(SwBlocks.BIG_DANDELION.get().defaultBlockState(), 1)
                                                 .add(Blocks.DANDELION.defaultBlockState(), 1)
                                                 .build()
                                 )
@@ -139,7 +139,7 @@ public class SwVegetationFeatures {
 
         ///  Килимки з листя  //////////////////////////////////////////////////////////////////////////////////////////
         FeatureUtils.register(context, PATCH_CHERRY_LEAF_CARPET, Feature.FLOWER, new RandomPatchConfiguration(96, 7, 7, PlacementUtils.filtered(Feature.SIMPLE_BLOCK,
-                new SimpleBlockConfiguration(BlockStateProvider.simple(ModBlocks.CHERRY_LEAF_CARPET.get())), BlockPredicate.allOf(
+                new SimpleBlockConfiguration(BlockStateProvider.simple(SwBlocks.CHERRY_LEAF_CARPET.get())), BlockPredicate.allOf(
                         BlockPredicate.ONLY_IN_AIR_PREDICATE,
                         BlockPredicate.anyOf(
                                 BlockPredicate.matchesFluids(new BlockPos(0, -1, 0), Fluids.WATER),
@@ -148,7 +148,7 @@ public class SwVegetationFeatures {
                 ))));
 
         FeatureUtils.register(context, PATCH_JACARANDA_LEAF_CARPET, Feature.FLOWER, new RandomPatchConfiguration(96, 7, 7, PlacementUtils.filtered(Feature.SIMPLE_BLOCK,
-                new SimpleBlockConfiguration(BlockStateProvider.simple(ModBlocks.JACARANDA_LEAF_CARPET.get())), BlockPredicate.allOf(
+                new SimpleBlockConfiguration(BlockStateProvider.simple(SwBlocks.JACARANDA_LEAF_CARPET.get())), BlockPredicate.allOf(
                         BlockPredicate.ONLY_IN_AIR_PREDICATE,
                         BlockPredicate.anyOf(
                                 BlockPredicate.matchesFluids(new BlockPos(0, -1, 0), Fluids.WATER),
@@ -159,7 +159,7 @@ public class SwVegetationFeatures {
 
         ///  WaterGrass  ///////////////////////////////////////////////////////////////////////////////////////////////
         FeatureUtils.register(context, PATCH_WATER_GRASS, Feature.RANDOM_PATCH, new RandomPatchConfiguration(128, 10, 2, PlacementUtils.filtered(Feature.SIMPLE_BLOCK,
-                new SimpleBlockConfiguration(BlockStateProvider.simple(ModBlocks.WATER_GRASS.get().defaultBlockState().setValue(WaterGrassBlock.WATERLOGGED, true))),
+                new SimpleBlockConfiguration(BlockStateProvider.simple(SwBlocks.WATER_GRASS.get().defaultBlockState().setValue(WaterGrassBlock.WATERLOGGED, true))),
                 BlockPredicate.allOf(
                         BlockPredicate.matchesFluids(Fluids.WATER)
                 )
@@ -172,11 +172,11 @@ public class SwVegetationFeatures {
         FeatureUtils.register(context, PATCH_DANDELION, Feature.FLOWER, new RandomPatchConfiguration(64, 7, 3, PlacementUtils.filtered(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(Blocks.DANDELION)), BlockPredicate.ONLY_IN_AIR_PREDICATE)));
         FeatureUtils.register(context, PATCH_TRUE_MELON, Feature.RANDOM_PATCH, new RandomPatchConfiguration(96, 7, 3, PlacementUtils.filtered(Feature.SIMPLE_BLOCK,
                 new SimpleBlockConfiguration(new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder()
-                        .add(ModBlocks.TRUE_MELON.get().defaultBlockState(), 10)
-                        .add(ModBlocks.CARVED_TRUE_MELON.get().defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH), 2)
-                        .add(ModBlocks.CARVED_TRUE_MELON.get().defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.SOUTH), 2)
-                        .add(ModBlocks.CARVED_TRUE_MELON.get().defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.EAST), 2)
-                        .add(ModBlocks.CARVED_TRUE_MELON.get().defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.WEST), 2)
+                        .add(SwBlocks.TRUE_MELON.get().defaultBlockState(), 10)
+                        .add(SwBlocks.CARVED_TRUE_MELON.get().defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH), 2)
+                        .add(SwBlocks.CARVED_TRUE_MELON.get().defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.SOUTH), 2)
+                        .add(SwBlocks.CARVED_TRUE_MELON.get().defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.EAST), 2)
+                        .add(SwBlocks.CARVED_TRUE_MELON.get().defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.WEST), 2)
                 )),
                 BlockPredicate.allOf(BlockPredicate.ONLY_IN_AIR_PREDICATE, BlockPredicate.matchesBlocks(Direction.DOWN.getNormal(), Blocks.GRASS_BLOCK))
         )));
@@ -187,7 +187,7 @@ public class SwVegetationFeatures {
         )));
 
         FeatureUtils.register(context, PATCH_REED, Feature.RANDOM_PATCH, new RandomPatchConfiguration(64, 7, 3, PlacementUtils.filtered(Feature.SIMPLE_BLOCK,
-                new SimpleBlockConfiguration(BlockStateProvider.simple(ModBlocks.REED.get().defaultBlockState().setValue(ReedBlock.WATERLOGGED, true))),
+                new SimpleBlockConfiguration(BlockStateProvider.simple(SwBlocks.REED.get().defaultBlockState().setValue(ReedBlock.WATERLOGGED, true))),
                 BlockPredicate.allOf(
                         BlockPredicate.matchesFluids(Fluids.WATER),
                         BlockPredicate.matchesBlocks(new BlockPos(0, 1, 0), Blocks.AIR),

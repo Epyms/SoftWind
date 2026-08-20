@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import ua.zeros.softwind.SoftWind;
-import ua.zeros.softwind.block.ModBlocks;
+import ua.zeros.softwind.block.SwBlocks;
 import ua.zeros.softwind.data.worldgen.features.configured.SwTreeFeatures;
 
 // ця генерація data використовується тільки для вирощування дерев з саджанців
@@ -102,16 +102,16 @@ public class SwTreePlacements {
         PlacementUtils.register(context, TALL_SPRUCE_PODZOL, tallSprucePodzol, PlacementUtils.filteredByBlockSurvival(Blocks.SPRUCE_SAPLING));
         PlacementUtils.register(context, TALL_SPRUCE, tallSpruce, PlacementUtils.filteredByBlockSurvival(Blocks.SPRUCE_SAPLING));
         PlacementUtils.register(context, MEGA_JUNGLE, megaJungle, PlacementUtils.filteredByBlockSurvival(Blocks.JUNGLE_SAPLING));
-        PlacementUtils.register(context, FANCY_FLOWERING_OAK, fancyFloweringOak, PlacementUtils.filteredByBlockSurvival(ModBlocks.FLOWERING_OAK_SAPLING.get()));
-        PlacementUtils.register(context, FLOWERING_OAK, floweringOak, PlacementUtils.filteredByBlockSurvival(ModBlocks.FLOWERING_OAK_SAPLING.get()));
+        PlacementUtils.register(context, FANCY_FLOWERING_OAK, fancyFloweringOak, PlacementUtils.filteredByBlockSurvival(SwBlocks.FLOWERING_OAK_SAPLING.get()));
+        PlacementUtils.register(context, FLOWERING_OAK, floweringOak, PlacementUtils.filteredByBlockSurvival(SwBlocks.FLOWERING_OAK_SAPLING.get()));
         PlacementUtils.register(context, FANCY_YELLOW_BIRCH, fancyYellowBirch, PlacementUtils.filteredByBlockSurvival(Blocks.BIRCH_SAPLING));
         PlacementUtils.register(context, YELLOW_BIRCH, yellowBirch, PlacementUtils.filteredByBlockSurvival(Blocks.BIRCH_SAPLING));
-        PlacementUtils.register(context, FANCY_JACARANDA, fancyJacaranda, PlacementUtils.filteredByBlockSurvival(ModBlocks.JACARANDA_SAPLING.get()));
-        PlacementUtils.register(context, JACARANDA, jacaranda, PlacementUtils.filteredByBlockSurvival(ModBlocks.JACARANDA_SAPLING.get()));
-        PlacementUtils.register(context, WILLOW, willow, PlacementUtils.filteredByBlockSurvival(ModBlocks.WILLOW_SAPLING.get()));
-        PlacementUtils.register(context, FANCY_MAPLE, fancyMaple, PlacementUtils.filteredByBlockSurvival(ModBlocks.MAPLE_SAPLING.get()));
-        PlacementUtils.register(context, MAPLE, maple, PlacementUtils.filteredByBlockSurvival(ModBlocks.MAPLE_SAPLING.get()));
-        PlacementUtils.register(context, PALM, palm, PlacementUtils.filteredByBlockSurvival(ModBlocks.PALM_SAPLING.get()));
+        PlacementUtils.register(context, FANCY_JACARANDA, fancyJacaranda, PlacementUtils.filteredByBlockSurvival(SwBlocks.JACARANDA_SAPLING.get()));
+        PlacementUtils.register(context, JACARANDA, jacaranda, PlacementUtils.filteredByBlockSurvival(SwBlocks.JACARANDA_SAPLING.get()));
+        PlacementUtils.register(context, WILLOW, willow, PlacementUtils.filteredByBlockSurvival(SwBlocks.WILLOW_SAPLING.get()));
+        PlacementUtils.register(context, FANCY_MAPLE, fancyMaple, PlacementUtils.filteredByBlockSurvival(SwBlocks.MAPLE_SAPLING.get()));
+        PlacementUtils.register(context, MAPLE, maple, PlacementUtils.filteredByBlockSurvival(SwBlocks.MAPLE_SAPLING.get()));
+        PlacementUtils.register(context, PALM, palm, PlacementUtils.filteredByBlockSurvival(SwBlocks.PALM_SAPLING.get()));
 
         PlacementUtils.register(context, SEASONAL_OAK_LEAF_LITTER, seasonalOak, PlacementUtils.filteredByBlockSurvival(Blocks.OAK_SAPLING));
         PlacementUtils.register(context, FANCY_SEASONAL_OAK_LEAF_LITTER, fancySeasonalOak, PlacementUtils.filteredByBlockSurvival(Blocks.OAK_SAPLING));
@@ -122,8 +122,8 @@ public class SwTreePlacements {
         PlacementUtils.register(context, FANCY_BIRCH_BEES_005, fancy_birch_bees_005, PlacementUtils.filteredByBlockSurvival(Blocks.BIRCH_SAPLING));
         PlacementUtils.register(context, FANCY_BIRCH_BEES_0002, fancy_birch_bees_0002, PlacementUtils.filteredByBlockSurvival(Blocks.BIRCH_SAPLING));
 
-        PlacementUtils.register(context, FANCY_ALPHA_OAK, fancy_alpha_oak, PlacementUtils.filteredByBlockSurvival(ModBlocks.ALPHA_SAPLING.get()));
-        PlacementUtils.register(context, FANCY_ALPHA_OAK_BEES_002, fancy_alpha_oak_bees_002, PlacementUtils.filteredByBlockSurvival(ModBlocks.ALPHA_SAPLING.get()));
-        PlacementUtils.register(context, ALPHA_OAK, alpha_oak, PlacementUtils.filteredByBlockSurvival(ModBlocks.ALPHA_SAPLING.get()));
+        PlacementUtils.register(context, FANCY_ALPHA_OAK, fancy_alpha_oak, PlacementUtils.filteredByBlockSurvival(SwBlocks.ALPHA_SAPLING.get()));
+        PlacementUtils.register(context, FANCY_ALPHA_OAK_BEES_002, fancy_alpha_oak_bees_002, PlacementUtils.filteredByBlockSurvival(SwBlocks.ALPHA_SAPLING.get()));
+        PlacementUtils.register(context, ALPHA_OAK, alpha_oak, PlacementUtils.filteredByBlockSurvival(SwBlocks.ALPHA_SAPLING.get()));
     }
 }

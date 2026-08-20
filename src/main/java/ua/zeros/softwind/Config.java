@@ -31,7 +31,8 @@ public class Config {
             " Each time the client is launched, it automatically applies the mod's resource packages in the correct order");
     public static final BooleanValue CAN_SET_RESPAWN_POINT_WITHOUT_SLEEPING = new BooleanValue("can_set_respawn_point_without_sleeping", false,
             " Can set a respawn point on a bed without sleeping");
-
+    public static final BooleanValue FLAT_ITEM_ON_PEDESTAL = new BooleanValue("flat_item_on_pedestal", false,
+            " Render flat items on pedestals");
 
     static { BUILDER.pop(); BUILDER.push("DEV"); }
     ///  Інші параметри  ///////////////////////////////////////////////////////////////////////////////////////////////
@@ -40,7 +41,7 @@ public class Config {
     public static final DoubleValue FOG_END = new DoubleValue("fog_end", 0, -1000, 1000);
 
     public static final IntValue LIGHT_MAP_DARK_X_SIZE = new IntValue("light_map_dark_x_size", 0, 0, 15);
-    public static final IntValue LIGHT_MAP_DARK_Y_SIZE = new IntValue("light_map_dark_y_size", 7, 0, 15);
+    public static final IntValue LIGHT_MAP_DARK_Y_SIZE = new IntValue("light_map_dark_y_size", 10, 0, 15);
     public static final DoubleValue LIGHT_MAP_DARK_COLOR = new DoubleValue("light_map_dark_color", 0.05F, 0.0F, 1.0F); // 0.117647F
 
     public static final ColorValue BLOOD_MOON_SKY_COLOR = new ColorValue("blood_moon_sky_color", new Vector3f(0.15F, 0.0F, 0.0F));
@@ -99,6 +100,7 @@ public class Config {
     static void onLoad(ModConfigEvent.Loading event) {
         FORCE_APPLY_RESOURCE_PACKS.load();
         CAN_SET_RESPAWN_POINT_WITHOUT_SLEEPING.load();
+        FLAT_ITEM_ON_PEDESTAL.load();
 
         DEBUG_MODE.load();
 //        DOUBLE_1.load();

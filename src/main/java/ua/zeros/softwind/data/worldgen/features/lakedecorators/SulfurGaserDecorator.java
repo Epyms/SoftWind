@@ -5,7 +5,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluids;
-import ua.zeros.softwind.block.ModBlocks;
+import ua.zeros.softwind.block.SwBlocks;
 import ua.zeros.softwind.block.PotentSulfurBlock;
 import ua.zeros.softwind.enums.PotentSulfurState;
 import ua.zeros.softwind.registries.LakeDecoratorType;
@@ -39,7 +39,7 @@ public class SulfurGaserDecorator extends LakeDecorator {
                     if (context.level().getFluidState(iterationPos).is(Fluids.WATER)) {
                         // TODO додати перевірку на максимальну глибину світу
                         BlockPos placePos = iterationPos.below();
-                        context.setBlock(placePos, ModBlocks.POTENT_SULFUR.get().defaultBlockState().setValue(PotentSulfurBlock.STATE, PotentSulfurState.DORMANT));
+                        context.setBlock(placePos, SwBlocks.POTENT_SULFUR.get().defaultBlockState().setValue(PotentSulfurBlock.STATE, PotentSulfurState.DORMANT));
                         context.setBlock(placePos.below(), Blocks.MAGMA_BLOCK.defaultBlockState());
                         placedGases++;
                         break;

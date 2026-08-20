@@ -6,7 +6,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import ua.zeros.softwind.entity.ModBlockEntityType;
+import ua.zeros.softwind.entity.SwBlockEntityType;
 import ua.zeros.softwind.utils.CompoundTagUtil;
 
 import javax.annotation.ParametersAreNonnullByDefault;
@@ -21,7 +21,7 @@ public class CageBoxEntity extends BlockEntity {
     private String entityName;
 
     public CageBoxEntity(BlockPos blockPos, BlockState blockState) {
-        super(ModBlockEntityType.CAGE_BOX.get(), blockPos, blockState);
+        super(SwBlockEntityType.CAGE_BOX.get(), blockPos, blockState);
     }
 
     @Override

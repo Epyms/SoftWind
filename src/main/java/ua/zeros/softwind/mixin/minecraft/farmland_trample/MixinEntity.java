@@ -2,6 +2,7 @@ package ua.zeros.softwind.mixin.minecraft.farmland_trample;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
@@ -65,7 +66,7 @@ public abstract class MixinEntity {
         RandomSource randomSource= RandomSource.create();
         float f = randomSource.nextFloat();
         // зменшує ймовірність коли затиснений shift
-        if (f < speed / (this.isShiftKeyDown() ? 15 : 2.5) ) {
+        if (f < speed / (this.isShiftKeyDown() ? 15 : 5) && !this.level().getBlockState(blockpos.below()).is(BlockTags.FENCES)) {
             this.level().setBlock(blockpos, Blocks.DIRT.defaultBlockState(), 2);
             this.level().gameEvent(GameEvent.BLOCK_CHANGE, blockpos, GameEvent.Context.of(((Entity)(Object)this), blockstate));
         }

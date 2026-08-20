@@ -15,7 +15,7 @@ import net.minecraft.world.level.levelgen.feature.configurations.SimpleBlockConf
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 import net.minecraftforge.common.data.DatapackBuiltinEntriesProvider;
 import org.jetbrains.annotations.NotNull;
-import ua.zeros.softwind.block.ModBlocks;
+import ua.zeros.softwind.block.SwBlocks;
 import ua.zeros.softwind.block.SweetBerryBush;
 
 import java.util.Collections;
@@ -50,7 +50,7 @@ public class VanillaConfiguredFeatureProvider extends DatapackBuiltinEntriesProv
                                 Feature.SIMPLE_BLOCK,
                                 new SimpleBlockConfiguration(
                                         BlockStateProvider.simple(
-                                                ModBlocks.SWEET_BERRY_BUSH.get().defaultBlockState()
+                                                SwBlocks.SWEET_BERRY_BUSH.get().defaultBlockState()
                                                         .setValue(SweetBerryBush.GROWING, true)
                                         )
                                 ),

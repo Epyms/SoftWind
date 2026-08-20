@@ -109,6 +109,7 @@ dependencies {
 
     // sodium
     implementation fg.deobf('org.embeddedt:embeddium-0.3.31+mc1.20.1:0.3.31')
+//    compileOnly fg.deobf('org.embeddedt:embeddium-0.3.31+mc1.20.1:0.3.31') // підключає тільки як бібліотеку, але при запуску клієнту моду не буде
 
     // aether
     implementation fg.deobf('com.aetherteam:aether-1.20.1-1.5.2-neoforge:1.5.2')

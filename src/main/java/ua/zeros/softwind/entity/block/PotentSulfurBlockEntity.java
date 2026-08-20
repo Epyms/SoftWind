@@ -28,7 +28,7 @@ import org.jetbrains.annotations.NotNull;
 import ua.zeros.softwind.block.PotentSulfurBlock;
 import ua.zeros.softwind.client.ModParticleType;
 import ua.zeros.softwind.client.particle.geyser.GeyserParticleOptions;
-import ua.zeros.softwind.entity.ModBlockEntityType;
+import ua.zeros.softwind.entity.SwBlockEntityType;
 import ua.zeros.softwind.enums.PotentSulfurState;
 import ua.zeros.softwind.server.level.phys.PositionCollisionContext;
 import ua.zeros.softwind.tags.SwTags;
@@ -134,7 +134,7 @@ public class PotentSulfurBlockEntity extends BlockEntity {
     };
 
     public PotentSulfurBlockEntity(BlockPos blockPos, BlockState blockState) {
-        super(ModBlockEntityType.POTENT_SULFUR.get(), blockPos, blockState);
+        super(SwBlockEntityType.POTENT_SULFUR.get(), blockPos, blockState);
     }
 
 

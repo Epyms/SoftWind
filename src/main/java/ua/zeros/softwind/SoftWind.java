@@ -9,7 +9,7 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import ua.zeros.softwind.block.ModBlocks;
+import ua.zeros.softwind.block.SwBlocks;
 import ua.zeros.softwind.changer.ItemChanger;
 import ua.zeros.softwind.client.Client;
 import ua.zeros.softwind.client.ModParticleType;
@@ -19,7 +19,7 @@ import ua.zeros.softwind.data.worldgen.features.SwFoliagePlacerType;
 import ua.zeros.softwind.data.worldgen.features.SwTreeDecoratorType;
 import ua.zeros.softwind.data.worldgen.features.SwTrunkPlacerType;
 import ua.zeros.softwind.enchantments.ModEnchantments;
-import ua.zeros.softwind.entity.ModBlockEntityType;
+import ua.zeros.softwind.entity.SwBlockEntityType;
 import ua.zeros.softwind.data.DataGen;
 import ua.zeros.softwind.entity.ModEntityType;
 import ua.zeros.softwind.integrations.AetherCommon;
@@ -65,13 +65,13 @@ public class SoftWind {
         SwFoliagePlacerType.FOLIAGE_PLACER_TYPE.register(modEventBus);
 
         ModItems.ITEMS.register(modEventBus);
-        ModBlocks.BLOCKS.register(modEventBus);
+        SwBlocks.BLOCKS.register(modEventBus);
         ModMenuType.MENU_TYPE.register(modEventBus);
         ModSoundEvents.SOUND_EVENTS.register(modEventBus);
         ModEnchantments.ENCHANTMENTS.register(modEventBus);
         ModCreativeTab.CREATIVE_MODE_TABS.register(modEventBus);
         ModEntityType.ENTITY_TYPE.register(modEventBus);
-        ModBlockEntityType.BLOCK_ENTITY_TYPE.register(modEventBus);
+        SwBlockEntityType.BLOCK_ENTITY_TYPE.register(modEventBus);
         ModParticleType.PARTICLES.register(modEventBus);
         ModRecipeSerializers.RECIPE_SERIALIZERS.register(modEventBus);
         ModMobEffects.MOB_EFFECTS.register(modEventBus);
@@ -87,9 +87,9 @@ public class SoftWind {
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {
-        ModBlocks.registerFlammable();
+        SwBlocks.registerFlammable();
         ModItems.registerCompostables();
-        ModBlocks.registerAxeStrippables();
+        SwBlocks.registerAxeStrippables();
 
         ProfessionVisualsType.debug();
         ModEntityDataSerializers.register();

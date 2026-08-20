@@ -9,7 +9,7 @@ import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ua.zeros.softwind.SoftWind;
-import ua.zeros.softwind.entity.ModBlockEntityType;
+import ua.zeros.softwind.entity.SwBlockEntityType;
 
 import java.util.UUID;
 
@@ -19,7 +19,7 @@ public class StoolBlockEntity extends BlockEntity {
     private UUID sittingEntityUUID;
 
     public StoolBlockEntity(BlockPos blockPos, BlockState blockState) {
-        super(ModBlockEntityType.STOOL.get(), blockPos, blockState);
+        super(SwBlockEntityType.STOOL.get(), blockPos, blockState);
     }
 
     public void setSittingUUID(LivingEntity livingEntity) {

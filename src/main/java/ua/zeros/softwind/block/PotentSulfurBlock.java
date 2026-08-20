@@ -24,7 +24,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import ua.zeros.softwind.client.ModParticleType;
 import ua.zeros.softwind.client.ModSoundEvents;
-import ua.zeros.softwind.entity.ModBlockEntityType;
+import ua.zeros.softwind.entity.SwBlockEntityType;
 import ua.zeros.softwind.entity.block.PotentSulfurBlockEntity;
 import ua.zeros.softwind.enums.PotentSulfurState;
 import ua.zeros.softwind.server.ModBlockStateProperties;
@@ -162,7 +162,7 @@ public class PotentSulfurBlock extends BaseEntityBlock {
                             : PotentSulfurBlockEntity.LAUNCH_ENTITY_TICKER;
                 };
 
-        return createTickerHelper(type, ModBlockEntityType.POTENT_SULFUR.get(), blockEntityTicker);
+        return createTickerHelper(type, SwBlockEntityType.POTENT_SULFUR.get(), blockEntityTicker);
     }
 
     public interface CustomBlockEntityTicker<T extends BlockEntity> extends BlockEntityTicker<T> {

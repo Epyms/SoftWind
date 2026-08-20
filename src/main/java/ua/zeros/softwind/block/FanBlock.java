@@ -15,7 +15,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import org.jetbrains.annotations.Nullable;
-import ua.zeros.softwind.entity.ModBlockEntityType;
+import ua.zeros.softwind.entity.SwBlockEntityType;
 import ua.zeros.softwind.entity.block.FanBlockEntity;
 
 import javax.annotation.ParametersAreNonnullByDefault;
@@ -98,6 +98,6 @@ public class FanBlock extends BaseEntityBlock {
 
     @Override
     public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState blockState, BlockEntityType<T> tBlockEntityType) {
-        return createTickerHelper(tBlockEntityType, ModBlockEntityType.FAN_BLOCK.get(), FanBlockEntity::staticTick);
+        return createTickerHelper(tBlockEntityType, SwBlockEntityType.FAN_BLOCK.get(), FanBlockEntity::staticTick);
     }
 }

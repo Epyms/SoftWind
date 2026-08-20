@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "minecraft:cobblestone_slab"
+    },
+    "B": {
+      "item": "minecraft:cobblestone"
+    }
+  },
+  "pattern": [
+    "###",
+    " B ",
+    "###"
+  ],
+  "result": {
+    "item": "softwind:pedestal"
+  },
+  "show_notification": true
+}

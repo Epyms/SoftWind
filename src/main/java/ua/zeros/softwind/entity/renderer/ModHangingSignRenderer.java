@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.phys.Vec3;
-import ua.zeros.softwind.entity.ModModelLayers;
+import ua.zeros.softwind.entity.SwModelLayers;
 import ua.zeros.softwind.entity.ModSheets;
 
 import java.util.Map;
@@ -29,7 +29,7 @@ public class ModHangingSignRenderer extends ModSignRenderer {
         this.hangingSignModels = WoodType.values().collect(ImmutableMap.toImmutableMap((woodType) -> {
             return woodType;
         }, (woodType) -> {
-            return new HangingSignRenderer.HangingSignModel(context.bakeLayer(ModModelLayers.createHangingSignModelName(woodType)));
+            return new HangingSignRenderer.HangingSignModel(context.bakeLayer(SwModelLayers.createHangingSignModelName(woodType)));
         }));
     }
 

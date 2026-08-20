@@ -30,7 +30,7 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 import net.minecraftforge.registries.RegisterEvent;
-import ua.zeros.softwind.block.ModBlocks;
+import ua.zeros.softwind.block.SwBlocks;
 import ua.zeros.softwind.data.worldgen.structure.SwBuiltinStructureSets;
 import ua.zeros.softwind.data.worldgen.structure.SwStructurePoolElementType;
 import ua.zeros.softwind.data.worldgen.structure.SwStructureType;
@@ -85,7 +85,7 @@ public class ServerEvents {
     private static boolean isSulfurBlockNearby(LevelAccessor level, BlockPos pos) {
         for (int i = 0; i < 4; i++) {
             BlockState state = level.getBlockState(pos.below(i));
-            if (state.is(ModBlocks.POTENT_SULFUR.get())) {
+            if (state.is(SwBlocks.POTENT_SULFUR.get())) {
                 return true;
 //                PotentSulfurState sulfurState = state.getValue(PotentSulfurBlock.STATE);
 //                if (sulfurState ==  PotentSulfurState.DORMANT || sulfurState ==  PotentSulfurState.WET) {

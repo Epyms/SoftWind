@@ -6,7 +6,7 @@ import net.minecraft.world.level.block.state.properties.WoodType;
 import ua.zeros.softwind.SoftWind;
 
 @SuppressWarnings("SameParameterValue")
-public class ModModelLayers {
+public class SwModelLayers {
     public static ModelLayerLocation createSignModelName(WoodType woodType) {
         String woodName = woodType.name();
         if (woodName.contains("aether:")) woodName = "aether";
@@ -24,6 +24,8 @@ public class ModModelLayers {
     public static final ModelLayerLocation WOLF_ARMOR = register("woolf_armor");
     public static final ModelLayerLocation FARMER_HAT = register("farmer_hat");
 //    public static final ModelLayerLocation VILLAGER_PROFESSION = register("profession");
+
+    public static final ModelLayerLocation ENDERMAN_HEAD = register("enderman_head");
 
     private static ModelLayerLocation register(String id) {
         return register(id, "main");

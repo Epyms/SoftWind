@@ -20,7 +20,7 @@ import net.minecraft.world.level.levelgen.feature.configurations.SimpleBlockConf
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import ua.zeros.softwind.SoftWind;
-import ua.zeros.softwind.block.ModBlocks;
+import ua.zeros.softwind.block.SwBlocks;
 import ua.zeros.softwind.data.worldgen.features.lakedecorators.SulfurGaserDecorator;
 import ua.zeros.softwind.data.worldgen.features.lakedecorators.TreeLakeDecorator;
 import ua.zeros.softwind.data.worldgen.features.placement.SwTreePlacements;
@@ -67,8 +67,8 @@ public class SwMiscOverworldFeatures {
                 new BetterLakeConfiguration(
                         List.of(new SulfurGaserDecorator(8, 30)),
                         BlockStateProvider.simple(Blocks.WATER.defaultBlockState()),
-                        BlockStateProvider.simple(ModBlocks.SULFUR.get().defaultBlockState()),
-                        BlockStateProvider.simple(ModBlocks.SULFUR.get().defaultBlockState()),
+                        BlockStateProvider.simple(SwBlocks.SULFUR.get().defaultBlockState()),
+                        BlockStateProvider.simple(SwBlocks.SULFUR.get().defaultBlockState()),
                         3.0D, 4, false));
 
         FeatureUtils.register(context, PATCH_DECORATED_POT, Feature.RANDOM_PATCH, new RandomPatchConfiguration(16, 6, 6, PlacementUtils.filtered(Feature.SIMPLE_BLOCK,

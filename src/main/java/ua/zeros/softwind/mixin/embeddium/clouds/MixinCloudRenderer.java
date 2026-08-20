@@ -12,6 +12,7 @@ import net.minecraft.client.renderer.FogRenderer;
 import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
+import org.joml.Vector3f;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -19,6 +20,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import ua.zeros.softwind.Config;
+import ua.zeros.softwind.interfaces.SWClientLevel;
 
 // Зміна радіуса рендеру хмар та вплив туману на них
 @Mixin(value = CloudRenderer.class, remap = false)
@@ -40,12 +42,11 @@ public abstract class MixinCloudRenderer {
     @Shadow private ShaderInstance shader;
 
     @Inject(method = "render", at = @At("HEAD"), cancellable = true)
-    private void t(ClientLevel world, LocalPlayer player, PoseStack matrices, Matrix4f projectionMatrix, float ticks, float tickDelta, double cameraX, double cameraY, double cameraZ, CallbackInfo ci) {
+    private void render(ClientLevel world, LocalPlayer player, PoseStack matrices, Matrix4f projectionMatrix, float ticks, float tickDelta, double cameraX, double cameraY, double cameraZ, CallbackInfo ci) {
         if (world != null) {
 //            float cloudHeight = world.effects().getCloudHeight();
             float cloudHeight = world.effects().getCloudHeight() + Config.CLOUD_HEIGHT.get(); // зміна висоти хмар
             if (!Float.isNaN(cloudHeight)) {
-                Vec3 color = world.getCloudColor(tickDelta);
                 double cloudTime = (ticks + tickDelta) * 0.03F;
                 double cloudCenterX = cameraX + cloudTime;
                 double cloudCenterZ = cameraZ + 3.96;
@@ -93,7 +94,18 @@ public abstract class MixinCloudRenderer {
                     RenderSystem.disableCull();
                 }
 
-                RenderSystem.setShaderColor((float)color.x, (float)color.y, (float)color.z, 0.8F);
+                ///  Фарбування хмар у колір кривавого місяця  /////////////////////////////////////////////////////////
+                Vec3 originalColor = world.getCloudColor(tickDelta);
+                float r = 0, g = 0, b = 0;
+                if (world instanceof SWClientLevel swClientLevel) {
+                    Vector3f moonColor = new Vector3f((float) originalColor.x, (float) originalColor.y, (float) originalColor.z).lerp(Config.BLOOD_MOON_SKY_COLOR.get(), swClientLevel.sw$getBloodMoonLevel());
+                    r = moonColor.x;
+                    g = moonColor.y;
+                    b = moonColor.z;
+                }
+                RenderSystem.setShaderColor(r, g, b, 0.8F);
+                ////////////////////////////////////////////////////////////////////////////////////////////////////////
+
                 matrices.pushPose();
                 Matrix4f modelViewMatrix = matrices.last().pose();
                 modelViewMatrix.translate(-translateX, cloudHeight - (float)cameraY + 0.33F, -translateZ);
@@ -120,35 +132,4 @@ public abstract class MixinCloudRenderer {
         }
         ci.cancel();
     }
-
-    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-    ///  Прості перенаправлення чомусь не працюють, тому перевизначено ввесь метод render  /////////////////////////////
-    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-//    @Redirect(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Options;getEffectiveRenderDistance()I"))
-//    public int changeRenderDistance(Options instance) {
-//        return Minecraft.getInstance().options.getEffectiveRenderDistance() * 2;
-//    }
-
-//    @Redirect(method = "render", at = @At(value = "INVOKE", target = "Lme/jellysquid/mods/sodium/client/render/immediate/CloudRenderer;applyFogModifiers(Lnet/minecraft/client/multiplayer/ClientLevel;Lnet/minecraft/client/renderer/FogRenderer$FogData;Lnet/minecraft/client/player/LocalPlayer;IF)V"))
-//    public void changeFogSettings(CloudRenderer instance, ClientLevel world, FogRenderer.FogData fogData, LocalPlayer player, int cloudDistance, float tickDelta) {
-//        fogData.start = RenderSystem.getShaderFogStart();
-//        fogData.end = RenderSystem.getShaderFogEnd();
-//        this.applyFogModifiers(world, fogData, player, cloudDistance, tickDelta);
-//    }
-
-
-//    @Redirect(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/DimensionSpecialEffects;getCloudHeight()F"))
-//    public float changeCloudHeight(DimensionSpecialEffects instance) {
-//        return instance.getCloudHeight() + Config.CLOUD_HEIGHT.get();
-//    }
-
-//    @Redirect(method = "render", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/systems/RenderSystem;setShaderColor(FFFF)V"))
-//    public void changeRenderColor(float red, float green, float blue, float alpha) {
-//        if (alpha == 1.0F) {
-//            RenderSystem.setShaderColor(red, green, blue, alpha);
-//        } else {
-//            RenderSystem.setShaderColor(red, green, blue, Config.MINI_DOUBLE.get().floatValue());
-//        }
-//    }
 }

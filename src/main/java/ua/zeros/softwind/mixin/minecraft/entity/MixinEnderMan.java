@@ -9,8 +9,10 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.monster.EnderMan;
 import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 import org.spongepowered.asm.mixin.Mixin;
@@ -22,6 +24,7 @@ import ua.zeros.softwind.entity.ai.EndermanLeaveLivingEntityGoal;
 import ua.zeros.softwind.entity.ai.EndermanTakeLivingEntityGoal;
 import ua.zeros.softwind.interfaces.IEnderMan;
 import ua.zeros.softwind.interfaces.IMob;
+import ua.zeros.softwind.item.ModItems;
 import ua.zeros.softwind.server.sync.CarriedEntity;
 import ua.zeros.softwind.server.sync.ModEntityDataSerializers;
 import ua.zeros.softwind.utils.CompoundTagUtil;
@@ -58,6 +61,17 @@ public class MixinEnderMan extends Monster implements IEnderMan {
         if (this.entityData.get(SW$DATA_CARRY_ENTITY).isPresent() && this.softwind$carryEntitySound != null && this.random.nextInt(1000) < this.softwind$carryEntitySoundTime++) {
             this.level().playSound(null, this.getOnPos(), this.softwind$carryEntitySound, SoundSource.NEUTRAL, this.softwind$carryEntityVolume, this.softwind$carryEntityPitch);
             this.softwind$carryEntitySoundTime = -80;
+        }
+    }
+
+    protected void dropCustomDeathLoot(@NotNull DamageSource damageSource, int p_34292_, boolean p_34293_) {
+        super.dropCustomDeathLoot(damageSource, p_34292_, p_34293_);
+        Entity entity = damageSource.getEntity();
+        if (entity instanceof Creeper creeper) {
+            if (creeper.canDropMobsSkull()) {
+                creeper.increaseDroppedSkulls();
+                this.spawnAtLocation(new ItemStack(ModItems.ENDERMAN_HEAD.get()));
+            }
         }
     }
 

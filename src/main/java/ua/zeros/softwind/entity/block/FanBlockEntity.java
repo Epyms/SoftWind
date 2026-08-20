@@ -22,7 +22,7 @@ import org.slf4j.LoggerFactory;
 import ua.zeros.softwind.SoftWind;
 import ua.zeros.softwind.block.FanBlock;
 import ua.zeros.softwind.client.ModParticleType;
-import ua.zeros.softwind.entity.ModBlockEntityType;
+import ua.zeros.softwind.entity.SwBlockEntityType;
 
 import java.util.List;
 
@@ -34,7 +34,7 @@ public class FanBlockEntity extends BlockEntity {
     private int power;
 
     public FanBlockEntity(BlockPos blockPos, BlockState blockState) {
-        super(ModBlockEntityType.FAN_BLOCK.get(), blockPos, blockState);
+        super(SwBlockEntityType.FAN_BLOCK.get(), blockPos, blockState);
     }
 
     public void tick(Level level, BlockPos blockPos, BlockState blockState) {

@@ -37,7 +37,7 @@ public class DisableItem {
 
                 Items.DISC_FRAGMENT_5,
 
-                Items.CARROT_ON_A_STICK,
+                Items.SMALL_DRIPLEAF,
 
                 // Квіти сніфера
                 Items.PITCHER_PLANT,

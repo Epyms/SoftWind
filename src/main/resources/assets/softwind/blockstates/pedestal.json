@@ -1,0 +1,16 @@
+{
+   "variants": {
+      "column_top=false,column_bottom=false": {
+         "model": "softwind:block/pedestal"
+      },
+      "column_top=true,column_bottom=false": {
+         "model": "softwind:block/pedestal_top"
+      },
+      "column_top=false,column_bottom=true": {
+         "model": "softwind:block/pedestal_bottom"
+      },
+      "column_top=true,column_bottom=true": {
+         "model": "softwind:block/pedestal_column"
+      }
+   }
+}

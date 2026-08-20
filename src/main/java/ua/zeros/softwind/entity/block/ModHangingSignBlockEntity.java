@@ -3,11 +3,11 @@ package ua.zeros.softwind.entity.block;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import ua.zeros.softwind.entity.ModBlockEntityType;
+import ua.zeros.softwind.entity.SwBlockEntityType;
 
 public class ModHangingSignBlockEntity extends SignBlockEntity {
     public ModHangingSignBlockEntity(BlockPos blockPos, BlockState blockState) {
-        super(ModBlockEntityType.HANGING_SIGN.get(), blockPos, blockState);
+        super(SwBlockEntityType.HANGING_SIGN.get(), blockPos, blockState);
     }
 
     @Override

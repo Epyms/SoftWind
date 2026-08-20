@@ -1,4 +1,4 @@
-package ua.zeros.softwind.mixin;
+package ua.zeros.softwind.mixin.minecraft.lighting;
 
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.texture.DynamicTexture;

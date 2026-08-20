@@ -15,7 +15,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.item.ItemStack;
-import ua.zeros.softwind.entity.ModModelLayers;
+import ua.zeros.softwind.entity.SwModelLayers;
 import ua.zeros.softwind.item.HatItem;
 
 import javax.annotation.ParametersAreNonnullByDefault;
@@ -25,7 +25,7 @@ public class HatLayer<T extends LivingEntity, M extends HumanoidModel<T>, A exte
 
     public HatLayer(RenderLayerParent<T, M> layerParent, EntityModelSet entityModelSet) {
         super(layerParent);
-        this.model = entityModelSet.bakeLayer(ModModelLayers.FARMER_HAT);
+        this.model = entityModelSet.bakeLayer(SwModelLayers.FARMER_HAT);
     }
 
     @Override @ParametersAreNonnullByDefault

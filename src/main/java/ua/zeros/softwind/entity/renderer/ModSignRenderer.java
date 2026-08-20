@@ -31,7 +31,7 @@ import net.minecraft.world.level.block.entity.SignText;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.phys.Vec3;
-import ua.zeros.softwind.entity.ModModelLayers;
+import ua.zeros.softwind.entity.SwModelLayers;
 import ua.zeros.softwind.entity.ModSheets;
 
 import java.util.List;
@@ -49,7 +49,7 @@ public class ModSignRenderer implements BlockEntityRenderer<SignBlockEntity> {
         this.signModels = WoodType.values().collect(ImmutableMap.toImmutableMap((woodType) -> {
             return woodType;
         }, (woodType) -> {
-            return new SignRenderer.SignModel(context.bakeLayer(ModModelLayers.createSignModelName(woodType)));
+            return new SignRenderer.SignModel(context.bakeLayer(SwModelLayers.createSignModelName(woodType)));
         }));
         this.font = context.getFont();
     }

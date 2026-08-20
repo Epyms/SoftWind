@@ -20,7 +20,7 @@ import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.placement.*;
 import ua.zeros.softwind.SoftWind;
-import ua.zeros.softwind.block.ModBlocks;
+import ua.zeros.softwind.block.SwBlocks;
 import ua.zeros.softwind.data.worldgen.features.configured.SwTreeFeatures;
 import ua.zeros.softwind.data.worldgen.features.configured.SwVegetationFeatures;
 
@@ -100,7 +100,7 @@ public class SwVegetationPlacements {
         PlacementUtils.register(context, TREES_OLD_GROWTH_PINE_TAIGA, treesOldGrownPineTaiga, treePlacement(weights(3, 1, 2)));
         PlacementUtils.register(context, TREES_OLD_GROWTH_SPRUCE_TAIGA, treesOldGrowthSpruceTaiga, treePlacement(weights(10, 1, 9)));
         PlacementUtils.register(context, TREES_CHERRY_FOREST, treesCherryForest, treePlacement(weights(9, 5, 7), Blocks.CHERRY_SAPLING));
-        PlacementUtils.register(context, TREES_MAPLE_FOREST, treesMapleForest, treePlacement(PlacementUtils.countExtra(10, 0.1F, 1), ModBlocks.MAPLE_SAPLING.get()));
+        PlacementUtils.register(context, TREES_MAPLE_FOREST, treesMapleForest, treePlacement(PlacementUtils.countExtra(10, 0.1F, 1), SwBlocks.MAPLE_SAPLING.get()));
         PlacementUtils.register(context, TREES_SEASONAL_FOREST, treesSeasonalForest, treePlacement(weights(15, 8, 8)));
         PlacementUtils.register(context, TREES_JACARANDA_FOREST, treesJacarandaForest, treePlacement(weights(9, 5, 7)));
         PlacementUtils.register(context, TREES_BIRCH_AND_OAK, treesBirchAndOak, treePlacement(clampedNormal(10, 7, 2, 16)));

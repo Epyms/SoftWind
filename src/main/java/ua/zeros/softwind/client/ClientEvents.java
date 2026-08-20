@@ -21,7 +21,7 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import org.lwjgl.glfw.GLFW;
 import ua.zeros.softwind.SoftWind;
-import ua.zeros.softwind.block.ModBlocks;
+import ua.zeros.softwind.block.SwBlocks;
 import ua.zeros.softwind.client.particle.*;
 import ua.zeros.softwind.client.particle.geyser.*;
 import ua.zeros.softwind.client.render.DebugOverlayRenderer;
@@ -29,9 +29,9 @@ import ua.zeros.softwind.client.render.ModOverlayRenderer;
 import ua.zeros.softwind.client.render.WorldRenderer;
 import ua.zeros.softwind.client.screen.DevScreen;
 import ua.zeros.softwind.client.screen.ModMenuScreens;
-import ua.zeros.softwind.entity.ModBlockEntityType;
+import ua.zeros.softwind.entity.SwBlockEntityType;
 import ua.zeros.softwind.entity.ModEntityType;
-import ua.zeros.softwind.entity.ModLayerDefinitions;
+import ua.zeros.softwind.entity.SwLayerDefinitions;
 import ua.zeros.softwind.interfaces.ISpyglassZoomPlayer;
 import ua.zeros.softwind.item.BackpackItem;
 import ua.zeros.softwind.item.ModItems;
@@ -98,30 +98,30 @@ public class ClientEvents {
     }
 
     public static void onRegisterLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
-        ModLayerDefinitions.createRoots(event);
+        SwLayerDefinitions.createRoots(event);
     }
 
     // Реєструє рендер для BlockEntity
     public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        ModBlockEntityType.registerEntityRenderers();
+        SwBlockEntityType.registerEntityRenderers();
         ModEntityType.registerEntityRenderers();
     }
 
     // Реєструє фарбування текстури tint блока
     public static void onBlockColors(RegisterColorHandlersEvent.Block event) {
-        event.register((state, world, pos, tintIndex) -> 14731036, ModBlocks.ATTACHED_TRUE_MELON_STEM.get());
+        event.register((state, world, pos, tintIndex) -> 14731036, SwBlocks.ATTACHED_TRUE_MELON_STEM.get());
         event.register((state, world, pos, tintIndex) ->{
             int i = state.getValue(StemBlock.AGE);
             int j = i * 32;
             int k = 255 - i * 8;
             int l = i * 4;
             return j << 16 | k << 8 | l;
-        }, ModBlocks.TRUE_MELON_STEM.get());
+        }, SwBlocks.TRUE_MELON_STEM.get());
 
         event.register((state, world, pos, tintIndex) ->{
             //noinspection CodeBlock2Expr
             return world != null && pos != null ? BiomeColors.getAverageFoliageColor(world, pos) : FoliageColor.getDefaultColor();
-        }, ModBlocks.PALM_LEAVES.get(), ModBlocks.FLOWERING_OAK_LEAVES.get(), ModBlocks.WILLOW_LEAVES.get(), ModBlocks.WILLOW_VINE.get(), ModBlocks.LEAF_LITTER.get(), ModBlocks.FALLING_LEAVES.get(), ModBlocks.WATER_GRASS.get());
+        }, SwBlocks.PALM_LEAVES.get(), SwBlocks.FLOWERING_OAK_LEAVES.get(), SwBlocks.WILLOW_LEAVES.get(), SwBlocks.WILLOW_VINE.get(), SwBlocks.LEAF_LITTER.get(), SwBlocks.FALLING_LEAVES.get(), SwBlocks.WATER_GRASS.get());
     }
 
     // Реєструє предмети які фарбуються

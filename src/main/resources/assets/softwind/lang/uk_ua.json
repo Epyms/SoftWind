@@ -26,7 +26,6 @@
    "item.softwind.magic_stick": "Палиця Візера",
    "item.softwind.villager_hat": "Шапочка Селянина",
 
-
    "item.softwind.rough_bed": "Грубе Ліжко",
    "block.softwind.cloth": "Блок Тканини",
    "block.softwind.big_dandelion": "Велика Кульбабка",
@@ -38,6 +37,8 @@
    "block.softwind.attached_true_melon_stem": "Прикріплене Стебло Дині",
    "block.softwind.true_melon_stem": "Стебло Дині",
    "block.softwind.sweet_berry_bush": "Кущ Солодких Ягід",
+   "block.softwind.pedestal": "П'єдестал",
+   "block.softwind.enderman_head": "Голова Ендермена",
 
    "item.softwind.bear_hide": "Шкура Ведмедя",
    "item.softwind.true_melon_seeds": "Насіння Дині",

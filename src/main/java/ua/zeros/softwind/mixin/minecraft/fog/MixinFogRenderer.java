@@ -42,7 +42,14 @@ public abstract class MixinFogRenderer {
         if (fogType != FogType.LAVA && fogType != FogType.POWDER_SNOW && fogType != FogType.WATER && !sw$priorityFogFunction(camera.getEntity(), dist)) {
             int renderDistance = Minecraft.getInstance().options.getEffectiveRenderDistance();
 //            float start = 0 + Config.FOG_START.get().floatValue();
-            float start = (renderDistance < 6 ? 16 : renderDistance < 10 ? 32 : 70) + Config.FOG_START.get().floatValue();
+//            float start;
+//            if (Config.BOOL_1.get()) {
+//                start = (renderDistance < 6 ? 8 : renderDistance < 10 ? 16 : 48) + Config.FOG_START.get().floatValue();
+//            } else {
+//                start = (renderDistance < 6 ? 16 : renderDistance < 10 ? 32 : 70) + Config.FOG_START.get().floatValue();
+//            }
+
+            float start = (renderDistance < 6 ? 8 : renderDistance < 10 ? 16 : 48) + Config.FOG_START.get().floatValue();
             float end = 16 * renderDistance + Config.FOG_END.get().floatValue();
             FogShape fogShape = p_234176_ ? FogShape.SPHERE : FogShape.CYLINDER;
 

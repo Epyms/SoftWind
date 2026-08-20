@@ -16,6 +16,9 @@ public class ModBlockStateProperties {
     public static final BooleanProperty HAS_SEEDS = BooleanProperty.create("has_seeds");
     public static final BooleanProperty TOP = BooleanProperty.create("top");
 
+    public static final BooleanProperty COLUMN_TOP = BooleanProperty.create("column_top");
+    public static final BooleanProperty COLUMN_BOTTOM = BooleanProperty.create("column_bottom");
+
     public static final EnumProperty<FluidLoggedType> FLUIDLOGGED = EnumProperty.create("fluidlogged", FluidLoggedType.class);
     public static final EnumProperty<PotentSulfurState> POTENT_SULFUR_STATE = EnumProperty.create("potent_sulfur_state", PotentSulfurState.class);
 }

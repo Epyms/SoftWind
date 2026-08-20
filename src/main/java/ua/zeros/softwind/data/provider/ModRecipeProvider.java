@@ -16,7 +16,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraftforge.common.Tags;
 import net.minecraftforge.registries.ForgeRegistries;
 import ua.zeros.softwind.SoftWind;
-import ua.zeros.softwind.block.ModBlocks;
+import ua.zeros.softwind.block.SwBlocks;
 import ua.zeros.softwind.data.custom.ShapedBackpackRecipeBuilder;
 import ua.zeros.softwind.item.ModItems;
 import ua.zeros.softwind.tags.SwTags;
@@ -82,6 +82,15 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('I', Items.NETHERITE_SCRAP)
                 .unlockedBy("has_netherite_scrap", has(Items.NETHERITE_SCRAP))
                 .save(consumer, getRecipeResourceLocation(SoftWind.MODID, Items.LODESTONE));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.PEDESTAL.get(), 1)
+                .pattern("###")
+                .pattern(" B ")
+                .pattern("###")
+                .define('#', Items.COBBLESTONE_SLAB)
+                .define('B', Items.COBBLESTONE)
+                .unlockedBy("has_cobblestone", has(Items.COBBLESTONE_SLAB))
+                .save(consumer);
 
 //        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.PIPE.get(), 1)
 //                .pattern("#P#")
@@ -747,7 +756,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_bone_meal", has(Items.BONE_MEAL))
                 .save(consumer);
 
-        planksFromLogs(consumer, ModBlocks.JACARANDA_PLANKS.get(), SwTags.JACARANDA_LOGS, 4);
+        planksFromLogs(consumer, SwBlocks.JACARANDA_PLANKS.get(), SwTags.JACARANDA_LOGS, 4);
 
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.JACARANDA_SLAB.get(), 6)
                 .pattern("###")
@@ -829,7 +838,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_bone_meal", has(Items.BONE_MEAL))
                 .save(consumer);
 
-        planksFromLogs(consumer, ModBlocks.MAPLE_PLANKS.get(), SwTags.MAPLE_LOGS, 4);
+        planksFromLogs(consumer, SwBlocks.MAPLE_PLANKS.get(), SwTags.MAPLE_LOGS, 4);
 
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.MAPLE_SLAB.get(), 6)
                 .pattern("###")
@@ -907,15 +916,15 @@ public class ModRecipeProvider extends RecipeProvider {
 
         ///  WILLOW
         // крафт для моховитих блоків
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Blocks.MOSSY_COBBLESTONE).requires(Blocks.COBBLESTONE).requires(ModBlocks.WILLOW_VINE.get()).group("mossy_cobblestone").unlockedBy("has_vine", has(Blocks.VINE)).save(consumer, getConversionRecipeName(Blocks.MOSSY_COBBLESTONE, ModItems.WILLOW_VINE.get()));
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Blocks.MOSSY_STONE_BRICKS).requires(Blocks.STONE_BRICKS).requires(ModBlocks.WILLOW_VINE.get()).group("mossy_stone_bricks").unlockedBy("has_vine", has(Blocks.VINE)).save(consumer, getConversionRecipeName(Blocks.MOSSY_STONE_BRICKS, ModItems.WILLOW_VINE.get()));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Blocks.MOSSY_COBBLESTONE).requires(Blocks.COBBLESTONE).requires(SwBlocks.WILLOW_VINE.get()).group("mossy_cobblestone").unlockedBy("has_vine", has(Blocks.VINE)).save(consumer, getConversionRecipeName(Blocks.MOSSY_COBBLESTONE, ModItems.WILLOW_VINE.get()));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Blocks.MOSSY_STONE_BRICKS).requires(Blocks.STONE_BRICKS).requires(SwBlocks.WILLOW_VINE.get()).group("mossy_stone_bricks").unlockedBy("has_vine", has(Blocks.VINE)).save(consumer, getConversionRecipeName(Blocks.MOSSY_STONE_BRICKS, ModItems.WILLOW_VINE.get()));
 
         ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, ModItems.WILLOW_LOG.get(), 1)
                 .requires(ModItems.STRIPPED_WILLOW_LOG.get()).requires(Items.BONE_MEAL)
                 .unlockedBy("has_bone_meal", has(Items.BONE_MEAL))
                 .save(consumer);
 
-        planksFromLogs(consumer, ModBlocks.WILLOW_PLANKS.get(), SwTags.WILLOW_LOGS, 4);
+        planksFromLogs(consumer, SwBlocks.WILLOW_PLANKS.get(), SwTags.WILLOW_LOGS, 4);
 
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.WILLOW_SLAB.get(), 6)
                 .pattern("###")
@@ -997,7 +1006,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_bone_meal", has(Items.BONE_MEAL))
                 .save(consumer);
 
-        planksFromLogs(consumer, ModBlocks.FARLANDS_PLANKS.get(), SwTags.FARLANDS_LOGS, 4);
+        planksFromLogs(consumer, SwBlocks.FARLANDS_PLANKS.get(), SwTags.FARLANDS_LOGS, 4);
 
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.FARLANDS_SLAB.get(), 6)
                 .pattern("###")

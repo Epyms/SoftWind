@@ -29,6 +29,8 @@ public class ModCreativeTab {
 
         output.accept(ModItems.SULFUR.get());
         output.accept(ModItems.POTENT_SULFUR.get());
+        output.accept(ModItems.PEDESTAL.get());
+        output.accept(ModItems.ENDERMAN_HEAD.get());
         output.accept(ModItems.CLOTH_BLOCK.get());
         output.accept(ModItems.LEAF_LITTER.get());
         output.accept(ModItems.BIG_DANDELION.get());

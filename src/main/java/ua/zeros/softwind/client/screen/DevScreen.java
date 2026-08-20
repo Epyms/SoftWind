@@ -19,7 +19,7 @@ import ua.zeros.softwind.SoftWind;
 import ua.zeros.softwind.client.render.GuiNearestTexture;
 import ua.zeros.softwind.client.render.ModOverlayRenderer;
 import ua.zeros.softwind.client.screen.widget.*;
-import ua.zeros.softwind.mixin.LightTextureAccessor;
+import ua.zeros.softwind.mixin.minecraft.lighting.LightTextureAccessor;
 import ua.zeros.softwind.server.network.ModNetwork;
 import ua.zeros.softwind.server.network.packet.devmenu.WeatherSetPacket;
 

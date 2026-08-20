@@ -13,7 +13,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.animal.Wolf;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
-import ua.zeros.softwind.entity.ModModelLayers;
+import ua.zeros.softwind.entity.SwModelLayers;
 import ua.zeros.softwind.item.DyeableWolfArmorItem;
 import ua.zeros.softwind.item.WolfArmorItem;
 
@@ -22,7 +22,7 @@ public class WolfArmorLayer extends RenderLayer<Wolf, WolfModel<Wolf>> {
 
     public WolfArmorLayer(RenderLayerParent<Wolf, WolfModel<Wolf>> renderLayerParent, EntityModelSet entityModelSet) {
         super(renderLayerParent);
-        this.model = new WolfModel<>(entityModelSet.bakeLayer(ModModelLayers.WOLF_ARMOR));
+        this.model = new WolfModel<>(entityModelSet.bakeLayer(SwModelLayers.WOLF_ARMOR));
     }
 
     public void render(@NotNull PoseStack poseStack, @NotNull MultiBufferSource multiBufferSource, int p_117722_, Wolf wolf, float p_117724_, float p_117725_, float p_117726_, float p_117727_, float p_117728_, float p_117729_) {
