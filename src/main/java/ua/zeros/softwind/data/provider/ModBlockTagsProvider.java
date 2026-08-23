@@ -213,6 +213,10 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(SwBlocks.SULFUR.get())
                 .add(SwBlocks.POTENT_SULFUR.get());
 
+        tag(SwTags.DISABLE_WATERLOGGING)
+                .add(Blocks.CHEST)
+                .add(Blocks.ENDER_CHEST);
+
         tag(BlockTags.NEEDS_DIAMOND_TOOL)
                 .add(Blocks.DEEPSLATE)
                 .add(Blocks.DEEPSLATE_COAL_ORE)

@@ -5,6 +5,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 import net.minecraftforge.fml.common.Mod;
+import ua.zeros.softwind.changer.data_config.DataLoader;
 import ua.zeros.softwind.integrations.AetherCommon;
 import ua.zeros.softwind.item.ModItems;
 import ua.zeros.softwind.mixin.SoftwindPlugin;
@@ -270,6 +271,7 @@ public class DisableItem {
         );
 
         this.disabledItems = new HashSet<>(vanillaItems);
+        DataLoader.addAllDisabledItems(this.disabledItems);
         this.disabledItemId = this.copyId();
     }
 

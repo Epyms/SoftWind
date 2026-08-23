@@ -238,6 +238,8 @@
    "screen.softwind.exp_lvl_to_next_heart": "%s levels to next heart",
    "screen.softwind.exp_lvl_to_next_heart_reached": "reached maximum hearts count",
 
+   "screen.softwind.clock_day": "Day: %s",
+   "screen.softwind.clock_time": "Time: %s",
    "screen.softwind.compas_coord_x": "X: %s",
    "screen.softwind.compas_coord_z": "Z: %s",
 
@@ -289,6 +291,9 @@
    "item.minecraft.diamond_sword.description": "Can block damage when right-clicking",
    "item.minecraft.netherite_sword.description": "Can block damage when right-clicking",
    "item.minecraft.crossbow.description": "Torches can be used as ammunition",
-   "item.minecraft.recovery_compass.description": "You will never lose it after you die",
-   "item.minecraft.lava_bucket.description": "It can be poured into slab blocks"
+   "item.minecraft.lava_bucket.description": "It can be poured into slab blocks",
+   "item.minecraft.brick.description": "Can be thrown",
+   "item.minecraft.nether_brick.description": "Can be thrown",
+   "item.minecraft.recovery_compass.description": "Displays coordinates \nYou will never lose it after you die",
+   "item.minecraft.compass.description": "Displays coordinates"
 }

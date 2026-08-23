@@ -8,6 +8,7 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.util.Mth;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
@@ -40,7 +41,9 @@ public class PedestalRenderer implements BlockEntityRenderer<PedestalBlockEntity
             bakedmodel = FlatModelUtil.replaceModel(this.itemRenderer, itemStack, pedestalBlockEntity.getLevel(), null, (int) pedestalBlockEntity.getBlockPos().asLong());
             FlatModelUtil.makeBillboardIfNeed(null, poseStack, bakedmodel);
             if (FlatModelUtil.isFlatModel(itemStack)) {
-                poseStack.translate(0.0F, 0.126F, 0.0F); // Трішки припіднімає пласкі предмети, бо вони чомусь занизько
+                float bobingSpeed = 0.1F;
+                float bobingAmplitude = 0.06F;
+                poseStack.translate(0.0F, 0.126F + Mth.sin((pedestalBlockEntity.getLevel().getGameTime() + deltaTime  / 10.0F) * bobingSpeed) * bobingAmplitude, 0.0F); // Трішки припіднімає пласкі предмети, бо вони чомусь занизько
             } else {
                 poseStack.mulPose(Axis.YP.rotation(spinAngle));
             }

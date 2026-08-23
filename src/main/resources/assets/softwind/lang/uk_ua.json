@@ -238,6 +238,8 @@
    "screen.softwind.exp_lvl_to_next_heart": "Рівнів до наступного серця: %s",
    "screen.softwind.exp_lvl_to_next_heart_reached": "Досягнуто максимальної кількості сердець",
 
+   "screen.softwind.clock_day": "День: %s",
+   "screen.softwind.clock_time": "Час: %s",
    "screen.softwind.compas_coord_x": "X: %s",
    "screen.softwind.compas_coord_z": "Z: %s",
 
@@ -289,6 +291,9 @@
    "item.minecraft.diamond_sword.description": "Може блокувати шкоду на ПКМ",
    "item.minecraft.netherite_sword.description": "Може блокувати шкоду на ПКМ",
    "item.minecraft.crossbow.description": "Смолоскипи можна використовувати як боєприпаси",
-   "item.minecraft.recovery_compass.description": "Після смерті ви його ніколи не втратите",
-   "item.minecraft.lava_bucket.description": "Можна налити у блок плити"
+   "item.minecraft.lava_bucket.description": "Можна налити у блок плити",
+   "item.minecraft.brick.description": "Можна жбурнути",
+   "item.minecraft.nether_brick.description": "Можна жбурнути",
+   "item.minecraft.recovery_compass.description": "Відображає координати \nПісля смерті ви його ніколи не втратите",
+   "item.minecraft.compass.description": "Відображає координати"
 }

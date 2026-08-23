@@ -43,6 +43,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 
 ///  Прибирає відображення швидкості атаки, додає відображення опису якщо є та nbt тегів
+@SuppressWarnings("deprecation")
 @Mixin(ItemStack.class)
 public abstract class MixinTooltipChanger {
 
@@ -57,7 +58,6 @@ public abstract class MixinTooltipChanger {
     @Shadow @Final private static Style LORE_STYLE;
     @Shadow public abstract Multimap<Attribute, AttributeModifier> getAttributeModifiers(EquipmentSlot p_41639_);
     @Shadow private static boolean shouldShowInTooltip(int p_41627_, ItemStack.TooltipPart p_41628_) { throw new UnsupportedOperationException("Implemented via mixin"); }
-    @Shadow public static void appendEnchantmentNames(List<Component> p_41710_, ListTag p_41711_) { throw new UnsupportedOperationException("Implemented via mixin"); }
     @Shadow private static Collection<Component> expandBlockState(String p_41762_) { throw new UnsupportedOperationException("Implemented via mixin"); }
     @Shadow @Final public static DecimalFormat ATTRIBUTE_MODIFIER_FORMAT;
     @Shadow public abstract boolean isDamaged();
@@ -279,7 +279,10 @@ public abstract class MixinTooltipChanger {
         String descriptionId = String.format("%s.%s.%s.description", type, itemId.getNamespace(), itemId.getPath());
         if (I18n.exists(descriptionId)) {
             if (isKeybindPressed) {
-                tooltipComponents.add(Component.translatable(descriptionId).withStyle(ChatFormatting.GRAY));
+                String rawText = Component.translatable(descriptionId).getString();
+                for (String line : rawText.split("\n")) {
+                    tooltipComponents.add(Component.literal(line).withStyle(ChatFormatting.GRAY));
+                }
             } else {
                 hiddenDescription = true;
             }
@@ -289,7 +292,10 @@ public abstract class MixinTooltipChanger {
         if (haveFortuneEnchant && I18n.exists(descriptionIdSecond)) {
             if (isKeybindPressed) {
                 if (tooltipComponents.size() > 1) tooltipComponents.add(CommonComponents.EMPTY); // відступ від попереднього повідомлення
-                tooltipComponents.add(Component.translatable(descriptionIdSecond, fortuneEnchantLevel).withStyle(ChatFormatting.GRAY));
+                String rawText = Component.translatable(descriptionIdSecond, fortuneEnchantLevel).getString();
+                for (String line : rawText.split("\n")) {
+                    tooltipComponents.add(Component.literal(line).withStyle(ChatFormatting.GRAY));
+                }
             } else {
                 hiddenDescription = true;
             }

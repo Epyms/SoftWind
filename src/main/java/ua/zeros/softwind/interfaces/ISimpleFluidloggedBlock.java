@@ -21,11 +21,17 @@ import java.util.Optional;
 @ParametersAreNonnullByDefault
 public interface ISimpleFluidloggedBlock extends SimpleWaterloggedBlock {
 
-    default boolean canPlaceLiquid(BlockGetter blockGetter, BlockPos blockPos, BlockState blockState, Fluid fluid) {
+    /// Для виклику за межами
+    static boolean canPlaceLiquidStatic(BlockGetter blockGetter, BlockPos blockPos, BlockState blockState, Fluid fluid) {
         return blockState.getValue(ModBlockStateProperties.FLUIDLOGGED).isEmpty() && (fluid == Fluids.WATER || fluid == Fluids.LAVA);
     }
 
-    default boolean placeLiquid(LevelAccessor levelAccessor, BlockPos blockPos, BlockState blockState, FluidState fluidState) {
+    default boolean canPlaceLiquid(BlockGetter blockGetter, BlockPos blockPos, BlockState blockState, Fluid fluid) {
+        return canPlaceLiquidStatic(blockGetter, blockPos, blockState, fluid);
+    }
+
+    /// Для виклику за межами
+    static boolean placeLiquidStatic(LevelAccessor levelAccessor, BlockPos blockPos, BlockState blockState, FluidState fluidState) {
         FluidLoggedType fluidLoggedType = blockState.getValue(ModBlockStateProperties.FLUIDLOGGED);
         if (fluidLoggedType.isEmpty() && FluidLoggedType.isSupportFluidType(fluidState.getType())) {
             if (!levelAccessor.isClientSide()) {
@@ -36,6 +42,10 @@ public interface ISimpleFluidloggedBlock extends SimpleWaterloggedBlock {
         } else {
             return false;
         }
+    }
+
+    default boolean placeLiquid(LevelAccessor levelAccessor, BlockPos blockPos, BlockState blockState, FluidState fluidState) {
+        return placeLiquidStatic(levelAccessor, blockPos, blockState, fluidState);
     }
 
     default @NotNull ItemStack pickupBlock(LevelAccessor levelAccessor, BlockPos blockPos, BlockState blockState) {

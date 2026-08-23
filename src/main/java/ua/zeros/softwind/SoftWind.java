@@ -81,7 +81,7 @@ public class SoftWind {
 
         MinecraftForge.EVENT_BUS.register(DataGen.class);
 
-        context.registerConfig(ModConfig.Type.COMMON, Config.SPEC, String.format(Locale.ROOT, "%s.toml", MODID));
+        context.registerConfig(ModConfig.Type.COMMON, Config.SPEC, String.format(Locale.ROOT, "softwind/%s.toml", MODID));
         DistExecutor.unsafeRunWhenOn( Dist.CLIENT, () -> () -> Client.onCreateClient(modEventBus, forgeEventBus));
         ServerEvents.onCreateServer(modEventBus, forgeEventBus);
     }
