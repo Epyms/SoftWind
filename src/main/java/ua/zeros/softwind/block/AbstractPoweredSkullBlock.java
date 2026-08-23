@@ -56,6 +56,17 @@ public abstract class AbstractPoweredSkullBlock extends AbstractSkullBlock {
         level.updateNeighborsAt(blockPos.relative(getConnectedDirection(blockState)), this);
     }
 
+    public void onRemove(BlockState blockState, Level level, BlockPos blockPos, BlockState newState, boolean p_54651_) {
+        if (!p_54651_ && !blockState.is(newState.getBlock())) {
+            if (blockState.getValue(POWERED)) {
+                this.updateNeighbours(level, blockState, blockPos);
+            }
+
+            super.onRemove(blockState, level, blockPos, newState, p_54651_);
+        }
+    }
+
+
     protected Direction getConnectedDirection(BlockState blockState) {
         return Direction.DOWN;
     }

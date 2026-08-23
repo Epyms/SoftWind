@@ -46,6 +46,7 @@ public class SwBlocks {
     public static final RegistryObject<Block> PEDESTAL = BLOCKS.register("pedestal", () -> new PedestalBlock(BlockBehaviour.Properties.copy(Blocks.STONE_BRICKS).noOcclusion()));
     public static final RegistryObject<Block> ENDERMAN_HEAD = BLOCKS.register("enderman_head", () -> new EndermanHeadBlock(BlockBehaviour.Properties.copy(Blocks.ZOMBIE_HEAD)));
     public static final RegistryObject<Block> ENDERMAN_WALL_HEAD = BLOCKS.register("enderman_wall_head", () -> new EndermaWallHeadBlock(BlockBehaviour.Properties.copy(Blocks.ZOMBIE_HEAD)));
+    public static final RegistryObject<Block> ENDER_EYE_JAR = BLOCKS.register("ender_eye_jar", () -> new JarBlock(BlockBehaviour.Properties.copy(Blocks.GLASS)));
 
     public static final RegistryObject<Block> CARVED_MELON = BLOCKS.register("carved_melon", () -> new EquipableCarvedMelonBlock(BlockBehaviour.Properties.copy(Blocks.CARVED_PUMPKIN)));
     public static final RegistryObject<Block> JACK_MELON_LANTERN = BLOCKS.register("jack_melon_lantern", () -> new CarvedMelonBlock(BlockBehaviour.Properties.copy(Blocks.JACK_O_LANTERN)));

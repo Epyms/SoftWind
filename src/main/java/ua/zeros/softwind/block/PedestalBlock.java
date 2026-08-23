@@ -29,7 +29,7 @@ import javax.annotation.ParametersAreNonnullByDefault;
 
 @SuppressWarnings("deprecation")
 @ParametersAreNonnullByDefault
-public class PedestalBlock extends Block implements EntityBlock{
+public class PedestalBlock extends Block implements EntityBlock {
     public static final BooleanProperty COLUMN_TOP = ModBlockStateProperties.COLUMN_TOP;
     public static final BooleanProperty COLUMN_BOTTOM = ModBlockStateProperties.COLUMN_BOTTOM;
 

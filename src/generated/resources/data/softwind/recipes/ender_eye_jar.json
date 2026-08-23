@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "#": {
+      "item": "minecraft:glass"
+    },
+    "E": {
+      "item": "minecraft:ender_eye"
+    },
+    "W": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "pattern": [
+    "#W#",
+    "#E#",
+    "###"
+  ],
+  "result": {
+    "item": "softwind:ender_eye_jar"
+  },
+  "show_notification": true
+}

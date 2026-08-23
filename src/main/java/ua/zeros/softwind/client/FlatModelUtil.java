@@ -19,8 +19,13 @@ import javax.annotation.Nullable;
 
 public class FlatModelUtil {
 
-    /// Повертає завжди до камери при потребі
+    /// Повертає завжди до камери при потребі тільки по вісі Y
     public static void makeBillboardIfNeed(@Nullable ItemEntity itemEntity, PoseStack poseStack, BakedModel bakedmodel) {
+        makeBillboardIfNeed(itemEntity, poseStack, bakedmodel, false);
+    }
+
+    /// Повертає завжди до камери при потребі по усіх напрямах
+    public static void makeBillboardIfNeed(@Nullable ItemEntity itemEntity, PoseStack poseStack, BakedModel bakedmodel, boolean vertical) {
         boolean isFlatItemModel = bakedmodel instanceof FlatItemModel;
         float itemEntityYRot = itemEntity != null ? itemEntity.getYRot() : 0.0f;
         float yRot = isFlatItemModel ? -Minecraft.getInstance().gameRenderer.getMainCamera().getYRot() + 180 : itemEntityYRot;
@@ -30,7 +35,14 @@ public class FlatModelUtil {
             pose.normal().m20(1.0F);
             pose.normal().m21(1.0F);
         }
+
+        if (vertical) {
+            float itemEntityXRot = itemEntity != null ? itemEntity.getXRot() : 0.0f;
+            float xRot = isFlatItemModel ? -Minecraft.getInstance().gameRenderer.getMainCamera().getXRot() : itemEntityXRot;
+            poseStack.mulPose(Axis.XP.rotationDegrees(xRot));
+        }
     }
+
 
     /// Замінює моделі предметів на пласкі
     public static BakedModel replaceModel(ItemRenderer instance, ItemStack itemStack, Level level, LivingEntity livingEntity, int modelId) {

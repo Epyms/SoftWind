@@ -37,6 +37,8 @@ import ua.zeros.softwind.item.BackpackItem;
 import ua.zeros.softwind.item.ModItems;
 import ua.zeros.softwind.server.network.ModNetwork;
 
+import java.awt.*;
+
 
 @SuppressWarnings("unused")
 @Mod.EventBusSubscriber(Dist.CLIENT)
@@ -153,8 +155,17 @@ public class ClientEvents {
 //    }
 
     @SubscribeEvent
+    public static void onRenderTooltipEvent(RenderTooltipEvent.Color event) {
+        event.setBackground(-1073741824);
+        event.setBorderStart(Color.DARK_GRAY.getRGB());
+        event.setBorderEnd(-1073741824);
+    }
+
+    @SubscribeEvent
     public static void onRegisterKeys(RegisterKeyMappingsEvent event) {
-        event.register(ModKeyMapping.OPEN_BACKPACK);
+        event.register(SwKeyMapping.OPEN_BACKPACK);
+        event.register(SwKeyMapping.RENDER_DISTANCE);
+        event.register(SwKeyMapping.SHOW_ITEM_DESCRIPTION);
     }
 
 //    @SubscribeEvent
@@ -241,12 +252,26 @@ public class ClientEvents {
     public static void onClientTick(TickEvent.ClientTickEvent event) {
         if (event.phase != TickEvent.Phase.END) return;
 
-        while (ModKeyMapping.OPEN_BACKPACK.consumeClick()) {
+        while (SwKeyMapping.OPEN_BACKPACK.consumeClick()) {
             Player player = Minecraft.getInstance().player;
             if (player != null) {
                 ModNetwork.sendOpenBackpackPacket();
                 BackpackItem.tryLockBackpackSlot(Minecraft.getInstance().player);
             }
+        }
+
+        while (SwKeyMapping.RENDER_DISTANCE.consumeClick()) {
+            Minecraft minecraft = Minecraft.getInstance();
+            if (minecraft.player == null) return;
+            int currentDistance = minecraft.options.renderDistance().get();
+            int newDistance = currentDistance == 32 ? 2 : currentDistance * 2;
+            minecraft.options.renderDistance().set(newDistance);
+
+            minecraft.execute(() -> {
+                if (minecraft.level != null) {
+                    minecraft.levelRenderer.allChanged();
+                }
+            });
         }
     }
 

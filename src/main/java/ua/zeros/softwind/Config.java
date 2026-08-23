@@ -182,6 +182,7 @@ public class Config {
         private final DoubleValue r;
         private final DoubleValue g;
         private final DoubleValue b;
+        private final DoubleValue a;
 
         private final Vector3f defaultColor;
 
@@ -189,15 +190,20 @@ public class Config {
         protected boolean changed = false;
 
         public ColorValue(String path, Vector3f defaultColor) {
-            this(path, defaultColor, null);
+            this(path, defaultColor, 1.0F);
         }
 
-        public ColorValue(String path, Vector3f defaultColor, String comment) {
+        public ColorValue(String path, Vector3f defaultColor, float defaultAlpha) {
+            this(path, defaultColor, 1.0F, null);
+        }
+
+        public ColorValue(String path, Vector3f defaultColor, float defaultAlpha, String comment) {
             if (comment != null) BUILDER.comment(comment);
 
             this.r = new DoubleValue(path + "_R", defaultColor.x, 0, 1);
             this.g = new DoubleValue(path + "_G", defaultColor.y, 0, 1);
             this.b = new DoubleValue(path + "_B", defaultColor.z, 0, 1);
+            this.a = new DoubleValue(path + "_A", defaultAlpha,   0, 1);
 
             this.currentValue = defaultColor;
             this.defaultColor = defaultColor;
@@ -208,10 +214,12 @@ public class Config {
             this.r.load();
             this.g.load();
             this.b.load();
+            this.a.load();
 
             float r = this.r.get().floatValue();
             float g = this.g.get().floatValue();
             float b = this.b.get().floatValue();
+            float a = this.a.get().floatValue();
 
             this.currentValue = new Vector3f(r, g, b);
         }
@@ -221,6 +229,7 @@ public class Config {
                 this.r.saveSafe();
                 this.g.saveSafe();
                 this.b.saveSafe();
+                this.a.saveSafe();
                 this.changed = false;
             }
         }
@@ -232,11 +241,14 @@ public class Config {
         public void setR(float r) { this.set(r, this.currentValue.y, this.currentValue.z); }
         public void setG(float g) { this.set(this.currentValue.x, g, this.currentValue.z); }
         public void setB(float b) { this.set(this.currentValue.x, this.currentValue.y, b); }
+        public void setA(float a) { this.a.set(Mth.clamp(a, 0.0D, 1.0D)); }
         public void setR(double r) { this.set(r, this.currentValue.y, this.currentValue.z); }
         public void setG(double g) { this.set(this.currentValue.x, g, this.currentValue.z); }
         public void setB(double b) { this.set(this.currentValue.x, this.currentValue.y, b); }
-        public void set(double r, double g, double b) { this.set((float) r, (float) g, (float) b); }
-        public void set(float r, float g, float b) {
+        public void setA(double a) { this.a.set(Mth.clamp(a, 0.0D, 1.0D)); }
+        public void set(double r, double g, double b) { this.set((float) r, (float) g, (float) b, this.a.get()); }
+        public void set(double r, double g, double b, double a) { this.set((float) r, (float) g, (float) b, (float) a); }
+        public void set(float r, float g, float b, float a) {
             r = Mth.clamp(r, 0, 1);
             g = Mth.clamp(g, 0, 1);
             b = Mth.clamp(b, 0, 1);
@@ -254,14 +266,14 @@ public class Config {
         public float getR() { return this.get().x; }
         public float getG() { return this.get().y; }
         public float getB() { return this.get().z; }
+        public float getA() { return this.a.get().floatValue(); }
 
         public int getIntR() { return Mth.clamp((int)(255 * this.get().x), 0, 255); }
         public int getIntG() { return Mth.clamp((int)(255 * this.get().y), 0, 255); }
         public int getIntB() { return Mth.clamp((int)(255 * this.get().z), 0, 255); }
+        public int getIntA() { return Mth.clamp((int)(255 * this.a.get()), 0, 255); }
 
-        public int getPacked() {
-            return getIntR() << 16 | getIntG() << 8 | getIntB();
-        }
+        public int getPacked() { return this.getIntA() << 24 | this.getIntR() << 16 | this.getIntG() << 8 | this.getIntB(); }
 
         public Vector3f get() { return this.currentValue == null ? this.defaultColor : this.currentValue; }
     }

@@ -44,8 +44,8 @@ public class GlassItemFrameRenderer<T extends GlassItemFrame> extends EntityRend
         return entity.getType() == ModEntityType.GLOW_GLASS_ITEM_FRAME.get() ? Math.max(5, super.getBlockLightLevel(entity, blockPos)) : super.getBlockLightLevel(entity, blockPos);
     }
 
-    public void render(T entity, float p_115077_, float p_115078_, PoseStack poseStack, MultiBufferSource multiBufferSource, int p_115081_) {
-        super.render(entity, p_115077_, p_115078_, poseStack, multiBufferSource, p_115081_);
+    public void render(T entity, float p_115077_, float p_115078_, PoseStack poseStack, MultiBufferSource multiBufferSource, int packedLight) {
+        super.render(entity, p_115077_, p_115078_, poseStack, multiBufferSource, packedLight);
         poseStack.pushPose();
         Direction direction = entity.getDirection();
         Vec3 vec3 = this.getRenderOffset(entity, p_115078_);
@@ -61,8 +61,8 @@ public class GlassItemFrameRenderer<T extends GlassItemFrame> extends EntityRend
             poseStack.pushPose();
             poseStack.translate(-0.5F, -0.5F, -0.5F);
 
-            this.blockRenderer.getModelRenderer().renderModel(poseStack.last(), multiBufferSource.getBuffer(Sheets.cutoutBlockSheet()), null, modelmanager.getModel(modelresourcelocation), 1.0F, 1.0F, 1.0F, p_115081_, OverlayTexture.NO_OVERLAY);
-//            this.blockRenderer.getModelRenderer().renderModel(poseStack.last(), multiBufferSource.getBuffer(Sheets.solidBlockSheet()), null, modelmanager.getModel(modelresourcelocation), 1.0F, 1.0F, 1.0F, p_115081_, OverlayTexture.NO_OVERLAY);
+            this.blockRenderer.getModelRenderer().renderModel(poseStack.last(), multiBufferSource.getBuffer(Sheets.cutoutBlockSheet()), null, modelmanager.getModel(modelresourcelocation), 1.0F, 1.0F, 1.0F, packedLight, OverlayTexture.NO_OVERLAY);
+//            this.blockRenderer.getModelRenderer().renderModel(poseStack.last(), multiBufferSource.getBuffer(Sheets.solidBlockSheet()), null, modelmanager.getModel(modelresourcelocation), 1.0F, 1.0F, 1.0F, packedLight, OverlayTexture.NO_OVERLAY);
             poseStack.popPose();
         }
 
@@ -82,10 +82,10 @@ public class GlassItemFrameRenderer<T extends GlassItemFrame> extends EntityRend
                 poseStack.scale(0.0078125F, 0.0078125F, 0.0078125F);
                 poseStack.translate(-64.0F, -64.0F, 0.0F);
                 poseStack.translate(0.0F, 0.0F, -1.0F);
-                int i = this.getLightVal(entity, 15728850, p_115081_);
+                int i = this.getLightVal(entity, 15728850, packedLight);
                 Minecraft.getInstance().gameRenderer.getMapRenderer().render(poseStack, multiBufferSource, entity.getFramedMapId().getAsInt(), mapitemsaveddata, true, i);
             } else {
-                int k = this.getLightVal(entity, 15728880, p_115081_);
+                int k = this.getLightVal(entity, 15728880, packedLight);
                 poseStack.scale(0.75F , 0.75F, 0.75F);
                 this.itemRenderer.renderStatic(itemstack, ItemDisplayContext.FIXED, k, OverlayTexture.NO_OVERLAY, poseStack, multiBufferSource, entity.level(), entity.getId());
             }

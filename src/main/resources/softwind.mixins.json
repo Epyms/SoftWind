@@ -142,7 +142,6 @@
       "minecraft.stool.MixinPlayer",
       "minecraft.stool.MixinServerGamePacketListenerImpl",
       "minecraft.sweet_berry_bush.MixinSweetBerryBushBlock",
-      "minecraft.tooltip.MixinItemStack",
       "minecraft.worldgen.MixinBirchTreeGrower",
       "minecraft.worldgen.MixinOverworldBiomeBuilder",
       "minecraft.worldgen.MixinRegistrySetBuilder",
@@ -232,7 +231,8 @@
       "minecraft.star_render.MixinStarRender",
       "minecraft.stool.MixinLivingEntityRenderer",
       "minecraft.stool.MixinLocalPlayer",
-      "nbttooltips.MixinTooltipChanger"
+      "minecraft.tooltip.ItemAccessor",
+      "minecraft.tooltip.MixinTooltipChanger"
    ],
    "injectors": {
       "defaultRequire": 1

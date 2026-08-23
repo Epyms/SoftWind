@@ -35,6 +35,7 @@ public class ModItems {
     public static final RegistryObject<Item> PIPE = registerBlock("pipe", SwBlocks.PIPE);
     public static final RegistryObject<Item> PEDESTAL = registerBlock("pedestal", SwBlocks.PEDESTAL);
     public static final RegistryObject<Item> ENDERMAN_HEAD = ITEMS.register("enderman_head", () -> new StandingAndWallBlockItem(SwBlocks.ENDERMAN_HEAD.get(), SwBlocks.ENDERMAN_WALL_HEAD.get(), (new Item.Properties()).rarity(Rarity.UNCOMMON), Direction.DOWN));
+    public static final RegistryObject<Item> ENDER_EYE_JAR = registerBlock("ender_eye_jar", SwBlocks.ENDER_EYE_JAR);
 
     public static final RegistryObject<Item> SULFUR = registerBlock("sulfur", SwBlocks.SULFUR);
     public static final RegistryObject<Item> POTENT_SULFUR = registerBlock("potent_sulfur", SwBlocks.POTENT_SULFUR);

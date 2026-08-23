@@ -8,10 +8,7 @@ import net.minecraftforge.registries.RegistryObject;
 import ua.zeros.softwind.SoftWind;
 import ua.zeros.softwind.block.SwBlocks;
 import ua.zeros.softwind.entity.block.*;
-import ua.zeros.softwind.entity.renderer.EndermanHeadRenderer;
-import ua.zeros.softwind.entity.renderer.ModHangingSignRenderer;
-import ua.zeros.softwind.entity.renderer.ModSignRenderer;
-import ua.zeros.softwind.entity.renderer.PedestalRenderer;
+import ua.zeros.softwind.entity.renderer.*;
 
 @SuppressWarnings("DataFlowIssue")
 public class SwBlockEntityType {
@@ -27,6 +24,7 @@ public class SwBlockEntityType {
     public static final RegistryObject<BlockEntityType<PipeBlockEntity>> PIPE = BLOCK_ENTITY_TYPE.register("pipe", () -> BlockEntityType.Builder.of(PipeBlockEntity::new, SwBlocks.PIPE.get()).build(null));
     public static final RegistryObject<BlockEntityType<PedestalBlockEntity>> PEDESTAL = BLOCK_ENTITY_TYPE.register("pedestal", () -> BlockEntityType.Builder.of(PedestalBlockEntity::new, SwBlocks.PEDESTAL.get()).build(null));
     public static final RegistryObject<BlockEntityType<EndermanHeadEntity>> ENDERMAN_HEAD = BLOCK_ENTITY_TYPE.register("enderman_head", () -> BlockEntityType.Builder.of(EndermanHeadEntity::new, SwBlocks.ENDERMAN_HEAD.get(), SwBlocks.ENDERMAN_WALL_HEAD.get()).build(null));
+    public static final RegistryObject<BlockEntityType<EnderEyeJarEntity>> ENDER_EYE_JAR = BLOCK_ENTITY_TYPE.register("ender_eye_jar", () -> BlockEntityType.Builder.of(EnderEyeJarEntity::new, SwBlocks.ENDER_EYE_JAR.get()).build(null));
 
     public static final RegistryObject<BlockEntityType<PotentSulfurBlockEntity>> POTENT_SULFUR = BLOCK_ENTITY_TYPE.register("potent_sulfur", () -> BlockEntityType.Builder.of(PotentSulfurBlockEntity::new, SwBlocks.POTENT_SULFUR.get()).build(null));
 
@@ -37,6 +35,7 @@ public class SwBlockEntityType {
         BlockEntityRenderers.register(HANGING_SIGN.get(), ModHangingSignRenderer::new);
         BlockEntityRenderers.register(PEDESTAL.get(), PedestalRenderer::new);
         BlockEntityRenderers.register(ENDERMAN_HEAD.get(), EndermanHeadRenderer::new);
+        BlockEntityRenderers.register(ENDER_EYE_JAR.get(), EnderEyeJarRenderer::new);
     }
 }
 

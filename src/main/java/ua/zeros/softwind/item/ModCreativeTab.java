@@ -39,6 +39,7 @@ public class ModCreativeTab {
         output.accept(ModItems.GOLDEN_BARS.get());
         output.accept(ModItems.GLASS_ITEM_FRAME.get());
         output.accept(ModItems.GLOW_GLASS_ITEM_FRAME.get());
+        output.accept(ModItems.ENDER_EYE_JAR.get());
 
         output.accept(ModItems.DETONATOR.get());
         output.accept(ModItems.REMOTE_DYNAMITE.get());

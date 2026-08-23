@@ -92,6 +92,16 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_cobblestone", has(Items.COBBLESTONE_SLAB))
                 .save(consumer);
 
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.ENDER_EYE_JAR.get(), 1)
+                .pattern("#W#")
+                .pattern("#E#")
+                .pattern("###")
+                .define('#', Items.GLASS)
+                .define('E', Items.ENDER_EYE)
+                .define('W', ItemTags.PLANKS)
+                .unlockedBy("has_ender_eye", has(Items.ENDER_EYE))
+                .save(consumer);
+
 //        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.PIPE.get(), 1)
 //                .pattern("#P#")
 //                .pattern("#P#")

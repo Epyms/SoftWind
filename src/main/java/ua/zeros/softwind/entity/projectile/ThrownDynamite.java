@@ -67,7 +67,7 @@ public class ThrownDynamite extends CollisionThrowableItemProjectile {
     public void explode() {
         if (!this.level().isClientSide()) {
             this.discard();
-            this.level().explode(null, this.getX(), this.getY(), this.getZ(), 2, Level.ExplosionInteraction.TNT);
+            this.level().explode(null, this.getX(), this.getY(), this.getZ(), 3, Level.ExplosionInteraction.NONE);
         }
     }
 

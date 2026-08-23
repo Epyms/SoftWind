@@ -63,6 +63,8 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         this.dropSelf(SwBlocks.OBSIDIAN_PRESSURE_PLATE.get());
         this.dropSelf(SwBlocks.PEDESTAL.get());
         this.dropSelf(SwBlocks.ENDERMAN_HEAD.get());
+        this.dropSelf(SwBlocks.ENDERMAN_WALL_HEAD.get());
+        this.dropSelf(SwBlocks.ENDER_EYE_JAR.get());
 
         this.dropOther(SwBlocks.LEAF_LITTER.get(), Items.AIR);
         this.add(SwBlocks.BIG_DANDELION.get(), (block) -> this.createSinglePropConditionTable(block, DoublePlantBlock.HALF, DoubleBlockHalf.LOWER));

@@ -22,12 +22,16 @@
    "generator.softwind.waterhell": "Waterhell",
    "generator.softwind.test": "Test Preset",
 
+   "softwind.show_item_description": "Description: %s",
+   "softwind.show_item_description_hidden": "(hidden)",
+
    "item.softwind.cloth": "Cloth",
    "item.softwind.magic_stick": "Wither stick",
+   "item.softwind.magic_stick.description": "Developer's wand",
    "item.softwind.villager_hat": "Villager Hat",
 
-
    "item.softwind.rough_bed": "Rough Bed",
+   "block.softwind.rough_bed.description": "Too rough to get to sleep",
    "block.softwind.cloth": "Block of Cloth",
    "block.softwind.big_dandelion": "Big Dandelion",
    "block.softwind.carved_melon": "Carved Melon",
@@ -39,20 +43,28 @@
    "block.softwind.true_melon_stem": "True Melon Stem",
    "block.softwind.sweet_berry_bush": "Sweet Berry Bush",
    "block.softwind.pedestal": "Pedestal",
+   "block.softwind.pedestal.description": "Can display the placed item",
    "block.softwind.enderman_head": "Enderman Head",
+   "block.softwind.enderman_head.description": "Is he still alive? Don’t try to look at him...",
+   "block.softwind.ender_eye_jar": "Ender Eye in Jar",
+   "block.softwind.ender_eye_jar.description": "It’s watching you",
 
    "item.softwind.bear_hide": "Bear Skin",
    "item.softwind.true_melon_seeds": "True Melon Seeds",
    "item.softwind.star_fuel": "Nether fuel",
+   "item.softwind.star_fuel.description": "Infinity fuel. This item is currently disabled; it cannot be crafted in Survival mode",
 
    "item.softwind.detonator": "Detonator",
    "item.softwind.dynamite": "Sticks of Dynamite",
+   "item.softwind.dynamite.description": "Explosion too weak for blocks!",
    "item.softwind.remote_dynamite": "Remote Dynamite",
 
    "item.softwind.bowl_of_glass": "Bowl of Glass",
+   "item.softwind.bowl_of_glass.description": "So yummy!",
    "item.softwind.chocolate_bar": "Chocolate Bar",
    "item.softwind.cooked_egg": "Cooked Egg",
    "item.softwind.icecream": "Icecream",
+   "item.softwind.icecream.description": "Frosty freshness!",
    "item.softwind.meat_sandwich": "Meat Sandwich",
    "item.softwind.fish_sandwich": "Fish Sandwich",
    "item.softwind.egg_sandwich": "Egg Sandwich",
@@ -89,6 +101,7 @@
    "block.softwind.granite_ore": "Granite Ore",
    "block.softwind.fan_block": "Fan Block",
    "block.softwind.obsidian_pressure_plate": "Obsidian Pressure Plate",
+   "block.softwind.obsidian_pressure_plate.description": "It only activates under the player’s weight",
 
    "block.softwind.window": "Window",
    "block.softwind.window_pane": "Window Pane",
@@ -107,7 +120,6 @@
    "block.softwind.falling_leaves": "Falling Leaves",
    "block.softwind.palm_leaves": "Palm Leaves",
    "block.softwind.palm_sapling": "Palm Sapling",
-
 
    "block.softwind.jacaranda_sapling": "Jacaranda Sapling",
    "block.softwind.jacaranda_leaves": "Jacaranda Leaves",
@@ -205,6 +217,7 @@
    "block.softwind.ender_lens": "Ender Lens",
    "block.softwind.golden_bars": "Gold Bars",
    "block.softwind.cage_box": "Box (%s)",
+   "block.softwind.cage_box.description": "Can store a mob inside the box",
    "block.softwind.cage_box_empty": "Empty",
    "block.softwind.feather_block": "Feather Block",
    "block.softwind.stone_brick_lamp": "Stone Brick Lamp",
@@ -230,6 +243,8 @@
 
    "key.categories.softwind": "SoftWind",
    "key.softwind.open_backpack": "Open Backpack",
+   "key.softwind.render_distance": "Fog Distance",
+   "key.softwind.show_item_description": "Show item description",
 
    "subtitles.block.ender_lens.use": "Use EnderLens",
    "subtitles.block.cage_box.unpack": "Unpack Box",
@@ -259,5 +274,21 @@
    "softwind.gui.embeddium_video_setting": "Embeddium Settings",
 
    "softwind.pack.global_pack": "SoftWind Global",
-   "softwind.pack.global_pack.description": "Replaces certain resources that are difficult to access via a mod"
+   "softwind.pack.global_pack.description": "Replaces certain resources that are difficult to access via a mod",
+
+   "tooltip.softwind.fortune_enchant.description.second" : "Fortune increases damage to the pickaxe by %s",
+
+   "item.minecraft.leather_horse_armor.description": "Includes a built-in lead",
+   "item.minecraft.iron_horse_armor.description": "Includes a built-in lead",
+   "item.minecraft.golden_horse_armor.description": "Includes a built-in lead",
+   "item.minecraft.diamond_horse_armor.description": "Includes a built-in lead",
+   "item.minecraft.wooden_sword.description": "Can block damage when right-clicking",
+   "item.minecraft.stone_sword.description": "Can block damage when right-clicking",
+   "item.minecraft.iron_sword.description": "Can block damage when right-clicking",
+   "item.minecraft.golden_sword.description": "Can block damage when right-clicking",
+   "item.minecraft.diamond_sword.description": "Can block damage when right-clicking",
+   "item.minecraft.netherite_sword.description": "Can block damage when right-clicking",
+   "item.minecraft.crossbow.description": "Torches can be used as ammunition",
+   "item.minecraft.recovery_compass.description": "You will never lose it after you die",
+   "item.minecraft.lava_bucket.description": "It can be poured into slab blocks"
 }

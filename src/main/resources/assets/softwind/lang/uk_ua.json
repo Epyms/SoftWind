@@ -22,11 +22,16 @@
    "generator.softwind.waterhell": "Waterhell",
    "generator.softwind.test": "Test Preset",
 
+   "softwind.show_item_description": "Опис: %s",
+   "softwind.show_item_description_hidden": "(приховано)",
+
    "item.softwind.cloth": "Тканина",
    "item.softwind.magic_stick": "Палиця Візера",
+   "item.softwind.magic_stick.description": "Палиця розробника",
    "item.softwind.villager_hat": "Шапочка Селянина",
 
    "item.softwind.rough_bed": "Грубе Ліжко",
+   "block.softwind.rough_bed.description": "Занадто грубе, щоб заснути",
    "block.softwind.cloth": "Блок Тканини",
    "block.softwind.big_dandelion": "Велика Кульбабка",
    "block.softwind.carved_melon": "Вирізаний Кавун",
@@ -38,20 +43,28 @@
    "block.softwind.true_melon_stem": "Стебло Дині",
    "block.softwind.sweet_berry_bush": "Кущ Солодких Ягід",
    "block.softwind.pedestal": "П'єдестал",
+   "block.softwind.pedestal.description": "Може відображати розміщені предмети",
    "block.softwind.enderman_head": "Голова Ендермена",
+   "block.softwind.enderman_head.description": "Все ще живий? Не намагайтеся дивитися на нього...",
+   "block.softwind.ender_eye_jar": "Око Енду у Банці",
+   "block.softwind.ender_eye_jar.description": "Воно стежить за тобою",
 
    "item.softwind.bear_hide": "Шкура Ведмедя",
    "item.softwind.true_melon_seeds": "Насіння Дині",
    "item.softwind.star_fuel": "Незер паливо",
+   "item.softwind.star_fuel.description": "Нескінченне паливо. Цей предмет наразі вимкнено, його неможливо отримати у режимі виживання",
 
    "item.softwind.detonator": "Детонатор",
    "item.softwind.dynamite": "Динаміт",
+   "item.softwind.dynamite.description": "Вибух заслабкий для блоків!",
    "item.softwind.remote_dynamite": "Дистанційний Динаміт",
 
    "item.softwind.bowl_of_glass": "Миска Битого Скла",
+   "item.softwind.bowl_of_glass.description": "Неймовірна смакота!",
    "item.softwind.chocolate_bar": "Плитка Шоколаду",
    "item.softwind.cooked_egg": "Смажене Яйце",
    "item.softwind.icecream": "Морозиво",
+   "item.softwind.icecream.description": "Морозна свіжість!",
    "item.softwind.meat_sandwich": "Сендвіч з М'ясом",
    "item.softwind.fish_sandwich": "Сендвіч з Рибою",
    "item.softwind.egg_sandwich": "Сендвіч з Яйцем",
@@ -88,6 +101,7 @@
    "block.softwind.granite_ore": "Гранітова Руда",
    "block.softwind.fan_block": "Вентилятор",
    "block.softwind.obsidian_pressure_plate": "Обсидіанова Натискна Плита",
+   "block.softwind.obsidian_pressure_plate.description": "Спрацьовує тільки під вагою гравця",
 
    "block.softwind.window": "Вікно",
    "block.softwind.window_pane": "Віконна Панель",
@@ -203,6 +217,7 @@
    "block.softwind.ender_lens": "Лінза Енду",
    "block.softwind.golden_bars": "Золоті Ґрати",
    "block.softwind.cage_box": "Коробка (%s)",
+   "block.softwind.cage_box.description": "Можна помістити тварину всередину коробки",
    "block.softwind.cage_box_empty": "Пусто",
    "block.softwind.feather_block": "Блок Пір'я",
    "block.softwind.stone_brick_lamp": "Лампа з Кам'яної Цегли",
@@ -228,6 +243,8 @@
 
    "key.categories.softwind": "SoftWind",
    "key.softwind.open_backpack": "Відкрити наплічник",
+   "key.softwind.render_distance": "Відстань туману",
+   "key.softwind.show_item_description": "Відобразити опис предмета",
 
    "subtitles.block.ender_lens.use": "Відкрито Лінзу Енду",
    "subtitles.block.cage_box.unpack": "Розпаковано Коробку",
@@ -257,5 +274,21 @@
    "softwind.gui.embeddium_video_setting": "Embeddium налаштування",
 
    "softwind.pack.global_pack": "Глобальний пакет SoftWind",
-   "softwind.pack.global_pack.description": "Змінює деякі ресурси які важкодоступні з моду"
+   "softwind.pack.global_pack.description": "Змінює деякі ресурси які важкодоступні з моду",
+
+   "tooltip.softwind.fortune_enchant.description.second" : "Удача збільшує шкоду кайлу на %s",
+
+   "item.minecraft.leather_horse_armor.description": "Містить вбудований повідець",
+   "item.minecraft.iron_horse_armor.description": "Містить вбудований повідець",
+   "item.minecraft.golden_horse_armor.description": "Містить вбудований повідець",
+   "item.minecraft.diamond_horse_armor.description": "Містить вбудований повідець",
+   "item.minecraft.wooden_sword.description": "Може блокувати шкоду на ПКМ",
+   "item.minecraft.stone_sword.description": "Може блокувати шкоду на ПКМ",
+   "item.minecraft.iron_sword.description": "Може блокувати шкоду на ПКМ",
+   "item.minecraft.golden_sword.description": "Може блокувати шкоду на ПКМ",
+   "item.minecraft.diamond_sword.description": "Може блокувати шкоду на ПКМ",
+   "item.minecraft.netherite_sword.description": "Може блокувати шкоду на ПКМ",
+   "item.minecraft.crossbow.description": "Смолоскипи можна використовувати як боєприпаси",
+   "item.minecraft.recovery_compass.description": "Після смерті ви його ніколи не втратите",
+   "item.minecraft.lava_bucket.description": "Можна налити у блок плити"
 }
