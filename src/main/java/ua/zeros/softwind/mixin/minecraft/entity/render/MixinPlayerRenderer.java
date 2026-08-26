@@ -17,7 +17,7 @@ public abstract class MixinPlayerRenderer  extends LivingEntityRenderer<Abstract
     @SuppressWarnings("DataFlowIssue") public MixinPlayerRenderer() { super(null, null, 0); }
 
     @Inject(method = "<init>", at = @At("RETURN"))
-    protected void AbstractZombieRenderer(EntityRendererProvider.Context context, boolean p_174558_, CallbackInfo ci) {
+    protected void addLayers(EntityRendererProvider.Context context, boolean p_174558_, CallbackInfo ci) {
         this.addLayer(new BackpackLayer(this, context));
         this.addLayer(new HatLayer<>(this, context.getModelSet()));
     }

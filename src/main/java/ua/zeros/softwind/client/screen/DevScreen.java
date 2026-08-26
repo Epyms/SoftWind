@@ -130,7 +130,7 @@ public class DevScreen extends Screen {
             list.addWidgetEntry(sky);
         }
 
-        list.addWidgetEntry(smartButton(Component.literal("Нова текстура освітлення: "), Config.ENABLE_CUSTOM_LIGHT_TEXTURE::get, (button) -> Config.ENABLE_CUSTOM_LIGHT_TEXTURE.set(!Config.ENABLE_CUSTOM_LIGHT_TEXTURE.get())));
+        list.addWidgetEntry(smartButton(Component.literal("Нова текстура освітлення: "), Config.CUSTOM_LIGHT_TEXTURE::get, (button) -> Config.CUSTOM_LIGHT_TEXTURE.set(!Config.CUSTOM_LIGHT_TEXTURE.get())));
 
         ListWidget.NamedWidgetEntry lightTextureSettings = new ListWidget.NamedWidgetEntry(sliderWidth, (sliderWidth - 15) / 3 + 7);
         lightTextureSettings.setTitle(Component.literal("Текстура освітлення"));

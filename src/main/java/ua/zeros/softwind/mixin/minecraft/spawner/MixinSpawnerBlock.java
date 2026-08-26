@@ -59,6 +59,6 @@ public class MixinSpawnerBlock extends Block {
 //            level.playSound(player, pos, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 1.0F, 1.0F);
             return InteractionResult.SUCCESS;
         }
-        return InteractionResult.CONSUME;
+        return super.use(state, level, pos, player, hand, hit);
     }
 }

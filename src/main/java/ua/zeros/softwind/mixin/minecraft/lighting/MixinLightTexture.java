@@ -117,7 +117,7 @@ public abstract class MixinLightTexture {
 
     @Inject(method = "updateLightTexture", at = @At("HEAD"), cancellable = true)
     public void updateLightTexture(float deltaTime, CallbackInfo ci) {
-        if (Config.ENABLE_CUSTOM_LIGHT_TEXTURE.get()) {
+        if (Config.CUSTOM_LIGHT_TEXTURE.get()) {
             this.softwind$customUpdateLightTexture();
             ci.cancel();
         }

@@ -26,7 +26,7 @@ public class BrickItem extends Item {
             thrownBrick.setItem(itemstack);
             thrownBrick.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0F, 0.75F, 10.0F);
             level.addFreshEntity(thrownBrick);
-            player.getCooldowns().addCooldown(this, 10);
+            player.getCooldowns().addCooldown(this, 20);
         }
 
         player.awardStat(Stats.ITEM_USED.get(this));

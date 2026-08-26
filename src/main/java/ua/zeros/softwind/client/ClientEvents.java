@@ -266,6 +266,7 @@ public class ClientEvents {
             int currentDistance = minecraft.options.renderDistance().get();
             int newDistance = currentDistance == 32 ? 2 : currentDistance * 2;
             minecraft.options.renderDistance().set(newDistance);
+            minecraft.options.save();
 
             minecraft.execute(() -> {
                 if (minecraft.level != null) {

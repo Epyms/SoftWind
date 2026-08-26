@@ -50,7 +50,7 @@ public class MixinBedBlock extends Block {
     public void onUse(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit, CallbackInfoReturnable<InteractionResult> cir) {
         if (!level.isClientSide() && state.getValue(ModBlockStateProperties.VILLAGER)) {
             player.displayClientMessage(Component.translatable("block." + SoftWind.MODID + ".rough_bed_interact"), true);
-            cir.setReturnValue(InteractionResult.CONSUME);
+            cir.setReturnValue(InteractionResult.SUCCESS);
         }
     }
 

@@ -24,7 +24,7 @@ public class MixinBedBlock {
     public void onUse(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit, CallbackInfoReturnable<InteractionResult> cir) {
         if (!level.isClientSide() && level instanceof SWLevelData iBloodMoon && iBloodMoon.sw$isBloodMoon()) {
             player.displayClientMessage(Component.translatable("block.softwind.blood_moon_bed_problem").withStyle(Style.EMPTY.withColor(ChatFormatting.RED)), true);
-            cir.setReturnValue(InteractionResult.CONSUME);
+            cir.setReturnValue(InteractionResult.SUCCESS);
         }
     }
 }

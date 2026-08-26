@@ -42,8 +42,6 @@ public class NightmareDuck extends Duck {
 
                         zombie.startRiding(this, true);
                         this.setDuckJockey(true);
-
-                        System.out.println(this.position());
                     }
                 })
             );

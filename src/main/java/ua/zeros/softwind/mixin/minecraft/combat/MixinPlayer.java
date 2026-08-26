@@ -28,7 +28,7 @@ public abstract class MixinPlayer extends LivingEntity {
     protected MixinPlayer(EntityType<? extends LivingEntity> entityType, Level level) { super(entityType, level); }
 
     @Redirect(method = "attack", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;canPerformAction(Lnet/minecraftforge/common/ToolAction;)Z"))
-    public boolean attack(ItemStack instance, ToolAction toolAction) {
+    public boolean canPerformAction(ItemStack instance, ToolAction toolAction) {
         return false;
     }
 

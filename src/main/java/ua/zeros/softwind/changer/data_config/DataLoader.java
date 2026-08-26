@@ -66,7 +66,7 @@ public class DataLoader extends DataBase {
     }
 
     public static void addAllDisabledBiomes(Set<ResourceKey<Biome>> disabledBiomes) {
-        getInstance().DISABLED_EFFECTS_ID.forEach(id -> disabledBiomes.add(ResourceKey.create(Registries.BIOME, ResourceLocation.bySeparator(id, ':'))));
+        getInstance().DISABLED_BIOMES_ID.forEach(id -> disabledBiomes.add(ResourceKey.create(Registries.BIOME, ResourceLocation.bySeparator(id, ':'))));
     }
 
     public static void addAllDisabledEnchantments(Set<Enchantment> disabledEnchantments) {
@@ -74,12 +74,7 @@ public class DataLoader extends DataBase {
     }
 
     public static void addAllDisabledEntity(Set<EntityType<?>> disabledEntity) {
-        getInstance().DISABLED_ENTITY_ID.forEach(id -> {
-            EntityType<?> type = getFromRegistry(BuiltInRegistries.ENTITY_TYPE, id);
-            System.out.println("type: " + type);
-            disabledEntity.add(type);
-        });
-//        getInstance().DISABLED_ENTITY_ID.forEach(id -> disabledEntity.add(getFromRegistry(BuiltInRegistries.ENTITY_TYPE, id)));
+        getInstance().DISABLED_ENTITY_ID.forEach(id -> disabledEntity.add(getFromRegistry(BuiltInRegistries.ENTITY_TYPE, id)));
     }
 
     public static void addAllDisabledBlockEntityRenderer(Set<BlockEntityType<? extends BlockEntity>> disabledRenderers) {

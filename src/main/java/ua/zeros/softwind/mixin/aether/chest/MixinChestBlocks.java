@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @SuppressWarnings("unused")
 @Mixin(ChestMimicBlock.class)
 public class MixinChestBlocks {
-    @Shadow @Final protected static final VoxelShape SHAPE = Block.box(0.0D, 0.0D, 0.0D, 16.0D, 15.99D, 16.0D);
+    @Shadow @Final protected static final VoxelShape SHAPE = Block.box(0.0D, 0.0D, 0.0D, 16.0D, 16.0D, 16.0D);
 
     @Inject(method = "getRenderShape", at = @At("HEAD"), cancellable = true)
     public void getRenderShape(BlockState state, CallbackInfoReturnable<RenderShape> cir) {

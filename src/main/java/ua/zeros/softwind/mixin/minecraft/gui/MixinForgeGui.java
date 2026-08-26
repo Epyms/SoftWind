@@ -28,8 +28,8 @@ public class MixinForgeGui {
     public void render(GuiGraphics guiGraphics, float partialTick, CallbackInfo ci) {
         // Зменшення висоти, бо немає шкали досвіду
         if (this.softwind$playerIsPassenger()) {
-            leftHeight -= 6;
-            rightHeight -= 6;
+            leftHeight -= 7;
+            rightHeight -= 7;
         }
     }
 

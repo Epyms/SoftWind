@@ -1,6 +1,12 @@
 {
    "values": [
-      "aether:chest_mimic",
-      "aether:treasure_chest"
+      {
+         "id": "aether:chest_mimic",
+         "required": false
+      },
+      {
+         "id": "aether:treasure_chest",
+         "required": false
+      }
    ]
 }

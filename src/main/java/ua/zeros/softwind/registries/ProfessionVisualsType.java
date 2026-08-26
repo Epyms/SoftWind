@@ -114,12 +114,12 @@ public class ProfessionVisualsType {
 //            System.out.println(villagervisuals);
 //        }
 
-        for (Map.Entry<VillagerProfession, List<ProfessionVisualsType>> entry : ProfessionVisualsType.PROFESSION_SET_MAP.entrySet()) {
-            System.out.println("profession: " + entry.getKey());
-            for (ProfessionVisualsType texture : entry.getValue()) {
-                System.out.println("    texture: " + texture.toString());
-            }
-        }
+//        for (Map.Entry<VillagerProfession, List<ProfessionVisualsType>> entry : ProfessionVisualsType.PROFESSION_SET_MAP.entrySet()) {
+//            System.out.println("profession: " + entry.getKey());
+//            for (ProfessionVisualsType texture : entry.getValue()) {
+//                System.out.println("    texture: " + texture.toString());
+//            }
+//        }
     }
 
     public final ResourceLocation texture;

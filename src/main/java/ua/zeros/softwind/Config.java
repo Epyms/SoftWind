@@ -27,14 +27,27 @@ public class Config {
     ///  Налаштування примусових параметрів, такий як застосування класичного пакету ресурсів моду Aether  /////////////
     // первинне налаштування пакетів ресурсів, з їхнім порядком у пріоритета
     static { BUILDER.push("GAME"); }
+    static { BUILDER.push("CLIENT"); }
     public static final BooleanValue FORCE_APPLY_RESOURCE_PACKS = new BooleanValue("force_apply_resource_pack", true,
             " Each time the client is launched, it automatically applies the mod's resource packages in the correct order");
-    public static final BooleanValue CAN_SET_RESPAWN_POINT_WITHOUT_SLEEPING = new BooleanValue("can_set_respawn_point_without_sleeping", false,
-            " Can set a respawn point on a bed without sleeping");
     public static final BooleanValue FLAT_ITEM_ON_PEDESTAL = new BooleanValue("flat_item_on_pedestal", false,
             " Render flat items on pedestals");
+    public static final BooleanValue CUSTOM_STARS = new BooleanValue("custom_stars", true,
+            " Custom stars on night sky");
+    public static final BooleanValue CUSTOM_LIGHT_TEXTURE = new BooleanValue("custom_light_texture", true,
+            " Custom world light texture on grayscale colors");
+    public static final BooleanValue CUSTOM_HAND_ANIM = new BooleanValue("custom_hand_anim", true,
+            " Custom player first person hand animation");
 
-    static { BUILDER.pop(); BUILDER.push("DEV"); }
+    static { BUILDER.pop(); BUILDER.push("SERVER"); }
+    public static final BooleanValue CAN_SET_RESPAWN_POINT_WITHOUT_SLEEPING = new BooleanValue("can_set_respawn_point_without_sleeping", false,
+            " Can set a respawn point on a bed without sleeping");
+    public static final BooleanValue CAN_BLOCK_WITH_SWORD = new BooleanValue("can_block_with_sword", true,
+            " Can block damage with sword");
+
+
+
+    static { BUILDER.pop();  BUILDER.pop(); BUILDER.push("DEV"); }
     ///  Інші параметри  ///////////////////////////////////////////////////////////////////////////////////////////////
     public static final BooleanValue DEBUG_MODE = new BooleanValue("debug", false);
     public static final DoubleValue FOG_START = new DoubleValue("fog_start", 0, -1000, 1000);
@@ -64,7 +77,6 @@ public class Config {
     public static final DoubleValue LEAVES_AMBIENT_OCCLUSION = new DoubleValue("leavesAmbientOcclusion", 1, 0, 1);
     public static final FloatValue THIRD_PERSON_TURN_SPEED = new FloatValue("thirdPersonTurnSpeed", 24F, 0, 100);
 
-    public static final BooleanValue ENABLE_CUSTOM_LIGHT_TEXTURE = new BooleanValue("enableCustomLightTexture", true);
 //    public static final BooleanValue BETA_FOG_COLOR = new BooleanValue("betaFogColor", false);
 
     public static final FloatValue THIRD_CAMERA_OFFSET_X = new FloatValue("third_camera_offset_x",  3.0F, -50, 50);
@@ -98,9 +110,17 @@ public class Config {
 
     @SubscribeEvent
     static void onLoad(ModConfigEvent.Loading event) {
+        // CLIENT
         FORCE_APPLY_RESOURCE_PACKS.load();
-        CAN_SET_RESPAWN_POINT_WITHOUT_SLEEPING.load();
         FLAT_ITEM_ON_PEDESTAL.load();
+        CUSTOM_STARS.load();
+        CUSTOM_LIGHT_TEXTURE.load();
+        CUSTOM_HAND_ANIM.load();
+
+        // SERVER
+        CAN_SET_RESPAWN_POINT_WITHOUT_SLEEPING.load();
+        CAN_BLOCK_WITH_SWORD.load();
+
 
         DEBUG_MODE.load();
 //        DOUBLE_1.load();
@@ -247,6 +267,9 @@ public class Config {
         public void setB(double b) { this.set(this.currentValue.x, this.currentValue.y, b); }
         public void setA(double a) { this.a.set(Mth.clamp(a, 0.0D, 1.0D)); }
         public void set(double r, double g, double b) { this.set((float) r, (float) g, (float) b, this.a.get()); }
+        public void set(int r, int g, int b) {
+            this.set((float) Mth.clamp(r, 0, 255) / 255, (float) Mth.clamp(g, 0, 255) / 255, (float) Mth.clamp(b, 0, 255) / 255, this.a.get());
+        }
         public void set(double r, double g, double b, double a) { this.set((float) r, (float) g, (float) b, (float) a); }
         public void set(float r, float g, float b, float a) {
             r = Mth.clamp(r, 0, 1);
@@ -273,7 +296,8 @@ public class Config {
         public int getIntB() { return Mth.clamp((int)(255 * this.get().z), 0, 255); }
         public int getIntA() { return Mth.clamp((int)(255 * this.a.get()), 0, 255); }
 
-        public int getPacked() { return this.getIntA() << 24 | this.getIntR() << 16 | this.getIntG() << 8 | this.getIntB(); }
+        public int getPacked() { return this.getIntR() << 16 | this.getIntG() << 8 | this.getIntB(); }
+        public int getPackedWindAlpha() { return this.getIntA() << 24 | this.getIntR() << 16 | this.getIntG() << 8 | this.getIntB(); }
 
         public Vector3f get() { return this.currentValue == null ? this.defaultColor : this.currentValue; }
     }

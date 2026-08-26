@@ -8,8 +8,10 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import ua.zeros.softwind.Config;
 
 @Mixin(Player.class)
 public abstract class MixinPlayer extends LivingEntity {
@@ -21,7 +23,13 @@ public abstract class MixinPlayer extends LivingEntity {
     // Вимикає затримку при зміні інструментів в руці, інструменти битимуть на повну силу одразу після зміни
     @Inject(method = "getAttackStrengthScale", at = @At("HEAD"), cancellable = true)
     public void getAttackStrengthScale(float p_36404_, CallbackInfoReturnable<Float> cir) {
-        cir.setReturnValue(1.0F);
+        if (Config.CUSTOM_HAND_ANIM.get()) cir.setReturnValue(1.0F);
+    }
+
+    // Вимикає затримку при зміні інструментів в руці, інструменти битимуть на повну силу одразу після зміни
+    @Redirect(method = "attack", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;getAttackStrengthScale(F)F"))
+    public float attack(Player instance, float p_36404_) {
+        return 1.0F;
     }
 
     // Вимикає біг
