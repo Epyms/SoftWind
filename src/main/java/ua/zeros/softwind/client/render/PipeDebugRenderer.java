@@ -17,7 +17,7 @@ import java.util.UUID;
 
 public class PipeDebugRenderer {
     public static void render(PoseStack poseStack) {
-        if (!Minecraft.getInstance().options.renderDebug && !Config.DEBUG_MODE.get()) return;
+        if (!Minecraft.getInstance().options.renderDebug && !Config.DEBUG_MODE.get() || PipeManagerData.DEBUG_OVERWORLD_INSTANCE == null) return;
 
         // Беремо буфер для малювання ліній поверх усього
         VertexConsumer builder = Minecraft.getInstance().renderBuffers().bufferSource().getBuffer(RenderType.debugQuads());

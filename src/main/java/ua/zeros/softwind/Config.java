@@ -38,12 +38,24 @@ public class Config {
             " Custom world light texture on grayscale colors");
     public static final BooleanValue CUSTOM_HAND_ANIM = new BooleanValue("custom_hand_anim", true,
             " Custom player first person hand animation");
+    public static final ColorValue BLOOD_MOON_SKY_COLOR = new ColorValue("blood_moon_sky_color", new Vector3f(0.15F, 0.0F, 0.0F), 1,
+            " set blood moon night sky color");
+    public static final ColorValue BLOOD_MOON_COLOR = new ColorValue("blood_moon_color", new Vector3f(0.4F, 0.0F, 0.0F), 1,
+            " set blood moon color");
+    public static final DoubleValue LEAVES_AMBIENT_OCCLUSION = new DoubleValue("leaves_ambient_occlusion", 1, 0, 1);
+
 
     static { BUILDER.pop(); BUILDER.push("SERVER"); }
     public static final BooleanValue CAN_SET_RESPAWN_POINT_WITHOUT_SLEEPING = new BooleanValue("can_set_respawn_point_without_sleeping", false,
             " Can set a respawn point on a bed without sleeping");
     public static final BooleanValue CAN_BLOCK_WITH_SWORD = new BooleanValue("can_block_with_sword", true,
             " Can block damage with sword");
+    public static final BooleanValue CAN_DOUBLE_FLOWER_WITH_BONE_MEAL = new BooleanValue("can_double_flower_with_bone_meal", true,
+            " Can grow double block flowers with bone meal");
+    // Можливість пересідати з пуфіка на пуфік нескінченно
+    public static final BooleanValue ENABLE_INFINITY_STOOL_RESIT = new BooleanValue("enable_infinity_stool_resit", true,
+            " The ability to move from one pouf to another endlessly");
+
 
 
 
@@ -57,31 +69,21 @@ public class Config {
     public static final IntValue LIGHT_MAP_DARK_Y_SIZE = new IntValue("light_map_dark_y_size", 10, 0, 15);
     public static final DoubleValue LIGHT_MAP_DARK_COLOR = new DoubleValue("light_map_dark_color", 0.05F, 0.0F, 1.0F); // 0.117647F
 
-    public static final ColorValue BLOOD_MOON_SKY_COLOR = new ColorValue("blood_moon_sky_color", new Vector3f(0.15F, 0.0F, 0.0F));
-    public static final ColorValue BLOOD_MOON_COLOR = new ColorValue("blood_moon_color", new Vector3f(0.4F, 0.0F, 0.0F));
-
     public static final BooleanValue ENABLE_CUSTOM_SKY_COLOR = new BooleanValue("enableCustomSkyColor", false);
     public static final BooleanValue ENABLE_CUSTOM_NIGHT_SKY_COLOR = new BooleanValue("enableCustomNightSkyColor", false);
     public static final ColorValue SKY_COLOR = new ColorValue("skyColor", new Vector3f(111 / 255F, 192 / 255F, 1.0F)); // Колір неба з бета 1.7.3
     public static final ColorValue NIGHT_SKY_COLOR = new ColorValue("nightSkyColor", new Vector3f(0, 0, 0.0F));
 
-    // Можливість пересідати з пуфіка на пуфік нескінченно
-    public static final BooleanValue ENABLE_INFINITY_STOOL_RESIT = new BooleanValue("enableInfinityStoolResit", true);
-
     // Чи показувати сповіщення зі звуком у правому верхньому кутку, коли розблоковується новий рецепт
     public static final BooleanValue ENABLE_NEW_RECIPE_UNLOCK_NOTIFICATION = new BooleanValue("enableNewRecipeUnlockNotification", false);
 
-    // регулювання висоти хмар працює тільки зі встановленим embeddium
+    // регулювання висоти хмар працює
     public static final IntValue CLOUD_HEIGHT = new IntValue("cloudHeight", -70, -400, 400);
 
-    public static final DoubleValue LEAVES_AMBIENT_OCCLUSION = new DoubleValue("leavesAmbientOcclusion", 1, 0, 1);
-    public static final FloatValue THIRD_PERSON_TURN_SPEED = new FloatValue("thirdPersonTurnSpeed", 24F, 0, 100);
-
-//    public static final BooleanValue BETA_FOG_COLOR = new BooleanValue("betaFogColor", false);
-
-    public static final FloatValue THIRD_CAMERA_OFFSET_X = new FloatValue("third_camera_offset_x",  3.0F, -50, 50);
-    public static final FloatValue THIRD_CAMERA_OFFSET_Y = new FloatValue("third_camera_offset_y",  0.0F, -50, 50);
-    public static final FloatValue THIRD_CAMERA_OFFSET_Z = new FloatValue("third_camera_offset_z", -1.0F, -50, 50);
+    public static final FloatValue THIRD_PERSON_TURN_SPEED = new FloatValue("third_person_turn_speed", 24F, 0, 100);
+    public static final FloatValue THIRD_PERSON_CAMERA_OFFSET_X = new FloatValue("third_person_camera_offset_x",  3.0F, -50, 50);
+    public static final FloatValue THIRD_PERSON_CAMERA_OFFSET_Y = new FloatValue("third_person_camera_offset_y",  0.0F, -50, 50);
+    public static final FloatValue THIRD_PERSON_CAMERA_OFFSET_Z = new FloatValue("third_person_camera_offset_z", -1.0F, -50, 50);
 
     /// ////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     public static final IntValue INT_1 = new IntValue("int1", 0, -1000, 1000);
@@ -116,10 +118,17 @@ public class Config {
         CUSTOM_STARS.load();
         CUSTOM_LIGHT_TEXTURE.load();
         CUSTOM_HAND_ANIM.load();
+        BLOOD_MOON_SKY_COLOR.load();
+        BLOOD_MOON_COLOR.load();
+        LEAVES_AMBIENT_OCCLUSION.load();
+
 
         // SERVER
         CAN_SET_RESPAWN_POINT_WITHOUT_SLEEPING.load();
         CAN_BLOCK_WITH_SWORD.load();
+        CAN_DOUBLE_FLOWER_WITH_BONE_MEAL.load();
+        ENABLE_INFINITY_STOOL_RESIT.load();
+
 
 
         DEBUG_MODE.load();

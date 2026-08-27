@@ -243,6 +243,9 @@
    "screen.softwind.compas_coord_x": "X: %s",
    "screen.softwind.compas_coord_z": "Z: %s",
 
+   "screen.softwind.farlands_stard_distance": "Координати, за якими починаються Далекі Землі",
+   "screen.softwind.herobrine": "Херобрін",
+
    "key.categories.softwind": "SoftWind",
    "key.softwind.open_backpack": "Відкрити наплічник",
    "key.softwind.render_distance": "Відстань туману",

@@ -41,6 +41,8 @@ public class VillageStructure extends Structure {
         Rotation rotation = Rotation.getRandom(context.random());
         BlockPos blockpos = this.getLowestYIn5by5BoxOffset7Blocks(context, rotation);
 
+
+
 //      генерувати структуру тільки на потрібній відстані від центру світу
         boolean validDistance = Mth.abs(blockpos.getX()) > 12550820 && Mth.abs(blockpos.getZ()) > 12550820;
         return blockpos.getY() < 60 || !validDistance ? Optional.empty() :

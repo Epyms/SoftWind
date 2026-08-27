@@ -71,9 +71,9 @@ public abstract class MixinCamera implements IBetterCamera {
             this.setRotation(betterCamera.sw$getCameraXRot(partialTick), betterCamera.sw$getCameraYRot(partialTick));
             this.setPosition(Mth.lerp(partialTick, entity.xo, entity.getX()), Mth.lerp(partialTick, entity.yo, entity.getY()) + (double)Mth.lerp(partialTick, this.eyeHeightOld, this.eyeHeight), Mth.lerp(partialTick, entity.zo, entity.getZ()));
 
-            float xOffset = Config.THIRD_CAMERA_OFFSET_X.get(); // глибина
-            float yOffset = Config.THIRD_CAMERA_OFFSET_Y.get(); // уверх/униз
-            float zOffset = Config.THIRD_CAMERA_OFFSET_Z.get(); // ліво/право
+            float xOffset = Config.THIRD_PERSON_CAMERA_OFFSET_X.get(); // глибина
+            float yOffset = Config.THIRD_PERSON_CAMERA_OFFSET_Y.get(); // уверх/униз
+            float zOffset = Config.THIRD_PERSON_CAMERA_OFFSET_Z.get(); // ліво/право
 
             // отримання різниці кутів для розрахунку offset зміщення ліво/право
             // 80 кут після якого відбувається зменшення zOffset

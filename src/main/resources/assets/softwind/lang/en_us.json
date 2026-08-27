@@ -243,6 +243,9 @@
    "screen.softwind.compas_coord_x": "X: %s",
    "screen.softwind.compas_coord_z": "Z: %s",
 
+   "screen.softwind.farlands_stard_distance": "The coordinates where the Far Lands begin",
+   "screen.softwind.herobrine": "Herobrine",
+
    "key.categories.softwind": "SoftWind",
    "key.softwind.open_backpack": "Open Backpack",
    "key.softwind.render_distance": "Fog Distance",

@@ -175,9 +175,9 @@ public class DevScreen extends Screen {
         bool.addWidget(smartButtonBool(Component.literal("B_3 "), Config.BOOL_3::get, (btn) -> Config.BOOL_3.set(!Config.BOOL_3.get())));
         list.addWidgetEntry(bool);
 
-        list.addWidgetEntry(slider(Component.literal("Camera offset X: "), Config.THIRD_CAMERA_OFFSET_X, 0.01, (slider) -> Config.THIRD_CAMERA_OFFSET_X.set( (float) slider.getValue())));
-        list.addWidgetEntry(slider(Component.literal("Camera offset Y: "), Config.THIRD_CAMERA_OFFSET_Y, 0.01, (slider) -> Config.THIRD_CAMERA_OFFSET_Y.set( (float) slider.getValue())));
-        list.addWidgetEntry(slider(Component.literal("Camera offset Z: "), Config.THIRD_CAMERA_OFFSET_Z, 0.01, (slider) -> Config.THIRD_CAMERA_OFFSET_Z.set( (float) slider.getValue())));
+        list.addWidgetEntry(slider(Component.literal("Camera offset X: "), Config.THIRD_PERSON_CAMERA_OFFSET_X, 0.01, (slider) -> Config.THIRD_PERSON_CAMERA_OFFSET_X.set( (float) slider.getValue())));
+        list.addWidgetEntry(slider(Component.literal("Camera offset Y: "), Config.THIRD_PERSON_CAMERA_OFFSET_Y, 0.01, (slider) -> Config.THIRD_PERSON_CAMERA_OFFSET_Y.set( (float) slider.getValue())));
+        list.addWidgetEntry(slider(Component.literal("Camera offset Z: "), Config.THIRD_PERSON_CAMERA_OFFSET_Z, 0.01, (slider) -> Config.THIRD_PERSON_CAMERA_OFFSET_Z.set( (float) slider.getValue())));
 
         list.addWidgetEntry(slider(Component.literal("DOUBLE_1 "), Config.DOUBLE_1, 0.01, (slider) -> Config.DOUBLE_1.set(slider.getValue())));
         list.addWidgetEntry(slider(Component.literal("DOUBLE_2 "), Config.DOUBLE_2, 0.01, (slider) -> Config.DOUBLE_2.set(slider.getValue())));
