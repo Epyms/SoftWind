@@ -15,6 +15,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.horse.Horse;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.Node;
@@ -40,6 +41,7 @@ import ua.zeros.softwind.item.ModItems;
 import ua.zeros.softwind.item.capability.HatItemCapabilityProvider;
 import ua.zeros.softwind.server.network.ModNetwork;
 import ua.zeros.softwind.server.network.packet.LivingEntityPathUpdatePacket.EntityPatch;
+import ua.zeros.softwind.server.network.packet.SWClientboundGameEventPacket;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -103,6 +105,18 @@ public class ServerEvents {
         if (event.getEntity() instanceof ServerPlayer serverPlayer && event.getEntity().level() instanceof ServerLevel serverLevel) {
             // Відправка хешованого сіду світу, для, щоб не можна було на клієнті дізнатися сід, але й при цьому мати унікальне число для генерації зірок
             ModNetwork.sendWorldSeedPacket(serverPlayer, Hashing.sha256().hashLong(serverLevel.getSeed()).asLong());
+
+            /// Синхронізація ігрових правил з клієнтом  ///////////////////////////////////////////////////////////////
+            GameRules gameRules = serverLevel.getGameRules();
+            int bloodMoonSkyColor = gameRules.getRule(ModGameRules.BLOOD_MOON_SKY_COLOR).get();
+            int bloodMoonFogColor = gameRules.getRule(ModGameRules.BLOOD_MOON_CLOUD_COLOR).get();
+            int bloodMoonColor = gameRules.getRule(ModGameRules.BLOOD_MOON_COLOR).get();
+            ModNetwork.sendModClientboundGameEventPacketToAllPlayers(SWClientboundGameEventPacket.BLOOD_MOON_SKY_COLOR, bloodMoonSkyColor);
+            ModNetwork.sendModClientboundGameEventPacketToAllPlayers(SWClientboundGameEventPacket.BLOOD_MOON_CLOUD_COLOR, bloodMoonFogColor);
+            ModNetwork.sendModClientboundGameEventPacketToAllPlayers(SWClientboundGameEventPacket.BLOOD_MOON_COLOR, bloodMoonColor);
+
+            boolean betaKnockback = gameRules.getRule(ModGameRules.BETA_KNOCKBACK).get();
+            ModNetwork.sendModClientboundGameEventPacketToAllPlayers(SWClientboundGameEventPacket.BETA_KNOCKBACK, betaKnockback ? 1.0F : 0.0F);
         }
     }
 

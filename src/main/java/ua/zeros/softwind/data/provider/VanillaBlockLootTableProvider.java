@@ -25,17 +25,21 @@ import ua.zeros.softwind.item.ModItems;
 import java.util.Collections;
 import java.util.Set;
 
-public class VanillaBLockLootTableProvider extends BlockLootSubProvider {
+public class VanillaBlockLootTableProvider extends BlockLootSubProvider {
 
     private static final Set<Item> EXPLOSION_RESISTANT = Collections.emptySet();
 
-    public VanillaBLockLootTableProvider() {
+    public VanillaBlockLootTableProvider() {
         super(EXPLOSION_RESISTANT, FeatureFlags.DEFAULT_FLAGS);
     }
 
     @Override
     protected void generate() {
 //        this.dropSelf(Blocks.RED_BED);
+
+        this.dropSelf(Blocks.MUSHROOM_STEM);
+        this.dropSelf(Blocks.BROWN_MUSHROOM_BLOCK);
+        this.dropSelf(Blocks.RED_MUSHROOM_BLOCK);
 
         add(Blocks.RED_BED, LootTable.lootTable()
                 .withPool(LootPool.lootPool()
@@ -98,6 +102,6 @@ public class VanillaBLockLootTableProvider extends BlockLootSubProvider {
     ///  якщо не додати буде помилка, що реєструється не блок  /////////////////////////////////////////////////////////
     @Override
     protected @NotNull Iterable<Block> getKnownBlocks() {
-        return Set.of(Blocks.RED_BED, Blocks.DECORATED_POT);
+        return Set.of(Blocks.MUSHROOM_STEM, Blocks.BROWN_MUSHROOM_BLOCK, Blocks.RED_MUSHROOM_BLOCK, Blocks.RED_BED, Blocks.DECORATED_POT);
     }
 }

@@ -30,7 +30,7 @@ public class BackpackLayer extends RenderLayer<AbstractClientPlayer, PlayerModel
     }
 
     public void render(PoseStack poseStack, MultiBufferSource multiBufferSource, int light, AbstractClientPlayer abstractClientPlayer, float p_116619_, float p_116620_, float p_116621_, float p_116622_, float p_116623_, float p_116624_) {
-        ItemStack backpack = SoftwindPlugin.IS_AETHER_LOADED ? AetherCommon.getBackpackFromCape(abstractClientPlayer) : abstractClientPlayer.getItemBySlot(EquipmentSlot.CHEST);
+        ItemStack backpack = SoftwindPlugin.IS_AETHER_LOADED && SoftwindPlugin.AETHER_INTEGRATION ? AetherCommon.getBackpackFromCape(abstractClientPlayer) : abstractClientPlayer.getItemBySlot(EquipmentSlot.CHEST);
         if (!(backpack.getItem() instanceof BackpackItem)) return;
 
         poseStack.pushPose();

@@ -63,6 +63,11 @@ public class ModNetwork {
         INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer), new SWClientboundGameEventPacket(eventType, param));
     }
 
+    // надсилає пакет Кривавого Місяця до всіх гравців на сервері
+    public static void sendModClientboundGameEventPacketToAllPlayers(SWClientboundGameEventPacket.Type eventType, float param) {
+        INSTANCE.send(PacketDistributor.ALL.noArg(), new SWClientboundGameEventPacket(eventType, param));
+    }
+
     public static void sendOpenBackpackPacket() {
         INSTANCE.send(PacketDistributor.SERVER.noArg(), new OpenBackpackPacket());
     }

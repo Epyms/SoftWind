@@ -18,19 +18,30 @@ import ua.zeros.softwind.mixin.SoftwindPlugin;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 import java.util.function.Consumer;
+import java.util.stream.Collectors;
 
 // Завантаження дата паку з id який буде застосовуватися поверх усіх інших, для перевизначення тегів і тому подібного
+@SuppressWarnings("CodeBlock2Expr")
 @Mod.EventBusSubscriber(modid = SoftWind.MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public class DataPacks {
 
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
+            List<PackData> packs = new ArrayList<>();
+            packs.add(new PackData("alpha_wind", false, false));
+
             if (Config.FORCE_APPLY_RESOURCE_PACKS.get()) {
-                if (SoftwindPlugin.IS_AETHER_LOADED) enablePack("aether_b173_art");
-                enablePack("softwind_global", true);
+                if (SoftwindPlugin.IS_AETHER_LOADED && Config.AETHER_INTEGRATION.get()) {
+                    packs.add(new PackData("builtin/aether_125_art", false, true));
+                    packs.add(new PackData("builtin/aether_b173_art", false, true));
+                }
+                packs.add(new PackData("softwind_global", true, true));
             }
+
+            addAndEnablePacks(packs);
         });
     }
 
@@ -41,6 +52,9 @@ public class DataPacks {
                 event.addRepositorySource((packConsumer) -> packConsumer.accept(pack));
             });
         } else if (event.getPackType() == PackType.CLIENT_RESOURCES) {
+            addPack("asset_packs", "alpha_wind", PackType.CLIENT_RESOURCES, Component.translatable("softwind.pack.alpha_wind"), Pack.Position.TOP, (pack) -> {
+                event.addRepositorySource((packConsumer) -> packConsumer.accept(pack));
+            }, false);
             addPack("asset_packs", "softwind_global", PackType.CLIENT_RESOURCES, Component.translatable("softwind.pack.global_pack"), Pack.Position.TOP, (pack) -> {
                 event.addRepositorySource((packConsumer) -> packConsumer.accept(pack));
             }, false);
@@ -52,7 +66,7 @@ public class DataPacks {
     }
 
     private static void addPack(String root, String packId, PackType packType, Component packName, Pack.Position packPos, Consumer<Pack> consumer, boolean apply) {
-        // Отримуємо шлях до нашого моду (працює і в IDE, і в зібраному .jar)
+        // Отримання шляху до цього моду
         Path modFilePath = ModList.get().getModContainerById(SoftWind.MODID)
                 .orElseThrow()
                 .getModInfo()
@@ -62,14 +76,14 @@ public class DataPacks {
 
         if (modFilePath != null) {
 
-            // Створюємо постачальника ресурсів з папки
+            // Створення постачальника ресурсів з папки
             PathPackResources packResources = new PathPackResources(
                     packId,
                     modFilePath,
                     false
             );
 
-            // Створюємо сам пак
+            // Створення паку
             Pack pack = Pack.readMetaAndCreate(
                     packId,
                     packName,
@@ -86,37 +100,39 @@ public class DataPacks {
         }
     }
 
-    private static void enablePack(String packId) {
-        enablePack(packId, false);
-    }
-
-    private static void enablePack(String packId, boolean locked) {
+    private static void addAndEnablePacks(List<PackData> packData) {
         Minecraft mc = Minecraft.getInstance();
         PackRepository repository = mc.getResourcePackRepository();
         repository.reload();
 
-        String targetPackId = repository.getAvailableIds().stream()
-                .filter(id -> id.contains(packId))
-                .findFirst()
-                .orElse(null);
+        Set<String> paksIds = packData.stream().filter(PackData::active).map(PackData::id).collect(Collectors.toSet());
+        List<String> activePacks = new ArrayList<>(repository.getSelectedIds());
+        List<String> newActivePacks = new ArrayList<>();
+        boolean changed = false;
 
-        if (targetPackId != null) {
-            List<String> activePacks = new ArrayList<>(repository.getSelectedIds());
+        // Очищення від моїх ресурсів паків
+        for (String activeId : activePacks) {
+            if (!paksIds.contains(activeId)) newActivePacks.add(activeId);
+        }
 
-            // 1. Додаємо пак Aether, якщо його ще немає
-            if (!activePacks.contains(targetPackId)) {
-                activePacks.add(targetPackId);
-                if (locked) lockPack(repository, targetPackId, locked);
+        for (PackData packId : packData) {
+            String targetPackId = repository.getAvailableIds().stream()
+                    .filter(id -> id.contains(packId.id))
+                    .findFirst()
+                    .orElse(null);
+
+            if (targetPackId != null && packId.active) {
+                newActivePacks.add(targetPackId);
+                if (packId.locked) lockPack(repository, targetPackId, true);
+
+                changed = true;
             }
+        }
 
-            // Застосовуємо новий порядок
-            repository.setSelected(activePacks);
-
-            // Зберігаємо налаштування
-            mc.options.resourcePacks = activePacks;
+        if (changed) {
+            repository.setSelected(newActivePacks);
+            mc.options.resourcePacks = newActivePacks;
             mc.options.save();
-        } else {
-            System.err.println("[SoftWind] Не вдалося знайти існуючий ID паку серед доступних: " + repository.getAvailableIds());
         }
     }
 
@@ -127,4 +143,6 @@ public class DataPacks {
             lockablePack.sw$lock(lock);
         }
     }
+
+    private record PackData(String id, boolean locked, boolean active) {}
 }

@@ -132,7 +132,7 @@ public class ItemChanger {
         changeToolsDurability(Items.NETHERITE_BOOTS, 6666);
 
         /// Для предметів з інших модів  ///////////////////////////////////////////////////////////////////////////////
-        if (SoftwindPlugin.IS_AETHER_LOADED) {
+        if (SoftwindPlugin.IS_AETHER_LOADED && SoftwindPlugin.AETHER_INTEGRATION) {
             AetherCommon.changeStacksSize(ItemChanger::changeItemStack);
             AetherCommon.changeToolsDurability(ItemChanger::changeToolsDurability);
         }

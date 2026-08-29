@@ -2,6 +2,7 @@ package ua.zeros.softwind.server.console.command;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.BoolArgumentType;
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -9,6 +10,7 @@ import net.minecraft.commands.arguments.DimensionArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraftforge.event.RegisterCommandsEvent;
+import ua.zeros.softwind.SoftWind;
 import ua.zeros.softwind.interfaces.SWLevelData;
 
 @SuppressWarnings("unused")
@@ -20,8 +22,16 @@ public class BloodMoonCommand {
 
     private static void command(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext ctx) {
         dispatcher.register(
-                Commands.literal("setBloodMoon")
-                        .requires(commandSourceStack -> commandSourceStack.hasPermission(2))
+                Commands.literal(SoftWind.MODID).then(
+                        BloodMoonCommand.bloodMoon()
+                )
+        );
+    }
+
+    private static LiteralArgumentBuilder<CommandSourceStack> bloodMoon() {
+        return Commands.literal("bloodmoon")
+                .requires(commandSourceStack -> commandSourceStack.hasPermission(2))
+                .then(Commands.literal("set")
                         // Вмикає/Вимикає Кривавий Місяць для усіх вимірів
                         .then(Commands.literal("all")
                                 .then(Commands.argument("enable", BoolArgumentType.bool())
@@ -75,8 +85,20 @@ public class BloodMoonCommand {
                                             }
 
                                             return 0;
-                                        })))
+                                        }))
+                ))
 
-        );
+                .then(Commands.literal("disable")
+                        .executes( context -> {
+                            for(ServerLevel serverLevel : context.getSource().getServer().getAllLevels()) {
+                                if (serverLevel instanceof SWLevelData swBloodMoon) {
+                                    swBloodMoon.sw$setBloodMoon(false);
+                                }
+                            }
+                            context.getSource().sendSuccess(() -> Component.translatable("command.softwind.bloodmoon.togle_for_all_msg", Component.translatable("command.softwind.bloodmoon.err_disable_equals_state")), true);
+                            return 1;
+                        })
+                );
+
     }
 }

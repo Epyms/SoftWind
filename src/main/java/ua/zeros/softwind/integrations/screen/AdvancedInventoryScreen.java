@@ -37,6 +37,7 @@ public class AdvancedInventoryScreen extends EffectRenderingInventoryScreen<Adva
 //        super(new AdvancedInventoryMenu(player.getInventory(), 0, true, player), player.getInventory(), Component.translatable("container.crafting"));
         super(menu, player.getInventory(), Component.translatable("container.crafting"));
         this.titleLabelX = 97;
+        this.titleLabelY += 1;
     }
 
     public void containerTick() {

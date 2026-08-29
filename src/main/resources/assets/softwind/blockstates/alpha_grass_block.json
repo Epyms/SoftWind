@@ -1,22 +1,8 @@
 {
    "variants": {
-      "snowy=false": [
-         {
-            "model": "softwind:block/alpha_grass_block"
-         },
-         {
-            "model": "softwind:block/alpha_grass_block",
-            "y": 90
-         },
-         {
-            "model": "softwind:block/alpha_grass_block",
-            "y": 180
-         },
-         {
-            "model": "softwind:block/alpha_grass_block",
-            "y": 270
-         }
-      ],
+      "snowy=false": {
+         "model": "softwind:block/alpha_grass_block"
+      },
       "snowy=true": {
          "model": "softwind:block/alpha_grass_block"
       }

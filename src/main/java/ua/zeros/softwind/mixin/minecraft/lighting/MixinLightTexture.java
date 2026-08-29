@@ -5,6 +5,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.util.FastColor;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffects;
 import org.joml.Vector3f;
@@ -17,6 +18,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import ua.zeros.softwind.Config;
 import ua.zeros.softwind.interfaces.SWClientLevel;
+import ua.zeros.softwind.server.ModGameRules;
 
 // змінює алгоритм карти освітлення, вона тепер чорно біла, та має більш яскраве освітлення в ночі та більше тіней під деревами
 @Mixin(LightTexture.class)
@@ -46,9 +48,11 @@ public abstract class MixinLightTexture {
             int whiteSize = 3; // Math.max(0, Math.min(15, Config.INT_1.get()));
             int skyWhiteSize = 0;
 
-            float bloodMoonR = Config.BLOOD_MOON_COLOR.getR();
-            float bloodMoonG = Config.BLOOD_MOON_COLOR.getG();
-            float bloodMoonB = Config.BLOOD_MOON_COLOR.getB();
+
+            int blood_moon_color = this.minecraft.level.getGameRules().getRule(ModGameRules.BLOOD_MOON_COLOR).get();
+            float bloodMoonR = Config.BLOOD_MOON_COLOR_DEBUG.get() ? Config.BLOOD_MOON_COLOR.getR() : FastColor.ARGB32.red(blood_moon_color) / 255.0F;
+            float bloodMoonG = Config.BLOOD_MOON_COLOR_DEBUG.get() ? Config.BLOOD_MOON_COLOR.getG() : FastColor.ARGB32.green(blood_moon_color) / 255.0F;
+            float bloodMoonB = Config.BLOOD_MOON_COLOR_DEBUG.get() ? Config.BLOOD_MOON_COLOR.getB() : FastColor.ARGB32.blue(blood_moon_color) / 255.0F;
             Vector3f skyLightColor = new Vector3f(bloodMoonR, bloodMoonG, bloodMoonB);
             Vector3f baseShadowColor = new Vector3f(Config.LIGHT_MAP_DARK_COLOR.get().floatValue() * Math.max(1, 3 * gamma)); // стандартний колір 0.117647F // gamma збільшує значення кольору у 3 рази
             Vector3f targetShadowColor = new Vector3f(1.0F);
@@ -84,6 +88,9 @@ public abstract class MixinLightTexture {
                     this.lightPixels.setPixelRGBA(x, y, 0xFF000000 | b << 16 | g << 8 | r);
                 }
             }
+
+            // встановлення першого пікселя дуже темним, щоб печери були екстремально темними
+            this.lightPixels.setPixelRGBA(0, 0, 0xFF000000 | 13 << 16 | 13 << 8 | 13);
 
             this.lightTexture.upload();
             this.minecraft.getProfiler().pop();

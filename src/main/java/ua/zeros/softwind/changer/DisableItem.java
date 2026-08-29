@@ -280,7 +280,7 @@ public class DisableItem {
         // Перевірка чи реєстр forge уже відпрацював, якщо так, то можна додавати усі модові предмети до списку
         if (!ModItems.BEAR_HIDE.isPresent()) return;
 
-        if (SoftwindPlugin.IS_AETHER_LOADED) {
+        if (SoftwindPlugin.IS_AETHER_LOADED && SoftwindPlugin.AETHER_INTEGRATION) {
             AetherCommon.setupDisabledItems(this.disabledItems);
         }
 

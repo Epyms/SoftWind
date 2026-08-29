@@ -5,17 +5,17 @@
     "#": {
       "item": "minecraft:end_stone"
     },
-    "H": {
-      "item": "minecraft:dragon_head"
+    "S": {
+      "item": "minecraft:shulker_shell"
     },
     "X": {
       "item": "softwind:nether_backpack"
     }
   },
   "pattern": [
-    "#H#",
+    "#S#",
     "#X#",
-    "###"
+    "#S#"
   ],
   "result": {
     "item": "softwind:endless_backpack"

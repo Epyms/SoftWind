@@ -279,7 +279,9 @@
    "softwind.gui.embeddium_video_setting": "Embeddium налаштування",
 
    "softwind.pack.global_pack": "Глобальний пакет SoftWind",
-   "softwind.pack.global_pack.description": "Змінює деякі ресурси які важкодоступні з моду",
+   "softwind.pack.global_pack.description": "",
+   "softwind.pack.alpha_wind": "AlphaWind",
+   "softwind.pack.alpha_wind.description": "Вигляд як у альфа версіях Minecraft",
 
    "tooltip.softwind.fortune_enchant.description.second" : "Удача збільшує шкоду кайлу на %s",
 

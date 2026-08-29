@@ -14,6 +14,7 @@ import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
+import org.joml.Vector3f;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -22,17 +23,17 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import ua.zeros.softwind.Config;
+import ua.zeros.softwind.client.ClientHooks;
 import ua.zeros.softwind.client.screen.EnderLensScreen;
+import ua.zeros.softwind.interfaces.SWClientLevel;
+import ua.zeros.softwind.server.ModGameRules;
 
 import javax.annotation.Nullable;
 
 @Mixin(value = LevelRenderer.class)
 public class MixinLevelRenderer {
     @Shadow @Nullable private CloudStatus prevCloudsType;
-
-    @Shadow
-    @Nullable
-    private ClientLevel level;
+    @Shadow @Nullable private ClientLevel level;
 
     @Inject(method = "renderClouds", at = @At("HEAD"), cancellable = true)
     public void enderLensScreen(PoseStack p_254145_, Matrix4f p_254537_, float tickDelta, double p_253843_, double p_253663_, double p_253795_, CallbackInfo ci) {
@@ -51,25 +52,17 @@ public class MixinLevelRenderer {
 
     @Redirect(method = "renderClouds", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/FogRenderer;levelFogColor()V"))
     public void changeColor() {
-//        float r = 0;
-//        float g = 0;
-//        float b = 0;
-//        Vec3 originalColor = this.level .getCloudColor(1);
-//        if (this.level instanceof SWClientLevel swClientLevel) {
-//            Vector3f moonColor = new Vector3f((float) originalColor.x, (float) originalColor.y, (float) originalColor.z).lerp(Config.BLOOD_MOON_SKY_COLOR.get(), swClientLevel.sw$getBloodMoonLevel());
-//            r = moonColor.x;
-//            g = moonColor.y;
-//            b = moonColor.z;
-//        }
-//        RenderSystem.setShaderFogColor(r, g, b, 0.8F);
-//        RenderSystem.setShaderColor(r, g, b, 0.8F);
+        Vec3 originalColor = this.level.getCloudColor(1);
+        if (this.level instanceof SWClientLevel swClientLevel) {
+            Vector3f blood_sky_color = Config.BLOOD_MOON_COLOR_DEBUG.get() ? Config.BLOOD_MOON_CLOUD_COLOR.get() : ClientHooks.unpackColor(level.getGameRules().getRule(ModGameRules.BLOOD_MOON_CLOUD_COLOR).get());
+            Vector3f moonColor = new Vector3f((float) originalColor.x, (float) originalColor.y, (float) originalColor.z).lerp(blood_sky_color, swClientLevel.sw$getBloodMoonLevel());
+            RenderSystem.setShaderColor(moonColor.x, moonColor.y, moonColor.z, 0.8F);
+        }
 
         int renderDistance = Minecraft.getInstance().options.getEffectiveRenderDistance() * 2; // збільшений радіус хмар;
         int cloudDistance = Math.max(32, renderDistance * 4 + 10);
         RenderSystem.setShaderFogEnd(cloudDistance * 4);
     }
-
-
 
     @Unique
     private BufferBuilder.RenderedBuffer sw$buildLargeClouds(BufferBuilder bufferBuilder, double x, double y, double z, Vec3 color) {

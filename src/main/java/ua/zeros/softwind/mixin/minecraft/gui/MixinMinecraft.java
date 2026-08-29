@@ -28,7 +28,7 @@ public abstract class MixinMinecraft {
 ////            screen = new InventoryScreen(this.player);
 
             if (!this.player.isCreative()) {
-                if (SoftwindPlugin.IS_AETHER_LOADED) {
+                if (SoftwindPlugin.IS_AETHER_LOADED && SoftwindPlugin.AETHER_INTEGRATION) {
                     AetherClient.openAdvancedInventory((Minecraft) (Object)this, this.player);
                 } else {
                     instance.setScreen(new CustomInventoryScreen(this.player));

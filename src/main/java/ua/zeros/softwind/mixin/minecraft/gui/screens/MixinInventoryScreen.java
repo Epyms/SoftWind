@@ -27,6 +27,7 @@ public abstract class MixinInventoryScreen extends EffectRenderingInventoryScree
 
     public MixinInventoryScreen(InventoryMenu inventoryMenu, Inventory inventory, Component component) {
         super(inventoryMenu, inventory, component);
+        this.titleLabelY += 1;
     }
 
     @Redirect(method = "init", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/inventory/InventoryScreen;addRenderableWidget(Lnet/minecraft/client/gui/components/events/GuiEventListener;)Lnet/minecraft/client/gui/components/events/GuiEventListener;"))

@@ -20,7 +20,9 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import ua.zeros.softwind.Config;
+import ua.zeros.softwind.client.ClientHooks;
 import ua.zeros.softwind.interfaces.SWClientLevel;
+import ua.zeros.softwind.server.ModGameRules;
 
 // Зміна радіуса рендеру хмар та вплив туману на них
 @Mixin(value = CloudRenderer.class, remap = false)
@@ -98,7 +100,8 @@ public abstract class MixinCloudRenderer {
                 Vec3 originalColor = world.getCloudColor(tickDelta);
                 float r = 0, g = 0, b = 0;
                 if (world instanceof SWClientLevel swClientLevel) {
-                    Vector3f moonColor = new Vector3f((float) originalColor.x, (float) originalColor.y, (float) originalColor.z).lerp(Config.BLOOD_MOON_SKY_COLOR.get(), swClientLevel.sw$getBloodMoonLevel());
+                    Vector3f blood_sky_color = Config.BLOOD_MOON_COLOR_DEBUG.get() ? Config.BLOOD_MOON_SKY_COLOR.get() : ClientHooks.unpackColor(world.getGameRules().getRule(ModGameRules.BLOOD_MOON_SKY_COLOR).get());
+                    Vector3f moonColor = new Vector3f((float) originalColor.x, (float) originalColor.y, (float) originalColor.z).lerp(blood_sky_color, swClientLevel.sw$getBloodMoonLevel());
                     r = moonColor.x;
                     g = moonColor.y;
                     b = moonColor.z;

@@ -53,7 +53,7 @@ public abstract class MixinPlayer implements IPlayerBackpackInventory {
     public void readAdditionalSaveData(CompoundTag compoundTag, CallbackInfo ci) {
         ItemStack backpackStack;
 
-        if (SoftwindPlugin.IS_AETHER_LOADED) {
+        if (SoftwindPlugin.IS_AETHER_LOADED && SoftwindPlugin.AETHER_INTEGRATION) {
             backpackStack = AetherCommon.getBackpackFromCape((Player)(Object)this);
         } else {
             backpackStack = this.getItemBySlot(EquipmentSlot.CHEST);

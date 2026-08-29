@@ -8,6 +8,7 @@ import net.minecraftforge.fml.event.config.ModConfigEvent;
 import org.joml.Vector3f;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import ua.zeros.softwind.mixin.SoftwindPlugin;
 
 import java.io.IOException;
 import java.io.RandomAccessFile;
@@ -38,11 +39,12 @@ public class Config {
             " Custom world light texture on grayscale colors");
     public static final BooleanValue CUSTOM_HAND_ANIM = new BooleanValue("custom_hand_anim", true,
             " Custom player first person hand animation");
-    public static final ColorValue BLOOD_MOON_SKY_COLOR = new ColorValue("blood_moon_sky_color", new Vector3f(0.15F, 0.0F, 0.0F), 1,
-            " set blood moon night sky color");
-    public static final ColorValue BLOOD_MOON_COLOR = new ColorValue("blood_moon_color", new Vector3f(0.4F, 0.0F, 0.0F), 1,
-            " set blood moon color");
-    public static final DoubleValue LEAVES_AMBIENT_OCCLUSION = new DoubleValue("leaves_ambient_occlusion", 1, 0, 1);
+    public static final DoubleValue LEAVES_AMBIENT_OCCLUSION = new DoubleValue("leaves_ambient_occlusion", 1, 0, 1,
+            " Shadow inside leaves blocks");
+    public static final BooleanValue PAINT_ARMOR_RED_WHEN_ENTITY_HURT = new BooleanValue("paint_armor_red_when_entity_hurt", true,
+            " Paint the armor red when taking damage");
+    public static final BooleanValue CUSTOM_NETHER_PORTAL_PARTICLE = new BooleanValue("custom_nether_portal_particle", true,
+            " Custom nether portal particles");
 
 
     static { BUILDER.pop(); BUILDER.push("SERVER"); }
@@ -55,8 +57,10 @@ public class Config {
     // Можливість пересідати з пуфіка на пуфік нескінченно
     public static final BooleanValue ENABLE_INFINITY_STOOL_RESIT = new BooleanValue("enable_infinity_stool_resit", true,
             " The ability to move from one pouf to another endlessly");
-
-
+    public static final BooleanValue AETHER_INTEGRATION = new BooleanValue("aether_integration", true,
+            " Configuration of The Aether mod for SoftWind (disabling certain items, modifying the inventory, mobs, and other elements)");
+    public static final DoubleValue MINECART_MAX_SPEED = new DoubleValue("minecart_max_speed", 0.6F, 0.0F, 2.0F,
+            " Setup Minecart max speed on rails");
 
 
     static { BUILDER.pop();  BUILDER.pop(); BUILDER.push("DEV"); }
@@ -64,6 +68,11 @@ public class Config {
     public static final BooleanValue DEBUG_MODE = new BooleanValue("debug", false);
     public static final DoubleValue FOG_START = new DoubleValue("fog_start", 0, -1000, 1000);
     public static final DoubleValue FOG_END = new DoubleValue("fog_end", 0, -1000, 1000);
+
+    public static final BooleanValue BLOOD_MOON_COLOR_DEBUG = new BooleanValue("blood_color_debug", false);
+    public static final ColorValue BLOOD_MOON_SKY_COLOR = new ColorValue("blood_moon_sky_color", new Vector3f(0.15F, 0.0F, 0.0F), 1);
+    public static final ColorValue BLOOD_MOON_CLOUD_COLOR = new ColorValue("blood_moon_cloud_color", new Vector3f(SoftwindPlugin.IS_EMBEDDIUM_LOADED ? 0.15F : 1.0F, 0.0F, 0.0F), 1);
+    public static final ColorValue BLOOD_MOON_COLOR = new ColorValue("blood_moon_color", new Vector3f(0.4F, 0.0F, 0.0F), 1);
 
     public static final IntValue LIGHT_MAP_DARK_X_SIZE = new IntValue("light_map_dark_x_size", 0, 0, 15);
     public static final IntValue LIGHT_MAP_DARK_Y_SIZE = new IntValue("light_map_dark_y_size", 10, 0, 15);
@@ -118,9 +127,11 @@ public class Config {
         CUSTOM_STARS.load();
         CUSTOM_LIGHT_TEXTURE.load();
         CUSTOM_HAND_ANIM.load();
-        BLOOD_MOON_SKY_COLOR.load();
-        BLOOD_MOON_COLOR.load();
+//        BLOOD_MOON_SKY_COLOR.load();
+//        BLOOD_MOON_COLOR.load();
         LEAVES_AMBIENT_OCCLUSION.load();
+        PAINT_ARMOR_RED_WHEN_ENTITY_HURT.load();
+        CUSTOM_NETHER_PORTAL_PARTICLE.load();
 
 
         // SERVER
@@ -128,6 +139,8 @@ public class Config {
         CAN_BLOCK_WITH_SWORD.load();
         CAN_DOUBLE_FLOWER_WITH_BONE_MEAL.load();
         ENABLE_INFINITY_STOOL_RESIT.load();
+//        AETHER_INTEGRATION.load();
+        MINECART_MAX_SPEED.load();
 
 
 
@@ -146,7 +159,7 @@ public class Config {
             FileLock lock = channel.tryLock();
 
             DEBUG_MODE.saveSafe();
-            BLOOD_MOON_COLOR.saveSafe();
+//            BLOOD_MOON_COLOR.saveSafe();
 //            DOUBLE_1.saveSafe();
 //            DOUBLE_2.saveSafe();
 //            DOUBLE_3.saveSafe();
@@ -251,6 +264,10 @@ public class Config {
             float a = this.a.get().floatValue();
 
             this.currentValue = new Vector3f(r, g, b);
+        }
+
+        public boolean isChanged() {
+            return this.changed;
         }
 
         public void saveSafe() {

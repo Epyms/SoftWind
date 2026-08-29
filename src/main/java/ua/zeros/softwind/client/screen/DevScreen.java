@@ -98,19 +98,22 @@ public class DevScreen extends Screen {
         list.addWidgetEntry(slider(Component.literal("Fog end: "), Config.FOG_END, 1, (slider) -> Config.FOG_END.set(slider.getValue())));
 //        list.addWidgetEntry(smartButton(Component.literal("Beta fog color: "), Config.BETA_FOG_COLOR::get, (btn) -> Config.BETA_FOG_COLOR.set(!Config.BETA_FOG_COLOR.get())));
 
-        ListWidget.NamedWidgetEntry bloodMoonColor = new ListWidget.NamedWidgetEntry(sliderWidth, (sliderWidth - 15) / 3 + 7);
-        bloodMoonColor.setTitle(Component.literal("Колір Кривавого Місяця"));
-        bloodMoonColor.addWidget(sliderColor(Component.literal("R: ").withStyle(Style.EMPTY.withColor(TextColor.fromRgb(0xFF0000))), Config.BLOOD_MOON_COLOR.getR(), 0.01, (slider) -> Config.BLOOD_MOON_COLOR.setR(slider.getValue())));
-        bloodMoonColor.addWidget(sliderColor(Component.literal("G: ").withStyle(Style.EMPTY.withColor(TextColor.fromRgb(0x00FF00))), Config.BLOOD_MOON_COLOR.getG(), 0.01, (slider) -> Config.BLOOD_MOON_COLOR.setG(slider.getValue())));
-        bloodMoonColor.addWidget(sliderColor(Component.literal("B: ").withStyle(Style.EMPTY.withColor(TextColor.fromRgb(0x0000FF))), Config.BLOOD_MOON_COLOR.getB(), 0.01, (slider) -> Config.BLOOD_MOON_COLOR.setB(slider.getValue())));
-        list.addWidgetEntry(bloodMoonColor);
+        list.addWidgetEntry(smartButton(Component.literal("Blood Moon color debug: "), Config.BLOOD_MOON_COLOR_DEBUG::get, (button) -> { Config.BLOOD_MOON_COLOR_DEBUG.set(!Config.BLOOD_MOON_COLOR_DEBUG.get()); this.rebuildWidgets(); }));
+        if (Config.BLOOD_MOON_COLOR_DEBUG.get()) {
+            ListWidget.NamedWidgetEntry bloodMoonColor = new ListWidget.NamedWidgetEntry(sliderWidth, (sliderWidth - 15) / 3 + 7);
+            bloodMoonColor.setTitle(Component.literal("Колір Кривавого Місяця"));
+            bloodMoonColor.addWidget(sliderColor(Component.literal("R: ").withStyle(Style.EMPTY.withColor(TextColor.fromRgb(0xFF0000))), Config.BLOOD_MOON_COLOR.getR(), 0.01, (slider) -> Config.BLOOD_MOON_COLOR.setR(slider.getValue())));
+            bloodMoonColor.addWidget(sliderColor(Component.literal("G: ").withStyle(Style.EMPTY.withColor(TextColor.fromRgb(0x00FF00))), Config.BLOOD_MOON_COLOR.getG(), 0.01, (slider) -> Config.BLOOD_MOON_COLOR.setG(slider.getValue())));
+            bloodMoonColor.addWidget(sliderColor(Component.literal("B: ").withStyle(Style.EMPTY.withColor(TextColor.fromRgb(0x0000FF))), Config.BLOOD_MOON_COLOR.getB(), 0.01, (slider) -> Config.BLOOD_MOON_COLOR.setB(slider.getValue())));
+            list.addWidgetEntry(bloodMoonColor);
 
-        ListWidget.NamedWidgetEntry bloodMoonSkyColor = new ListWidget.NamedWidgetEntry(sliderWidth, (sliderWidth - 15) / 3 + 7);
-        bloodMoonSkyColor.setTitle(Component.literal("Колір неба Кривавого Місяця"));
-        bloodMoonSkyColor.addWidget(sliderColor(Component.literal("R: ").withStyle(Style.EMPTY.withColor(TextColor.fromRgb(0xFF0000))), Config.BLOOD_MOON_SKY_COLOR.getR(), 0.01, (slider) -> Config.BLOOD_MOON_SKY_COLOR.setR(slider.getValue())));
-        bloodMoonSkyColor.addWidget(sliderColor(Component.literal("G: ").withStyle(Style.EMPTY.withColor(TextColor.fromRgb(0x00FF00))), Config.BLOOD_MOON_SKY_COLOR.getG(), 0.01, (slider) -> Config.BLOOD_MOON_SKY_COLOR.setG(slider.getValue())));
-        bloodMoonSkyColor.addWidget(sliderColor(Component.literal("B: ").withStyle(Style.EMPTY.withColor(TextColor.fromRgb(0x0000FF))), Config.BLOOD_MOON_SKY_COLOR.getB(), 0.01, (slider) -> Config.BLOOD_MOON_SKY_COLOR.setB(slider.getValue())));
-        list.addWidgetEntry(bloodMoonSkyColor);
+            ListWidget.NamedWidgetEntry bloodMoonSkyColor = new ListWidget.NamedWidgetEntry(sliderWidth, (sliderWidth - 15) / 3 + 7);
+            bloodMoonSkyColor.setTitle(Component.literal("Колір неба Кривавого Місяця"));
+            bloodMoonSkyColor.addWidget(sliderColor(Component.literal("R: ").withStyle(Style.EMPTY.withColor(TextColor.fromRgb(0xFF0000))), Config.BLOOD_MOON_SKY_COLOR.getR(), 0.01, (slider) -> Config.BLOOD_MOON_SKY_COLOR.setR(slider.getValue())));
+            bloodMoonSkyColor.addWidget(sliderColor(Component.literal("G: ").withStyle(Style.EMPTY.withColor(TextColor.fromRgb(0x00FF00))), Config.BLOOD_MOON_SKY_COLOR.getG(), 0.01, (slider) -> Config.BLOOD_MOON_SKY_COLOR.setG(slider.getValue())));
+            bloodMoonSkyColor.addWidget(sliderColor(Component.literal("B: ").withStyle(Style.EMPTY.withColor(TextColor.fromRgb(0x0000FF))), Config.BLOOD_MOON_SKY_COLOR.getB(), 0.01, (slider) -> Config.BLOOD_MOON_SKY_COLOR.setB(slider.getValue())));
+            list.addWidgetEntry(bloodMoonSkyColor);
+        }
 
         list.addWidgetEntry(smartButton(Component.literal("Власний колір неба: "), Config.ENABLE_CUSTOM_SKY_COLOR::get, (button) -> { Config.ENABLE_CUSTOM_SKY_COLOR.set(!Config.ENABLE_CUSTOM_SKY_COLOR.get()); this.rebuildWidgets(); }));
         if (Config.ENABLE_CUSTOM_SKY_COLOR.get()) {
@@ -146,6 +149,7 @@ public class DevScreen extends Screen {
             this.rerenderWorld();
         }));
 
+        list.addWidgetEntry(slider(Component.literal("Minecart speed: "), Config.MINECART_MAX_SPEED, 0.01, (slider) -> Config.MINECART_MAX_SPEED.set(slider.getValue())));
         list.addWidgetEntry(slider(Component.literal("Third person turn speed: "), Config.THIRD_PERSON_TURN_SPEED, 0.01, (slider) -> Config.THIRD_PERSON_TURN_SPEED.set( (float) slider.getValue() )));
 
 //        list.addWidgetEntry(slider(Component.literal("LightMaoDarkSize: "), Config.LIGHT_MAP_DARK_X_SIZE, 1, (slider) -> Config.LIGHT_MAP_DARK_X_SIZE.set(slider.getValueInt())));
@@ -264,6 +268,8 @@ public class DevScreen extends Screen {
     @Override
     public void removed() {
         Config.save();
+        if (Config.BLOOD_MOON_SKY_COLOR.isChanged()) System.out.println("blood moon sky color set to " + Config.BLOOD_MOON_SKY_COLOR.getPacked());
+        if (Config.BLOOD_MOON_COLOR.isChanged())     System.out.println("blood moon color set to " + Config.BLOOD_MOON_COLOR.getPacked());
     }
 
     @Override

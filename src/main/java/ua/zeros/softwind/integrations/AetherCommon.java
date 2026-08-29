@@ -26,9 +26,10 @@ import java.util.Set;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
+@SuppressWarnings("DataFlowIssue")
 public class AetherCommon {
     public static void setup () {
-        if (!SoftwindPlugin.IS_AETHER_LOADED) return;
+        if (!SoftwindPlugin.IS_AETHER_LOADED || !SoftwindPlugin.AETHER_INTEGRATION) return;
 
         if (FMLEnvironment.dist == Dist.CLIENT) {
             AetherConfig.CLIENT.legacy_models.set(true);

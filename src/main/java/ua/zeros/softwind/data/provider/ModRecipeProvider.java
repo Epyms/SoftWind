@@ -160,6 +160,16 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_ender_pearl", has(Items.ENDER_PEARL))
                 .save(consumer);
 
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, Items.BEACON, 1)
+                .pattern("GGG")
+                .pattern("GSG")
+                .pattern("RRR")
+                .define('G', Tags.Items.GLASS)
+                .define('S', Items.NETHER_STAR)
+                .define('R', Items.NETHERITE_INGOT)
+                .unlockedBy("has_netherite", has(Items.NETHERITE_INGOT))
+                .save(consumer);
+
         ////////////////////////////////////////////////////////////////////////////////////////////////////////////////
         ImmutableList<Item> listSlabs = ImmutableList.of(
                 Items.OAK_SLAB,
@@ -338,6 +348,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('#', ItemTags.PLANKS)
                 .unlockedBy("has_redstone", has(Items.REDSTONE))
                 .save(consumer);
+
+
 
 
         ///  Рубінова броня та інструменти  ////////////////////////////////////////////////////////////////////////////
@@ -685,10 +697,10 @@ public class ModRecipeProvider extends RecipeProvider {
                 .save(consumer);
 
         ShapedBackpackRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.ENDLESS_BACKPACK.get(), 1)
-                .pattern("#H#")
+                .pattern("#S#")
                 .pattern("#X#")
-                .pattern("###")
-                .define('H', Items.DRAGON_HEAD)
+                .pattern("#S#")
+                .define('S', Items.SHULKER_SHELL)
                 .define('#', Items.END_STONE)
                 .define('X', ModItems.NETHER_BACKPACK.get())
                 .unlockedBy("has_nether_backpack", has(ModItems.NETHER_BACKPACK.get()))

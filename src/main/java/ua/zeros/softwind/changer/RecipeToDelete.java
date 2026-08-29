@@ -89,7 +89,7 @@ public class RecipeToDelete {
 
         addAllDisabledItem();
 
-        if (SoftwindPlugin.IS_AETHER_LOADED) {
+        if (SoftwindPlugin.IS_AETHER_LOADED && SoftwindPlugin.AETHER_INTEGRATION) {
             AetherCommon.deleteSelfRecipe(RecipeToDelete::addToDelete);
         }
     }

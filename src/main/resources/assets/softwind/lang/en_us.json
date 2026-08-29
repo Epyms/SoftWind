@@ -279,7 +279,9 @@
    "softwind.gui.embeddium_video_setting": "Embeddium Settings",
 
    "softwind.pack.global_pack": "SoftWind Global",
-   "softwind.pack.global_pack.description": "Replaces certain resources that are difficult to access via a mod",
+   "softwind.pack.global_pack.description": "",
+   "softwind.pack.alpha_wind": "AlphaWind",
+   "softwind.pack.alpha_wind.description": "Looks like the alpha versions of Minecraft",
 
    "tooltip.softwind.fortune_enchant.description.second" : "Fortune increases damage to the pickaxe by %s",
 

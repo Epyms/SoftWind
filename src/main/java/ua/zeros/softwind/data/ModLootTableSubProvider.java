@@ -13,7 +13,7 @@ public class ModLootTableSubProvider extends LootTableProvider {
         super(packOutput, Set.of(), List.of(
                 new LootTableProvider.SubProviderEntry(ModGiftLootTablesProvider::new, LootContextParamSets.GIFT),
                 new LootTableProvider.SubProviderEntry(ModBlockLootTableProvider::new, LootContextParamSets.BLOCK),
-                new LootTableProvider.SubProviderEntry(VanillaBLockLootTableProvider::new, LootContextParamSets.BLOCK),
+                new LootTableProvider.SubProviderEntry(VanillaBlockLootTableProvider::new, LootContextParamSets.BLOCK),
 
                 new LootTableProvider.SubProviderEntry(VanillaGiftLootTablesProvider::new, LootContextParamSets.GIFT),
                 new LootTableProvider.SubProviderEntry(VanillaBarterLootTablesProvider::new, LootContextParamSets.PIGLIN_BARTER),

@@ -11,15 +11,15 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.UseAnim;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 // Додає анімацію блокування для меча
 @Mixin(ItemInHandRenderer.class)
 public class MixinItemInHandRenderer {
-
-    @Redirect(method = "renderArmWithItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;getUseAnimation()Lnet/minecraft/world/item/UseAnim;"))
-    private UseAnim renderArmWithItem(ItemStack instance, AbstractClientPlayer abstractClientPlayer, float p_109373_, float p_109374_, InteractionHand interactionHand, float p_109376_, ItemStack itemStack, float p_109378_, PoseStack poseStack, MultiBufferSource multiBufferSource, int p_109381_) {
-        UseAnim useAnim = instance.getUseAnimation();
+    @Inject(method = "renderArmWithItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;getUseAnimation()Lnet/minecraft/world/item/UseAnim;"))
+    private void renderArmWithItem(AbstractClientPlayer abstractClientPlayer, float p_109373_, float p_109374_, InteractionHand interactionHand, float p_109376_, ItemStack itemStack, float p_109378_, PoseStack poseStack, MultiBufferSource multiBufferSource, int p_109381_, CallbackInfo ci) {
+        UseAnim useAnim = itemStack.getUseAnimation();
         if (useAnim == UseAnim.BLOCK) {
             boolean flag = interactionHand == InteractionHand.MAIN_HAND;
             HumanoidArm humanoidarm = flag ? abstractClientPlayer.getMainArm() : abstractClientPlayer.getMainArm().getOpposite();
@@ -40,7 +40,6 @@ public class MixinItemInHandRenderer {
 //            poseStack.rotateAround(Axis.ZP.rotationDegrees(Config.DOUBLE_3.get().floatValue()), Config.FLOAT_1.get().floatValue(), Config.FLOAT_2.get().floatValue(), Config.FLOAT_3.get().floatValue() + Config.DOUBLE_4.get().floatValue());
 //            renderDot(abstractClientPlayer, poseStack, multiBufferSource,  Config.FLOAT_1.get().floatValue(), Config.FLOAT_2.get().floatValue(), Config.FLOAT_3.get().floatValue() + Config.DOUBLE_4.get().floatValue(), p_109381_ );
         }
-        return useAnim;
     }
 
     // Для рендера точки навколо якої обертається меч

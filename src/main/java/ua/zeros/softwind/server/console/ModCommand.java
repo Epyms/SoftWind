@@ -8,7 +8,6 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.DeferredRegister;
 import ua.zeros.softwind.SoftWind;
 import ua.zeros.softwind.server.console.command.BloodMoonCommand;
-import ua.zeros.softwind.server.console.command.DebugCommand;
 
 @SuppressWarnings({"unused"})
 @Mod.EventBusSubscriber()
@@ -19,6 +18,6 @@ public class ModCommand {
     @SubscribeEvent
     public static void onRegisterCommand(RegisterCommandsEvent event) {
         BloodMoonCommand.register(event);
-        DebugCommand.register(event);
+//        DebugCommand.register(event);
     }
 }

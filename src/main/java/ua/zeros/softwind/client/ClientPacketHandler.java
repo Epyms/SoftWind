@@ -3,10 +3,12 @@ package ua.zeros.softwind.client;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.world.level.GameRules;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ua.zeros.softwind.SoftWind;
 import ua.zeros.softwind.interfaces.SWClientLevel;
+import ua.zeros.softwind.server.ModGameRules;
 import ua.zeros.softwind.server.network.packet.SWClientboundGameEventPacket;
 
 public class ClientPacketHandler {
@@ -37,8 +39,25 @@ public class ClientPacketHandler {
             return;
         }
 
+        GameRules gameRules = clientLevel.getGameRules();
         if (msg.eventType() == SWClientboundGameEventPacket.BLOOD_MOON_LEVEL_CHANGE) {
             swClientLevel.sw$setBloodMoonLevel(msg.param());
+            return;
+        }
+        if (msg.eventType() == SWClientboundGameEventPacket.BLOOD_MOON_SKY_COLOR) {
+            gameRules.getRule(ModGameRules.BLOOD_MOON_SKY_COLOR).set((int) msg.param(), null);
+            return;
+        }
+        if (msg.eventType() == SWClientboundGameEventPacket.BLOOD_MOON_CLOUD_COLOR) {
+            gameRules.getRule(ModGameRules.BLOOD_MOON_CLOUD_COLOR).set((int) msg.param(), null);
+            return;
+        }
+        if (msg.eventType() == SWClientboundGameEventPacket.BLOOD_MOON_COLOR) {
+            gameRules.getRule(ModGameRules.BLOOD_MOON_COLOR).set((int) msg.param(), null);
+            return;
+        }
+        if (msg.eventType() == SWClientboundGameEventPacket.BETA_KNOCKBACK) {
+            gameRules.getRule(ModGameRules.BETA_KNOCKBACK).set(msg.param() == 1.0F, null);
         }
     }
 }

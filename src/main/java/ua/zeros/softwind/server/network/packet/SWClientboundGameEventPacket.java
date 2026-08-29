@@ -10,6 +10,10 @@ import java.util.function.Supplier;
 
 public record SWClientboundGameEventPacket(Type eventType, float param) {
     public static final Type BLOOD_MOON_LEVEL_CHANGE = new Type(0);
+    public static final Type BLOOD_MOON_SKY_COLOR = new Type(1);
+    public static final Type BLOOD_MOON_CLOUD_COLOR = new Type(2);
+    public static final Type BLOOD_MOON_COLOR = new Type(3);
+    public static final Type BETA_KNOCKBACK = new Type(4);
 
     public static void encode(SWClientboundGameEventPacket msg, FriendlyByteBuf buf) {
         buf.writeByte(msg.eventType.id);
