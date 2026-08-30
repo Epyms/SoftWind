@@ -3,6 +3,7 @@ package ua.zeros.softwind.changer.data_config;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
+import ua.zeros.softwind.SoftWind;
 
 import java.io.File;
 import java.io.FileReader;
@@ -17,15 +18,15 @@ public class DataBase {
     protected final Logger logger = Logger.getLogger("DataBase");
     protected final Gson gson = new GsonBuilder().setPrettyPrinting().create();
 
-    private final File directory = new File("config/softwind/");
+    private final File directory = new File("config/" + SoftWind.MODID + "/");
 
     public DataBase() {
-        this.creatRootFolders();
+        this.createRootFolders();
     }
 
-    public void creatRootFolders() {
+    public void createRootFolders() {
         try {
-            if (directory.exists()) directory.getParentFile().mkdirs();
+            if (!this.directory.exists())  this.directory.mkdirs();
         } catch (Exception ex) {
             throw  new RuntimeException("Failed create folder for config" + ex);
         }

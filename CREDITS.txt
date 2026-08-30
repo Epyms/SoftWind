@@ -1,3 +1,10 @@
+
+Original Modpack:
+- Author: selfdotcom
+- Modpack Discord group: https://discord.com/invite/SwP7WYnwjw
+- Notice: Original modpack concept, structure, and design used as inspiration for this project.
+
+
 -------------------------------------------------------------------
     Original Game & Base Assets
 -------------------------------------------------------------------
@@ -6,25 +13,26 @@
   - Website: https://www.minecraft.net
   - Usage: Base game assets used under Minecraft EULA.
 
+
 -------------------------------------------------------------------
     Third-Party Resource Packs & Assets
 -------------------------------------------------------------------
-1. Peronix's mods - FanBlock
+* Peronix's mods - FanBlock
     - Author: peronix
     - Source: https://www.minecraftforum.net/forums/mapping-and-modding-java-edition/minecraft-mods/1272508-peronixs-mods-discontinued
     - Notice: Extracted/adapted texture and concept from an unmaintained legacy mod. All credits for the original fan design belong to peronix.
 
-// TODO указати автора оригінальної збірки
 
 -------------------------------------------------------------------
     Third-Party Code & Libraries
 -------------------------------------------------------------------
-1. NBTtooltips
+* NBTtooltips
    - Copyright Notice: Copyright (c) 2022 MisionThi
    - Author: MisionThi (https://modrinth.com/user/MisionThi)
    - Link: https://modrinth.com/mod/nbttooltips
    - Source: https://github.com/MisionThi/NBTtooltips
    - License: MIT License
+
 
 -------------------------------------------------------------------
                        NOTICE & ATTRIBUTION

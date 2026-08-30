@@ -24,5 +24,12 @@
    "advancements.husbandry.netherite_hoe.title": "Serious Dedication",
 
    "advancements.nether.obtain_ancient_debris.description": "Obtain Ruby",
-   "advancements.nether.obtain_ancient_debris.title": "Hidden in the Depths"
+   "advancements.nether.obtain_ancient_debris.title": "Hidden in the Depths",
+
+   "block.minecraft.melon": "Watermelon",
+   "block.minecraft.melon_stem": "Watermelon Stem",
+   "block.minecraft.attached_melon_stem": "Attached Watermelon Stem",
+   "item.minecraft.glistering_melon_slice": "Glistering Watermelon Slice",
+   "item.minecraft.melon_seeds": "Watermelon Seeds",
+   "item.minecraft.melon_slice": "Watermelon Slice"
 }

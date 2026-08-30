@@ -300,5 +300,6 @@
    "item.minecraft.brick.description": "Можна жбурнути",
    "item.minecraft.nether_brick.description": "Можна жбурнути",
    "item.minecraft.recovery_compass.description": "Відображає координати \nПісля смерті ви його ніколи не втратите",
-   "item.minecraft.compass.description": "Відображає координати"
+   "item.minecraft.compass.description": "Відображає координати",
+   "item.minecraft.nether_star.description": "Може бути використана на блоці спавнера, \nщоб зробити його нескінченним"
 }

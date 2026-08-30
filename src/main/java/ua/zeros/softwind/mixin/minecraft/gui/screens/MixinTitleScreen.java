@@ -20,12 +20,13 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import ua.zeros.softwind.Config;
 
 import javax.annotation.Nullable;
 
 import static ua.zeros.softwind.client.screen.SoftwindTitleScreen.COPYRIGHT_TEXT;
 
-@SuppressWarnings("CodeBlock2Expr")
+@SuppressWarnings({"CodeBlock2Expr", "DataFlowIssue"})
 @Mixin(TitleScreen.class)
 public abstract class MixinTitleScreen extends Screen {
 
@@ -52,13 +53,21 @@ public abstract class MixinTitleScreen extends Screen {
 
         this.createNormalMenuOptions(y, 24);
 
+        int buttonY = 3;
+        if (Config.DEBUG_MODE.get()) {
+            this.addRenderableWidget(Button.builder(Component.translatable("fml.menu.mods"), (button ) -> {
+                this.minecraft.setScreen(new net.minecraftforge.client.gui.ModListScreen(this));
+            }).pos(this.width / 2 - 100, y + 24 * 3).size(200, 20).build());
+            buttonY = 4;
+        }
+
         this.addRenderableWidget(Button.builder(Component.translatable("menu.options"), (button) -> {
             this.minecraft.setScreen(new OptionsScreen(this, this.minecraft.options));
-        }).bounds(this.width / 2 - 100, y + 24 * 3, 98, 20).build());
+        }).bounds(this.width / 2 - 100, y + 24 * buttonY, 98, 20).build());
 
         this.addRenderableWidget(Button.builder(Component.translatable("menu.quit"), (button) -> {
             this.minecraft.stop();
-        }).bounds(this.width / 2 + 2, y + 24 * 3, 98, 20).build());
+        }).bounds(this.width / 2 + 2, y + 24 * buttonY, 98, 20).build());
 
         this.addRenderableWidget(new PlainTextButton(x, this.height - 10, i, 10, COPYRIGHT_TEXT, (p_280834_) -> {
             this.minecraft.setScreen(new CreditsAndAttributionScreen(this));

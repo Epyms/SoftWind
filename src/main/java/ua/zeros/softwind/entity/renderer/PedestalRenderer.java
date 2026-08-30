@@ -40,7 +40,7 @@ public class PedestalRenderer implements BlockEntityRenderer<PedestalBlockEntity
         if (Config.FLAT_ITEM_ON_PEDESTAL.get()) {
             bakedmodel = FlatModelUtil.replaceModel(this.itemRenderer, itemStack, pedestalBlockEntity.getLevel(), null, (int) pedestalBlockEntity.getBlockPos().asLong());
             FlatModelUtil.makeBillboardIfNeed(null, poseStack, bakedmodel);
-            if (FlatModelUtil.isFlatModel(itemStack)) {
+            if (FlatModelUtil.isFlatModel(bakedmodel)) {
                 float bobingSpeed = 0.1F;
                 float bobingAmplitude = 0.06F;
                 poseStack.translate(0.0F, 0.126F + Mth.sin((pedestalBlockEntity.getLevel().getGameTime() + deltaTime  / 10.0F) * bobingSpeed) * bobingAmplitude, 0.0F); // Трішки припіднімає пласкі предмети, бо вони чомусь занизько

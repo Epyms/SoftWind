@@ -8,7 +8,6 @@ import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import ua.zeros.softwind.entity.renderer.model.FlatItemModel;
@@ -58,7 +57,7 @@ public class FlatModelUtil {
         return itemModel;
     }
 
-    public static boolean isFlatModel(ItemStack itemStack) {
-        return !(itemStack.getItem() instanceof BlockItem);
+    public static boolean isFlatModel(BakedModel bakedmodel) {
+        return bakedmodel instanceof FlatItemModel;
     }
 }

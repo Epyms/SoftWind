@@ -34,13 +34,13 @@
    "block.softwind.rough_bed.description": "Too rough to get to sleep",
    "block.softwind.cloth": "Block of Cloth",
    "block.softwind.big_dandelion": "Big Dandelion",
-   "block.softwind.carved_melon": "Carved Melon",
-   "block.softwind.jack_melon_lantern": "Jack Melon Lantern",
-   "block.softwind.true_melon": "True Melon",
-   "block.softwind.carved_true_melon": "Carved True Melon",
-   "block.softwind.jack_true_melon_lantern": "Jack True Melon Lantern",
-   "block.softwind.attached_true_melon_stem": "Attached True Melon Stem",
-   "block.softwind.true_melon_stem": "True Melon Stem",
+   "block.softwind.carved_melon": "Carved Watermelon",
+   "block.softwind.jack_melon_lantern": "Jack Watermelon Lantern",
+   "block.softwind.true_melon": "Melon",
+   "block.softwind.carved_true_melon": "Carved Melon",
+   "block.softwind.jack_true_melon_lantern": "Jack Melon Lantern",
+   "block.softwind.attached_true_melon_stem": "Attached Melon Stem",
+   "block.softwind.true_melon_stem": "Melon Stem",
    "block.softwind.sweet_berry_bush": "Sweet Berry Bush",
    "block.softwind.pedestal": "Pedestal",
    "block.softwind.pedestal.description": "Can display the placed item",
@@ -50,7 +50,7 @@
    "block.softwind.ender_eye_jar.description": "It’s watching you",
 
    "item.softwind.bear_hide": "Bear Skin",
-   "item.softwind.true_melon_seeds": "True Melon Seeds",
+   "item.softwind.true_melon_seeds": "Melon Seeds",
    "item.softwind.star_fuel": "Nether fuel",
    "item.softwind.star_fuel.description": "Infinity fuel. This item is currently disabled; it cannot be crafted in Survival mode",
 
@@ -300,5 +300,6 @@
    "item.minecraft.brick.description": "Can be thrown",
    "item.minecraft.nether_brick.description": "Can be thrown",
    "item.minecraft.recovery_compass.description": "Displays coordinates \nYou will never lose it after you die",
-   "item.minecraft.compass.description": "Displays coordinates"
+   "item.minecraft.compass.description": "Displays coordinates",
+   "item.minecraft.nether_star.description": "Can be used on a spawner block \nto make it infinite"
 }
