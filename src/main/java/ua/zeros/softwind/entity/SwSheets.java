@@ -5,15 +5,16 @@ import net.minecraft.client.resources.model.Material;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import ua.zeros.softwind.SoftWind;
+import ua.zeros.softwind.server.SwWoodType;
 
 import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
-public class ModSheets {
+public class SwSheets {
 
-    public static final Map<WoodType, Material> SIGN_MATERIALS = WoodType.values().collect(Collectors.toMap(Function.identity(), ModSheets::createSignMaterial));
-    public static final Map<WoodType, Material> HANGING_SIGN_MATERIALS = WoodType.values().collect(Collectors.toMap(Function.identity(), ModSheets::createHangingSignMaterial));
+    public static final Map<WoodType, Material> SIGN_MATERIALS = SwWoodType.values().collect(Collectors.toMap(Function.identity(), SwSheets::createSignMaterial));
+    public static final Map<WoodType, Material> HANGING_SIGN_MATERIALS = SwWoodType.values().collect(Collectors.toMap(Function.identity(), SwSheets::createHangingSignMaterial));
 
     public static Material getSignMaterial(WoodType woodType) {
         return SIGN_MATERIALS.get(woodType);

@@ -77,12 +77,6 @@ public class CustomJigsawPlacement {
             poolElementStructurePiece.move(0, y - l, 0);
             int y2 = y + vec3i.getY();
 
-            // TODO розкоментувати у майбутньому
-            // генерувати структуру тільки на потрібній відстані від центру світу
-//            if (x < 11000000 || z < 11000000) {
-//                return Optional.empty();
-//            }
-
             return Optional.of(new Structure.GenerationStub(new BlockPos(x, y2, z), (piecesBuilder) -> {
                 List<PoolElementStructurePiece> list = Lists.newArrayList();
                 list.add(poolElementStructurePiece);
@@ -186,6 +180,7 @@ public class CustomJigsawPlacement {
 
     record PieceState(PoolElementStructurePiece piece, MutableObject<VoxelShape> free, int depth) {}
 
+    @SuppressWarnings("CodeBlock2Expr")
     public static final class Placer {
         private final Registry<StructureTemplatePool> pools;
         private final int maxDepth;

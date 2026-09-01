@@ -55,7 +55,7 @@ public abstract class MixinCreateWorldScreen extends Screen implements CustomPri
         return TabNavigationBar.builder(this.tabManager, this.width).addTabs(tabs[0], new CustomWorldTab((CreateWorldScreen) (Object) this, this.uiState, this.minecraft), tabs[2]);
     }
 
-    @Inject(method = "createNewWorld", at = @At("HEAD"))
+    @Inject(method = "createNewWorld", at = @At("HEAD"), cancellable = true)
     private void createNewWorld(PrimaryLevelData.SpecialWorldProperty worldProperty, LayeredRegistryAccess<RegistryLayer> registryAccess, Lifecycle lifecycle, CallbackInfo ci) {
         queueLoadScreen(this.minecraft, PREPARING_WORLD_DATA);
         Optional<LevelStorageSource.LevelStorageAccess> optional = this.createNewWorldDirectory();
@@ -68,6 +68,7 @@ public abstract class MixinCreateWorldScreen extends Screen implements CustomPri
             ((CustomPrimaryLevelData)worlddata).sw$setFarlandsStart(this.sw$farlandsStart); // передача даних про далекі землі
             this.minecraft.createWorldOpenFlows().createLevelFromExistingSettings(optional.get(), worldcreationcontext.dataPackResources(), registryAccess, worlddata);
         }
+        ci.cancel();
     }
 
     @Override

@@ -164,6 +164,91 @@ tasks.named('jar', Jar).configure {
     finalizedBy 'reobfJar'
 }
 
+/// Генерує хеші mixin файлів моду, для перевірки на зайві mixin які нікуди не додані
+import java.nio.charset.StandardCharsets
+tasks.register('generateMixinKeys') {
+    // Папка, куди згенерується готовий Java-клас
+    def outputDir = file("src/main/java/ua/zeros/softwind/mixin")
+    outputs.dir outputDir
+
+    doLast {
+        outputDir.mkdirs()
+        def keyFile = new File(outputDir, "MixinHashesTest.java")
+        def mixinDir = file("src/main/java/ua/zeros/softwind/mixin/minecraft")
+        def basePackage = "ua.zeros.softwind.mixin.minecraft"
+
+        // Видалення старого файлу перед створенням нового
+        if (keyFile.exists()) keyFile.delete()
+
+
+        // список виключень, може містити як файли так і папки
+        def excludedFiles = [
+                "combat",
+                "SoftwindPlugin.java"
+        ]
+
+        // список для зберігання згенерованих елементів Enum
+        def enumEntries = []
+
+        if (mixinDir.exists()) {
+            // сканування папки на наявність усіх .java файлів
+            fileTree(dir: mixinDir, include: '**/*.java').each { file ->
+
+                // Отримуємо відносний шлях та уніфікуємо слеші (для сумісності Windows/Linux)
+                def relativePath = mixinDir.toPath().relativize(file.toPath()).toString()
+                def normalizedPath = relativePath.replace("\\", "/")
+
+                // перевірка виключень
+                boolean isExcluded = normalizedPath.split("/").any { segment ->
+                    excludedFiles.contains(segment)
+                }
+
+                if (!isExcluded) {
+                    def classPath = normalizedPath.replace("/", ".").replace(".java", "")
+                    def fullClassName = "${basePackage}.${classPath}"
+
+                    StringBuilder hexBuilder = new StringBuilder()
+                    for (byte b : fullClassName.getBytes(StandardCharsets.UTF_8)) {
+                        hexBuilder.append(String.format("%02x", b))
+                    }
+
+                    // отримання імені для константи
+                    def pathWithoutExt = normalizedPath.replace(".java", "")
+                    def constName = pathWithoutExt.replace("/", "_") // заміна слешів на підкреслення
+                            .replaceAll("([a-z])([A-Z]+)", "\$1_\$2") // CamelCase -> SNAKE_CASE
+                            .toUpperCase() + "_HEX"
+
+                    enumEntries.add("    // Original: ${fullClassName}\n    ${constName}(\"${hexBuilder.toString()}\")")
+                }
+            }
+        } else {
+            println "Попередження: Папка ${mixinDir} не знайдена!"
+        }
+
+        // об'єднання усіх значень
+        def enumBody = enumEntries.join(",\n\n") + ";"
+
+        // генерація java-файлу
+        keyFile.text = """package ua.zeros.softwind.mixin;
+
+public enum MixinHashesTest {
+    
+${enumBody}
+
+    private final String hex;
+
+    MixinHashesTest(String hex) {
+        this.hex = hex;
+    }
+
+    public String getHex() {
+        return this.hex;
+    }
+}
+"""
+    }
+}
+
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation

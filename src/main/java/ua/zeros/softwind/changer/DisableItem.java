@@ -154,8 +154,8 @@ public class DisableItem {
                 Items.SALMON_BUCKET,
                 Items.TROPICAL_FISH_SPAWN_EGG,
                 Items.TROPICAL_FISH_BUCKET,
-                Items.PUFFERFISH_SPAWN_EGG,
-                Items.PUFFERFISH_BUCKET,
+//                Items.PUFFERFISH_SPAWN_EGG,
+//                Items.PUFFERFISH_BUCKET,
 
                 // Глазурована кераміка
                 Items.WHITE_GLAZED_TERRACOTTA,

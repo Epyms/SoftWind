@@ -16,6 +16,7 @@ import net.minecraft.world.level.levelgen.structure.pieces.PiecesContainer;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
 import org.jetbrains.annotations.NotNull;
 import ua.zeros.softwind.data.worldgen.structure.SwStructureType;
+import ua.zeros.softwind.server.ServerUtils;
 import ua.zeros.softwind.server.levelgen.pools.LimitedPoolElement;
 
 import java.util.Optional;
@@ -42,9 +43,9 @@ public class VillageStructure extends Structure {
         BlockPos blockpos = this.getLowestYIn5by5BoxOffset7Blocks(context, rotation);
 
 
-
 //      генерувати структуру тільки на потрібній відстані від центру світу
-        boolean validDistance = Mth.abs(blockpos.getX()) > 12550820 && Mth.abs(blockpos.getZ()) > 12550820;
+        int farlandsStart = ServerUtils.getFarlandsStart();
+        boolean validDistance = Mth.abs(blockpos.getX()) > farlandsStart && Mth.abs(blockpos.getZ()) > farlandsStart;
         return blockpos.getY() < 60 || !validDistance ? Optional.empty() :
                 CustomJigsawPlacement.addPieces(
                 context,

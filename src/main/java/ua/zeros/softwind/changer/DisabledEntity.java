@@ -25,7 +25,7 @@ public class DisabledEntity {
                 EntityType.ALLAY,
                 EntityType.SALMON,
                 EntityType.TROPICAL_FISH,
-                EntityType.PUFFERFISH,
+//                EntityType.PUFFERFISH,
                 EntityType.PANDA,
                 EntityType.WITCH
 //            EntityType.SLIME

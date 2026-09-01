@@ -25,6 +25,7 @@ import ua.zeros.softwind.entity.ModEntityType;
 import ua.zeros.softwind.integrations.AetherCommon;
 import ua.zeros.softwind.item.ModCreativeTab;
 import ua.zeros.softwind.item.ModItems;
+import ua.zeros.softwind.mixin.SoftwindPlugin;
 import ua.zeros.softwind.registries.LakeDecoratorType;
 import ua.zeros.softwind.registries.ProfessionVisualsType;
 import ua.zeros.softwind.server.ModMobEffects;
@@ -96,5 +97,9 @@ public class SoftWind {
 
         AetherCommon.setup();
         ItemChanger.onChange();
+
+        if (!SoftwindPlugin.LOADED_CORE_MIXINS.isEmpty()) {
+            throw new RuntimeException("Unable to apply the mixin: the mod file was corrupted or the mixin class did not exist!");
+        }
     }
 }

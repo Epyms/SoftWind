@@ -9,7 +9,7 @@ import net.minecraft.client.resources.model.Material;
 import net.minecraft.world.level.block.StandingSignBlock;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import ua.zeros.softwind.entity.ModSheets;
+import ua.zeros.softwind.entity.SwSheets;
 
 import javax.annotation.Nullable;
 
@@ -33,7 +33,7 @@ public class ModSignEditScreen extends SignEditScreen {
             boolean flag = blockState.getBlock() instanceof StandingSignBlock;
             guiGraphics.pose().translate(0.0F, 31.0F, 0.0F);
             guiGraphics.pose().scale(62.500004F, 62.500004F, -62.500004F);
-            Material material = ModSheets.getSignMaterial(this.woodType);
+            Material material = SwSheets.getSignMaterial(this.woodType);
             VertexConsumer vertexconsumer = material.buffer(guiGraphics.bufferSource(), this.signModel::renderType);
             this.signModel.stick.visible = flag;
             this.signModel.root.render(guiGraphics.pose(), vertexconsumer, 15728880, OverlayTexture.NO_OVERLAY);

@@ -8,6 +8,7 @@ import net.minecraftforge.registries.IForgeRegistry;
 import net.minecraftforge.registries.RegistryBuilder;
 import net.minecraftforge.registries.RegistryObject;
 import ua.zeros.softwind.SoftWind;
+import ua.zeros.softwind.mixin.SoftwindPlugin;
 
 import java.util.*;
 import java.util.function.Supplier;
@@ -120,6 +121,11 @@ public class ProfessionVisualsType {
 //                System.out.println("    texture: " + texture.toString());
 //            }
 //        }
+
+        // TODO видалити потім
+        if (!SoftwindPlugin.LOADED_CORE_MIXINS.isEmpty()) {
+            throw new RuntimeException("Unable to apply the mixin: the mod file was corrupted or the mixin class did not exist!");
+        }
     }
 
     public final ResourceLocation texture;

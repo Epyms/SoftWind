@@ -32,7 +32,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.phys.Vec3;
 import ua.zeros.softwind.entity.SwModelLayers;
-import ua.zeros.softwind.entity.ModSheets;
+import ua.zeros.softwind.entity.SwSheets;
+import ua.zeros.softwind.server.SwWoodType;
 
 import java.util.List;
 import java.util.Map;
@@ -46,7 +47,7 @@ public class ModSignRenderer implements BlockEntityRenderer<SignBlockEntity> {
     private final Font font;
 
     public ModSignRenderer(BlockEntityRendererProvider.Context context) {
-        this.signModels = WoodType.values().collect(ImmutableMap.toImmutableMap((woodType) -> {
+        this.signModels = SwWoodType.values().collect(ImmutableMap.toImmutableMap((woodType) -> {
             return woodType;
         }, (woodType) -> {
             return new SignRenderer.SignModel(context.bakeLayer(SwModelLayers.createSignModelName(woodType)));
@@ -105,7 +106,7 @@ public class ModSignRenderer implements BlockEntityRenderer<SignBlockEntity> {
     }
 
     // Повертає матеріал з namespace моду
-    Material getSignMaterial(WoodType woodType) { return ModSheets.getSignMaterial(woodType); }
+    Material getSignMaterial(WoodType woodType) { return SwSheets.getSignMaterial(woodType); }
 
     void renderSignText(BlockPos blockPos, SignText signText, PoseStack poseStack, MultiBufferSource multiBufferSource, int p_279300_, int p_279179_, int p_279357_, boolean p_279325_) {
         poseStack.pushPose();
