@@ -42,6 +42,8 @@ public class ModItems {
 
     public static final RegistryObject<Item> OBSIDIAN_PRESSURE_PLATE = registerBlock("obsidian_pressure_plate", SwBlocks.OBSIDIAN_PRESSURE_PLATE);
 
+    public static final RegistryObject<Item> BUBBLE_GUN = ITEMS.register("bubble_gun", () -> new BubblesGunItem(new Item.Properties().stacksTo(1)));
+
     ///  Вибухівка  ////////////////////////////////////////////////////////////////////////////////////////////////////
     public static final RegistryObject<Item> DETONATOR = ITEMS.register("detonator", () -> new DetonatorItem(new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> DYNAMITE = ITEMS.register("dynamite", () -> new DynamiteItem(new Item.Properties().stacksTo(8)));

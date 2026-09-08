@@ -10,11 +10,13 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 import org.jetbrains.annotations.NotNull;
 import ua.zeros.softwind.entity.SwBlockEntityType;
 
 public class PedestalBlockEntity extends BlockEntity {
     private ItemStack pedestalItem = ItemStack.EMPTY;
+    private AABB cachedRenderBoundingBox;
 
     public PedestalBlockEntity(BlockPos blockPos, BlockState blockState) {
         super(SwBlockEntityType.PEDESTAL.get(), blockPos, blockState);
@@ -35,7 +37,7 @@ public class PedestalBlockEntity extends BlockEntity {
 
     public void placeItem(ItemStack newItem) {
         this.setItem(newItem);
-        this.playSound(this.getPlaceItemSound(), 1.0F, 1.0F);
+        this.playSound(this.getPlaceItemSound(), 1.0F, 0.8F);
     }
 
     public void clearItem() {
@@ -58,7 +60,7 @@ public class PedestalBlockEntity extends BlockEntity {
     }
 
     public SoundEvent getPlaceItemSound() {
-        return SoundEvents.ITEM_FRAME_PLACE;
+        return SoundEvents.ITEM_FRAME_REMOVE_ITEM;
     }
 
     public SoundEvent getRemoveItemSound() {
@@ -80,7 +82,18 @@ public class PedestalBlockEntity extends BlockEntity {
             CompoundTag persistentTag = new CompoundTag();
             this.pedestalItem.save(persistentTag);
             compoundTag.put("pedestal_item", persistentTag);
+            System.out.println(compoundTag);
         }
+    }
+
+    /// Повертає розмір AABB для відсікання Frustum при рендері
+    /// Позиція ніколи не буде змінюватися тому не меє сенсу кожного кадру створювати новий AABB і засмічувати пам'ять
+    @Override
+    public @NotNull AABB getRenderBoundingBox() {
+        if (this.cachedRenderBoundingBox == null) {
+            this.cachedRenderBoundingBox = super.getRenderBoundingBox().inflate(0.0D, 1.0D, 0.0D);
+        }
+        return this.cachedRenderBoundingBox;
     }
 
     ///  Для оновлення даних ентіті на клієнті  ////////////////////////////////////////////////////////////////////////

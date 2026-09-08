@@ -13,7 +13,7 @@ import ua.zeros.softwind.item.BackpackItem;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 
-// рецепт для перенесення вмісту наплічника на новий наплічник з результату крафта
+/// рецепт для перенесення вмісту наплічника на новий наплічник з результату крафта
 @MethodsReturnNonnullByDefault
 @ParametersAreNonnullByDefault
 public class BackpackRecipe extends ShapedRecipe {

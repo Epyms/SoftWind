@@ -9,7 +9,10 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.horse.Horse;
@@ -36,7 +39,9 @@ import ua.zeros.softwind.data.worldgen.structure.SwBuiltinStructureSets;
 import ua.zeros.softwind.data.worldgen.structure.SwStructurePoolElementType;
 import ua.zeros.softwind.data.worldgen.structure.SwStructureType;
 import ua.zeros.softwind.entity.ModEntityType;
+import ua.zeros.softwind.entity.animal.Duck;
 import ua.zeros.softwind.entity.decoration.HorseLeashFenceKnotEntity;
+import ua.zeros.softwind.interfaces.minecraft.IMobGoalDebug;
 import ua.zeros.softwind.item.ModItems;
 import ua.zeros.softwind.item.capability.HatItemCapabilityProvider;
 import ua.zeros.softwind.server.network.ModNetwork;
@@ -58,12 +63,7 @@ public class ServerEvents {
 
     ///  IModEventBus  /////////////////////////////////////////////////////////////////////////////////////////////////
     public static void onEntityAttributeCreation(EntityAttributeCreationEvent event) { ModEntityType.createDefaultAttribute(event); }
-
-    public static void onEntityAttributeModification(EntityAttributeModificationEvent event) {
-        event.add(EntityType.WANDERING_TRADER, Attributes.MAX_HEALTH, 666.13F);
-        event.add(EntityType.WANDERING_TRADER, Attributes.ATTACK_DAMAGE, 2.0F);
-//        event.add(EntityType.WANDERING_TRADER, Attributes.MOVEMENT_SPEED, 20.0F);
-    }
+    public static void onEntityAttributeModification(EntityAttributeModificationEvent event) { ModEntityType.modifyAttributes(event); }
 
     public static void onRegister(RegisterEvent event) {
         ResourceKey<? extends Registry<?>> registryKey = event.getRegistryKey();
@@ -98,7 +98,15 @@ public class ServerEvents {
         return false;
     }
 
-
+    @SubscribeEvent
+    public static void onEntityInteract(PlayerInteractEvent.EntityInteract event) {
+        if (!event.getEntity().level().isClientSide() && event.getTarget() instanceof IMobGoalDebug iMobGoalDebug) {
+            if (!event.getEntity().getMainHandItem().is(ModItems.MAGIC_STICK.get())) return;
+            iMobGoalDebug.sw$goalDebugSwitch(event.getEntity());
+            event.setCancellationResult(InteractionResult.SUCCESS);
+            event.setCanceled(true);
+        }
+    }
 
     @SubscribeEvent
     public static void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {

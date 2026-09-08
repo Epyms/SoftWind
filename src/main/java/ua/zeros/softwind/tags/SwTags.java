@@ -21,6 +21,7 @@ public class SwTags {
     public static final TagKey<Item> EGGS = createItem("eggs");
     public static final TagKey<Item> ELYTRA_REPAIRABLE = createItem("elytra_repairable");
     public static final TagKey<Item> TORCH_AMMO = createItem("torch_ammo");
+    public static final TagKey<Item> KEEP_AFTER_DEATH = createItem("keep_after_death");
 
     ///  Block Tags  ///////////////////////////////////////////////////////////////////////////////////////////////////
     public static final TagKey<Block> BRICK_BREAKABLE = createBlock("brick_breakable");

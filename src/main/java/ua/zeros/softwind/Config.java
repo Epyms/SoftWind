@@ -41,7 +41,8 @@ public class Config {
             " Paint the armor red when taking damage");
     public static final BooleanValue CUSTOM_NETHER_PORTAL_PARTICLE = new BooleanValue("custom_nether_portal_particle", true,
             " Custom nether portal particles");
-
+    public static final BooleanValue CUSTOM_LIGHT_TEXTURE = new BooleanValue("custom_light_texture", true,
+            " Custom world light texture on grayscale colors");
 
     static { BUILDER.pop(); BUILDER.push("SERVER"); }
     public static final BooleanValue CAN_SET_RESPAWN_POINT_WITHOUT_SLEEPING = new BooleanValue("can_set_respawn_point_without_sleeping", false,
@@ -70,14 +71,12 @@ public class Config {
     public static final ColorValue BLOOD_MOON_CLOUD_COLOR = new ColorValue("blood_moon_cloud_color", new Vector3f(SoftwindPlugin.IS_EMBEDDIUM_LOADED ? 0.15F : 1.0F, 0.0F, 0.0F), 1);
     public static final ColorValue BLOOD_MOON_COLOR = new ColorValue("blood_moon_color", new Vector3f(0.4F, 0.0F, 0.0F), 1);
 
-    public static final BooleanValue CUSTOM_LIGHT_TEXTURE = new BooleanValue("custom_light_texture", true,
-            " Custom world light texture on grayscale colors");
     public static final DoubleValue LEAVES_AMBIENT_OCCLUSION = new DoubleValue("leaves_ambient_occlusion", 1, 0, 1,
             " Shadow inside leaves blocks");
 
     public static final IntValue LIGHT_MAP_DARK_X_SIZE = new IntValue("light_map_dark_x_size", 0, 0, 15);
     public static final IntValue LIGHT_MAP_DARK_Y_SIZE = new IntValue("light_map_dark_y_size", 10, 0, 15);
-    public static final DoubleValue LIGHT_MAP_DARK_COLOR = new DoubleValue("light_map_dark_color", 0.05F, 0.0F, 1.0F); // 0.117647F
+    public static final DoubleValue LIGHT_MAP_DARK_COLOR = new DoubleValue("light_map_dark_color", 0.08F, 0.0F, 1.0F); // 0.117647F
 
     public static final BooleanValue ENABLE_CUSTOM_SKY_COLOR = new BooleanValue("enableCustomSkyColor", false);
     public static final BooleanValue ENABLE_CUSTOM_NIGHT_SKY_COLOR = new BooleanValue("enableCustomNightSkyColor", false);
@@ -126,7 +125,7 @@ public class Config {
         FORCE_APPLY_RESOURCE_PACKS.load();
         FLAT_ITEM_ON_PEDESTAL.load();
         CUSTOM_STARS.load();
-//        CUSTOM_LIGHT_TEXTURE.load();
+        CUSTOM_LIGHT_TEXTURE.load();
         CUSTOM_HAND_ANIM.load();
 //        BLOOD_MOON_SKY_COLOR.load();
 //        BLOOD_MOON_COLOR.load();

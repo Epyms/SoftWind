@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import ua.zeros.softwind.client.ModParticleType;
+import ua.zeros.softwind.client.SwParticleType;
 import ua.zeros.softwind.server.ModBlockStateProperties;
 
 @SuppressWarnings({"NullableProblems", "deprecation"})
@@ -64,7 +64,7 @@ public class BigDandelionBlock extends TallFlowerBlock {
                     double dirZ = Math.cos(phi);
 
                     // Додаємо частинку у світ через твій фабричний тип (заміни на свій RegistryObject)
-                    level.addParticle(ModParticleType.DANDELION_SEED.get(), centerX, centerY, centerZ, dirX, dirY, dirZ);
+                    level.addParticle(SwParticleType.DANDELION_SEED.get(), centerX, centerY, centerZ, dirX, dirY, dirZ);
                 }
             } else {
                 level.setBlock(blockPos, blockState.setValue(HAS_SEEDS, false), 2);

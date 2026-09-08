@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import ua.zeros.softwind.client.ClientHooks;
-import ua.zeros.softwind.client.ModSoundEvents;
+import ua.zeros.softwind.client.SwSoundEvents;
 
 @SuppressWarnings({"NullableProblems", "deprecation"})
 public class EnderLensBlock extends Block {
@@ -23,7 +23,7 @@ public class EnderLensBlock extends Block {
             ClientHooks.openEnderLensScreen(blockPos);
         } else {
             Vec3 pos = blockPos.getCenter();
-            level.playSound(null, pos.x(), pos.y(), pos.z(), ModSoundEvents.USE_ENDER_LENS.get(), SoundSource.BLOCKS, 0.5F, level.random.nextFloat() * 0.1F + 0.9F);
+            level.playSound(null, pos.x(), pos.y(), pos.z(), SwSoundEvents.USE_ENDER_LENS.get(), SoundSource.BLOCKS, 0.5F, level.random.nextFloat() * 0.1F + 0.9F);
         }
         return InteractionResult.SUCCESS;
     }

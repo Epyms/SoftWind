@@ -6,12 +6,14 @@ import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.animal.IronGolem;
+import ua.zeros.softwind.interfaces.minecraft.IronGolemShears;
 
 @SuppressWarnings({"FieldCanBeLocal", "NullableProblems", "unused"})
 public class ModIronGolemModel<T extends IronGolem> extends HierarchicalModel<T> {
 
     private final ModelPart root;
     private final ModelPart head;
+    private final ModelPart pumpkin;
     private final ModelPart rightArm;
     private final ModelPart leftArm;
     private final ModelPart rightLeg;
@@ -20,6 +22,7 @@ public class ModIronGolemModel<T extends IronGolem> extends HierarchicalModel<T>
     public ModIronGolemModel(ModelPart root) {
         this.root = root;
         this.head = root.getChild("head");
+        this.pumpkin = this.head.getChild("pumpkin");
         this.rightArm = root.getChild("right_arm");
         this.leftArm = root.getChild("left_arm");
         this.rightLeg = root.getChild("right_leg");
@@ -31,7 +34,10 @@ public class ModIronGolemModel<T extends IronGolem> extends HierarchicalModel<T>
         PartDefinition partdefinition = meshdefinition.getRoot();
         PartDefinition body = partdefinition.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 40).addBox(-9.0F, -2.0F, -6.0F, 18.0F, 12.0F, 11.0F, new CubeDeformation(0.0F))
                 .texOffs(0, 70).addBox(-4.5F, 10.0F, -3.0F, 9.0F, 5.0F, 6.0F, new CubeDeformation(0.5F)), PartPose.offset(0.0F, -7.0F, 0.0F));
-        PartDefinition head = partdefinition.addOrReplaceChild("head", CubeListBuilder.create().texOffs(0, 96).addBox(-8.0F, -16.0F, -7.0F, 16.0F, 16.0F, 16.0F, new CubeDeformation(-2.0F)), PartPose.offset(0.0F, -7.0F, -2.0F));
+
+        PartDefinition head = partdefinition.addOrReplaceChild("head", CubeListBuilder.create().texOffs(64, 119).addBox(-2.0F, -7.0F, -1.0F, 4.0F, 5.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -7.0F, -2.0F));
+        PartDefinition pumpkin = head.addOrReplaceChild("pumpkin", CubeListBuilder.create().texOffs(0, 96).addBox(-8.0F, -16.0F, -7.0F, 16.0F, 16.0F, 16.0F, new CubeDeformation(-2.0F)), PartPose.ZERO);
+
         PartDefinition right_arm = partdefinition.addOrReplaceChild("right_arm", CubeListBuilder.create().texOffs(60, 21).addBox(-13.0F, -2.5F, -3.0F, 4.0F, 30.0F, 6.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -7.0F, 0.0F));
         PartDefinition left_arm = partdefinition.addOrReplaceChild("left_arm", CubeListBuilder.create().texOffs(60, 58).addBox(9.0F, -2.5F, -3.0F, 4.0F, 30.0F, 6.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -7.0F, 0.0F));
         PartDefinition right_leg = partdefinition.addOrReplaceChild("right_leg", CubeListBuilder.create().texOffs(37, 0).addBox(-3.5F, -3.0F, -3.0F, 6.0F, 16.0F, 5.0F, new CubeDeformation(0.0F)), PartPose.offset(-4.0F, 11.0F, 0.0F));
@@ -44,7 +50,7 @@ public class ModIronGolemModel<T extends IronGolem> extends HierarchicalModel<T>
         return this.root;
     }
 
-    public void setupAnim(T p_102962_, float p_102963_, float p_102964_, float p_102965_, float p_102966_, float p_102967_) {
+    public void setupAnim(T ironGolem, float p_102963_, float p_102964_, float p_102965_, float p_102966_, float p_102967_) {
         this.head.yRot = p_102966_ * ((float)Math.PI / 180F);
         this.head.xRot = p_102967_ * ((float)Math.PI / 180F);
         this.rightLeg.xRot = -1.5F * Mth.triangleWave(p_102963_, 13.0F) * p_102964_;
@@ -53,13 +59,17 @@ public class ModIronGolemModel<T extends IronGolem> extends HierarchicalModel<T>
         this.leftLeg.yRot = 0.0F;
     }
 
-    public void prepareMobModel(T p_102957_, float p_102958_, float p_102959_, float p_102960_) {
-        int i = p_102957_.getAttackAnimationTick();
+    public void prepareMobModel(T ironGolem, float p_102958_, float p_102959_, float p_102960_) {
+        if (ironGolem instanceof IronGolemShears ironGolemShears) {
+            this.pumpkin.visible = ironGolemShears.sw$havePumpkin();
+        }
+
+        int i = ironGolem.getAttackAnimationTick();
         if (i > 0) {
             this.rightArm.xRot = -2.0F + 1.5F * Mth.triangleWave((float)i - p_102960_, 10.0F);
             this.leftArm.xRot = -2.0F + 1.5F * Mth.triangleWave((float)i - p_102960_, 10.0F);
         } else {
-            int j = p_102957_.getOfferFlowerTick();
+            int j = ironGolem.getOfferFlowerTick();
             if (j > 0) {
                 this.rightArm.xRot = -0.8F + 0.025F * Mth.triangleWave((float)j, 70.0F);
                 this.leftArm.xRot = 0.0F;

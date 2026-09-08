@@ -13,6 +13,7 @@ import net.minecraft.client.renderer.entity.BoatRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.entity.vehicle.Boat;
+import net.minecraft.world.entity.vehicle.ChestBoat;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
@@ -44,13 +45,15 @@ public class MixinBoatRenderer {
     @SuppressWarnings("deprecation")
     @Inject(method = "render(Lnet/minecraft/world/entity/vehicle/Boat;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vertex/PoseStack;popPose()V"))
     public void render(Boat boat, float p_113930_, float p_113931_, PoseStack poseStack, MultiBufferSource multiBufferSource, int packedLight, CallbackInfo ci, @Local ListModel<Boat> listmodel) {
-        poseStack.pushPose();
-        poseStack.mulPose(Axis.ZP.rotationDegrees(180));
-        poseStack.mulPose(Axis.YP.rotationDegrees(90));
-        poseStack.scale(0.8F, 0.8F, 0.8F);
-        poseStack.translate(-0.5F, listmodel instanceof RaftModel ? 0.157F : -0.23F, 0.096F);
-        BlockState chestState = Blocks.CHEST.defaultBlockState();
-        this.sw$blockRenderer.renderSingleBlock(chestState, poseStack, multiBufferSource, packedLight, OverlayTexture.NO_OVERLAY);
-        poseStack.popPose();
+        if (boat instanceof ChestBoat) {
+            poseStack.pushPose();
+            poseStack.mulPose(Axis.ZP.rotationDegrees(180));
+            poseStack.mulPose(Axis.YP.rotationDegrees(90));
+            poseStack.scale(0.8F, 0.8F, 0.8F);
+            poseStack.translate(-0.5F, listmodel instanceof RaftModel ? 0.157F : -0.23F, 0.096F);
+            BlockState chestState = Blocks.CHEST.defaultBlockState();
+            this.sw$blockRenderer.renderSingleBlock(chestState, poseStack, multiBufferSource, packedLight, OverlayTexture.NO_OVERLAY);
+            poseStack.popPose();
+        }
     }
 }

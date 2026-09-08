@@ -21,7 +21,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ua.zeros.softwind.SoftWind;
 import ua.zeros.softwind.block.FanBlock;
-import ua.zeros.softwind.client.ModParticleType;
+import ua.zeros.softwind.client.SwParticleType;
 import ua.zeros.softwind.entity.SwBlockEntityType;
 
 import java.util.List;
@@ -99,7 +99,7 @@ public class FanBlockEntity extends BlockEntity {
             yd = normal.getY() * velocity * 0.5F;
             zd = normal.getZ() * velocity * 0.5F;
 
-            level.addParticle(ModParticleType.FAN_WIND.get(), x, y, z, xd, yd, zd);
+            level.addParticle(SwParticleType.FAN_WIND.get(), x, y, z, xd, yd, zd);
         }
     }
 

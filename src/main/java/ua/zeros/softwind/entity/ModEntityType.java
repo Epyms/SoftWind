@@ -8,8 +8,10 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.Chicken;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
+import net.minecraftforge.event.entity.EntityAttributeModificationEvent;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
 import ua.zeros.softwind.SoftWind;
@@ -79,6 +81,12 @@ public class ModEntityType {
         event.put(ModEntityType.DUCK.get(), Duck.createAttributes().build());
         event.put(ModEntityType.NIGHTMARE_DUCK.get(), NightmareDuck.createAttributes().build());
         event.put(ModEntityType.NIGHTMARE_CHICKEN.get(), Chicken.createAttributes().build());
+    }
+
+    public static void modifyAttributes(EntityAttributeModificationEvent event) {
+        event.add(EntityType.WANDERING_TRADER, Attributes.MAX_HEALTH, 666.13F);
+        event.add(EntityType.WANDERING_TRADER, Attributes.ATTACK_DAMAGE, 10.0F);
+//        event.add(EntityType.WANDERING_TRADER, Attributes.MOVEMENT_SPEED, 20.0F);
     }
 
     private static <T extends Entity> RegistryObject<EntityType<T>> register(String id, EntityType.Builder<T> builder) {

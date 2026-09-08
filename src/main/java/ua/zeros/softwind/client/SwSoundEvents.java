@@ -7,7 +7,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import ua.zeros.softwind.SoftWind;
 
-public class ModSoundEvents {
+public class SwSoundEvents {
     public static final DeferredRegister<SoundEvent> SOUND_EVENTS = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, SoftWind.MODID);
 
     public static final RegistryObject<SoundEvent> DUCK_AMBIENT = register("entity.duck.ambient");
@@ -21,6 +21,8 @@ public class ModSoundEvents {
 
     public static final RegistryObject<SoundEvent> CAGE_BOX_PACK = register("block.cage_box.pack");
     public static final RegistryObject<SoundEvent> CAGE_BOX_UNPACK = register("block.cage_box.unpack");
+
+    public static final RegistryObject<SoundEvent> SOAP_BUBBLE = register("particle.soap_bubble.pop");
 
     public static final RegistryObject<SoundEvent> GEYSER_ERUPTION_START = register("block.potent_sulfur.geyser_eruption");
     public static final RegistryObject<SoundEvent> GEYSER_ERUPTION_ACTIVE = register("block.potent_sulfur.geyser_eruption_active");

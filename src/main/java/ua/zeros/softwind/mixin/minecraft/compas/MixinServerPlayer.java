@@ -10,6 +10,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import ua.zeros.softwind.tags.SwTags;
 
 // Зберігає компас відновлення в інвентарі після смерті, якщо інвентар не був збережений до цього
 @Mixin(ServerPlayer.class)
@@ -24,9 +25,8 @@ public abstract class MixinServerPlayer extends Player {
 
             for (int i = 0; i < oldInventory.getContainerSize(); ++i) {
                 ItemStack itemStack = oldInventory.getItem(i);
-                if (itemStack.is(Items.RECOVERY_COMPASS) && inventory.getItem(i).isEmpty()) {
+                if (itemStack.is(SwTags.KEEP_AFTER_DEATH) && inventory.getItem(i).isEmpty()) {
                     inventory.setItem(i, itemStack);
-                    break;
                 }
             }
         }

@@ -25,7 +25,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import ua.zeros.softwind.client.ModParticleType;
+import ua.zeros.softwind.client.SwParticleType;
 import ua.zeros.softwind.item.ModItems;
 
 import javax.annotation.ParametersAreNonnullByDefault;
@@ -45,7 +45,7 @@ public abstract class MixinSlime extends Mob implements Bucketable {
 
     @Inject(method = "getParticleType", at = @At("HEAD"), cancellable = true)
     protected void getParticleType(CallbackInfoReturnable<ParticleOptions> cir) {
-        cir.setReturnValue(ModParticleType.SLIME_JUMP.get());
+        cir.setReturnValue(SwParticleType.SLIME_JUMP.get());
     }
 
     @Override

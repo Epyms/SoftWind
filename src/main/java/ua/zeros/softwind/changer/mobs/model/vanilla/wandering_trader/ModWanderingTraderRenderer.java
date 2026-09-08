@@ -18,6 +18,7 @@ public class ModWanderingTraderRenderer extends MobRenderer<WanderingTrader, Mod
         this.addLayer(new CustomHeadLayer<>(this, context.getModelSet(), context.getItemInHandRenderer()));
 //        this.addLayer(new CrossedArmsItemLayer<>(this, p_174441_.getItemInHandRenderer()));
         this.addLayer(new ItemInHandLayer<>(this, context.getItemInHandRenderer()));
+        this.addLayer(new WanderingTraderEyeLayer(this));
     }
 
     public ResourceLocation getTextureLocation(WanderingTrader wanderingTrader) {

@@ -189,5 +189,14 @@
          "softwind:block/potent_sulfur/noxious_gas/ambient14"
       ],
       "subtitle": "subtitles.block.potent_sulfur.noxious_gas"
+   },
+
+   "particle.soap_bubble.pop": {
+      "sounds": [
+         {
+            "name": "softwind:particle/soap_bubble_pop"
+         }
+      ],
+      "subtitle": "subtitles.soap_bubble.pop"
    }
 }

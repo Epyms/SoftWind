@@ -102,6 +102,21 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_ender_eye", has(Items.ENDER_EYE))
                 .save(consumer);
 
+        /// Булькодувка  ///////////////////////////////////////////////////////////////////////////////////////////////
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.BUBBLE_GUN.get(), 1)
+                .pattern("I")
+                .pattern("S")
+                .define('I', Items.IRON_INGOT)
+                .define('S', Items.STICK)
+                .unlockedBy("has_iron_ingot_eye", has(Items.IRON_INGOT))
+                .save(consumer);
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.TOOLS, ModItems.BUBBLE_GUN.get(), 1)
+                .requires(ModItems.BUBBLE_GUN.get())
+                .requires(Items.WATER_BUCKET)
+                .unlockedBy("has_water_bucket", has(Items.WATER_BUCKET))
+                .save(consumer, getRecipeResourceLocation(SoftWind.MODID, ModItems.BUBBLE_GUN.get(), "_from_water_bucket"));
+
 //        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.PIPE.get(), 1)
 //                .pattern("#P#")
 //                .pattern("#P#")

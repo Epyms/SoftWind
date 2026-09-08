@@ -7,7 +7,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import ua.zeros.softwind.client.ModParticleType;
+import ua.zeros.softwind.client.SwParticleType;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 
@@ -23,7 +23,7 @@ public class FallingLeaves extends LeavesBlock {
             BlockPos blockpos = blockPos.below();
             BlockState blockstate = level.getBlockState(blockpos);
             if (!isFaceFull(blockstate.getCollisionShape(level, blockpos), Direction.UP)) {
-                ParticleUtils.spawnParticleBelow(level, blockPos, randomSource, ModParticleType.PALE_LEAVES.get());
+                ParticleUtils.spawnParticleBelow(level, blockPos, randomSource, SwParticleType.PALE_LEAVES.get());
             }
         }
     }

@@ -169,7 +169,9 @@ import java.nio.charset.StandardCharsets
 tasks.register('generateMixinKeys') {
     // Папка, куди згенерується готовий Java-клас
     def outputDir = file("src/main/java/ua/zeros/softwind/mixin")
-    outputs.dir outputDir
+
+    // Вимикає перевірку файлу у кеші, щоб кожного разу створювався новий
+    outputs.upToDateWhen { false }
 
     doLast {
         outputDir.mkdirs()

@@ -10,7 +10,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
-import ua.zeros.softwind.client.ModParticleType;
+import ua.zeros.softwind.client.SwParticleType;
 import ua.zeros.softwind.entity.block.PotentSulfurBlockEntity;
 
 import javax.annotation.Nullable;
@@ -41,7 +41,7 @@ public class NoxiousGasCloudParticle extends NoRenderParticle {
     }
 
     private static void spawnNoxiousGasParticle(Level level, Vec3 pos) {
-        level.addAlwaysVisibleParticle(ModParticleType.NOXIOUS_GAS.get(), pos.x, pos.y, pos.z, 0.0, 0.0, 0.0);
+        level.addAlwaysVisibleParticle(SwParticleType.NOXIOUS_GAS.get(), pos.x, pos.y, pos.z, 0.0, 0.0, 0.0);
     }
 
     public static class Provider implements ParticleProvider<SimpleParticleType> {

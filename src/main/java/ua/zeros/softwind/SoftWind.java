@@ -12,8 +12,8 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import ua.zeros.softwind.block.SwBlocks;
 import ua.zeros.softwind.changer.ItemChanger;
 import ua.zeros.softwind.client.Client;
-import ua.zeros.softwind.client.ModParticleType;
-import ua.zeros.softwind.client.ModSoundEvents;
+import ua.zeros.softwind.client.SwParticleType;
+import ua.zeros.softwind.client.SwSoundEvents;
 import ua.zeros.softwind.data.custom.ModRecipeSerializers;
 import ua.zeros.softwind.data.worldgen.features.SwFoliagePlacerType;
 import ua.zeros.softwind.data.worldgen.features.SwTreeDecoratorType;
@@ -68,12 +68,12 @@ public class SoftWind {
         ModItems.ITEMS.register(modEventBus);
         SwBlocks.BLOCKS.register(modEventBus);
         ModMenuType.MENU_TYPE.register(modEventBus);
-        ModSoundEvents.SOUND_EVENTS.register(modEventBus);
+        SwSoundEvents.SOUND_EVENTS.register(modEventBus);
         ModEnchantments.ENCHANTMENTS.register(modEventBus);
         ModCreativeTab.CREATIVE_MODE_TABS.register(modEventBus);
         ModEntityType.ENTITY_TYPE.register(modEventBus);
         SwBlockEntityType.BLOCK_ENTITY_TYPE.register(modEventBus);
-        ModParticleType.PARTICLES.register(modEventBus);
+        SwParticleType.PARTICLES.register(modEventBus);
         ModRecipeSerializers.RECIPE_SERIALIZERS.register(modEventBus);
         ModMobEffects.MOB_EFFECTS.register(modEventBus);
 

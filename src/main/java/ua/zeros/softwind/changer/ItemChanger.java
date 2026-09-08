@@ -9,7 +9,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.RegisterEvent;
 import ua.zeros.softwind.changer.data_config.DataLoader;
-import ua.zeros.softwind.client.ModSoundEvents;
+import ua.zeros.softwind.client.SwSoundEvents;
 import ua.zeros.softwind.integrations.AetherCommon;
 import ua.zeros.softwind.interfaces.IAttackDamageChanger;
 import ua.zeros.softwind.interfaces.ItemStackPropertyChanger;
@@ -29,7 +29,7 @@ public class ItemChanger {
             replaceItem(event, "nether_brick", new BrickItem(new Item.Properties().stacksTo(64)));
 
             ///  Зміна дверей, для механіки щита у зомбі  //////////////////////////////////////////////////////////////
-            replaceBlockItem(event, new DoorItem(Blocks.IRON_DOOR, 6, 1, ModSoundEvents.IRON_DOOR_SHIELD_BLOCK.get(), new Item.Properties()));
+            replaceBlockItem(event, new DoorItem(Blocks.IRON_DOOR, 6, 1, SwSoundEvents.IRON_DOOR_SHIELD_BLOCK.get(), new Item.Properties()));
             replaceBlockItem(event, new DoorItem(Blocks.OAK_DOOR, 4, 0.75F, new Item.Properties()));
             replaceBlockItem(event, new DoorItem(Blocks.SPRUCE_DOOR, 4, 0.75F, new Item.Properties()));
             replaceBlockItem(event, new DoorItem(Blocks.BIRCH_DOOR, 4, 0.75F, new Item.Properties()));

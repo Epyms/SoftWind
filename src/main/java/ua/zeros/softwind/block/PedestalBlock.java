@@ -47,25 +47,31 @@ public class PedestalBlock extends Block implements EntityBlock {
 
     @Override
     public @NotNull InteractionResult use(BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult) {
+        boolean result = false;
         if (level.getBlockEntity(blockPos) instanceof PedestalBlockEntity pedestalBlockEntity) {
             if (!level.isClientSide()) {
                 if (pedestalBlockEntity.haveItem()) {
                     ItemStack itemStack = player.getMainHandItem();
                     if (itemStack.isEmpty()) {
                         player.setItemSlot(EquipmentSlot.MAINHAND, pedestalBlockEntity.getItem());
-                        pedestalBlockEntity.clearItem();
+                        result = true;
+                    } else if (ItemStack.isSameItemSameTags(itemStack, pedestalBlockEntity.getItem()) && itemStack.getCount() < itemStack.getMaxStackSize()) {
+                        itemStack.grow(1);
+                        result = true;
                     }
+
+                    if (result) pedestalBlockEntity.clearItem();
                 } else {
                     ItemStack itemStack = player.getItemInHand(interactionHand);
                     if (!itemStack.isEmpty()) {
-                        pedestalBlockEntity.placeItem(new ItemStack(itemStack.getItem(), 1));
+                        pedestalBlockEntity.placeItem(itemStack.copyWithCount(1));
                         if (!player.getAbilities().instabuild) itemStack.shrink(1);
+                        result = true;
                     }
                 }
             }
-            return InteractionResult.SUCCESS;
         }
-        return InteractionResult.CONSUME;
+        return result ? InteractionResult.SUCCESS : InteractionResult.CONSUME;
     }
 
     @Override

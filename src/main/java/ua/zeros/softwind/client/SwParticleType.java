@@ -15,7 +15,7 @@ import ua.zeros.softwind.client.particle.geyser.GeyserParticleOptions;
 import java.util.function.Function;
 
 @SuppressWarnings("deprecation")
-public class ModParticleType {
+public class SwParticleType {
     public static final DeferredRegister<ParticleType<?>> PARTICLES = DeferredRegister.create(ForgeRegistries.PARTICLE_TYPES, SoftWind.MODID);
     public static final RegistryObject<SimpleParticleType> SLIME_JUMP = PARTICLES.register("slime_jump", () -> new SimpleParticleType(true));
     public static final RegistryObject<SimpleParticleType> NETHER_PORTAL = PARTICLES.register("nether_portal", () -> new SimpleParticleType(true));
@@ -23,6 +23,7 @@ public class ModParticleType {
     public static final RegistryObject<SimpleParticleType> PALE_LEAVES = PARTICLES.register("pale_leaves", () -> new SimpleParticleType(true));
 
     public static final RegistryObject<SimpleParticleType> FAN_WIND = PARTICLES.register("fan_wind", () -> new SimpleParticleType(true));
+    public static final RegistryObject<SimpleParticleType> SOAP_BUBBLE = PARTICLES.register("soap_bubble", () -> new SimpleParticleType(true));
 
     public static final RegistryObject<SimpleParticleType> SULFUR_BUBBLES = PARTICLES.register("sulfur_bubbles", () -> new SimpleParticleType(false));
     public static final RegistryObject<SimpleParticleType> NOXIOUS_GAS = PARTICLES.register("noxious_gas", () -> new SimpleParticleType(false));

@@ -84,19 +84,20 @@ public class ClientEvents {
     }
 
     public static void onParticleProviderRegister(RegisterParticleProvidersEvent event) {
-        event.registerSpriteSet(ModParticleType.NETHER_PORTAL.get(), NetherPortalParticle.Provider::new);
-        event.registerSpriteSet(ModParticleType.SLIME_JUMP.get(), SlimeJumpParticle.Provider::new);
-        event.registerSpriteSet(ModParticleType.FAN_WIND.get(), FanWindParticle.Provider::new);
-        event.registerSpriteSet(ModParticleType.DANDELION_SEED.get(), DandelionSeedParticle.Provider::new);
-        event.registerSpriteSet(ModParticleType.PALE_LEAVES.get(), LeavesParticle.Provider::new);
+        event.registerSpriteSet(SwParticleType.NETHER_PORTAL.get(), NetherPortalParticle.Provider::new);
+        event.registerSpriteSet(SwParticleType.SLIME_JUMP.get(), SlimeJumpParticle.Provider::new);
+        event.registerSpriteSet(SwParticleType.FAN_WIND.get(), FanWindParticle.Provider::new);
+        event.registerSpriteSet(SwParticleType.DANDELION_SEED.get(), DandelionSeedParticle.Provider::new);
+        event.registerSpriteSet(SwParticleType.PALE_LEAVES.get(), LeavesParticle.Provider::new);
+        event.registerSpriteSet(SwParticleType.SOAP_BUBBLE.get(), SoapBubbleParticle.Provider::new);
 
-        event.registerSpriteSet(ModParticleType.SULFUR_BUBBLES.get(), SulfurBubbleParticle.Provider::new);
-        event.registerSpriteSet(ModParticleType.NOXIOUS_GAS.get(), NoxiousGasParticle.Provider::new);
-        event.registerSpecial(ModParticleType.NOXIOUS_GAS_CLOUD.get(), new NoxiousGasCloudParticle.Provider());
-        event.registerSpecial(ModParticleType.GEYSER.get(), new GeyserEruptionParticle.Provider());
-        event.registerSpriteSet(ModParticleType.GEYSER_BASE.get(), GeyserBaseParticle.Provider::new);
-        event.registerSpriteSet(ModParticleType.GEYSER_POOF.get(), GeyserBaseParticle.Provider::new);
-        event.registerSpriteSet(ModParticleType.GEYSER_PLUME.get(), GeyserPlumeParticle.Provider::new);
+        event.registerSpriteSet(SwParticleType.SULFUR_BUBBLES.get(), SulfurBubbleParticle.Provider::new);
+        event.registerSpriteSet(SwParticleType.NOXIOUS_GAS.get(), NoxiousGasParticle.Provider::new);
+        event.registerSpecial(SwParticleType.NOXIOUS_GAS_CLOUD.get(), new NoxiousGasCloudParticle.Provider());
+        event.registerSpecial(SwParticleType.GEYSER.get(), new GeyserEruptionParticle.Provider());
+        event.registerSpriteSet(SwParticleType.GEYSER_BASE.get(), GeyserBaseParticle.Provider::new);
+        event.registerSpriteSet(SwParticleType.GEYSER_POOF.get(), GeyserBaseParticle.Provider::new);
+        event.registerSpriteSet(SwParticleType.GEYSER_PLUME.get(), GeyserPlumeParticle.Provider::new);
     }
 
     public static void onRegisterLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {

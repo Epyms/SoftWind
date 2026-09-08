@@ -32,7 +32,7 @@ public class PedestalRenderer implements BlockEntityRenderer<PedestalBlockEntity
         ItemStack itemStack = pedestalBlockEntity.getItem();
         poseStack.pushPose();
         poseStack.translate(0.5F, 1.3F, 0.5F);
-        poseStack.scale(1.5F, 1.5F, 1.5F);
+        poseStack.scale(1.25F, 1.25F, 1.25F);
 
         float spinAngle = this.getSpin(pedestalBlockEntity.getLevel().getGameTime(), deltaTime);
 
@@ -43,7 +43,7 @@ public class PedestalRenderer implements BlockEntityRenderer<PedestalBlockEntity
             if (FlatModelUtil.isFlatModel(bakedmodel)) {
                 float bobingSpeed = 0.1F;
                 float bobingAmplitude = 0.06F;
-                poseStack.translate(0.0F, 0.126F + Mth.sin((pedestalBlockEntity.getLevel().getGameTime() + deltaTime  / 10.0F) * bobingSpeed) * bobingAmplitude, 0.0F); // Трішки припіднімає пласкі предмети, бо вони чомусь занизько
+                poseStack.translate(0.0F, 0.126F + Mth.sin((pedestalBlockEntity.getLevel().getGameTime() + deltaTime) * bobingSpeed) * bobingAmplitude, 0.0F); // Трішки припіднімає пласкі предмети, бо вони чомусь занизько
             } else {
                 poseStack.mulPose(Axis.YP.rotation(spinAngle));
             }
@@ -53,9 +53,9 @@ public class PedestalRenderer implements BlockEntityRenderer<PedestalBlockEntity
         }
 
         // Відцентровує трішки блоки по висоті відносно інших предметів
-        if (itemStack.getItem() instanceof BlockItem) {
-            poseStack.translate(0.0F, -0.08F, 0.0F);
-        }
+//        if (!FlatModelUtil.isFlatModel(bakedmodel) && Config.BOOL_1.get() && itemStack.getItem() instanceof BlockItem) {
+//            poseStack.translate(0.0F, -0.08F, 0.0F);
+//        }
 
         this.itemRenderer.render(itemStack, ItemDisplayContext.GROUND, false, poseStack, multiBufferSource, light, OverlayTexture.NO_OVERLAY, bakedmodel);
         poseStack.popPose();

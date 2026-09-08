@@ -25,7 +25,7 @@ public abstract class MixinZombieVillagerDuckJockey extends Zombie implements Ra
     @Override
     protected void addBehaviourGoals() {
         super.addBehaviourGoals();
-        this.goalSelector.addGoal(2, new DuckJockeyTridentAttackGoal(this, 1.0D, 40, 10.0F));
+        this.goalSelector.addGoal(1, new DuckJockeyTridentAttackGoal(this, 1.0D, 40, 60, 10.0F));
     }
 
     @Override

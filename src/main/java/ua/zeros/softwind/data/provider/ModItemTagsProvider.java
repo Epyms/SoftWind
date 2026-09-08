@@ -30,6 +30,23 @@ public class ModItemTagsProvider extends ItemTagsProvider {
 
         tag(SwTags.FISHING_BITE).add(Items.ROTTEN_FLESH);
 
+        tag(SwTags.KEEP_AFTER_DEATH)
+                .add(Items.RECOVERY_COMPASS)
+
+                .add(Items.NETHERITE_HELMET)
+                .add(Items.NETHERITE_CHESTPLATE)
+                .add(Items.NETHERITE_LEGGINGS)
+                .add(Items.NETHERITE_BOOTS)
+                .add(Items.NETHERITE_SWORD)
+                .add(Items.NETHERITE_PICKAXE)
+                .add(Items.NETHERITE_AXE)
+                .add(Items.NETHERITE_SHOVEL)
+                .add(Items.NETHERITE_HOE)
+                .add(ModItems.WOOLF_ARMOR_RUBY.get())
+                .add(Items.LODESTONE) // теж не буде випадати, тому що створюється з рубіна
+
+                .add(ModItems.MAGIC_STICK.get());
+
         tag((SwTags.TORCH_AMMO))
                 .add(Items.REDSTONE_TORCH)
                 .add(Items.SOUL_TORCH)

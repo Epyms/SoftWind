@@ -155,7 +155,7 @@ public class ModVillagerTrades {
                     new ItemsForEmeralds(Items.VERDANT_FROGLIGHT,     4, 2, 3, 1),
                     new ItemsForEmeralds(Items.PEARLESCENT_FROGLIGHT, 4, 2, 3, 1),
                     new ItemsForEmeralds(Items.OCHRE_FROGLIGHT,       4, 2, 3, 1),
-                    new ItemsForEmeralds(ModItems.FARLANDS_LOG.get(),      32, 32, 1, 1),
+                    new ItemsForEmeralds(ModItems.FARLANDS_LOG.get(),      16, 32, 1, 1),
                     new ItemsForEmeralds(ModItems.ALPHA_GRASS_BLOCK.get(), 32, 1,  1, 1),
                     new ItemsForEmeralds(ModItems.ALPHA_SAPLING.get(),     32, 1,  1, 1),
                     new DecoratedPotForEmeralds(10, 1, 1)

@@ -26,7 +26,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import org.jetbrains.annotations.NotNull;
 import ua.zeros.softwind.block.PotentSulfurBlock;
-import ua.zeros.softwind.client.ModParticleType;
+import ua.zeros.softwind.client.SwParticleType;
 import ua.zeros.softwind.client.particle.geyser.GeyserParticleOptions;
 import ua.zeros.softwind.entity.SwBlockEntityType;
 import ua.zeros.softwind.enums.PotentSulfurState;
@@ -178,12 +178,12 @@ public class PotentSulfurBlockEntity extends BlockEntity {
 
     private static void spawnGeyserParticle(Level level, BlockPos sulfurPos, BlockPos sourcePos) {
         int waterBlocks = sourcePos.getY() - sulfurPos.getY() - 1;
-        level.addParticle(new GeyserParticleOptions(ModParticleType.GEYSER.get(), waterBlocks), sourcePos.getX() + 0.5, sourcePos.getY(), sourcePos.getZ() + 0.5, 0.0, 0.0, 0.0);
+        level.addParticle(new GeyserParticleOptions(SwParticleType.GEYSER.get(), waterBlocks), sourcePos.getX() + 0.5, sourcePos.getY(), sourcePos.getZ() + 0.5, 0.0, 0.0, 0.0);
     }
 
 
     private static void spawnNoxiousGasCloudParticle(Level level, Vec3 pos) {
-        level.addParticle(ModParticleType.NOXIOUS_GAS_CLOUD.get(), pos.x, pos.y, pos.z, 0.0, 0.0, 0.0);
+        level.addParticle(SwParticleType.NOXIOUS_GAS_CLOUD.get(), pos.x, pos.y, pos.z, 0.0, 0.0, 0.0);
     }
 
     private static int getUnobstructedBlockCount(Level level, BlockPos pos, int waterBlocks) {

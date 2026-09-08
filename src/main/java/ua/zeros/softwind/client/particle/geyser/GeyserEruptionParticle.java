@@ -5,7 +5,7 @@ import net.minecraft.client.particle.NoRenderParticle;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
 import org.jetbrains.annotations.NotNull;
-import ua.zeros.softwind.client.ModParticleType;
+import ua.zeros.softwind.client.SwParticleType;
 
 import javax.annotation.Nullable;
 
@@ -31,9 +31,9 @@ public class GeyserEruptionParticle extends NoRenderParticle {
         this.za = zAux;
         this.waterBlocks = options.waterBlocks();
         this.lifetime = 20;
-        this.plumeParticle = new GeyserParticleOptions(ModParticleType.GEYSER_PLUME.get(), this.waterBlocks);
-        this.baseParticle = new GeyserBaseParticleOptions(ModParticleType.GEYSER_BASE.get(), this.waterBlocks, 1.5F);
-        this.poofParticle = new GeyserBaseParticleOptions(ModParticleType.GEYSER_POOF.get(), this.waterBlocks, 2.0F);
+        this.plumeParticle = new GeyserParticleOptions(SwParticleType.GEYSER_PLUME.get(), this.waterBlocks);
+        this.baseParticle = new GeyserBaseParticleOptions(SwParticleType.GEYSER_BASE.get(), this.waterBlocks, 1.5F);
+        this.poofParticle = new GeyserBaseParticleOptions(SwParticleType.GEYSER_POOF.get(), this.waterBlocks, 2.0F);
     }
 
     @Override

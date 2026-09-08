@@ -29,6 +29,7 @@
    "item.softwind.magic_stick": "Wither stick",
    "item.softwind.magic_stick.description": "Developer's wand",
    "item.softwind.villager_hat": "Villager Hat",
+   "item.softwind.bubble_gun": "Bubble Stick",
 
    "item.softwind.rough_bed": "Rough Bed",
    "block.softwind.rough_bed.description": "Too rough to get to sleep",
@@ -262,6 +263,8 @@
    "subtitles.block.potent_sulfur.geyser_eruption": "Sulfur spring bursts",
    "subtitles.block.potent_sulfur.noxious_gas": "Noxious gas appears",
 
+   "subtitles.soap_bubble.pop": "Bubble pops",
+
    "command.softwind.summon.is_disabled": "entity %s is disabled",
 
    "command.softwind.bloodmoon.enable_for_all": "Enable",
@@ -294,12 +297,23 @@
    "item.minecraft.iron_sword.description": "Can block damage when right-clicking",
    "item.minecraft.golden_sword.description": "Can block damage when right-clicking",
    "item.minecraft.diamond_sword.description": "Can block damage when right-clicking",
-   "item.minecraft.netherite_sword.description": "Can block damage when right-clicking",
+   "item.minecraft.netherite_sword.description": "Can block damage when right-clicking \n“Forever with You” — kept on death",
    "item.minecraft.crossbow.description": "Torches can be used as ammunition",
    "item.minecraft.lava_bucket.description": "It can be poured into slab blocks",
    "item.minecraft.brick.description": "Can be thrown",
    "item.minecraft.nether_brick.description": "Can be thrown",
    "item.minecraft.recovery_compass.description": "Displays coordinates \nYou will never lose it after you die",
    "item.minecraft.compass.description": "Displays coordinates",
-   "item.minecraft.nether_star.description": "Can be used on a spawner block \nto make it infinite"
+   "item.minecraft.nether_star.description": "Can be used on a spawner block \nto make it infinite",
+
+   "item.minecraft.netherite_helmet.description": "“Forever with You” — kept on death",
+   "item.minecraft.netherite_chestplate.description": "“Forever with You” — kept on death",
+   "item.minecraft.netherite_leggings.description": "“Forever with You” — kept on death",
+   "item.minecraft.netherite_boots.description": "“Forever with You” — kept on death",
+   "item.minecraft.netherite_pickaxe.description": "“Forever with You” — kept on death",
+   "item.minecraft.netherite_axe.description": "“Forever with You” — kept on death",
+   "item.minecraft.netherite_shovel.description": "“Forever with You” — kept on death",
+   "item.minecraft.netherite_hoe.description": "“Forever with You” — kept on death",
+   "item.softwind.wolf_armor_ruby.description": "“Forever with You” — kept on death",
+   "item.aether.netherite_gloves.description": "“Forever with You” — kept on death"
 }

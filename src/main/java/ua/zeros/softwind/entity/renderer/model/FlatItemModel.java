@@ -60,7 +60,7 @@ public class FlatItemModel implements BakedModel {
 
             BlockElementFace face = new BlockElementFace(Direction.NORTH, sprite.tintIndex, "", new BlockFaceUV(new float[]{16, 0, 0, 16}, 0));
             BakedQuad bakedQuad = bakery.bakeQuad(
-                    new Vector3f(4, 4, 7.9F - 0.1F * i),
+                    new Vector3f(4, 4, 7.99F - 0.01F * i),
                     new Vector3f(12, 12, 7.9F),
                     face,
                     sprite.textureAtlasSprite,
@@ -73,7 +73,7 @@ public class FlatItemModel implements BakedModel {
 
             BlockElementFace face2 = new BlockElementFace(Direction.NORTH.getOpposite(), sprite.tintIndex, "", new BlockFaceUV(new float[]{0, 0, 16, 16}, 0));
             BakedQuad bakedQuad2 = bakery.bakeQuad(
-                    new Vector3f(4, 4, 8.1F + 0.1F * i),
+                    new Vector3f(4, 4, 8.01F + 0.01F * i),
                     new Vector3f(12, 12, 8.1F),
                     face2,
                     sprite.textureAtlasSprite,
@@ -91,6 +91,12 @@ public class FlatItemModel implements BakedModel {
         this.bakedQuads = quads;
         return quads;
     }
+
+//    @Override
+//    public List<RenderType> getRenderTypes(ItemStack itemStack, boolean fabulous) {
+////        return List.of(RenderType.entityTranslucent(InventoryMenu.BLOCK_ATLAS));
+//        return List.of(RenderType.solid());
+//    }
 
     @Override
     public boolean useAmbientOcclusion() {

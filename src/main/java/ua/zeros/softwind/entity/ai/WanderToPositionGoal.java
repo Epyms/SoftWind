@@ -1,6 +1,7 @@
 package ua.zeros.softwind.entity.ai;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.npc.WanderingTrader;
 import net.minecraft.world.phys.Vec3;
@@ -10,7 +11,7 @@ import java.util.EnumSet;
 
 // Просто копія класу, тому що оригінальний клас приватний
 public class WanderToPositionGoal extends Goal {
-    private final WanderingTrader trader;
+    protected final WanderingTrader trader;
     private final double stopDistance;
     private final double speedModifier;
 
@@ -41,12 +42,20 @@ public class WanderToPositionGoal extends Goal {
                 if (this.isTooFarAway(blockpos, 10.0D)) {
                     Vec3 vec3 = (new Vec3((double) blockpos.getX() - this.trader.getX(), (double) blockpos.getY() - this.trader.getY(), (double) blockpos.getZ() - this.trader.getZ())).normalize();
                     Vec3 vec31 = vec3.scale(10.0D).add(this.trader.getX(), this.trader.getY(), this.trader.getZ());
-                    this.trader.getNavigation().moveTo(vec31.x, vec31.y, vec31.z, this.speedModifier);
+                    this.moveAndLook(vec31.x, vec31.y, vec31.z);
                 } else {
-                    this.trader.getNavigation().moveTo(blockpos.getX(), blockpos.getY(), blockpos.getZ(), this.speedModifier);
+                    this.moveAndLook(blockpos.getX(), blockpos.getY(), blockpos.getZ());
                 }
             }
         }
+    }
+
+    protected void moveAndLook(double x, double y, double z) {
+        this.trader.getNavigation().moveTo(x, y, z, this.getSpeed(this.speedModifier));
+    }
+
+    protected double getSpeed(double speed) {
+        return speed;
     }
 
     private boolean isTooFarAway(BlockPos blockPos, double p_35905_) {

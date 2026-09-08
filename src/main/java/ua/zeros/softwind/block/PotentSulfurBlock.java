@@ -22,8 +22,8 @@ import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import ua.zeros.softwind.client.ModParticleType;
-import ua.zeros.softwind.client.ModSoundEvents;
+import ua.zeros.softwind.client.SwParticleType;
+import ua.zeros.softwind.client.SwSoundEvents;
 import ua.zeros.softwind.entity.SwBlockEntityType;
 import ua.zeros.softwind.entity.block.PotentSulfurBlockEntity;
 import ua.zeros.softwind.enums.PotentSulfurState;
@@ -109,7 +109,7 @@ public class PotentSulfurBlock extends BaseEntityBlock {
             level.playSound(
                     null,
                     pos,
-                    state.getValue(STATE) == PotentSulfurState.CONTINUOUS ? ModSoundEvents.GEYSER_CONTINUOUS_START.get() : ModSoundEvents.GEYSER_ERUPTION_START.get(),
+                    state.getValue(STATE) == PotentSulfurState.CONTINUOUS ? SwSoundEvents.GEYSER_CONTINUOUS_START.get() : SwSoundEvents.GEYSER_ERUPTION_START.get(),
                     SoundSource.BLOCKS,
                     1.0F,
                     1.0F
@@ -125,14 +125,14 @@ public class PotentSulfurBlock extends BaseEntityBlock {
                 spawnBubbleParticlesAt(level, random, pos.getX(), pos.getY() + 1, pos.getZ());
                 spawnBubbleParticlesAt(level, random, pos.getX(), pos.getY() + 1, pos.getZ());
                 if (random.nextInt(10) == 0) {
-                    level.playLocalSound(pos.getX(), pos.getY(), pos.getZ(), ModSoundEvents.NOXIOUS_GAS.get(), SoundSource.AMBIENT, 1.0F, 1.0F, false);
+                    level.playLocalSound(pos.getX(), pos.getY(), pos.getZ(), SwSoundEvents.NOXIOUS_GAS.get(), SoundSource.AMBIENT, 1.0F, 1.0F, false);
                 }
             }
         }
     }
 
     private static void spawnBubbleParticlesAt(Level level, RandomSource random, double x, double y, double z) {
-        level.addAlwaysVisibleParticle(ModParticleType.SULFUR_BUBBLES.get(), x + random.nextFloat(), y + random.nextFloat(), z + random.nextFloat(), 0.0, 0.0, 0.0);
+        level.addAlwaysVisibleParticle(SwParticleType.SULFUR_BUBBLES.get(), x + random.nextFloat(), y + random.nextFloat(), z + random.nextFloat(), 0.0, 0.0, 0.0);
     }
 
     @Override
@@ -155,10 +155,10 @@ public class PotentSulfurBlock extends BaseEntityBlock {
                             ? PotentSulfurBlockEntity.CLIENT_NOXIOUS_GAS_TICKER
                             : PotentSulfurBlockEntity.SERVER_WAITING_COUNTDOWN_TICKER.andThen(PotentSulfurBlockEntity.SERVER_NAUSEA_EFFECT_TICKER);
                     case ERUPTING -> client
-                            ? PotentSulfurBlockEntity.CLIENT_GEYSER_PLUME_TICKER.apply(ModSoundEvents.GEYSER_ERUPTION_ACTIVE.get()).andThen(PotentSulfurBlockEntity.LAUNCH_ENTITY_TICKER)
+                            ? PotentSulfurBlockEntity.CLIENT_GEYSER_PLUME_TICKER.apply(SwSoundEvents.GEYSER_ERUPTION_ACTIVE.get()).andThen(PotentSulfurBlockEntity.LAUNCH_ENTITY_TICKER)
                             : PotentSulfurBlockEntity.LAUNCH_ENTITY_TICKER.andThen(PotentSulfurBlockEntity.SERVER_WAITING_COUNTDOWN_TICKER);
                     case CONTINUOUS -> client
-                            ? PotentSulfurBlockEntity.CLIENT_GEYSER_PLUME_TICKER.apply(ModSoundEvents.GEYSER_CONTINUOUS_ACTIVE.get()).andThen(PotentSulfurBlockEntity.LAUNCH_ENTITY_TICKER)
+                            ? PotentSulfurBlockEntity.CLIENT_GEYSER_PLUME_TICKER.apply(SwSoundEvents.GEYSER_CONTINUOUS_ACTIVE.get()).andThen(PotentSulfurBlockEntity.LAUNCH_ENTITY_TICKER)
                             : PotentSulfurBlockEntity.LAUNCH_ENTITY_TICKER;
                 };
 

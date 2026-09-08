@@ -29,6 +29,7 @@
    "item.softwind.magic_stick": "Палиця Візера",
    "item.softwind.magic_stick.description": "Палиця розробника",
    "item.softwind.villager_hat": "Шапочка Селянина",
+   "item.softwind.bubble_gun": "Бульбашкова Паличка",
 
    "item.softwind.rough_bed": "Грубе Ліжко",
    "block.softwind.rough_bed.description": "Занадто грубе, щоб заснути",
@@ -262,6 +263,8 @@
    "subtitles.block.potent_sulfur.geyser_eruption": "Вибухи сірчаних джерел",
    "subtitles.block.potent_sulfur.noxious_gas": "З’являється шкідливий газ",
 
+   "subtitles.soap_bubble.pop": "Бульбашка лопається",
+
    "command.softwind.summon.is_disabled": "Сутність %s вимкнено",
 
    "command.softwind.bloodmoon.enable_for_all": "Увімкнено",
@@ -294,12 +297,23 @@
    "item.minecraft.iron_sword.description": "Може блокувати шкоду на ПКМ",
    "item.minecraft.golden_sword.description": "Може блокувати шкоду на ПКМ",
    "item.minecraft.diamond_sword.description": "Може блокувати шкоду на ПКМ",
-   "item.minecraft.netherite_sword.description": "Може блокувати шкоду на ПКМ",
+   "item.minecraft.netherite_sword.description": "Може блокувати шкоду на ПКМ \n«Назавжди з тобою» — зберігається після смерті",
    "item.minecraft.crossbow.description": "Смолоскипи можна використовувати як боєприпаси",
    "item.minecraft.lava_bucket.description": "Можна налити у блок плити",
    "item.minecraft.brick.description": "Можна жбурнути",
    "item.minecraft.nether_brick.description": "Можна жбурнути",
    "item.minecraft.recovery_compass.description": "Відображає координати \nПісля смерті ви його ніколи не втратите",
    "item.minecraft.compass.description": "Відображає координати",
-   "item.minecraft.nether_star.description": "Може бути використана на блоці спавнера, \nщоб зробити його нескінченним"
+   "item.minecraft.nether_star.description": "Може бути використана на блоці спавнера, \nщоб зробити його нескінченним",
+
+   "item.minecraft.netherite_helmet.description": "«Назавжди з тобою» — зберігається після смерті",
+   "item.minecraft.netherite_chestplate.description": "«Назавжди з тобою» — зберігається після смерті",
+   "item.minecraft.netherite_leggings.description": "«Назавжди з тобою» — зберігається після смерті",
+   "item.minecraft.netherite_boots.description": "«Назавжди з тобою» — зберігається після смерті",
+   "item.minecraft.netherite_pickaxe.description": "«Назавжди з тобою» — зберігається після смерті",
+   "item.minecraft.netherite_axe.description": "«Назавжди з тобою» — зберігається після смерті",
+   "item.minecraft.netherite_shovel.description": "«Назавжди з тобою» — зберігається після смерті",
+   "item.minecraft.netherite_hoe.description": "«Назавжди з тобою» — зберігається після смерті",
+   "item.softwind.wolf_armor_ruby.description": "«Назавжди з тобою» — зберігається після смерті",
+   "item.aether.netherite_gloves.description": "«Назавжди з тобою» — зберігається після смерті"
 }
