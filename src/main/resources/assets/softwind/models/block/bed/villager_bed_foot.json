@@ -1,0 +1,7 @@
+{
+   "parent": "softwind:block/bed/bed_villager_part",
+   "textures": {
+      "surface": "softwind:block/bed/villager_bed_foot",
+      "particle": "softwind:block/bed/villager_bed_foot"
+   }
+}

@@ -3,6 +3,7 @@ package ua.zeros.softwind.block;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.flag.FeatureFlag;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.grower.AbstractTreeGrower;
@@ -34,25 +35,25 @@ public class SwBlocks {
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, SoftWind.MODID);
 
     //public static final RegistryObject<Block> BILLBOARD_BLOCK = BLOCKS.register("billboard_block", () -> new BillboardBlock(BlockBehaviour.Properties.of()));
-    public static final RegistryObject<Block> CLOTH = BLOCKS.register("cloth", () -> new Block(BlockBehaviour.Properties.copy(Blocks.WHITE_WOOL)));
+    public static final RegistryObject<Block> CLOTH = BLOCKS.register("cloth", () -> new Block(BlockBehaviour.Properties.copy(Blocks.CYAN_WOOL)));
     public static final RegistryObject<Block> FEATHER_BLOCK = BLOCKS.register("feather_block", () -> new Block(BlockBehaviour.Properties.copy(Blocks.WHITE_WOOL)));
-    public static final RegistryObject<Block> GOLDEN_BARS = BLOCKS.register("golden_bars", () -> new IronBarsBlock(BlockBehaviour.Properties.of().requiresCorrectToolForDrops().strength(5.0F, 6.0F).sound(SoundType.METAL).noOcclusion()));
+    public static final RegistryObject<Block> GOLDEN_BARS = BLOCKS.register("golden_bars", () -> new IronBarsBlock(BlockBehaviour.Properties.of().requiresCorrectToolForDrops().strength(5.0F, 6.0F).sound(SoundType.METAL).mapColor(MapColor.GOLD).noOcclusion()));
 
     public static final RegistryObject<Block> ANDESITE_ORE = BLOCKS.register("andesite_ore", () -> new Block(BlockBehaviour.Properties.copy(Blocks.ANDESITE)));
     public static final RegistryObject<Block> DIORITE_ORE = BLOCKS.register("diorite_ore", () -> new Block(BlockBehaviour.Properties.copy(Blocks.DIORITE)));
     public static final RegistryObject<Block> GRANITE_ORE = BLOCKS.register("granite_ore", () -> new Block(BlockBehaviour.Properties.copy(Blocks.GRANITE)));
 
     public static final RegistryObject<Block> PIPE = BLOCKS.register("pipe", () -> new PipeBlock(BlockBehaviour.Properties.copy(Blocks.GOLD_BLOCK).noOcclusion()));
-    public static final RegistryObject<Block> PEDESTAL = BLOCKS.register("pedestal", () -> new PedestalBlock(BlockBehaviour.Properties.copy(Blocks.STONE_BRICKS).noOcclusion()));
+    public static final RegistryObject<Block> PEDESTAL = BLOCKS.register("pedestal", () -> new PedestalBlock(BlockBehaviour.Properties.copy(Blocks.COBBLESTONE).noOcclusion()));
     public static final RegistryObject<Block> ENDERMAN_HEAD = BLOCKS.register("enderman_head", () -> new EndermanHeadBlock(BlockBehaviour.Properties.copy(Blocks.ZOMBIE_HEAD)));
     public static final RegistryObject<Block> ENDERMAN_WALL_HEAD = BLOCKS.register("enderman_wall_head", () -> new EndermaWallHeadBlock(BlockBehaviour.Properties.copy(Blocks.ZOMBIE_HEAD)));
     public static final RegistryObject<Block> ENDER_EYE_JAR = BLOCKS.register("ender_eye_jar", () -> new JarBlock(BlockBehaviour.Properties.copy(Blocks.GLASS)));
 
-    public static final RegistryObject<Block> CARVED_MELON = BLOCKS.register("carved_melon", () -> new EquipableCarvedMelonBlock(BlockBehaviour.Properties.copy(Blocks.CARVED_PUMPKIN)));
-    public static final RegistryObject<Block> JACK_MELON_LANTERN = BLOCKS.register("jack_melon_lantern", () -> new CarvedMelonBlock(BlockBehaviour.Properties.copy(Blocks.JACK_O_LANTERN)));
-    public static final RegistryObject<Block> TRUE_MELON = BLOCKS.register("true_melon", () -> new TrueMelonBlock(BlockBehaviour.Properties.copy(Blocks.MELON)));
-    public static final RegistryObject<Block> CARVED_TRUE_MELON = BLOCKS.register("carved_true_melon", () -> new EquipableCarvedMelonBlock(BlockBehaviour.Properties.copy(Blocks.CARVED_PUMPKIN)));
-    public static final RegistryObject<Block> JACK_TRUE_MELON_LANTERN = BLOCKS.register("jack_true_melon_lantern", () -> new CarvedMelonBlock(BlockBehaviour.Properties.copy(Blocks.JACK_O_LANTERN)));
+    public static final RegistryObject<Block> CARVED_MELON = BLOCKS.register("carved_melon", () -> new EquipableCarvedMelonBlock(BlockBehaviour.Properties.copy(Blocks.CARVED_PUMPKIN).mapColor(MapColor.COLOR_GREEN)));
+    public static final RegistryObject<Block> JACK_MELON_LANTERN = BLOCKS.register("jack_melon_lantern", () -> new CarvedMelonBlock(BlockBehaviour.Properties.copy(Blocks.JACK_O_LANTERN).mapColor(MapColor.COLOR_GREEN)));
+    public static final RegistryObject<Block> TRUE_MELON = BLOCKS.register("true_melon", () -> new TrueMelonBlock(BlockBehaviour.Properties.copy(Blocks.MELON).mapColor(MapColor.COLOR_YELLOW)));
+    public static final RegistryObject<Block> CARVED_TRUE_MELON = BLOCKS.register("carved_true_melon", () -> new EquipableCarvedMelonBlock(BlockBehaviour.Properties.copy(Blocks.CARVED_PUMPKIN).mapColor(MapColor.COLOR_YELLOW)));
+    public static final RegistryObject<Block> JACK_TRUE_MELON_LANTERN = BLOCKS.register("jack_true_melon_lantern", () -> new CarvedMelonBlock(BlockBehaviour.Properties.copy(Blocks.JACK_O_LANTERN).mapColor(MapColor.COLOR_YELLOW)));
 
     public static final RegistryObject<Block> ATTACHED_TRUE_MELON_STEM = BLOCKS.register("attached_true_melon_stem", () -> new AttachedStemBlock((StemGrownBlock)TRUE_MELON.get(), ModItems.TRUE_MELON_SEEDS, BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().sound(SoundType.WOOD).pushReaction(PushReaction.DESTROY)));
     public static final RegistryObject<Block> TRUE_MELON_STEM = BLOCKS.register("true_melon_stem", () -> new StemBlock((StemGrownBlock)TRUE_MELON.get(), ModItems.TRUE_MELON_SEEDS, BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().sound(SoundType.HARD_CROP).pushReaction(PushReaction.DESTROY)));
@@ -63,7 +64,7 @@ public class SwBlocks {
     public static final RegistryObject<Block> GLASS_TRAPDOOR = BLOCKS.register("glass_trapdoor", () -> new TrapDoorBlock(BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASS).strength(0.3F).noOcclusion().isValidSpawn(SwBlocks::never), ModBlockSetType.GLASS));
 
     public static final RegistryObject<Block> CHERRY_LEAF_CARPET = BLOCKS.register("cherry_leaf_carpet", () -> new CarpetBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).noCollission().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY).replaceable()));
-    public static final RegistryObject<Block> JACARANDA_LEAF_CARPET = BLOCKS.register("jacaranda_leaf_carpet", () -> new CarpetBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).noCollission().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY).replaceable()));
+    public static final RegistryObject<Block> JACARANDA_LEAF_CARPET = BLOCKS.register("jacaranda_leaf_carpet", () -> new CarpetBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).noCollission().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY).replaceable()));
     public static final RegistryObject<Block> LEAF_LITTER = BLOCKS.register("leaf_litter", () -> new LeafLitterBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).noCollission().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY).replaceable()));
     public static final RegistryObject<Block> BIG_DANDELION = BLOCKS.register("big_dandelion", () -> new BigDandelionBlock(BlockBehaviour.Properties.copy(Blocks.SUNFLOWER)));
     public static final  RegistryObject<Block> OBSIDIAN_PRESSURE_PLATE = BLOCKS.register("obsidian_pressure_plate", () -> new PlayerPressurePlateBlock(BlockBehaviour.Properties.copy(Blocks.OBSIDIAN).pushReaction(PushReaction.DESTROY), BlockSetType.STONE));
@@ -78,8 +79,8 @@ public class SwBlocks {
     public static final RegistryObject<Block> ALPHA_LEAVES = BLOCKS.register("alpha_leaves", () -> leaves(SoundType.GRASS));
 
     ///  Дерева  ///////////////////////////////////////////////////////////////////////////////////////////////////////
-    public static final RegistryObject<Block> YELLOW_BIRCH_LEAVES = BLOCKS.register("yellow_birch_leaves", () -> new FallingLeaves(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.2F).randomTicks().sound(SoundType.GRASS).noOcclusion().isValidSpawn(SwBlocks::ocelotOrParrot).isSuffocating(SwBlocks::never).isViewBlocking(SwBlocks::never).ignitedByLava().pushReaction(PushReaction.DESTROY).isRedstoneConductor(SwBlocks::never)));
-    public static final RegistryObject<Block> FALLING_LEAVES = BLOCKS.register("falling_leaves", () -> new FallingLeaves(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.2F).randomTicks().sound(SoundType.GRASS).noOcclusion().isValidSpawn(SwBlocks::ocelotOrParrot).isSuffocating(SwBlocks::never).isViewBlocking(SwBlocks::never).ignitedByLava().pushReaction(PushReaction.DESTROY).isRedstoneConductor(SwBlocks::never)));
+    public static final RegistryObject<Block> YELLOW_BIRCH_LEAVES = BLOCKS.register("yellow_birch_leaves", () -> new FallingLeaves(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).strength(0.2F).randomTicks().sound(SoundType.GRASS).noOcclusion().isValidSpawn(SwBlocks::ocelotOrParrot).isSuffocating(SwBlocks::never).isViewBlocking(SwBlocks::never).ignitedByLava().pushReaction(PushReaction.DESTROY).isRedstoneConductor(SwBlocks::never)));
+    public static final RegistryObject<Block> FALLING_LEAVES = BLOCKS.register("falling_leaves", () -> new FallingLeaves(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).strength(0.2F).randomTicks().sound(SoundType.GRASS).noOcclusion().isValidSpawn(SwBlocks::ocelotOrParrot).isSuffocating(SwBlocks::never).isViewBlocking(SwBlocks::never).ignitedByLava().pushReaction(PushReaction.DESTROY).isRedstoneConductor(SwBlocks::never)));
 
     public static final RegistryObject<Block> PALM_LEAVES = BLOCKS.register("palm_leaves", () -> leaves(SoundType.GRASS));
     public static final RegistryObject<Block> FLOWERING_OAK_LEAVES = BLOCKS.register("flowering_oak_leaves", () -> leaves(SoundType.GRASS));
@@ -166,22 +167,22 @@ public class SwBlocks {
 
     public static final RegistryObject<Block> STONE_BRICK_LAMP = BLOCKS.register("stone_brick_lamp", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).instrument(NoteBlockInstrument.BASEDRUM).strength(1.5F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops().lightLevel((blockState) -> 15).isRedstoneConductor(SwBlocks::never)));
 
-    public static final RegistryObject<Block> BLACK_STOOL = registerStool("black_stool");
-    public static final RegistryObject<Block> BLUE_STOOL = registerStool("blue_stool");
-    public static final RegistryObject<Block> BROWN_STOOL = registerStool("brown_stool");
-    public static final RegistryObject<Block> CYAN_STOOL = registerStool("cyan_stool");
-    public static final RegistryObject<Block> GRAY_STOOL = registerStool("gray_stool");
-    public static final RegistryObject<Block> GREEN_STOOL = registerStool("green_stool");
-    public static final RegistryObject<Block> LIGHT_BLUE_STOOL = registerStool("light_blue_stool");
-    public static final RegistryObject<Block> LIGHT_GRAY_STOOL = registerStool("light_gray_stool");
-    public static final RegistryObject<Block> LIME_STOOL = registerStool("lime_stool");
-    public static final RegistryObject<Block> MAGENTA_STOOL = registerStool("magenta_stool");
-    public static final RegistryObject<Block> ORANGE_STOOL = registerStool("orange_stool");
-    public static final RegistryObject<Block> PINK_STOOL = registerStool("pink_stool");
-    public static final RegistryObject<Block> PURPLE_STOOL = registerStool("purple_stool");
-    public static final RegistryObject<Block> RED_STOOL = registerStool("red_stool");
-    public static final RegistryObject<Block> WHITE_STOOL = registerStool("white_stool");
-    public static final RegistryObject<Block> YELLOW_STOOL = registerStool("yellow_stool");
+    public static final RegistryObject<Block> BLACK_STOOL = registerStool("black_stool", DyeColor.BLACK);
+    public static final RegistryObject<Block> BLUE_STOOL = registerStool("blue_stool", DyeColor.BLUE);
+    public static final RegistryObject<Block> BROWN_STOOL = registerStool("brown_stool", DyeColor.BROWN);
+    public static final RegistryObject<Block> CYAN_STOOL = registerStool("cyan_stool", DyeColor.CYAN);
+    public static final RegistryObject<Block> GRAY_STOOL = registerStool("gray_stool", DyeColor.GRAY);
+    public static final RegistryObject<Block> GREEN_STOOL = registerStool("green_stool", DyeColor.GREEN);
+    public static final RegistryObject<Block> LIGHT_BLUE_STOOL = registerStool("light_blue_stool", DyeColor.LIGHT_BLUE);
+    public static final RegistryObject<Block> LIGHT_GRAY_STOOL = registerStool("light_gray_stool", DyeColor.LIGHT_GRAY);
+    public static final RegistryObject<Block> LIME_STOOL = registerStool("lime_stool", DyeColor.LIME);
+    public static final RegistryObject<Block> MAGENTA_STOOL = registerStool("magenta_stool", DyeColor.MAGENTA);
+    public static final RegistryObject<Block> ORANGE_STOOL = registerStool("orange_stool", DyeColor.ORANGE);
+    public static final RegistryObject<Block> PINK_STOOL = registerStool("pink_stool", DyeColor.PINK);
+    public static final RegistryObject<Block> PURPLE_STOOL = registerStool("purple_stool", DyeColor.PURPLE);
+    public static final RegistryObject<Block> RED_STOOL = registerStool("red_stool", DyeColor.RED);
+    public static final RegistryObject<Block> WHITE_STOOL = registerStool("white_stool", DyeColor.WHITE);
+    public static final RegistryObject<Block> YELLOW_STOOL = registerStool("yellow_stool", DyeColor.YELLOW);
 
     public static final RegistryObject<Block> POTTED_PALM_SAPLING = BLOCKS.register("potted_palm_sapling", () -> flowerPot(PALM_SAPLING.get()));
     public static final RegistryObject<Block> POTTED_JACARANDA_SAPLING = BLOCKS.register("potted_jacaranda_sapling", () -> flowerPot(JACARANDA_SAPLING.get()));
@@ -194,7 +195,7 @@ public class SwBlocks {
     public static final RegistryObject<Block> CAGE_BOX = BLOCKS.register("cage_box", () -> new CageBoxBlock(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS).randomTicks()));
 
     public static final RegistryObject<Block> WATER_GRASS = BLOCKS.register("water_grass", () -> new WaterGrassBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().sound(SoundType.GRASS).offsetType(BlockBehaviour.OffsetType.XZ).ignitedByLava().pushReaction(PushReaction.DESTROY)));
-    public static final RegistryObject<Block> REED = BLOCKS.register("reed", () -> new ReedBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().sound(SoundType.GRASS).offsetType(BlockBehaviour.OffsetType.XZ).ignitedByLava().pushReaction(PushReaction.DESTROY)));
+    public static final RegistryObject<Block> REED = BLOCKS.register("reed", () -> new ReedBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).noCollission().instabreak().sound(SoundType.GRASS).offsetType(BlockBehaviour.OffsetType.XZ).ignitedByLava().pushReaction(PushReaction.DESTROY)));
 
     public static final RegistryObject<Block> SWEET_BERRY_BUSH = BLOCKS.register("sweet_berry_bush", () -> new SweetBerryBush(BlockBehaviour.Properties.copy(Blocks.SWEET_BERRY_BUSH).strength(0.5F)));
 
@@ -206,8 +207,8 @@ public class SwBlocks {
         return new LeavesBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.2F).randomTicks().sound(soundType).noOcclusion().isValidSpawn(SwBlocks::ocelotOrParrot).isSuffocating(SwBlocks::never).isViewBlocking(SwBlocks::never).ignitedByLava().pushReaction(PushReaction.DESTROY).isRedstoneConductor(SwBlocks::never));
     }
 
-    private static RegistryObject<Block> registerStool(String name) {
-        return BLOCKS.register(name, () -> new StoolBlock(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS).sound(SoundType.WOOL).noOcclusion().isViewBlocking(SwBlocks::never)));
+    private static RegistryObject<Block> registerStool(String name, DyeColor mapColor) {
+        return BLOCKS.register(name, () -> new StoolBlock(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS).mapColor(mapColor).sound(SoundType.WOOL).noOcclusion().isViewBlocking(SwBlocks::never)));
     }
 
     private static RegistryObject<Block> registerSapling(String id, AbstractTreeGrower treeGrower) {

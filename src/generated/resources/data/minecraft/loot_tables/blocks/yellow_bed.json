@@ -1,0 +1,46 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "block": "minecraft:yellow_bed",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "part": "head",
+                "villager": "false"
+              }
+            }
+          ],
+          "name": "minecraft:yellow_bed"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "block": "minecraft:yellow_bed",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "part": "head",
+                "villager": "true"
+              }
+            }
+          ],
+          "name": "softwind:rough_bed"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "minecraft:blocks/yellow_bed"
+}

@@ -10,13 +10,10 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.horse.Horse;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.LevelAccessor;
@@ -43,6 +40,7 @@ import ua.zeros.softwind.entity.animal.Duck;
 import ua.zeros.softwind.entity.decoration.HorseLeashFenceKnotEntity;
 import ua.zeros.softwind.interfaces.minecraft.IMobGoalDebug;
 import ua.zeros.softwind.item.ModItems;
+import ua.zeros.softwind.item.capability.BubbleGunCapabilityProvider;
 import ua.zeros.softwind.item.capability.HatItemCapabilityProvider;
 import ua.zeros.softwind.server.network.ModNetwork;
 import ua.zeros.softwind.server.network.packet.LivingEntityPathUpdatePacket.EntityPatch;
@@ -144,8 +142,11 @@ public class ServerEvents {
 
     @SubscribeEvent
     public static void onAttachCapabilities(AttachCapabilitiesEvent<ItemStack> event) {
-        if (event.getObject().getItem() == ModItems.VILLAGER_HAT.get()) {
+        Item item = event.getObject().getItem();
+        if (item == ModItems.VILLAGER_HAT.get()) {
             event.addCapability(HatItemCapabilityProvider.HAT_CAPABILITY_ID, new HatItemCapabilityProvider());
+        } else if (item == ModItems.BUBBLE_GUN.get()) {
+            event.addCapability(BubbleGunCapabilityProvider.CAPABILITY_ID, new BubbleGunCapabilityProvider());
         }
     }
 

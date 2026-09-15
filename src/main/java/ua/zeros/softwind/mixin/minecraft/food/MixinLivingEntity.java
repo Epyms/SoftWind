@@ -16,12 +16,15 @@ public abstract class MixinLivingEntity {
     @Shadow public abstract ItemStack getItemInHand(InteractionHand interactionHand);
     @Shadow protected void completeUsingItem() {}
 
+    @Inject(method = "startUsingItem", at = @At("TAIL"))
+    public void startUsingItem(InteractionHand interactionHand, CallbackInfo ci) {
+        ItemStack handStack = this.getItemInHand(interactionHand);
+        if (handStack.isEdible()) this.useItemRemaining = 4;
+    }
+
     @Inject(method = "updateUsingItem", at = @At("HEAD"), cancellable = true)
     protected void updateUsingItem(ItemStack itemStack, CallbackInfo ci) {
         if (itemStack.isEdible()) {
-            // Додає невелику затримку при безперервно затиснутій кнопці використання предмета, якщо затримка більша за 4 тіка, то перевизначаємо її
-            if (this.useItemRemaining == 0) this.useItemRemaining = 4; // скидування при наступних
-            if (this.useItemRemaining > 4) this.useItemRemaining = 0; // якщо це перше вживання їжі
             if (--this.useItemRemaining <= 0) this.completeUsingItem();
             ci.cancel();
         }

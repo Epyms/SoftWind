@@ -1,7 +1,7 @@
 {
   "type": "minecraft:random_selector",
   "config": {
-    "default": "minecraft:cherry_bees_005",
+    "default": "softwind:fancy_cherry_bees_005",
     "features": [
       {
         "chance": 0.3,

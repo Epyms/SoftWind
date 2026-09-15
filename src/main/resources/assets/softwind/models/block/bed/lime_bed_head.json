@@ -1,0 +1,7 @@
+{
+   "parent": "softwind:block/bed/bed_part",
+   "textures": {
+      "surface": "softwind:block/bed/lime_bed_head",
+      "particle": "softwind:block/bed/lime_bed_head"
+   }
+}

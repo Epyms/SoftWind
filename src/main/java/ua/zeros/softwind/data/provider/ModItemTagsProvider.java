@@ -7,6 +7,7 @@ import net.minecraft.data.tags.TagsProvider;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
+import net.minecraftforge.common.Tags;
 import net.minecraftforge.common.data.ExistingFileHelper;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -46,6 +47,12 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(Items.LODESTONE) // теж не буде випадати, тому що створюється з рубіна
 
                 .add(ModItems.MAGIC_STICK.get());
+
+        tag((ItemTags.NOTE_BLOCK_TOP_INSTRUMENTS))
+                .add(ModItems.ENDERMAN_HEAD.get());
+
+        tag((Tags.Items.HEADS))
+                .add(ModItems.ENDERMAN_HEAD.get());
 
         tag((SwTags.TORCH_AMMO))
                 .add(Items.REDSTONE_TORCH)

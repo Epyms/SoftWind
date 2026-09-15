@@ -9,6 +9,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BedBlock;
+import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import org.spongepowered.asm.mixin.Mixin;
@@ -26,5 +27,10 @@ public class MixinBedBlock {
             player.displayClientMessage(Component.translatable("block.softwind.blood_moon_bed_problem").withStyle(Style.EMPTY.withColor(ChatFormatting.RED)), true);
             cir.setReturnValue(InteractionResult.SUCCESS);
         }
+    }
+
+    @Inject(method = "getRenderShape", at = @At("HEAD"), cancellable = true)
+    public void getRenderShape(BlockState p_51567_, CallbackInfoReturnable<RenderShape> cir) {
+        cir.setReturnValue(RenderShape.MODEL);
     }
 }

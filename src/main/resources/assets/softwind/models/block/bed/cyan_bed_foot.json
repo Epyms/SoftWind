@@ -1,0 +1,7 @@
+{
+   "parent": "softwind:block/bed/bed_part",
+   "textures": {
+      "surface": "softwind:block/bed/cyan_bed_foot",
+      "particle": "softwind:block/bed/cyan_bed_foot"
+   }
+}

@@ -3,6 +3,7 @@ package ua.zeros.softwind.client;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.FastColor;
+import net.minecraft.world.entity.player.Player;
 import org.joml.Vector3f;
 import ua.zeros.softwind.client.screen.EnderLensScreen;
 
@@ -17,5 +18,10 @@ public class ClientHooks {
 
     public static Vector3f unpackColor(int packedColor) {
         return new Vector3f(FastColor.ARGB32.red(packedColor) / 255.0F, FastColor.ARGB32.green(packedColor) / 255.0F, FastColor.ARGB32.blue(packedColor) / 255.0F);
+    }
+
+    // Безпечне отримання локального гравця, щоб не потрапляв на серверну сторону
+    public static Player getLocalPlayer() {
+        return Minecraft.getInstance().player;
     }
 }

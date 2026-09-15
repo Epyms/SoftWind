@@ -165,7 +165,14 @@ tasks.named('jar', Jar).configure {
 }
 
 /// Генерує хеші mixin файлів моду, для перевірки на зайві mixin які нікуди не додані
+
+import com.google.gson.JsonElement
+import com.google.gson.JsonParser
+import com.google.gson.JsonObject
+import com.google.gson.JsonArray
+
 import java.nio.charset.StandardCharsets
+
 tasks.register('generateMixinKeys') {
     // Папка, куди згенерується готовий Java-клас
     def outputDir = file("src/main/java/ua/zeros/softwind/mixin")
@@ -189,8 +196,25 @@ tasks.register('generateMixinKeys') {
                 "SoftwindPlugin.java"
         ]
 
+        // Зчитування клієнтських mixin з softwind.mixins.json
+        // Список mixin для клієнта
+        Set<String> clientMixins = new HashSet<>()
+        try (InputStreamReader reader = new InputStreamReader(new FileInputStream(new File("src/main/resources/softwind.mixins.json")), StandardCharsets.UTF_8)) {
+            JsonObject jsonConfig = JsonParser.parseReader(reader).getAsJsonObject()
+            if (jsonConfig.has("client")) {
+                JsonArray client = jsonConfig.getAsJsonArray("client");
+                for (JsonElement el : client) {
+                    clientMixins.add(el.asString)
+                }
+            }
+        } catch (Exception e) {
+            throw new RuntimeException("[SoftWind] Failed to load mixin config!", e)
+        }
+
+
         // список для зберігання згенерованих елементів Enum
         def enumEntries = []
+        def enumClientEntries = []
 
         if (mixinDir.exists()) {
             // сканування папки на наявність усіх .java файлів
@@ -220,7 +244,12 @@ tasks.register('generateMixinKeys') {
                             .replaceAll("([a-z])([A-Z]+)", "\$1_\$2") // CamelCase -> SNAKE_CASE
                             .toUpperCase() + "_HEX"
 
-                    enumEntries.add("    // Original: ${fullClassName}\n    ${constName}(\"${hexBuilder.toString()}\")")
+                    String entry = "        // Original: ${fullClassName}\n        ${constName}(\"${hexBuilder.toString()}\")"
+                    if (clientMixins.contains(fullClassName.substring("ua.zeros.softwind.mixin.".length()))) {
+                        enumClientEntries.add(entry)
+                    } else {
+                        enumEntries.add(entry)
+                    }
                 }
             }
         } else {
@@ -229,22 +258,41 @@ tasks.register('generateMixinKeys') {
 
         // об'єднання усіх значень
         def enumBody = enumEntries.join(",\n\n") + ";"
+        def enumClientBody = enumClientEntries.join(",\n\n") + ";"
 
         // генерація java-файлу
         keyFile.text = """package ua.zeros.softwind.mixin;
 
-public enum MixinHashesTest {
+public class MixinHashesTest {
     
+    public enum Mixins {
+
 ${enumBody}
-
-    private final String hex;
-
-    MixinHashesTest(String hex) {
-        this.hex = hex;
+    
+        private final String hex;
+    
+        Mixins(String hex) {
+            this.hex = hex;
+        }
+    
+        public String getHex() {
+            return this.hex;
+        }
     }
 
-    public String getHex() {
-        return this.hex;
+    public enum Client {
+
+${enumClientBody}
+    
+        private final String hex;
+    
+        Client(String hex) {
+            this.hex = hex;
+        }
+    
+        public String getHex() {
+            return this.hex;
+        }
     }
 }
 """

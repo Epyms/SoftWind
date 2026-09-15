@@ -82,7 +82,6 @@ public class PedestalBlockEntity extends BlockEntity {
             CompoundTag persistentTag = new CompoundTag();
             this.pedestalItem.save(persistentTag);
             compoundTag.put("pedestal_item", persistentTag);
-            System.out.println(compoundTag);
         }
     }
 

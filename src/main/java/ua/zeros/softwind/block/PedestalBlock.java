@@ -104,6 +104,18 @@ public class PedestalBlock extends Block implements EntityBlock {
         return shapes;
     }
 
+    /// Вихід сигналу у компаратор  ////////////////////////////////////////////////////////////////////////////////////
+    @Override
+    public boolean hasAnalogOutputSignal(BlockState blockState) { return true; }
+
+    @Override
+    public int getAnalogOutputSignal(BlockState blockState, Level level, BlockPos blockPos) {
+        if (level.getBlockEntity(blockPos) instanceof PedestalBlockEntity pedestalBlockEntity)
+            return pedestalBlockEntity.haveItem() ? 15 : 0;
+        return 0;
+    }
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
     @Override
     public void onRemove(BlockState blockState, Level level, BlockPos blockPos, BlockState blockState1, boolean p_51542_) {
         if (!blockState.is(blockState1.getBlock())) {

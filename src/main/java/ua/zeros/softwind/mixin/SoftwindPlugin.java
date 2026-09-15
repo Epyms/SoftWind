@@ -1,6 +1,8 @@
 package ua.zeros.softwind.mixin;
 
 import com.electronwill.nightconfig.core.file.FileConfig;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraftforge.fml.loading.LoadingModList;
 import org.objectweb.asm.tree.ClassNode;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
@@ -33,8 +35,13 @@ public class SoftwindPlugin implements IMixinConfigPlugin {
         IS_AETHER_LOADED = LoadingModList.get().getModFileById("aether") != null;
 
         // Завантажуємо всі обов'язкові хеші у наш список очікування
-        for (MixinHashesTest coreHash : MixinHashesTest.values()) {
+        for (MixinHashesTest.Mixins coreHash : MixinHashesTest.Mixins.values()) {
             this.validHashes.add(coreHash.getHex());
+        }
+        if (FMLEnvironment.dist == Dist.CLIENT) {
+            for (MixinHashesTest.Client coreHash : MixinHashesTest.Client.values()) {
+                this.validHashes.add(coreHash.getHex());
+            }
         }
         LOADED_CORE_MIXINS.addAll(this.validHashes);
     }

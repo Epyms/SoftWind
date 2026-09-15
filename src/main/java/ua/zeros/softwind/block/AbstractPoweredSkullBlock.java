@@ -2,6 +2,9 @@ package ua.zeros.softwind.block;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.AbstractSkullBlock;
@@ -18,16 +21,19 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import ua.zeros.softwind.entity.SwBlockEntityType;
 import ua.zeros.softwind.entity.block.EndermanHeadEntity;
+import ua.zeros.softwind.interfaces.minecraft.CustomNodeBlockSound;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 
 @SuppressWarnings("deprecation")
 @ParametersAreNonnullByDefault
-public abstract class AbstractPoweredSkullBlock extends AbstractSkullBlock {
+public abstract class AbstractPoweredSkullBlock extends AbstractSkullBlock implements CustomNodeBlockSound {
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
+    private final Holder<SoundEvent> customNoteBlockSound;
 
-    public AbstractPoweredSkullBlock(SkullBlock.Type type, Properties properties) {
+    public AbstractPoweredSkullBlock(SkullBlock.Type type, SoundEvent customNoteBlockSound, Properties properties) {
         super(type, properties);
+        this.customNoteBlockSound = BuiltInRegistries.SOUND_EVENT.wrapAsHolder(customNoteBlockSound);
         this.registerDefaultState(this.stateDefinition.any().setValue(POWERED, false));
     }
 
@@ -76,6 +82,11 @@ public abstract class AbstractPoweredSkullBlock extends AbstractSkullBlock {
             level.setBlock(blockPos, blockState.setValue(POWERED, powered), 3);
             abstractPoweredSkullBlock.updateNeighbours(level, blockState, blockPos);
         }
+    }
+
+    @Override
+    public Holder<SoundEvent> getCustomNoteSound() {
+        return this.customNoteBlockSound;
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

@@ -37,6 +37,7 @@ public class ModNetwork {
         INSTANCE.registerMessage(id++, OpenBackpackPacket.class, OpenBackpackPacket::encode, OpenBackpackPacket::decode, OpenBackpackPacket::handle);
         INSTANCE.registerMessage(id++, ServerOpenAdvancedInventoryPacked.class, ServerOpenAdvancedInventoryPacked::encode, ServerOpenAdvancedInventoryPacked::decode, ServerOpenAdvancedInventoryPacked::handle);
         INSTANCE.registerMessage(id++, PlayerChangeSpyglassZoomPacket.class, PlayerChangeSpyglassZoomPacket::encode, PlayerChangeSpyglassZoomPacket::decode, PlayerChangeSpyglassZoomPacket::handle);
+        INSTANCE.registerMessage(id++, BubbleGunSyncPacket.class, BubbleGunSyncPacket::encode, BubbleGunSyncPacket::decode, BubbleGunSyncPacket::handle);
 
         // Dev menu packet
         INSTANCE.registerMessage(id++, TimeSetPacket.class, TimeSetPacket::encode, TimeSetPacket::decode, TimeSetPacket::handle);
@@ -74,6 +75,10 @@ public class ModNetwork {
 
     public static void sendWorldSeedPacket(ServerPlayer serverPlayer, long seed) {
         INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer), new WorldSeedPacked(seed));
+    }
+
+    public static void sendBubbleGunSyncPacket(ServerPlayer serverPlayer, boolean mainHand, int fuel) {
+        INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer), new BubbleGunSyncPacket(mainHand, fuel));
     }
 
     public static void sendOpenAdvancedInventoryPacket(int windowId) {

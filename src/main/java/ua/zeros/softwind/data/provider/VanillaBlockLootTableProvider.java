@@ -41,6 +41,7 @@ public class VanillaBlockLootTableProvider extends BlockLootSubProvider {
         this.dropSelf(Blocks.BROWN_MUSHROOM_BLOCK);
         this.dropSelf(Blocks.RED_MUSHROOM_BLOCK);
 
+        /// Залишено лут для старих червоних ліжок, бо у селищах стоять саме вони, і якщо прибрати це з них буде випадати звичайне червоне ліжко замість грубих
         add(Blocks.RED_BED, LootTable.lootTable()
                 .withPool(LootPool.lootPool()
                         .setRolls(ConstantValue.exactly(1))
@@ -55,6 +56,26 @@ public class VanillaBlockLootTableProvider extends BlockLootSubProvider {
                         .setRolls(ConstantValue.exactly(1))
                         .add(LootItem.lootTableItem(ModItems.ROUGH_BED.get())
                                 .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(Blocks.RED_BED)
+                                        .setProperties(StatePropertiesPredicate.Builder.properties()
+                                                .hasProperty(ModBlockStateProperties.VILLAGER, true)
+                                                .hasProperty(BlockStateProperties.BED_PART, BedPart.HEAD))
+                                )))
+        );
+
+        add(Blocks.YELLOW_BED, LootTable.lootTable()
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1))
+                        .add(LootItem.lootTableItem(Items.YELLOW_BED)
+                                .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(Blocks.YELLOW_BED)
+                                        .setProperties(StatePropertiesPredicate.Builder.properties()
+                                                .hasProperty(ModBlockStateProperties.VILLAGER, false)
+                                                .hasProperty(BlockStateProperties.BED_PART, BedPart.HEAD))
+                                )))
+
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1))
+                        .add(LootItem.lootTableItem(ModItems.ROUGH_BED.get())
+                                .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(Blocks.YELLOW_BED)
                                         .setProperties(StatePropertiesPredicate.Builder.properties()
                                                 .hasProperty(ModBlockStateProperties.VILLAGER, true)
                                                 .hasProperty(BlockStateProperties.BED_PART, BedPart.HEAD))
@@ -102,6 +123,6 @@ public class VanillaBlockLootTableProvider extends BlockLootSubProvider {
     ///  якщо не додати буде помилка, що реєструється не блок  /////////////////////////////////////////////////////////
     @Override
     protected @NotNull Iterable<Block> getKnownBlocks() {
-        return Set.of(Blocks.MUSHROOM_STEM, Blocks.BROWN_MUSHROOM_BLOCK, Blocks.RED_MUSHROOM_BLOCK, Blocks.RED_BED, Blocks.DECORATED_POT);
+        return Set.of(Blocks.MUSHROOM_STEM, Blocks.BROWN_MUSHROOM_BLOCK, Blocks.RED_MUSHROOM_BLOCK, Blocks.RED_BED, Blocks.YELLOW_BED, Blocks.DECORATED_POT);
     }
 }

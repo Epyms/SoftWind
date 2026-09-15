@@ -1,6 +1,7 @@
 package ua.zeros.softwind.block;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
@@ -27,7 +28,7 @@ public class EndermanHeadBlock extends AbstractPoweredSkullBlock {
     protected static final VoxelShape SHAPE = Block.box(4.0D, 0.0D, 4.0D, 12.0D, 8.0D, 12.0D);
 
     public EndermanHeadBlock(Properties properties) {
-        super(SwTypes.ENDERMAN, properties);
+        super(SwTypes.ENDERMAN, SoundEvents.ENDERMAN_AMBIENT, properties);
         this.registerDefaultState(this.stateDefinition.any().setValue(ROTATION, 0));
     }
 

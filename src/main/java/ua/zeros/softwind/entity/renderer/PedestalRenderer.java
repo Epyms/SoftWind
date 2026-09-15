@@ -2,6 +2,7 @@ package ua.zeros.softwind.entity.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
@@ -9,7 +10,6 @@ import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.util.Mth;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
@@ -57,7 +57,10 @@ public class PedestalRenderer implements BlockEntityRenderer<PedestalBlockEntity
 //            poseStack.translate(0.0F, -0.08F, 0.0F);
 //        }
 
-        this.itemRenderer.render(itemStack, ItemDisplayContext.GROUND, false, poseStack, multiBufferSource, light, OverlayTexture.NO_OVERLAY, bakedmodel);
+        // Новий чистий буфер, без накладання прогресу ламання блоку
+        MultiBufferSource uncrackedBuffer = Minecraft.getInstance().renderBuffers().bufferSource();
+
+        this.itemRenderer.render(itemStack, ItemDisplayContext.GROUND, false, poseStack, uncrackedBuffer, light, OverlayTexture.NO_OVERLAY, bakedmodel);
         poseStack.popPose();
     }
 

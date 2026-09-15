@@ -1,5 +1,4 @@
 {
-
    "entity.duck.ambient": {
       "sounds": [
          {
@@ -40,8 +39,6 @@
       ],
       "subtitle": "subtitles.block.generic.footsteps"
    },
-
-
    "item.iron_door_shield.block": {
       "sounds": [
          {
@@ -51,8 +48,6 @@
       ],
       "subtitle": "subtitles.block.ender_lens.use"
    },
-
-
    "block.ender_lens.use": {
       "sounds": [
          "mob/endermen/portal2"
@@ -77,8 +72,6 @@
       ],
       "subtitle": "subtitles.block.cage_box.unpack"
    },
-
-
    "block.potent_sulfur.geyser_eruption": {
       "sounds": [
          "softwind:block/potent_sulfur/geyser_continuous/eruption1",
@@ -190,7 +183,6 @@
       ],
       "subtitle": "subtitles.block.potent_sulfur.noxious_gas"
    },
-
    "particle.soap_bubble.pop": {
       "sounds": [
          {
@@ -198,5 +190,11 @@
          }
       ],
       "subtitle": "subtitles.soap_bubble.pop"
+   },
+   "item.bubble_gun.shoot": {
+      "sounds": [
+         "softwind:particle/bubble_gun_shot"
+      ],
+      "subtitle": "subtitles.bubble_gun.shoot"
    }
 }

@@ -23,6 +23,8 @@ public class SwModelLayers {
 
     public static final ModelLayerLocation WOLF_ARMOR = register("woolf_armor");
     public static final ModelLayerLocation FARMER_HAT = register("farmer_hat");
+    public static final ModelLayerLocation VILLAGER_BED_HEAD = register("villager_bed_head");
+    public static final ModelLayerLocation VILLAGER_BED_FOOT = register("villager_bed_foot");
 //    public static final ModelLayerLocation VILLAGER_PROFESSION = register("profession");
 
     public static final ModelLayerLocation ENDERMAN_HEAD = register("enderman_head");

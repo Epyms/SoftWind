@@ -14,7 +14,8 @@ public class DisableBlockEntityRender {
         Set<BlockEntityType<? extends BlockEntity>> disabledEntityRenderers = Set.of(
                 BlockEntityType.CHEST,
                 BlockEntityType.ENDER_CHEST,
-                BlockEntityType.TRAPPED_CHEST
+                BlockEntityType.TRAPPED_CHEST,
+                BlockEntityType.BED
         );
 
         DISABLED_ENTITY_RENDERERS.addAll(disabledEntityRenderers);

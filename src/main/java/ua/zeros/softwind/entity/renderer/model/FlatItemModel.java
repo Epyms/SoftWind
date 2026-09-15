@@ -14,7 +14,7 @@ import org.joml.Vector3f;
 import javax.annotation.ParametersAreNonnullByDefault;
 import java.util.*;
 
-// Створює пласкі моделі для предметів на основі простих ванільних
+/// Створює пласкі моделі для предметів на основі простих ванільних
 @SuppressWarnings("deprecation")
 @MethodsReturnNonnullByDefault
 @ParametersAreNonnullByDefault
@@ -49,6 +49,10 @@ public class FlatItemModel implements BakedModel {
 
     @Override
     public List<BakedQuad> getQuads(@Nullable BlockState blockState, @Nullable Direction direction, RandomSource randomSource) {
+        // Відмальовувати тільки коли напрям null, бо інакше площина буде накладатися для кожного напряму
+        // так працює ванільний рендер minecraft, він у циклі отримує getQuads для кожного можливого напряму
+        // через що відбувалося накладання площин одна на одну
+        if (direction != null) return Collections.emptyList();
         if (this.bakedQuads != null) return this.bakedQuads;
 
         FaceBakery bakery = new FaceBakery();
@@ -58,6 +62,7 @@ public class FlatItemModel implements BakedModel {
         for (int i = 0, j = 0; i < this.sprites.size(); i++, j += 2) {
             SpriteData sprite = this.sprites.get(i);
 
+            // задня сторона
             BlockElementFace face = new BlockElementFace(Direction.NORTH, sprite.tintIndex, "", new BlockFaceUV(new float[]{16, 0, 0, 16}, 0));
             BakedQuad bakedQuad = bakery.bakeQuad(
                     new Vector3f(4, 4, 7.99F - 0.01F * i),
@@ -71,6 +76,7 @@ public class FlatItemModel implements BakedModel {
                     sprite.textureAtlasSprite.atlasLocation()
             );
 
+            // передня сторона
             BlockElementFace face2 = new BlockElementFace(Direction.NORTH.getOpposite(), sprite.tintIndex, "", new BlockFaceUV(new float[]{0, 0, 16, 16}, 0));
             BakedQuad bakedQuad2 = bakery.bakeQuad(
                     new Vector3f(4, 4, 8.01F + 0.01F * i),

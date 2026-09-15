@@ -75,7 +75,7 @@ public class ModItems {
 
     public static final RegistryObject<Item> JACK_TRUE_MELON_LANTERN = registerBlock("jack_true_melon_lantern", SwBlocks.JACK_TRUE_MELON_LANTERN);
 
-    public static final RegistryObject<Item> ROUGH_BED = ITEMS.register("rough_bed", () -> new VillagerBedItem(Blocks.RED_BED, new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> ROUGH_BED = ITEMS.register("rough_bed", () -> new VillagerBedItem(Blocks.YELLOW_BED, new Item.Properties().stacksTo(1)));
 
     public static final RegistryObject<Item> TRUE_MELON_SEEDS = ITEMS.register("true_melon_seeds", () -> new ItemNameBlockItem(SwBlocks.TRUE_MELON_STEM.get(), new Item.Properties()));
 

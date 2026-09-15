@@ -55,6 +55,9 @@ public class SwTreeFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> TALL_SPRUCE_PODZOL = create("tall_spruce_podzol");
     public static final ResourceKey<ConfiguredFeature<?, ?>> TALL_SPRUCE = create("tall_spruce");
 
+    public static final ResourceKey<ConfiguredFeature<?, ?>> FANCY_CHERRY = create("fancy_cherry");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> FANCY_CHERRY_BEES_005 = create("fancy_cherry_bees_005");
+
     // Осінні дерева з опалим листям
     public static final ResourceKey<ConfiguredFeature<?, ?>> SEASONAL_OAK_LEAF_LITTER = create("seasonal_oak_leaf_litter");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SEASONAL_OAK_LEAF_LITTER_BEES_005 = create("seasonal_oak_leaf_litter_bees_005");
@@ -108,6 +111,10 @@ public class SwTreeFeatures {
         FeatureUtils.register(context, BETA_BIG_OAK_BEES_002, SwGenFeatures.BETA_BIG_OAK_TREE.get(), createBigBetaOakTree(Blocks.OAK_LOG, Blocks.OAK_LEAVES, List.of(beehive002)));
         FeatureUtils.register(context, BETA_BIG_OAK_BEES_005, SwGenFeatures.BETA_BIG_OAK_TREE.get(), createBigBetaOakTree(Blocks.OAK_LOG, Blocks.OAK_LEAVES, List.of(beehive005)));
         FeatureUtils.register(context, BETA_BIG_OAK_BEES, SwGenFeatures.BETA_BIG_OAK_TREE.get(), createBigBetaOakTree(Blocks.OAK_LOG, Blocks.OAK_LEAVES, List.of(beehive1)));
+
+        // Вишня
+        FeatureUtils.register(context, FANCY_CHERRY, SwGenFeatures.BETA_BIG_OAK_TREE.get(), createBigBetaOakTree(Blocks.CHERRY_LOG, Blocks.CHERRY_LEAVES, List.of()));
+        FeatureUtils.register(context, FANCY_CHERRY_BEES_005, SwGenFeatures.BETA_BIG_OAK_TREE.get(), createBigBetaOakTree(Blocks.CHERRY_LOG, Blocks.CHERRY_LEAVES, List.of(beehive005)));
 
         // Альфа дерева
         FeatureUtils.register(context, FANCY_ALPHA_OAK, SwGenFeatures.BETA_BIG_OAK_TREE.get(), createBigBetaOakTree(Blocks.OAK_LOG, SwBlocks.ALPHA_LEAVES.get(), List.of()));

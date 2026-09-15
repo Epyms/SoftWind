@@ -1,7 +1,7 @@
 package ua.zeros.softwind.entity;
 
-import net.minecraft.client.model.geom.builders.CubeDeformation;
-import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.client.renderer.blockentity.HangingSignRenderer;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import ua.zeros.softwind.changer.mobs.model.vanilla.wolf.WolfArmorModel;
@@ -25,7 +25,23 @@ public class SwLayerDefinitions {
 
         event.registerLayerDefinition(SwModelLayers.WOLF_ARMOR, () -> LayerDefinition.create(WolfArmorModel.createBodyLayer(new CubeDeformation(0.2F)), 64, 32));
         event.registerLayerDefinition(SwModelLayers.FARMER_HAT, () -> LayerDefinition.create(HatModel.createBodyLayer(), 64, 80));
+        event.registerLayerDefinition(SwModelLayers.VILLAGER_BED_HEAD, SwLayerDefinitions::createVillagerBedHeadLayer);
+        event.registerLayerDefinition(SwModelLayers.VILLAGER_BED_FOOT, SwLayerDefinitions::createVillagerBedFootLayer);
 
         event.registerLayerDefinition(SwModelLayers.ENDERMAN_HEAD, EndermanHeadModel::createHeadLayer);
+    }
+
+    public static LayerDefinition createVillagerBedHeadLayer() {
+        MeshDefinition meshdefinition = new MeshDefinition();
+        PartDefinition partdefinition = meshdefinition.getRoot();
+        partdefinition.addOrReplaceChild("main", CubeListBuilder.create().texOffs(0, 0).addBox(0.0F, 0.0F, 0.0F, 16.0F, 16.0F, 9.0F), PartPose.ZERO);
+        return LayerDefinition.create(meshdefinition, 64, 64);
+    }
+
+    public static LayerDefinition createVillagerBedFootLayer() {
+        MeshDefinition meshdefinition = new MeshDefinition();
+        PartDefinition partdefinition = meshdefinition.getRoot();
+        partdefinition.addOrReplaceChild("main", CubeListBuilder.create().texOffs(0, 25).addBox(0.0F, 0.0F, 0.0F, 16.0F, 16.0F, 9.0F), PartPose.ZERO);
+        return LayerDefinition.create(meshdefinition, 64, 64);
     }
 }

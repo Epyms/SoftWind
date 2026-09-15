@@ -36,13 +36,16 @@ public class SwTreePlacements {
     public static final ResourceKey<PlacedFeature> MEGA_JUNGLE = create("mega_jungle");
     public static final ResourceKey<PlacedFeature> YELLOW_BIRCH = create("yellow_birch");
     public static final ResourceKey<PlacedFeature> FANCY_YELLOW_BIRCH = create("fancy_yellow_birch");
-    public static final ResourceKey<PlacedFeature> TALL_SPRUCE_PODZOL = create("tall_spruce_podzol"); // TODO видалити, так яки не використовується
+    public static final ResourceKey<PlacedFeature> TALL_SPRUCE_PODZOL = create("tall_spruce_podzol"); // TODO видалити, так як не використовується
     public static final ResourceKey<PlacedFeature> TALL_SPRUCE = create("tall_spruce");
 
     public static final ResourceKey<PlacedFeature> SEASONAL_OAK_LEAF_LITTER = create("seasonal_oak_leaf_litter");
     public static final ResourceKey<PlacedFeature> FANCY_SEASONAL_OAK_LEAF_LITTER = create("fancy_seasonal_oak_leaf_litter");
     public static final ResourceKey<PlacedFeature> FANCY_SEASONAL_OAK_LEAF_LITTER_BEES_002 = create("fancy_seasonal_oak_leaf_litter_bees_002");
     public static final ResourceKey<PlacedFeature> FANCY_SEASONAL_OAK_LEAF_LITTER_BEES_0002 = create("fancy_seasonal_oak_leaf_litter_bees_0002");
+
+    public static final ResourceKey<PlacedFeature> FANCY_CHERRY = create("fancy_cherry");
+    public static final ResourceKey<PlacedFeature> FANCY_CHERRY_BEES_005 = create("fancy_cherry_bees_005");
 
     public static final ResourceKey<PlacedFeature> BETA_BIG_OAK = create("beta_big_oak");
     public static final ResourceKey<PlacedFeature> BETA_BIG_OAK_BEES_0002 = create("beta_big_oak_bees_0002");
@@ -57,6 +60,7 @@ public class SwTreePlacements {
     public static void bootstrap(BootstapContext<PlacedFeature> context) {
         HolderGetter<ConfiguredFeature<?, ?>> holdergetter = context.lookup(Registries.CONFIGURED_FEATURE);
 
+        ///  Holders  //////////////////////////////////////////////////////////////////////////////////////////////////
         Holder<ConfiguredFeature<?, ?>> fancyFloweringOak = holdergetter.getOrThrow(SwTreeFeatures.FANCY_FLOWERING_OAK);
         Holder<ConfiguredFeature<?, ?>> floweringOak = holdergetter.getOrThrow(SwTreeFeatures.FLOWERING_OAK);
         Holder<ConfiguredFeature<?, ?>> fancyJacaranda = holdergetter.getOrThrow(SwTreeFeatures.FANCY_JACARANDA);
@@ -80,6 +84,9 @@ public class SwTreePlacements {
         Holder<ConfiguredFeature<?, ?>> tallSprucePodzol = holdergetter.getOrThrow(SwTreeFeatures.TALL_SPRUCE_PODZOL);
         Holder<ConfiguredFeature<?, ?>> tallSpruce = holdergetter.getOrThrow(SwTreeFeatures.TALL_SPRUCE);
 
+        Holder<ConfiguredFeature<?, ?>> fancyCherry = holdergetter.getOrThrow(SwTreeFeatures.FANCY_CHERRY);
+        Holder<ConfiguredFeature<?, ?>> fancyCherryBees005 = holdergetter.getOrThrow(SwTreeFeatures.FANCY_CHERRY_BEES_005);
+
         Holder<ConfiguredFeature<?, ?>> betaBigOak = holdergetter.getOrThrow(SwTreeFeatures.BETA_BIG_OAK);
         Holder<ConfiguredFeature<?, ?>> betaBigOakBees0002 = holdergetter.getOrThrow(SwTreeFeatures.BETA_BIG_OAK_BEES_0002);
         Holder<ConfiguredFeature<?, ?>> betaBigOakBees002 = holdergetter.getOrThrow(SwTreeFeatures.BETA_BIG_OAK_BEES_002);
@@ -91,7 +98,11 @@ public class SwTreePlacements {
         Holder<ConfiguredFeature<?, ?>> fancySeasonalOakBees002 = holdergetter.getOrThrow(SwTreeFeatures.FANCY_SEASONAL_OAK_BEES_002);
         Holder<ConfiguredFeature<?, ?>> fancySeasonalOakBees0002 = holdergetter.getOrThrow(SwTreeFeatures.FANCY_SEASONAL_OAK_BEES_0002);
 
+        ///  Placements  ///////////////////////////////////////////////////////////////////////////////////////////////
         PlacementUtils.register(context, MEGA_JUNGLE, megaJungle, PlacementUtils.filteredByBlockSurvival(Blocks.JUNGLE_SAPLING));
+
+        PlacementUtils.register(context, FANCY_CHERRY, fancyCherry, PlacementUtils.filteredByBlockSurvival(Blocks.CHERRY_SAPLING));
+        PlacementUtils.register(context, FANCY_CHERRY_BEES_005, fancyCherryBees005, PlacementUtils.filteredByBlockSurvival(Blocks.CHERRY_SAPLING));
 
         PlacementUtils.register(context, BETA_BIG_OAK, betaBigOak, PlacementUtils.filteredByBlockSurvival(Blocks.OAK_SAPLING));
         PlacementUtils.register(context, BETA_BIG_OAK_BEES_0002, betaBigOakBees0002, PlacementUtils.filteredByBlockSurvival(Blocks.OAK_SAPLING));

@@ -22,6 +22,7 @@ public class SwSoundEvents {
     public static final RegistryObject<SoundEvent> CAGE_BOX_PACK = register("block.cage_box.pack");
     public static final RegistryObject<SoundEvent> CAGE_BOX_UNPACK = register("block.cage_box.unpack");
 
+    public static final RegistryObject<SoundEvent> BUBBLE_GUN_SHOOT = register("item.bubble_gun.shoot");
     public static final RegistryObject<SoundEvent> SOAP_BUBBLE = register("particle.soap_bubble.pop");
 
     public static final RegistryObject<SoundEvent> GEYSER_ERUPTION_START = register("block.potent_sulfur.geyser_eruption");
