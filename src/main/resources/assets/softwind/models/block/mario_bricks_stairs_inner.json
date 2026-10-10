@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "softwind:block/mario_bricks",
+    "side": "softwind:block/mario_bricks",
+    "top": "softwind:block/mario_bricks"
+  }
+}

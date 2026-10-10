@@ -32,6 +32,8 @@ public class ModCreativeTab {
         output.accept(ModItems.PEDESTAL.get());
         output.accept(ModItems.ENDERMAN_HEAD.get());
         output.accept(ModItems.CLOTH_BLOCK.get());
+//        output.accept(ModItems.MARIO_BRICKS.get());
+//        output.accept(ModItems.MARIO_BRICKS_STAIRS.get());
         output.accept(ModItems.LEAF_LITTER.get());
         output.accept(ModItems.BIG_DANDELION.get());
         output.accept(ModItems.STAR_FUEL.get());

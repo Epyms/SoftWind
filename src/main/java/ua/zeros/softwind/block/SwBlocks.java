@@ -38,6 +38,8 @@ public class SwBlocks {
     public static final RegistryObject<Block> CLOTH = BLOCKS.register("cloth", () -> new Block(BlockBehaviour.Properties.copy(Blocks.CYAN_WOOL)));
     public static final RegistryObject<Block> FEATHER_BLOCK = BLOCKS.register("feather_block", () -> new Block(BlockBehaviour.Properties.copy(Blocks.WHITE_WOOL)));
     public static final RegistryObject<Block> GOLDEN_BARS = BLOCKS.register("golden_bars", () -> new IronBarsBlock(BlockBehaviour.Properties.of().requiresCorrectToolForDrops().strength(5.0F, 6.0F).sound(SoundType.METAL).mapColor(MapColor.GOLD).noOcclusion()));
+    public static final RegistryObject<Block> MARIO_BRICKS = BLOCKS.register("mario_bricks", () -> new Block(BlockBehaviour.Properties.copy(Blocks.BRICKS)));
+    public static final RegistryObject<Block> MARIO_BRICKS_STAIRS = BLOCKS.register("mario_bricks_stairs", () -> new StairBlock(MARIO_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.copy(Blocks.BRICKS)));
 
     public static final RegistryObject<Block> ANDESITE_ORE = BLOCKS.register("andesite_ore", () -> new Block(BlockBehaviour.Properties.copy(Blocks.ANDESITE)));
     public static final RegistryObject<Block> DIORITE_ORE = BLOCKS.register("diorite_ore", () -> new Block(BlockBehaviour.Properties.copy(Blocks.DIORITE)));

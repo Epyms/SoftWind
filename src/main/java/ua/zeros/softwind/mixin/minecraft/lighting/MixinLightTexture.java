@@ -90,7 +90,7 @@ public abstract class MixinLightTexture {
             }
 
             // встановлення першого пікселя дуже темним, щоб печери були екстремально темними
-            this.lightPixels.setPixelRGBA(0, 0, 0xFF000000 | 13 << 16 | 13 << 8 | 13);
+            if (!hasNightVision) this.lightPixels.setPixelRGBA(0, 0, 0xFF000000 | 13 << 16 | 13 << 8 | 13);
 
             this.lightTexture.upload();
             this.minecraft.getProfiler().pop();

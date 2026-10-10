@@ -41,7 +41,7 @@ import java.util.Locale;
 @Mod(SoftWind.MODID)
 public class SoftWind {
 
-    public static final boolean DEV_BUILD = true;
+    public static final boolean DEV_BUILD = false;
     public static final String MODID = "softwind";
     public static final String MOD_VERSION = ModList.get().getModContainerById(MODID).map(modContainer -> modContainer.getModInfo().getVersion().toString()).orElse("unknown");
 

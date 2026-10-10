@@ -21,7 +21,7 @@ mixin {
 // Копіювання jar до клієнта з multiMC  ////////////////////////////////////////////////////////////////////////////////
 tasks.register('copyJar', Copy) {
     from("build/libs")          // Вказуємо директорію, де знаходиться результат збірки
-    include mod_id + '-2.0-Experimental-' + mod_version + '.jar'           // Включаємо всі JAR файли
+    include mod_id + '-2.0-Experimental-' + mod_version + '-full.jar'           // Включаємо всі JAR файли
     into "C:/Games/MultiMC/instances/SoftWind 2.0/.minecraft/mods" // Вказуємо директорію, куди треба скопіювати
 }
 
@@ -31,6 +31,12 @@ tasks.build.finalizedBy(copyJar)
 
 // Mojang ships Java 17 to end users in 1.18+, so your mod should target Java 17.
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+// Щоб MixinExtras вбудовувалися в середину моду
+jarJar.enable()
+tasks.named('jarJar') {
+    archiveFileName = mod_id + '-2.0-Experimental-' + mod_version + '-full.jar'
+}
 
 println "Java: ${System.getProperty 'java.version'}, JVM: ${System.getProperty 'java.vm.version'} (${System.getProperty 'java.vendor'}), Arch: ${System.getProperty 'os.arch'}"
 minecraft {
@@ -99,9 +105,9 @@ dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
 
     // mixin extras
-    compileOnly(annotationProcessor("io.github.llamalad7:mixinextras-common:0.5.3"))
-    implementation(jarJar("io.github.llamalad7:mixinextras-forge:0.5.3")) {
-        jarJar.ranged(it, "[0.5.3,)")
+    compileOnly(annotationProcessor("io.github.llamalad7:mixinextras-common:0.5.5"))
+    implementation(jarJar("io.github.llamalad7:mixinextras-forge:0.5.5")) {
+        jarJar.ranged(it, "[0.5.5,)")
     }
 
     // emi

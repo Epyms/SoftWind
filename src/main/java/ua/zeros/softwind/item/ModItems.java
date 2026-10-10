@@ -33,6 +33,8 @@ public class ModItems {
     public static final RegistryObject<Item> BIG_DANDELION = registerBlock("big_dandelion", SwBlocks.BIG_DANDELION);
 
     public static final RegistryObject<Item> PIPE = registerBlock("pipe", SwBlocks.PIPE);
+    public static final RegistryObject<Item> MARIO_BRICKS = registerBlock("mario_bricks", SwBlocks.MARIO_BRICKS);
+    public static final RegistryObject<Item> MARIO_BRICKS_STAIRS = registerBlock("mario_bricks_stairs", SwBlocks.MARIO_BRICKS_STAIRS);
     public static final RegistryObject<Item> PEDESTAL = registerBlock("pedestal", SwBlocks.PEDESTAL);
     public static final RegistryObject<Item> ENDERMAN_HEAD = ITEMS.register("enderman_head", () -> new StandingAndWallBlockItem(SwBlocks.ENDERMAN_HEAD.get(), SwBlocks.ENDERMAN_WALL_HEAD.get(), (new Item.Properties()).rarity(Rarity.UNCOMMON), Direction.DOWN));
     public static final RegistryObject<Item> ENDER_EYE_JAR = registerBlock("ender_eye_jar", SwBlocks.ENDER_EYE_JAR);
